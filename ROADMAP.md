@@ -1,0 +1,64 @@
+# ROADMAP — LKH-3 acceleration research
+
+**Goal.** Improve large-scale route-optimisation performance *without*
+sacrificing LKH-3's cross-task generality (one solver, TSP/CVRP/VRPTW and
+beyond) or its long-run search ability (quality keeps improving under a large
+budget). We do not claim to beat LKH-3; Phase 1 measures and explains.
+
+**Non-goals for now.** No RL framework, no multi-agent orchestration, no
+plugin architecture. Reuse LKH-3 and standard tools first.
+
+---
+
+## Phase 1 — Baseline, instrumentation, diagnosis *(this phase)*
+
+| # | Deliverable | Status |
+|---|---|---|
+| 1.1 | Reference LKH-3 established, version and provenance argued, licence recorded | done — `docs/adr/0001-reference-lkh3-tree.md` |
+| 1.2 | Technical survey of LKH-3 internals and prior accelerated work | done — `docs/research/lkh3-internals-and-prior-work.md` |
+| 1.3 | 18-instance benchmark across TSP / CVRP / VRPTW with dev/val/test split | done — `experiments/instances.json` |
+| 1.4 | Minimal, resumable Python runner: fixed seeds and budgets, full provenance, independent verification | in progress |
+| 1.5 | Performance analysis: where the time actually goes, by module and by task size | pending |
+| 1.6 | Instrumented build that is proven not to change search behaviour, with its overhead measured | pending |
+| 1.7 | Default vs tuned parameters vs c4v4 on the tasks c4v4 supports | pending |
+| 1.8 | Diagnostic: oracle candidate-edge injection, with random control | pending |
+| 1.9 | Phase 1 report: baseline, bottlenecks, injection results, supported/rejected hypotheses, next three hypotheses | pending |
+
+**Exit criteria.** Every reported number reproducible from a run directory;
+instrumentation proven behaviour-neutral; at least one hypothesis tested with a
+pre-registered control.
+
+---
+
+## Phase 2 — Candidate-set construction at scale
+
+Motivated by Phase 1 if ascent/preprocessing dominates at large `n` (the
+survey's central hypothesis). Candidate: **incremental or localised
+α-nearness** — recompute α-values only where the incumbent changed — and
+**hierarchical candidate sets** (coarse-to-fine). Success = same final cost at
+a fraction of construction time, across all three families.
+
+## Phase 3 — Local-search throughput
+
+Exploit that a move touches few routes: incremental penalty (as c4v4 does for
+CVRP/VRPTW) generalised, plus cheaper candidate enumeration during k-opt.
+Success = more trials per second at *equal* solution quality, and no loss of
+long-run improvement.
+
+## Phase 4 — Budget-aware search control
+
+LKH's budget is trials-based with restart-from-incumbent. Candidate: adaptive
+kick strength and restart policy driven by stagnation signals. Success =
+better anytime curve at large scale, with cross-task generality preserved
+(same policy for TSP and VRPTW).
+
+## Phase 5 — Learned or memory-guided candidate ordering *(conditional)*
+
+Only if Phases 2–4 show candidate quality is the binding constraint. Scope:
+learn a *candidate reordering*, not a full solver; must remain task-generic
+and training-free at deployment if possible.
+
+## Phase 6 — Consolidation and release
+
+Reproduce every Phase 1–5 number end to end; publish patches (research-use
+terms only); document when the acceleration does *not* help.

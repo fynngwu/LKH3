@@ -1,0 +1,396 @@
+{
+  "schema_version": 1,
+  "_doc": [
+    "Instance manifest for the Phase 1 benchmark. Every instance is stored in its",
+    "ORIGINAL published format (TSPLIB .tsp, CVRPLIB/Uchoa .vrp, Homberger .vrp)",
+    "together with its published best-known solution (.sol). Staging into LKH-3",
+    "parameter files happens at run time through `lkhbench.stage` and is always",
+    "recorded verbatim in the run directory.",
+    "",
+    "split: dev | val | test.  The *frozen test set* is `split == \"test\"`;",
+    "a run whose profile is frozen_test is refused by the runner unless the",
+    "instance is in the test split and it is explicitly requested.",
+    "",
+    "levels: per-family size tiers used by the performance analysis:",
+    "  small  (< 1k nodes)   medium (1k-5k)   large (5k-20k)   XL (>= 20k)",
+    "",
+    "bks_source: primary origin of the best-known cost. Cross-checked against",
+    "the cost recomputed from the published .sol file at download time."
+  ],
+  "sources": {
+    "tsplib": {
+      "publisher": "TSPLIB (Reinelt); mirror: Ruprecht-Karls-Universitaet Heidelberg, Institut fuer Informatik",
+      "url_index": "https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/tspindex.html",
+      "url_pattern": "https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/{name}.tsp.gz",
+      "optimum_index": "https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/TSP-BEST.html",
+      "note": "Official original host www.math.uwaterloo.ca/~keldres (Keld Helsgaun's LKH page) and comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/ are unreachable from this machine (connection timeout); the same TSPLIB files are served from the IWR mirror."
+    },
+    "cvrplib": {
+      "publisher": "CVRPLIB / Uchoa et al. (2017) 'New benchmark instances for the CVRP'; mirror: github.com/PyVRP/Instances",
+      "url_pattern": "https://raw.githubusercontent.com/PyVRP/Instances/main/CVRP/{name}.vrp",
+      "note": "Uchoa X set (100 instances, 100-1000 customers, 5 depot distributions x 4 demand distributions x 5 cardinality classes) and XL set (Antwerp/Brussels/Flanders/Ghent/Leuven, 3000-30000 customers)."
+    },
+    "homberger": {
+      "publisher": "Homberger & Gehring VRPTW set; mirror: github.com/PyVRP/Instances",
+      "url_pattern": "https://raw.githubusercontent.com/PyVRP/Instances/main/VRPTW/GH{size}/{name}.vrp",
+      "note": "GH200..GH1000 are the 200..1000-customer Homberger sets in the same Solomon-family taxonomy (C1, C2, R1, R2, RC1, RC2). Name in manifest is '<class>_<size/100>_<index>'."
+    }
+  },
+  "instances": [
+    {
+      "id": "TSP-eil101",
+      "family": "TSP",
+      "dataset": "TSPLIB",
+      "name": "eil101",
+      "level": "small",
+      "split": "dev",
+      "reason": "EUCLIDEAN, grid-like distribution; fastest sanity instance",
+      "bks": 629,
+      "bks_kind": "optimum",
+      "bks_source": "TSPLIB TSP-BEST (optimum)",
+      "files": {
+        "instance": "data/raw/instances/TSP-eil101/eil101.tsp",
+        "solution": null
+      },
+      "n_nodes": 101,
+      "bks_verified": false
+    },
+    {
+      "id": "TSP-att532",
+      "family": "TSP",
+      "dataset": "TSPLIB",
+      "name": "att532",
+      "level": "small",
+      "split": "dev",
+      "reason": "ATT pseudo-Euclidean distance -> exercises LKH's ATT distance function (not plain EUC_2D)",
+      "bks": 27686,
+      "bks_kind": "optimum",
+      "bks_source": "TSPLIB TSP-BEST (optimum)",
+      "files": {
+        "instance": "data/raw/instances/TSP-att532/att532.tsp",
+        "solution": null
+      },
+      "n_nodes": 532,
+      "bks_verified": false
+    },
+    {
+      "id": "TSP-pr1002",
+      "family": "TSP",
+      "dataset": "TSPLIB",
+      "name": "pr1002",
+      "level": "small",
+      "split": "dev",
+      "reason": "structured instance from TSPLIB's Padberg/Rinaldi family, ~1k nodes",
+      "bks": 259045,
+      "bks_kind": "optimum",
+      "bks_source": "TSPLIB TSP-BEST (optimum)",
+      "files": {
+        "instance": "data/raw/instances/TSP-pr1002/pr1002.tsp",
+        "solution": null
+      },
+      "n_nodes": 1002,
+      "bks_verified": false
+    },
+    {
+      "id": "TSP-vm1084",
+      "family": "TSP",
+      "dataset": "TSPLIB",
+      "name": "vm1084",
+      "level": "small",
+      "split": "val",
+      "reason": "clustered geographic distribution; different geometry from eil/pr",
+      "bks": 239297,
+      "bks_kind": "optimum",
+      "bks_source": "TSPLIB TSP-BEST (optimum)",
+      "files": {
+        "instance": "data/raw/instances/TSP-vm1084/vm1084.tsp",
+        "solution": null
+      },
+      "n_nodes": 1084,
+      "bks_verified": false
+    },
+    {
+      "id": "TSP-pr2392",
+      "family": "TSP",
+      "dataset": "TSPLIB",
+      "name": "pr2392",
+      "level": "medium",
+      "split": "dev",
+      "reason": "canonical LKH smoke instance; medium scale",
+      "bks": 378032,
+      "bks_kind": "optimum",
+      "bks_source": "TSPLIB TSP-BEST (optimum)",
+      "files": {
+        "instance": "data/raw/instances/TSP-pr2392/pr2392.tsp",
+        "solution": null
+      },
+      "n_nodes": 2392,
+      "bks_verified": false
+    },
+    {
+      "id": "TSP-pcb3038",
+      "family": "TSP",
+      "dataset": "TSPLIB",
+      "name": "pcb3038",
+      "level": "medium",
+      "split": "val",
+      "reason": "VLSI circuit-plate geometry (very different spatial statistics)",
+      "bks": 137694,
+      "bks_kind": "optimum",
+      "bks_source": "TSPLIB TSP-BEST (optimum)",
+      "files": {
+        "instance": "data/raw/instances/TSP-pcb3038/pcb3038.tsp",
+        "solution": null
+      },
+      "n_nodes": 3038,
+      "bks_verified": false
+    },
+    {
+      "id": "TSP-fnl4461",
+      "family": "TSP",
+      "dataset": "TSPLIB",
+      "name": "fnl4461",
+      "level": "medium",
+      "split": "test",
+      "reason": "frozen: medium structured instance",
+      "bks": 182566,
+      "bks_kind": "optimum",
+      "bks_source": "TSPLIB TSP-BEST (optimum)",
+      "files": {
+        "instance": "data/raw/instances/TSP-fnl4461/fnl4461.tsp",
+        "solution": null
+      },
+      "n_nodes": 4461,
+      "bks_verified": false
+    },
+    {
+      "id": "TSP-rl5915",
+      "family": "TSP",
+      "dataset": "TSPLIB",
+      "name": "rl5915",
+      "level": "large",
+      "split": "dev",
+      "reason": "random uniform 5.9k; main large-scale TSP for injection experiments",
+      "bks": 565530,
+      "bks_kind": "optimum",
+      "bks_source": "TSPLIB TSP-BEST (optimum)",
+      "files": {
+        "instance": "data/raw/instances/TSP-rl5915/rl5915.tsp",
+        "solution": null
+      },
+      "n_nodes": 5915,
+      "bks_verified": false
+    },
+    {
+      "id": "TSP-pla7397",
+      "family": "TSP",
+      "dataset": "TSPLIB",
+      "name": "pla7397",
+      "level": "large",
+      "split": "val",
+      "reason": "VLSI planar layout, 7.4k nodes",
+      "bks": 23260728,
+      "bks_kind": "optimum",
+      "bks_source": "TSPLIB TSP-BEST (optimum)",
+      "files": {
+        "instance": "data/raw/instances/TSP-pla7397/pla7397.tsp",
+        "solution": null
+      },
+      "n_nodes": 7397,
+      "bks_verified": false
+    },
+    {
+      "id": "TSP-brd14051",
+      "family": "TSP",
+      "dataset": "TSPLIB",
+      "name": "brd14051",
+      "level": "large",
+      "split": "test",
+      "reason": "frozen: 14k nodes, largest TSPLIB TSP used in Phase 1",
+      "bks": 469385,
+      "bks_kind": "optimum",
+      "bks_source": "TSPLIB TSP-BEST (optimum)",
+      "files": {
+        "instance": "data/raw/instances/TSP-brd14051/brd14051.tsp",
+        "solution": null
+      },
+      "n_nodes": 14051,
+      "bks_verified": false
+    },
+    {
+      "id": "CVRP-X-n101-k25",
+      "family": "CVRP",
+      "dataset": "Uchoa X",
+      "name": "X-n101-k25",
+      "level": "small",
+      "split": "dev",
+      "reason": "smallest Uchoa X instance; sanity + fast iteration",
+      "bks": 27591.0,
+      "bks_kind": "best_known",
+      "bks_source": "CVRPLIB CVRP instance table, 'Best known solution' column (galgos.inf.puc-rio.br), retrieved by scripts/fetch_bks_tables.py",
+      "files": {
+        "instance": "data/raw/instances/CVRP-X-n101-k25/X-n101-k25.vrp",
+        "solution": "data/raw/instances/CVRP-X-n101-k25/X-n101-k25.sol"
+      },
+      "bks_verified": true,
+      "local_reproduction": null,
+      "local_solution_reference": null
+    },
+    {
+      "id": "CVRP-X-n331-k15",
+      "family": "CVRP",
+      "dataset": "Uchoa X",
+      "name": "X-n331-k15",
+      "level": "small",
+      "split": "dev",
+      "reason": "depot clustered at centre, few routes",
+      "bks": 31102.0,
+      "bks_kind": "best_known",
+      "bks_source": "CVRPLIB CVRP instance table, 'Best known solution' column (galgos.inf.puc-rio.br), retrieved by scripts/fetch_bks_tables.py",
+      "files": {
+        "instance": "data/raw/instances/CVRP-X-n331-k15/X-n331-k15.vrp",
+        "solution": "data/raw/instances/CVRP-X-n331-k15/X-n331-k15.sol"
+      },
+      "bks_note": "corrected in Phase 1: manifest draft had 31143; recomputed 31102 from the published .sol under CVRPLIB distance rules, cross-checked against the Uchoa XL/X best-known values",
+      "bks_verified": true,
+      "local_reproduction": null,
+      "local_solution_reference": null
+    },
+    {
+      "id": "CVRP-X-n513-k21",
+      "family": "CVRP",
+      "dataset": "Uchoa X",
+      "name": "X-n513-k21",
+      "level": "small",
+      "split": "val",
+      "reason": "depot at random position, 512 customers",
+      "bks": 24201.0,
+      "bks_kind": "best_known",
+      "bks_source": "CVRPLIB CVRP instance table, 'Best known solution' column (galgos.inf.puc-rio.br), retrieved by scripts/fetch_bks_tables.py",
+      "files": {
+        "instance": "data/raw/instances/CVRP-X-n513-k21/X-n513-k21.vrp",
+        "solution": "data/raw/instances/CVRP-X-n513-k21/X-n513-k21.sol"
+      },
+      "bks_verified": true,
+      "local_reproduction": null,
+      "bks_note": "manifest draft 24241 -> publisher value 24201",
+      "local_solution_reference": null
+    },
+    {
+      "id": "CVRP-X-n1001-k43",
+      "family": "CVRP",
+      "dataset": "Uchoa X",
+      "name": "X-n1001-k43",
+      "level": "medium",
+      "split": "test",
+      "reason": "frozen: 1000-customer Uchoa X instance",
+      "bks": 72332.0,
+      "bks_kind": "best_known",
+      "bks_source": "CVRPLIB CVRP instance table, 'Best known solution' column (galgos.inf.puc-rio.br), retrieved by scripts/fetch_bks_tables.py",
+      "files": {
+        "instance": "data/raw/instances/CVRP-X-n1001-k43/X-n1001-k43.vrp",
+        "solution": "data/raw/instances/CVRP-X-n1001-k43/X-n1001-k43.sol"
+      },
+      "bks_verified": true,
+      "local_reproduction": null,
+      "bks_note": "manifest draft 72355 -> publisher value 72332",
+      "local_solution_reference": null
+    },
+    {
+      "id": "CVRP-Antwerp1",
+      "family": "CVRP",
+      "dataset": "Uchoa XL",
+      "name": "Antwerp1",
+      "level": "large",
+      "split": "val",
+      "reason": "XL: 6000 customers, geometrically clustered city logistics",
+      "bks": 477254.0,
+      "bks_kind": "best_known",
+      "bks_source": "CVRPLIB CVRP instance table, 'Best known solution' column (galgos.inf.puc-rio.br), retrieved by scripts/fetch_bks_tables.py",
+      "files": {
+        "instance": "data/raw/instances/CVRP-Antwerp1/Antwerp1.vrp",
+        "solution": "data/raw/instances/CVRP-Antwerp1/Antwerp1.sol"
+      },
+      "bks_verified": true,
+      "local_reproduction": null,
+      "bks_note": "manifest draft 477277 -> publisher value 477254",
+      "local_solution_reference": null
+    },
+    {
+      "id": "CVRP-Leuven2",
+      "family": "CVRP",
+      "dataset": "Uchoa XL",
+      "name": "Leuven2",
+      "level": "large",
+      "split": "dev",
+      "reason": "XL: city logistics with heterogeneous but area-proportional demand, ~14k customers",
+      "bks": 111334.0,
+      "bks_kind": "best_known",
+      "bks_source": "CVRPLIB CVRP instance table, 'Best known solution' column (galgos.inf.puc-rio.br), retrieved by scripts/fetch_bks_tables.py",
+      "files": {
+        "instance": "data/raw/instances/CVRP-Leuven2/Leuven2.vrp",
+        "solution": "data/raw/instances/CVRP-Leuven2/Leuven2.sol"
+      },
+      "bks_note": "manifest draft 111395 -> publisher value 111334",
+      "bks_verified": true,
+      "local_reproduction": null,
+      "local_solution_reference": null
+    },
+    {
+      "id": "VRPTW-GH_C1_2_1",
+      "family": "VRPTW",
+      "dataset": "Homberger",
+      "name": "C1_2_1",
+      "level": "small",
+      "split": "dev",
+      "reason": "clustered customers, wide time windows -> scarce binding constraints",
+      "bks": 2698.6,
+      "bks_kind": "best_known",
+      "bks_source": "CVRPLIB VRPTW table (galgos.inf.puc-rio.br), convention: Euclidean truncated to 1 decimal, distance rounded to 1 decimal",
+      "files": {
+        "instance": "data/raw/instances/VRPTW-GH_C1_2_1/C1_2_1.vrp",
+        "solution": "data/raw/instances/VRPTW-GH_C1_2_1/C1_2_1.sol"
+      },
+      "cost_convention": "CVRPLIB/Homberger: distances truncated to one decimal, objective = total distance rounded to one decimal. LKH-3 with default PRECISION uses integer (nint) distances, so LKH costs differ from the published BKS in the last decimal; comparison uses gap against the published BKS and the integer cost bound floor(BKS)+/-1."
+    },
+    {
+      "id": "VRPTW-GH_R1_4_1",
+      "family": "VRPTW",
+      "dataset": "Homberger",
+      "name": "R1_4_1",
+      "level": "medium",
+      "split": "val",
+      "reason": "random customers, tight time windows at 400 customers -> constraint-bound search",
+      "bks": 10305.8,
+      "bks_kind": "best_known",
+      "bks_source": "CVRPLIB VRPTW table (galgos.inf.puc-rio.br), convention: Euclidean truncated to 1 decimal, distance rounded to 1 decimal",
+      "files": {
+        "instance": "data/raw/instances/VRPTW-GH_R1_4_1/R1_4_1.vrp",
+        "solution": "data/raw/instances/VRPTW-GH_R1_4_1/R1_4_1.sol"
+      },
+      "cost_convention": "CVRPLIB/Homberger: distances truncated to one decimal, objective = total distance rounded to one decimal. LKH-3 with default PRECISION uses integer (nint) distances, so LKH costs differ from the published BKS in the last decimal; comparison uses gap against the published BKS and the integer cost bound floor(BKS)+/-1."
+    },
+    {
+      "id": "VRPTW-GH_RC2_8_1",
+      "family": "VRPTW",
+      "dataset": "Homberger",
+      "name": "RC2_8_1",
+      "level": "medium",
+      "split": "test",
+      "reason": "frozen: mixed clustered/random customers with wide time windows, 800 customers",
+      "bks": 19201.3,
+      "bks_kind": "best_known",
+      "bks_source": "CVRPLIB VRPTW table (galgos.inf.puc-rio.br), convention: Euclidean truncated to 1 decimal, distance rounded to 1 decimal",
+      "files": {
+        "instance": "data/raw/instances/VRPTW-GH_RC2_8_1/RC2_8_1.vrp",
+        "solution": "data/raw/instances/VRPTW-GH_RC2_8_1/RC2_8_1.sol"
+      },
+      "cost_convention": "CVRPLIB/Homberger: distances truncated to one decimal, objective = total distance rounded to one decimal. LKH-3 with default PRECISION uses integer (nint) distances, so LKH costs differ from the published BKS in the last decimal; comparison uses gap against the published BKS and the integer cost bound floor(BKS)+/-1."
+    }
+  ],
+  "_bks_convention": {
+    "TSPLIB": "optimal tour length under TSPLIB distance rules (EUC_2D/ATT); LKH-3 reproduces these exactly",
+    "CVRP": "CVRPLIB best-known cost under rounded-integer EUC_2D; publisher value is the reference of record",
+    "VRPTW": "CVRPLIB/Homberger truncated-decimal convention. The .sol files shipped with the instances are older reference solutions and may be 0.1-0.3% worse than the published BKS, so they are used as a consistency check on our verifier, not as the BKS."
+  }
+}

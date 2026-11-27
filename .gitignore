@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+vendor/*/SRC/OBJ/
+vendor/*/LKH
+vendor/c4v4/lkh3/CVRP/*/RESULTS/
+data/runs/
+data/cache/
+!data/raw/instances/
+pytest.ini
