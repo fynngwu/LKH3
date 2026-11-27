@@ -112,3 +112,27 @@ injected edges.
 **Zero-overhead / exact-instrumentation** — an instrumented build whose search
 trajectory is bit-identical to the unmodified build, so its timing can be
 attributed to modules. Verified by comparing final costs and trial counts.
+
+**Trajectory-preserving** — a change that leaves the sequence of accepted
+tours, and therefore the final objective, unchanged. c4v4's penalty cache aims
+for this; a *speedup without trajectory change* is the cheapest kind of
+improvement because it needs no quality re-validation.
+
+**Candidate coverage** — the fraction of a reference solution's edges that are
+present in the candidate sets. Distinct from:
+
+**Candidate purity** — the fraction of candidate edges that belong to the
+reference solution. LKH's default sets here show coverage ≈99–100% with purity
+≈40%: nearly every needed edge is present, but most listed edges are not needed.
+
+**No-op injection** — a candidate-injection experiment whose edges never reach
+the search, so every arm reports the same objective regardless of content. It
+looks like a negative result and is not one. Detected by injecting a
+deliberately pathological edge set and confirming the trajectory *does* change.
+
+**Ascent** *(LKH)* — also the dominant preprocessing cost for large TSP
+instances (79–95% of wall time above n≈1000 in Phase 1).
+
+**Constraint-bound search** — search where feasibility, not distance, drives
+the work. In CVRP/VRPTW, evaluating a tentative move's feasibility re-scans the
+touched routes, and that evaluation is 64–83% of local-search time.
