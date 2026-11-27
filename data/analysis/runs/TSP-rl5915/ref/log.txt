@@ -64,26 +64,26 @@ TIME_LIMIT = 400.0
 TRACE_LEVEL = 1
 VEHICLES = 1
 
-Lower bound = 556834.3, Ascent time = 22.94 sec.
+Lower bound = 556834.3, Ascent time = 22.74 sec.
 Cand.min = 3, Cand.avg = 5.0, Cand.max = 5
-Preprocessing time = 23.71 sec.
-* 1: Cost = 568078, Time = 0.25 sec. 
-* 3: Cost = 567983, Time = 0.54 sec. 
-* 5: Cost = 567756, Time = 0.60 sec. 
-* 9: Cost = 567752, Time = 0.69 sec. 
-* 14: Cost = 567710, Time = 0.81 sec. 
-* 16: Cost = 567697, Time = 0.85 sec. 
-* 17: Cost = 566581, Time = 0.87 sec. 
-* 21: Cost = 566575, Time = 0.95 sec. 
-* 29: Cost = 566573, Time = 1.18 sec. 
-Run 1: Cost = 566573, Time = 1.21 sec. 
+Preprocessing time = 23.49 sec.
+* 1: Cost = 568078, Time = 0.24 sec. 
+* 3: Cost = 567983, Time = 0.53 sec. 
+* 5: Cost = 567756, Time = 0.59 sec. 
+* 9: Cost = 567752, Time = 0.68 sec. 
+* 14: Cost = 567710, Time = 0.80 sec. 
+* 16: Cost = 567697, Time = 0.83 sec. 
+* 17: Cost = 566581, Time = 0.85 sec. 
+* 21: Cost = 566575, Time = 0.93 sec. 
+* 29: Cost = 566573, Time = 1.16 sec. 
+Run 1: Cost = 566573, Time = 1.20 sec. 
 
 Successes/Runs = 0/1 
 Cost.min = 566573, Cost.avg = 566573.00, Cost.max = 566573
 Gap.min = 0.0000%, Gap.avg = 0.0000%, Gap.max = 0.0000%
 Trials.min = 30, Trials.avg = 30.0, Trials.max = 30
-Time.min = 1.21 sec., Time.avg = 1.21 sec., Time.max = 1.21 sec.
-Time.total = 24.99 sec.
+Time.min = 1.20 sec., Time.avg = 1.20 sec., Time.max = 1.20 sec.
+Time.total = 24.76 sec.
 
 
 --- stderr ---

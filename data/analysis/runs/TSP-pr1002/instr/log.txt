@@ -64,9 +64,9 @@ TIME_LIMIT = 400.0
 TRACE_LEVEL = 1
 VEHICLES = 1
 
-Lower bound = 256726.9, Ascent time = 0.80 sec.
+Lower bound = 256726.9, Ascent time = 0.83 sec.
 Cand.min = 4, Cand.avg = 5.0, Cand.max = 5
-Preprocessing time = 0.81 sec.
+Preprocessing time = 0.84 sec.
 * 1: Cost = 259248, Time = 0.02 sec. 
 * 2: Cost = 259051, Time = 0.02 sec. 
 Run 1: Cost = 259051, Time = 0.04 sec. 
@@ -76,19 +76,19 @@ Cost.min = 259051, Cost.avg = 259051.00, Cost.max = 259051
 Gap.min = 0.0000%, Gap.avg = 0.0000%, Gap.max = 0.0000%
 Trials.min = 30, Trials.avg = 30.0, Trials.max = 30
 Time.min = 0.04 sec., Time.avg = 0.04 sec., Time.max = 0.04 sec.
-Time.total = 0.85 sec.
+Time.total = 0.87 sec.
 
 
 --- stderr ---
-# INSTRUMENTATION (exclusive-of-penalty total = 0.848740 s)
+# INSTRUMENTATION (exclusive-of-penalty total = 0.871758 s)
 # instr.ascent.calls = 1
-# instr.ascent.sec = 0.814215
+# instr.ascent.sec = 0.837341
 # instr.candidates.calls = 2
 # instr.candidates.sec = 0.000000
 # instr.initial_tour.calls = 30
 # instr.initial_tour.sec = 0.000000
 # instr.local_search.calls = 30
-# instr.local_search.sec = 0.034525
+# instr.local_search.sec = 0.034417
 # instr.improvement.calls = 0
 # instr.improvement.sec = 0.000000
 # instr.penalty.calls = 0

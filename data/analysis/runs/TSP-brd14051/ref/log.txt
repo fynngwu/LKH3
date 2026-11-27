@@ -64,35 +64,35 @@ TIME_LIMIT = 400.0
 TRACE_LEVEL = 1
 VEHICLES = 1
 
-Lower bound = 467118.3, Ascent time = 175.48 sec.
+Lower bound = 467118.3, Ascent time = 157.22 sec.
 Cand.min = 3, Cand.avg = 5.0, Cand.max = 5
-Preprocessing time = 180.61 sec.
-* 1: Cost = 469834, Time = 0.94 sec. 
-* 3: Cost = 469783, Time = 2.31 sec. 
-* 4: Cost = 469779, Time = 2.45 sec. 
-* 5: Cost = 469773, Time = 3.25 sec. 
-* 6: Cost = 469752, Time = 3.34 sec. 
-* 7: Cost = 469727, Time = 3.51 sec. 
-* 9: Cost = 469715, Time = 4.34 sec. 
-* 11: Cost = 469706, Time = 5.21 sec. 
-* 12: Cost = 469690, Time = 5.31 sec. 
-* 13: Cost = 469672, Time = 6.13 sec. 
-* 15: Cost = 469655, Time = 7.02 sec. 
-* 17: Cost = 469652, Time = 7.73 sec. 
-* 18: Cost = 469638, Time = 7.85 sec. 
-* 19: Cost = 469617, Time = 8.12 sec. 
-* 22: Cost = 469590, Time = 8.66 sec. 
-* 24: Cost = 469588, Time = 9.36 sec. 
-* 25: Cost = 469566, Time = 9.43 sec. 
-* 26: Cost = 469551, Time = 9.50 sec. 
-Run 1: Cost = 469551, Time = 10.83 sec. 
+Preprocessing time = 162.23 sec.
+* 1: Cost = 469834, Time = 0.91 sec. 
+* 3: Cost = 469783, Time = 2.23 sec. 
+* 4: Cost = 469779, Time = 2.36 sec. 
+* 5: Cost = 469773, Time = 3.14 sec. 
+* 6: Cost = 469752, Time = 3.22 sec. 
+* 7: Cost = 469727, Time = 3.39 sec. 
+* 9: Cost = 469715, Time = 4.19 sec. 
+* 11: Cost = 469706, Time = 5.02 sec. 
+* 12: Cost = 469690, Time = 5.12 sec. 
+* 13: Cost = 469672, Time = 5.91 sec. 
+* 15: Cost = 469655, Time = 6.76 sec. 
+* 17: Cost = 469652, Time = 7.45 sec. 
+* 18: Cost = 469638, Time = 7.56 sec. 
+* 19: Cost = 469617, Time = 7.82 sec. 
+* 22: Cost = 469590, Time = 8.33 sec. 
+* 24: Cost = 469588, Time = 9.01 sec. 
+* 25: Cost = 469566, Time = 9.09 sec. 
+* 26: Cost = 469551, Time = 9.15 sec. 
+Run 1: Cost = 469551, Time = 10.46 sec. 
 
 Successes/Runs = 0/1 
 Cost.min = 469551, Cost.avg = 469551.00, Cost.max = 469551
 Gap.min = 0.0000%, Gap.avg = 0.0000%, Gap.max = 0.0000%
 Trials.min = 30, Trials.avg = 30.0, Trials.max = 30
-Time.min = 10.83 sec., Time.avg = 10.83 sec., Time.max = 10.83 sec.
-Time.total = 192.12 sec.
+Time.min = 10.46 sec., Time.avg = 10.46 sec., Time.max = 10.46 sec.
+Time.total = 173.19 sec.
 
 
 --- stderr ---

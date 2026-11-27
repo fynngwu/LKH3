@@ -1,0 +1,42 @@
+{
+  "TSP-pr1002": {
+    "family": "TSP",
+    "n": 1002,
+    "reference_origin": "LKH reference run (200 trials x 3 runs)",
+    "reference_edges": 1002,
+    "candidates_per_node": 4.991017964071856,
+    "edge_coverage_pct": 99.40119760479043,
+    "candidate_purity_pct": 39.79204159168167,
+    "mean_node_coverage_pct": 39.81037924151697
+  },
+  "TSP-att532": {
+    "family": "TSP",
+    "n": 532,
+    "reference_origin": "LKH reference run (200 trials x 3 runs)",
+    "reference_edges": 532,
+    "candidates_per_node": 4.964285714285714,
+    "edge_coverage_pct": 100.0,
+    "candidate_purity_pct": 40.0605831124574,
+    "mean_node_coverage_pct": 40.16917293233083
+  },
+  "TSP-pr2392": {
+    "family": "TSP",
+    "n": 2392,
+    "reference_origin": "LKH reference run (200 trials x 3 runs)",
+    "reference_edges": 2392,
+    "candidates_per_node": 4.97700668896321,
+    "edge_coverage_pct": 99.95819397993311,
+    "candidate_purity_pct": 39.96640067198656,
+    "mean_node_coverage_pct": 40.027882336539804
+  },
+  "TSP-rl5915": {
+    "family": "TSP",
+    "n": 5915,
+    "reference_origin": "LKH reference run (200 trials x 3 runs)",
+    "reference_edges": 5915,
+    "candidates_per_node": 4.98174133558749,
+    "edge_coverage_pct": 99.34065934065934,
+    "candidate_purity_pct": 39.72579495707062,
+    "mean_node_coverage_pct": 39.77909270216963
+  }
+}

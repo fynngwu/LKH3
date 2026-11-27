@@ -38,6 +38,13 @@ INST = ROOT / "vendor" / "lkh3-instrumented" / "LKH"
 OUT = ROOT / "data" / "analysis" / "profiling.json"
 
 
+def load_average() -> float | None:
+    try:
+        return float(Path("/proc/loadavg").read_text().split()[0])
+    except Exception:
+        return None
+
+
 def run(binary: Path, inst_path: Path, workdir: Path, max_trials: int, seed: int,
         time_limit: float) -> dict:
     workdir.mkdir(parents=True, exist_ok=True)
@@ -61,6 +68,10 @@ def run(binary: Path, inst_path: Path, workdir: Path, max_trials: int, seed: int
 
     rec = {
         "wall_s": wall,
+        # wall time is only comparable when the machine is otherwise idle;
+        # concurrent LKH runs were observed to change realised results once a
+        # TIME_LIMIT cut-off is in play, so the load is recorded per cell.
+        "loadavg_at_end": load_average(),
         "ascent_s": num(r"Ascent time = ([0-9.]+)", out),
         "preprocess_s": num(r"Preprocessing time = ([0-9.]+)", out),
         "total_s": num(r"Time\.total = ([0-9.]+)", out),
@@ -85,6 +96,8 @@ def main() -> int:
     ap.add_argument("--time-limit", type=float, default=300)
     ap.add_argument("--only", nargs="*", default=None)
     ap.add_argument("--seed", type=int, default=1)
+    ap.add_argument("--max-load", type=float, default=1.5,
+                    help="refuse to start a cell when the 1-min load average exceeds this")
     args = ap.parse_args()
 
     entries = manifest_entries()
@@ -94,6 +107,11 @@ def main() -> int:
         results = json.loads(OUT.read_text())
 
     for iid in ids:
+        la = load_average()
+        if la is not None and la > args.max_load:
+            print(f"aborting: load average {la:.2f} > {args.max_load}; timing would be "
+                  f"contaminated by other work on this machine", file=sys.stderr)
+            return 2
         e = entries[iid]
         inst_path = ROOT / e["files"]["instance"]
         print(f"== {iid}", end="", flush=True)

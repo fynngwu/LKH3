@@ -64,30 +64,30 @@ TIME_LIMIT = 400.0
 TRACE_LEVEL = 1
 VEHICLES = 1
 
-Lower bound = 23113655.4, Ascent time = 36.99 sec.
+Lower bound = 23113655.4, Ascent time = 37.37 sec.
 Cand.min = 2, Cand.avg = 4.9, Cand.max = 5
-Preprocessing time = 37.99 sec.
-* 1: Cost = 23318010, Time = 1.77 sec. 
-* 2: Cost = 23313206, Time = 2.12 sec. 
-* 7: Cost = 23312377, Time = 4.00 sec. 
-* 9: Cost = 23309220, Time = 4.46 sec. 
-* 12: Cost = 23281311, Time = 5.58 sec. 
-* 13: Cost = 23280834, Time = 5.94 sec. 
-* 14: Cost = 23280748, Time = 6.05 sec. 
-* 16: Cost = 23279808, Time = 6.19 sec. 
-* 17: Cost = 23277796, Time = 6.25 sec. 
-* 18: Cost = 23277310, Time = 6.38 sec. 
-* 19: Cost = 23276340, Time = 6.44 sec. 
-* 20: Cost = 23276072, Time = 6.67 sec. 
-* 24: Cost = 23274814, Time = 7.26 sec. 
-Run 1: Cost = 23274814, Time = 7.78 sec. 
+Preprocessing time = 38.27 sec.
+* 1: Cost = 23318010, Time = 1.75 sec. 
+* 2: Cost = 23313206, Time = 2.09 sec. 
+* 7: Cost = 23312377, Time = 3.94 sec. 
+* 9: Cost = 23309220, Time = 4.40 sec. 
+* 12: Cost = 23281311, Time = 5.50 sec. 
+* 13: Cost = 23280834, Time = 5.86 sec. 
+* 14: Cost = 23280748, Time = 5.97 sec. 
+* 16: Cost = 23279808, Time = 6.11 sec. 
+* 17: Cost = 23277796, Time = 6.17 sec. 
+* 18: Cost = 23277310, Time = 6.29 sec. 
+* 19: Cost = 23276340, Time = 6.35 sec. 
+* 20: Cost = 23276072, Time = 6.58 sec. 
+* 24: Cost = 23274814, Time = 7.16 sec. 
+Run 1: Cost = 23274814, Time = 7.67 sec. 
 
 Successes/Runs = 0/1 
 Cost.min = 23274814, Cost.avg = 23274814.00, Cost.max = 23274814
 Gap.min = 0.0000%, Gap.avg = 0.0000%, Gap.max = 0.0000%
 Trials.min = 30, Trials.avg = 30.0, Trials.max = 30
-Time.min = 7.78 sec., Time.avg = 7.78 sec., Time.max = 7.78 sec.
-Time.total = 45.91 sec.
+Time.min = 7.67 sec., Time.avg = 7.67 sec., Time.max = 7.67 sec.
+Time.total = 46.05 sec.
 
 
 --- stderr ---

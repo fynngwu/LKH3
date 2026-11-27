@@ -1,0 +1,5 @@
+PROBLEM_FILE = pr2392.tsp
+TOUR_FILE = /home/wufy/projects/LKH3/data/analysis/coverage/TSP-pr2392/ref.tour
+RUNS = 3
+SEED = 1
+MAX_TRIALS = 200

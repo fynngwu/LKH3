@@ -1,40 +1,42 @@
 {
-  "TSP-eil101": {
+  "TSP-rl5915": {
     "reference": {
-      "wall_s": 0.015824137022718787,
-      "ascent_s": 0.01,
-      "preprocess_s": 0.01,
-      "total_s": 0.01,
-      "trials": 20.0,
-      "cost": 629.0,
-      "lower_bound": 627.3,
+      "wall_s": 24.78330988495145,
+      "loadavg_at_end": 1.32,
+      "ascent_s": 22.74,
+      "preprocess_s": 23.49,
+      "total_s": 24.76,
+      "trials": 30.0,
+      "cost": 566573.0,
+      "lower_bound": 556834.3,
       "modules": null,
       "penalty_share_in_ls": null
     },
     "instrumented": {
-      "wall_s": 0.016277240007184446,
-      "ascent_s": 0.01,
-      "preprocess_s": 0.01,
-      "total_s": 0.02,
-      "trials": 20.0,
-      "cost": 629.0,
-      "lower_bound": 627.3,
+      "wall_s": 26.522360892035067,
+      "loadavg_at_end": 1.45,
+      "ascent_s": 24.4,
+      "preprocess_s": 25.22,
+      "total_s": 26.49,
+      "trials": 30.0,
+      "cost": 566573.0,
+      "lower_bound": 556834.3,
       "modules": {
         "ascent": {
           "calls": 1.0,
-          "sec": 0.01271
+          "sec": 25.222566
         },
         "candidates": {
           "calls": 2.0,
           "sec": 0.0
         },
         "initial_tour": {
-          "calls": 20.0,
+          "calls": 30.0,
           "sec": 0.0
         },
         "local_search": {
-          "calls": 20.0,
-          "sec": 0.001897
+          "calls": 30.0,
+          "sec": 1.189596
         },
         "penalty": {
           "calls": 0.0,
@@ -47,48 +49,386 @@
       },
       "penalty_share_in_ls": 0.0
     },
-    "overhead_pct": 2.863366159021099,
+    "overhead_pct": 7.017024824999576,
+    "same_trajectory": true,
+    "family": "TSP",
+    "level": "large",
+    "n": 5915
+  },
+  "TSP-pla7397": {
+    "reference": {
+      "wall_s": 47.283919749897905,
+      "loadavg_at_end": 1.46,
+      "ascent_s": 37.37,
+      "preprocess_s": 38.27,
+      "total_s": 46.05,
+      "trials": 30.0,
+      "cost": 23274814.0,
+      "lower_bound": 23113655.4,
+      "modules": null,
+      "penalty_share_in_ls": null
+    },
+    "instrumented": {
+      "wall_s": 48.391181065002456,
+      "loadavg_at_end": 1.46,
+      "ascent_s": 39.36,
+      "preprocess_s": 40.35,
+      "total_s": 48.35,
+      "trials": 30.0,
+      "cost": 23274814.0,
+      "lower_bound": 23113655.4,
+      "modules": {
+        "ascent": {
+          "calls": 1.0,
+          "sec": 40.3589
+        },
+        "candidates": {
+          "calls": 2.0,
+          "sec": 0.0
+        },
+        "initial_tour": {
+          "calls": 30.0,
+          "sec": 0.0
+        },
+        "local_search": {
+          "calls": 30.0,
+          "sec": 7.726929
+        },
+        "penalty": {
+          "calls": 0.0,
+          "sec": 0.0
+        },
+        "merge": {
+          "calls": 0.0,
+          "sec": 0.0
+        }
+      },
+      "penalty_share_in_ls": 0.0
+    },
+    "overhead_pct": 2.341729114170875,
+    "same_trajectory": true,
+    "family": "TSP",
+    "level": "large",
+    "n": 7397
+  },
+  "TSP-brd14051": {
+    "reference": {
+      "wall_s": 173.34005752799567,
+      "loadavg_at_end": 2.21,
+      "ascent_s": 157.22,
+      "preprocess_s": 162.23,
+      "total_s": 173.19,
+      "trials": 30.0,
+      "cost": 469551.0,
+      "lower_bound": 467118.3,
+      "modules": null,
+      "penalty_share_in_ls": null
+    },
+    "instrumented": {
+      "wall_s": 203.59121336601675,
+      "loadavg_at_end": 1.74,
+      "ascent_s": 181.5,
+      "preprocess_s": 186.81,
+      "total_s": 197.95,
+      "trials": 30.0,
+      "cost": 469551.0,
+      "lower_bound": 467118.3,
+      "modules": {
+        "ascent": {
+          "calls": 1.0,
+          "sec": 192.333597
+        },
+        "candidates": {
+          "calls": 2.0,
+          "sec": 0.0
+        },
+        "initial_tour": {
+          "calls": 30.0,
+          "sec": 0.0
+        },
+        "local_search": {
+          "calls": 30.0,
+          "sec": 10.492152
+        },
+        "penalty": {
+          "calls": 0.0,
+          "sec": 0.0
+        },
+        "merge": {
+          "calls": 0.0,
+          "sec": 0.0
+        }
+      },
+      "penalty_share_in_ls": 0.0
+    },
+    "overhead_pct": 17.451912886976686,
+    "same_trajectory": true,
+    "family": "TSP",
+    "level": "large",
+    "n": 14051
+  },
+  "CVRP-X-n101-k25": {
+    "reference": {
+      "wall_s": 25.845773169072345,
+      "loadavg_at_end": 1.72,
+      "ascent_s": 0.02,
+      "preprocess_s": 0.02,
+      "total_s": 25.84,
+      "trials": 3.0,
+      "cost": 28073.0,
+      "lower_bound": 17008.5,
+      "modules": null,
+      "penalty_share_in_ls": null
+    },
+    "instrumented": {
+      "wall_s": 26.995263673947193,
+      "loadavg_at_end": 2.2,
+      "ascent_s": 0.01,
+      "preprocess_s": 0.01,
+      "total_s": 26.99,
+      "trials": 3.0,
+      "cost": 28073.0,
+      "lower_bound": 17008.5,
+      "modules": {
+        "ascent": {
+          "calls": 1.0,
+          "sec": 0.013889
+        },
+        "candidates": {
+          "calls": 2.0,
+          "sec": 0.0
+        },
+        "initial_tour": {
+          "calls": 3.0,
+          "sec": 0.0
+        },
+        "local_search": {
+          "calls": 3.0,
+          "sec": 26.979369
+        },
+        "penalty": {
+          "calls": 42518057.0,
+          "sec": 4.140104
+        },
+        "merge": {
+          "calls": 0.0,
+          "sec": 0.0
+        }
+      },
+      "penalty_share_in_ls": 0.1535
+    },
+    "overhead_pct": 4.44749900633793,
+    "same_trajectory": true,
+    "family": "CVRP",
+    "level": "small",
+    "n": 101
+  },
+  "CVRP-X-n331-k15": {
+    "reference": {
+      "wall_s": 107.79115939710755,
+      "loadavg_at_end": 2.11,
+      "ascent_s": 0.06,
+      "preprocess_s": 0.06,
+      "total_s": 107.78,
+      "trials": 3.0,
+      "cost": 29159.0,
+      "lower_bound": 17990.6,
+      "modules": null,
+      "penalty_share_in_ls": null
+    },
+    "instrumented": {
+      "wall_s": 113.03427053207997,
+      "loadavg_at_end": 1.8,
+      "ascent_s": 0.06,
+      "preprocess_s": 0.06,
+      "total_s": 113.02,
+      "trials": 3.0,
+      "cost": 29159.0,
+      "lower_bound": 17990.6,
+      "modules": {
+        "ascent": {
+          "calls": 1.0,
+          "sec": 0.064327
+        },
+        "candidates": {
+          "calls": 2.0,
+          "sec": 0.0
+        },
+        "initial_tour": {
+          "calls": 3.0,
+          "sec": 0.0
+        },
+        "local_search": {
+          "calls": 3.0,
+          "sec": 112.967561
+        },
+        "penalty": {
+          "calls": 82682433.0,
+          "sec": 71.981287
+        },
+        "merge": {
+          "calls": 0.0,
+          "sec": 0.0
+        }
+      },
+      "penalty_share_in_ls": 0.6372
+    },
+    "overhead_pct": 4.86413836190087,
+    "same_trajectory": true,
+    "family": "CVRP",
+    "level": "small",
+    "n": 331
+  },
+  "VRPTW-GH_C1_2_1": {
+    "reference": {
+      "wall_s": 1.3878576540155336,
+      "loadavg_at_end": 1.8,
+      "ascent_s": 0.14,
+      "preprocess_s": 0.15,
+      "total_s": 1.38,
+      "trials": 3.0,
+      "cost": 85901447.0,
+      "lower_bound": 2642.3,
+      "modules": null,
+      "penalty_share_in_ls": null
+    },
+    "instrumented": {
+      "wall_s": 1.452973798965104,
+      "loadavg_at_end": 1.8,
+      "ascent_s": 0.16,
+      "preprocess_s": 0.16,
+      "total_s": 1.45,
+      "trials": 3.0,
+      "cost": 85901447.0,
+      "lower_bound": 2642.3,
+      "modules": {
+        "ascent": {
+          "calls": 1.0,
+          "sec": 0.161453
+        },
+        "candidates": {
+          "calls": 2.0,
+          "sec": 0.0
+        },
+        "initial_tour": {
+          "calls": 3.0,
+          "sec": 0.0
+        },
+        "local_search": {
+          "calls": 3.0,
+          "sec": 1.288531
+        },
+        "penalty": {
+          "calls": 421210.0,
+          "sec": 1.064821
+        },
+        "merge": {
+          "calls": 0.0,
+          "sec": 0.0
+        }
+      },
+      "penalty_share_in_ls": 0.8264
+    },
+    "overhead_pct": 4.6918460809844325,
+    "same_trajectory": true,
+    "family": "VRPTW",
+    "level": "small",
+    "n": 201
+  },
+  "TSP-eil101": {
+    "reference": {
+      "wall_s": 0.016746003064326942,
+      "loadavg_at_end": 0.4,
+      "ascent_s": 0.01,
+      "preprocess_s": 0.01,
+      "total_s": 0.02,
+      "trials": 30.0,
+      "cost": 629.0,
+      "lower_bound": 627.3,
+      "modules": null,
+      "penalty_share_in_ls": null
+    },
+    "instrumented": {
+      "wall_s": 0.020460664061829448,
+      "loadavg_at_end": 0.4,
+      "ascent_s": 0.01,
+      "preprocess_s": 0.02,
+      "total_s": 0.02,
+      "trials": 30.0,
+      "cost": 629.0,
+      "lower_bound": 627.3,
+      "modules": {
+        "ascent": {
+          "calls": 1.0,
+          "sec": 0.015197
+        },
+        "candidates": {
+          "calls": 2.0,
+          "sec": 0.0
+        },
+        "initial_tour": {
+          "calls": 30.0,
+          "sec": 0.0
+        },
+        "local_search": {
+          "calls": 30.0,
+          "sec": 0.00239
+        },
+        "penalty": {
+          "calls": 0.0,
+          "sec": 0.0
+        },
+        "merge": {
+          "calls": 0.0,
+          "sec": 0.0
+        }
+      },
+      "penalty_share_in_ls": 0.0
+    },
+    "overhead_pct": 22.182373807249782,
     "same_trajectory": true,
     "family": "TSP",
     "level": "small",
     "n": 101
   },
-  "TSP-pr2392": {
+  "TSP-att532": {
     "reference": {
-      "wall_s": 3.941941313096322,
-      "ascent_s": 3.14,
-      "preprocess_s": 3.19,
-      "total_s": 3.93,
-      "trials": 20.0,
-      "cost": 378105.0,
-      "lower_bound": 373488.5,
+      "wall_s": 0.5760625000111759,
+      "loadavg_at_end": 0.4,
+      "ascent_s": 0.14,
+      "preprocess_s": 0.15,
+      "total_s": 0.52,
+      "trials": 30.0,
+      "cost": 27686.0,
+      "lower_bound": 27415.7,
       "modules": null,
       "penalty_share_in_ls": null
     },
     "instrumented": {
-      "wall_s": 4.155544496024959,
-      "ascent_s": 3.4,
-      "preprocess_s": 3.45,
-      "total_s": 4.15,
-      "trials": 20.0,
-      "cost": 378105.0,
-      "lower_bound": 373488.5,
+      "wall_s": 0.576856101048179,
+      "loadavg_at_end": 0.4,
+      "ascent_s": 0.16,
+      "preprocess_s": 0.16,
+      "total_s": 0.57,
+      "trials": 30.0,
+      "cost": 27686.0,
+      "lower_bound": 27415.7,
       "modules": {
         "ascent": {
           "calls": 1.0,
-          "sec": 3.451704
+          "sec": 0.162273
         },
         "candidates": {
           "calls": 2.0,
           "sec": 0.0
         },
         "initial_tour": {
-          "calls": 20.0,
+          "calls": 30.0,
           "sec": 0.0
         },
         "local_search": {
-          "calls": 20.0,
-          "sec": 0.680059
+          "calls": 30.0,
+          "sec": 0.409731
         },
         "penalty": {
           "calls": 0.0,
@@ -101,10 +441,290 @@
       },
       "penalty_share_in_ls": 0.0
     },
-    "overhead_pct": 5.418730670063054,
+    "overhead_pct": 0.13776300956713963,
+    "same_trajectory": true,
+    "family": "TSP",
+    "level": "small",
+    "n": 532
+  },
+  "TSP-pr1002": {
+    "reference": {
+      "wall_s": 0.8360450640320778,
+      "loadavg_at_end": 0.4,
+      "ascent_s": 0.79,
+      "preprocess_s": 0.79,
+      "total_s": 0.83,
+      "trials": 30.0,
+      "cost": 259051.0,
+      "lower_bound": 256726.9,
+      "modules": null,
+      "penalty_share_in_ls": null
+    },
+    "instrumented": {
+      "wall_s": 0.8782258899882436,
+      "loadavg_at_end": 0.4,
+      "ascent_s": 0.83,
+      "preprocess_s": 0.84,
+      "total_s": 0.87,
+      "trials": 30.0,
+      "cost": 259051.0,
+      "lower_bound": 256726.9,
+      "modules": {
+        "ascent": {
+          "calls": 1.0,
+          "sec": 0.837341
+        },
+        "candidates": {
+          "calls": 2.0,
+          "sec": 0.0
+        },
+        "initial_tour": {
+          "calls": 30.0,
+          "sec": 0.0
+        },
+        "local_search": {
+          "calls": 30.0,
+          "sec": 0.034417
+        },
+        "penalty": {
+          "calls": 0.0,
+          "sec": 0.0
+        },
+        "merge": {
+          "calls": 0.0,
+          "sec": 0.0
+        }
+      },
+      "penalty_share_in_ls": 0.0
+    },
+    "overhead_pct": 5.045281381452828,
+    "same_trajectory": true,
+    "family": "TSP",
+    "level": "small",
+    "n": 1002
+  },
+  "TSP-vm1084": {
+    "reference": {
+      "wall_s": 1.0280152600025758,
+      "loadavg_at_end": 0.4,
+      "ascent_s": 0.65,
+      "preprocess_s": 0.66,
+      "total_s": 1.02,
+      "trials": 30.0,
+      "cost": 239310.0,
+      "lower_bound": 236144.7,
+      "modules": null,
+      "penalty_share_in_ls": null
+    },
+    "instrumented": {
+      "wall_s": 1.0627275380538777,
+      "loadavg_at_end": 0.61,
+      "ascent_s": 0.69,
+      "preprocess_s": 0.71,
+      "total_s": 1.06,
+      "trials": 30.0,
+      "cost": 239310.0,
+      "lower_bound": 236144.7,
+      "modules": {
+        "ascent": {
+          "calls": 1.0,
+          "sec": 0.707578
+        },
+        "candidates": {
+          "calls": 2.0,
+          "sec": 0.0
+        },
+        "initial_tour": {
+          "calls": 30.0,
+          "sec": 0.0
+        },
+        "local_search": {
+          "calls": 30.0,
+          "sec": 0.348385
+        },
+        "penalty": {
+          "calls": 0.0,
+          "sec": 0.0
+        },
+        "merge": {
+          "calls": 0.0,
+          "sec": 0.0
+        }
+      },
+      "penalty_share_in_ls": 0.0
+    },
+    "overhead_pct": 3.3766306203679175,
+    "same_trajectory": true,
+    "family": "TSP",
+    "level": "small",
+    "n": 1084
+  },
+  "TSP-pr2392": {
+    "reference": {
+      "wall_s": 4.081549308029935,
+      "loadavg_at_end": 0.61,
+      "ascent_s": 3.21,
+      "preprocess_s": 3.26,
+      "total_s": 4.07,
+      "trials": 30.0,
+      "cost": 378075.0,
+      "lower_bound": 373488.5,
+      "modules": null,
+      "penalty_share_in_ls": null
+    },
+    "instrumented": {
+      "wall_s": 4.296713207964785,
+      "loadavg_at_end": 0.64,
+      "ascent_s": 3.41,
+      "preprocess_s": 3.47,
+      "total_s": 4.29,
+      "trials": 30.0,
+      "cost": 378075.0,
+      "lower_bound": 373488.5,
+      "modules": {
+        "ascent": {
+          "calls": 1.0,
+          "sec": 3.471028
+        },
+        "candidates": {
+          "calls": 2.0,
+          "sec": 0.0
+        },
+        "initial_tour": {
+          "calls": 30.0,
+          "sec": 0.0
+        },
+        "local_search": {
+          "calls": 30.0,
+          "sec": 0.798618
+        },
+        "penalty": {
+          "calls": 0.0,
+          "sec": 0.0
+        },
+        "merge": {
+          "calls": 0.0,
+          "sec": 0.0
+        }
+      },
+      "penalty_share_in_ls": 0.0
+    },
+    "overhead_pct": 5.271623192485822,
     "same_trajectory": true,
     "family": "TSP",
     "level": "medium",
     "n": 2392
+  },
+  "TSP-pcb3038": {
+    "reference": {
+      "wall_s": 6.60539417504333,
+      "loadavg_at_end": 0.69,
+      "ascent_s": 5.22,
+      "preprocess_s": 5.33,
+      "total_s": 6.45,
+      "trials": 30.0,
+      "cost": 137745.0,
+      "lower_bound": 136582.0,
+      "modules": null,
+      "penalty_share_in_ls": null
+    },
+    "instrumented": {
+      "wall_s": 6.720118641969748,
+      "loadavg_at_end": 0.72,
+      "ascent_s": 5.56,
+      "preprocess_s": 5.68,
+      "total_s": 6.71,
+      "trials": 30.0,
+      "cost": 137745.0,
+      "lower_bound": 136582.0,
+      "modules": {
+        "ascent": {
+          "calls": 1.0,
+          "sec": 5.677215
+        },
+        "candidates": {
+          "calls": 2.0,
+          "sec": 0.0
+        },
+        "initial_tour": {
+          "calls": 30.0,
+          "sec": 0.0
+        },
+        "local_search": {
+          "calls": 30.0,
+          "sec": 1.0117
+        },
+        "penalty": {
+          "calls": 0.0,
+          "sec": 0.0
+        },
+        "merge": {
+          "calls": 0.0,
+          "sec": 0.0
+        }
+      },
+      "penalty_share_in_ls": 0.0
+    },
+    "overhead_pct": 1.736829989039461,
+    "same_trajectory": true,
+    "family": "TSP",
+    "level": "medium",
+    "n": 3038
+  },
+  "TSP-fnl4461": {
+    "reference": {
+      "wall_s": 15.426718435948715,
+      "loadavg_at_end": 1.02,
+      "ascent_s": 13.0,
+      "preprocess_s": 13.39,
+      "total_s": 14.95,
+      "trials": 30.0,
+      "cost": 182601.0,
+      "lower_bound": 181566.1,
+      "modules": null,
+      "penalty_share_in_ls": null
+    },
+    "instrumented": {
+      "wall_s": 15.666286713909358,
+      "loadavg_at_end": 1.46,
+      "ascent_s": 13.36,
+      "preprocess_s": 13.77,
+      "total_s": 15.35,
+      "trials": 30.0,
+      "cost": 182601.0,
+      "lower_bound": 181566.1,
+      "modules": {
+        "ascent": {
+          "calls": 1.0,
+          "sec": 14.072803
+        },
+        "candidates": {
+          "calls": 2.0,
+          "sec": 0.0
+        },
+        "initial_tour": {
+          "calls": 30.0,
+          "sec": 0.0
+        },
+        "local_search": {
+          "calls": 30.0,
+          "sec": 1.529516
+        },
+        "penalty": {
+          "calls": 0.0,
+          "sec": 0.0
+        },
+        "merge": {
+          "calls": 0.0,
+          "sec": 0.0
+        }
+      },
+      "penalty_share_in_ls": 0.0
+    },
+    "overhead_pct": 1.5529438678441154,
+    "same_trajectory": true,
+    "family": "TSP",
+    "level": "medium",
+    "n": 4461
   }
 }

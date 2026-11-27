@@ -64,42 +64,42 @@ TIME_LIMIT = 400.0
 TRACE_LEVEL = 1
 VEHICLES = 1
 
-Lower bound = 181566.1, Ascent time = 13.35 sec.
+Lower bound = 181566.1, Ascent time = 13.36 sec.
 Cand.min = 4, Cand.avg = 5.0, Cand.max = 5
-Preprocessing time = 13.75 sec.
-* 1: Cost = 182679, Time = 0.19 sec. 
-* 2: Cost = 182676, Time = 0.25 sec. 
-* 4: Cost = 182675, Time = 0.30 sec. 
-* 6: Cost = 182673, Time = 0.41 sec. 
-* 8: Cost = 182660, Time = 0.46 sec. 
-* 9: Cost = 182651, Time = 0.48 sec. 
-* 12: Cost = 182646, Time = 0.75 sec. 
-* 14: Cost = 182644, Time = 0.77 sec. 
-* 15: Cost = 182643, Time = 0.78 sec. 
-* 17: Cost = 182616, Time = 0.84 sec. 
-* 18: Cost = 182615, Time = 0.87 sec. 
-* 21: Cost = 182603, Time = 0.96 sec. 
-* 28: Cost = 182601, Time = 1.45 sec. 
-Run 1: Cost = 182601, Time = 1.49 sec. 
+Preprocessing time = 13.77 sec.
+* 1: Cost = 182679, Time = 0.22 sec. 
+* 2: Cost = 182676, Time = 0.33 sec. 
+* 4: Cost = 182675, Time = 0.40 sec. 
+* 6: Cost = 182673, Time = 0.50 sec. 
+* 8: Cost = 182660, Time = 0.54 sec. 
+* 9: Cost = 182651, Time = 0.56 sec. 
+* 12: Cost = 182646, Time = 0.83 sec. 
+* 14: Cost = 182644, Time = 0.85 sec. 
+* 15: Cost = 182643, Time = 0.86 sec. 
+* 17: Cost = 182616, Time = 0.92 sec. 
+* 18: Cost = 182615, Time = 0.94 sec. 
+* 21: Cost = 182603, Time = 1.03 sec. 
+* 28: Cost = 182601, Time = 1.52 sec. 
+Run 1: Cost = 182601, Time = 1.55 sec. 
 
 Successes/Runs = 0/1 
 Cost.min = 182601, Cost.avg = 182601.00, Cost.max = 182601
 Gap.min = 0.0000%, Gap.avg = 0.0000%, Gap.max = 0.0000%
 Trials.min = 30, Trials.avg = 30.0, Trials.max = 30
-Time.min = 1.49 sec., Time.avg = 1.49 sec., Time.max = 1.49 sec.
-Time.total = 15.27 sec.
+Time.min = 1.55 sec., Time.avg = 1.55 sec., Time.max = 1.55 sec.
+Time.total = 15.35 sec.
 
 
 --- stderr ---
-# INSTRUMENTATION (exclusive-of-penalty total = 15.228018 s)
+# INSTRUMENTATION (exclusive-of-penalty total = 15.602319 s)
 # instr.ascent.calls = 1
-# instr.ascent.sec = 13.757240
+# instr.ascent.sec = 14.072803
 # instr.candidates.calls = 2
 # instr.candidates.sec = 0.000000
 # instr.initial_tour.calls = 30
 # instr.initial_tour.sec = 0.000000
 # instr.local_search.calls = 30
-# instr.local_search.sec = 1.470779
+# instr.local_search.sec = 1.529516
 # instr.improvement.calls = 0
 # instr.improvement.sec = 0.000000
 # instr.penalty.calls = 0

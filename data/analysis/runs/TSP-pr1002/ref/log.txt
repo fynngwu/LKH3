@@ -64,9 +64,9 @@ TIME_LIMIT = 400.0
 TRACE_LEVEL = 1
 VEHICLES = 1
 
-Lower bound = 256726.9, Ascent time = 0.73 sec.
+Lower bound = 256726.9, Ascent time = 0.79 sec.
 Cand.min = 4, Cand.avg = 5.0, Cand.max = 5
-Preprocessing time = 0.73 sec.
+Preprocessing time = 0.79 sec.
 * 1: Cost = 259248, Time = 0.02 sec. 
 * 2: Cost = 259051, Time = 0.02 sec. 
 Run 1: Cost = 259051, Time = 0.04 sec. 
@@ -76,7 +76,7 @@ Cost.min = 259051, Cost.avg = 259051.00, Cost.max = 259051
 Gap.min = 0.0000%, Gap.avg = 0.0000%, Gap.max = 0.0000%
 Trials.min = 30, Trials.avg = 30.0, Trials.max = 30
 Time.min = 0.04 sec., Time.avg = 0.04 sec., Time.max = 0.04 sec.
-Time.total = 0.77 sec.
+Time.total = 0.83 sec.
 
 
 --- stderr ---

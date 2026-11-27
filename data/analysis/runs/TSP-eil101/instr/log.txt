@@ -66,7 +66,7 @@ VEHICLES = 1
 
 Lower bound = 627.3, Ascent time = 0.01 sec.
 Cand.min = 4, Cand.avg = 5.0, Cand.max = 5
-Preprocessing time = 0.01 sec.
+Preprocessing time = 0.02 sec.
 * 1: Cost = 629, Time = 0.00 sec. 
 Run 1: Cost = 629, Time = 0.00 sec. 
 
@@ -75,19 +75,19 @@ Cost.min = 629, Cost.avg = 629.00, Cost.max = 629
 Gap.min = 0.0000%, Gap.avg = 0.0000%, Gap.max = 0.0000%
 Trials.min = 30, Trials.avg = 30.0, Trials.max = 30
 Time.min = 0.00 sec., Time.avg = 0.00 sec., Time.max = 0.00 sec.
-Time.total = 0.01 sec.
+Time.total = 0.02 sec.
 
 
 --- stderr ---
-# INSTRUMENTATION (exclusive-of-penalty total = 0.012672 s)
+# INSTRUMENTATION (exclusive-of-penalty total = 0.017587 s)
 # instr.ascent.calls = 1
-# instr.ascent.sec = 0.010480
+# instr.ascent.sec = 0.015197
 # instr.candidates.calls = 2
 # instr.candidates.sec = 0.000000
 # instr.initial_tour.calls = 30
 # instr.initial_tour.sec = 0.000000
 # instr.local_search.calls = 30
-# instr.local_search.sec = 0.002191
+# instr.local_search.sec = 0.002390
 # instr.improvement.calls = 0
 # instr.improvement.sec = 0.000000
 # instr.penalty.calls = 0

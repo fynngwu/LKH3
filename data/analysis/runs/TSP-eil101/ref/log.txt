@@ -75,7 +75,7 @@ Cost.min = 629, Cost.avg = 629.00, Cost.max = 629
 Gap.min = 0.0000%, Gap.avg = 0.0000%, Gap.max = 0.0000%
 Trials.min = 30, Trials.avg = 30.0, Trials.max = 30
 Time.min = 0.00 sec., Time.avg = 0.00 sec., Time.max = 0.00 sec.
-Time.total = 0.01 sec.
+Time.total = 0.02 sec.
 
 
 --- stderr ---
