@@ -19,9 +19,9 @@ plugin architecture. Reuse LKH-3 and standard tools first.
 | 1.3 | 18-instance benchmark across TSP / CVRP / VRPTW with dev/val/test split | done — `experiments/instances.json` |
 | 1.4 | Minimal, resumable Python runner: fixed seeds and budgets, full provenance, independent verification | done — `src/lkhbench/runner.py`, 50 tests |
 | 1.5 | Performance analysis: where the time actually goes, by module and by task size | done — `data/analysis/profiling.json`, §2 of the report |
-| 1.6 | Instrumented build proven not to change search behaviour, overhead measured | done — 13/13 cells bit-identical, overhead +0.1…+17.5% |
-| 1.7 | Default vs tuned parameters vs c4v4 on the tasks c4v4 supports | done — §4–5 of the report; c4v4 CVRP speedup not reproduced |
-| 1.8 | Diagnostic: oracle candidate-edge injection, with random control | done — §3; first protocol retracted, corrected protocol in place |
+| 1.6 | Instrumented build proven not to change search behaviour, overhead measured | done — 13/13 cells bit-identical, overhead +0.1…+22.2%, median +4.7% |
+| 1.7 | Default vs tuned parameters vs c4v4 on the tasks c4v4 supports | done — §5 of the report; c4v4 CVRP speedup not reproduced |
+| 1.8 | Diagnostic: oracle candidate-edge injection, with random control | done — §3; first protocol retracted (was a no-op), corrected protocol in place |
 | 1.9 | Phase 1 report | done — `reports/phase1-report.md` |
 | 1.10 | Candidate *size* vs coverage ablation | done — §4 |
 
