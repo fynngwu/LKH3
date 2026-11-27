@@ -101,7 +101,7 @@ def write_candidate_file(path: Path, cs: CandidateSet) -> Path:
     for node in sorted(cs.entries):
         nbs = cs.entries[node]
         body = " ".join(f"{t} {a}" for t, a in nbs)
-        lines.append(f"{node} {cs.dad.get(node, 0)} {len(nbs)} {body}")
+        lines.append(f"{node} {cs.dad.get(node, 0)} {len(nbs)} {body}".rstrip())
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("\n".join(lines) + "\n")
     return path
@@ -137,22 +137,30 @@ def inject(cs: CandidateSet, pool: set[tuple[int, int]], plan: InjectionPlan,
         # reference solution provides few distinct partners per node.  To keep
         # the comparison at constant candidate count, top up from the replaced
         # entries until the list is back to its original length.
-        added: list[tuple[int, int]] = []
+        ref_added: list[tuple[int, int]] = []
         seen = {t for t, _ in keep}
         for t in inc:
-            if len(added) == slots:
+            if len(ref_added) == slots:
                 break
             if t not in seen:
-                added.append((t, 0))
+                ref_added.append((t, 0))
                 seen.add(t)
-        if len(added) < slots:
+        topup: list[tuple[int, int]] = []
+        if len(ref_added) < slots:
+            taken_seen = set(seen)
             for entry in old:
-                if len(added) == slots:
+                if len(ref_added) + len(topup) == slots:
                     break
-                if entry[0] not in seen:
-                    added.append(entry)
-                    seen.add(entry[0])
-        out.entries[n] = added + [e for e in keep if e[0] not in {t for t, _ in added}]
+                if entry[0] not in taken_seen:
+                    topup.append(entry)
+                    taken_seen.add(entry[0])
+        added = ref_added + topup
+        # Order matters: TrimCandidateSet keeps the first entries, so the
+        # reference edges must lead.  Top-up entries (used only when a node has
+        # fewer distinct reference partners than slots) follow them, keeping
+        # their original alpha.
+        taken = {t for t, _ in added}
+        out.entries[n] = added + [e for e in keep if e[0] not in taken]
     return out
 
 
