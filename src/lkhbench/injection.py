@@ -1,31 +1,46 @@
-"""Inject candidate edges into LKH-3 via `CANDIDATE_FILE`.
+"""Inject candidate edges into LKH-3, correctly.
 
-Why this exists (Phase 1, diagnostic experiment)
-------------------------------------------------
-LKH-3 only ever considers candidate edges during local search.  Its candidate
-sets come from α-nearness, which is an approximation of "is this edge in some
-optimal tour?".  The question this module helps answer is: **how much is
-LKH-3 limited by candidate coverage?**  If we hand it edges that provably
-belong to a (near-)optimal tour and it improves, then coverage is binding; if
-it does not, the bottleneck lies elsewhere.
+Why this module exists (Phase 1, diagnostic experiment)
+------------------------------------------------------
+LKH-3 only ever considers candidate edges during local search, so if α-nearness
+misses the edges of an optimal tour then no amount of search recovers them.
+
+**Critical mechanism (found the hard way).** Supplying `CANDIDATE_FILE` alone
+does *not* inject edges on the default path. `CreateCandidateSet` reads the
+file, then runs `Ascent()` and finally `GenerateCandidates()`, which rebuilds
+each node's list from the α-values — silently discarding everything read
+(`CreateCandidateSet.c:74-84,143-148`). Our first injection experiment was
+therefore a no-op for both TSP and CVRP: every arm, including a deliberately
+pathological one, returned byte-identical objectives and timings.
+
+The supported injection path is:
+
+1. run once with `PI_FILE` pointing at a *new* file, which makes LKH write its
+   ascent penalties (α-scaled Pi values);
+2. run again with that `PI_FILE` present **and** a `CANDIDATE_FILE`.  LKH then
+   skips the ascent (`ReadPenalties()` succeeds) and takes the branch
+   `else if ((CandidatesRead = ReadCandidates(...)) ...) { AddTourCandidates();
+   ...; goto End_CreateCandidateSet; }` (`CreateCandidateSet.c:85-91`), so the
+   candidate set that reaches local search is exactly the file's content.
+
+Because step 2 skips the ascent, *both* arms (baseline and injected) must go
+through `PI_FILE`, otherwise the comparison would confound injection with
+skipping the ascent.
 
 Two sources of injected edges:
-  * ``oracle``  — edges of a reference (best-known / optimal) tour.  This uses
-    information a real solver would not have: it is a diagnostic upper bound,
-    never an algorithm result.
-  * ``random``  — a size-matched random edge set.  It controls for the *amount*
-    of injected material so that any oracle advantage is attributable to edge
-    quality, not to set size.
+  * ``oracle``  — edges of a reference (best-known) solution.  Diagnostic upper
+    bound only: it uses information a real solver would not have.
+  * ``random``  — size-matched edges drawn from non-reference pairs, so that any
+    oracle advantage is attributable to edge *quality*, not to set size.
 
-File format (documented in the reference source, `ReadCandidates.c:5-14`):
-    <n>
-    <node> <dad> <count> <to1> <alpha1> <to2> <alpha2> ...
-`dad` is the node's parent in the minimum spanning tree (0 = no dad); it is
-used by LKH to build the 1-tree and we set it to 0, letting LKH compute its
-own.  `alpha` is LKH's α-value scaled by 100000; injected edges use α = 0 so
-they sort first (α-nearness optimises *low* α) and therefore survive
-`TrimCandidateSet`, which keeps the first `MAX_CANDIDATES` entries of each
-node's list.
+File formats (documented in the reference source):
+  * CANDIDATE_FILE (`ReadCandidates.c:5-14`): first line = LKH's **internal**
+    dimension (routing: ``n + S - 1``); then
+    ``<node> <dad> <count> <to> <alpha> ...``.  α is scaled by 100000; injected
+    edges use α = 0 so they sort first and survive `TrimCandidateSet`, which
+    keeps the first `MAX_CANDIDATES` entries.
+  * PI_FILE (`ReadParameters.c:276-289`): ``<dimension>`` then
+    ``<node> <pi>`` lines, terminated by ``-1`` / ``EOF``.
 """
 from __future__ import annotations
 
@@ -40,8 +55,8 @@ ALPHA_SCALE = 100_000
 class InjectionPlan:
     """How many candidate slots per node are replaced, and from which pool."""
 
-    ratio: float          # 0.0 .. 1.0 fraction of each node's list replaced
-    source: str           # "oracle" | "random"
+    ratio: float
+    source: str          # "oracle" | "random"
     max_candidates: int = 5
     seed: int = 0
 
@@ -49,8 +64,79 @@ class InjectionPlan:
         return int(round(self.ratio * self.max_candidates))
 
 
+@dataclass
+class CandidateSet:
+    """LKH's per-node candidate list, preserving entry order (= α order)."""
+
+    dimension: int
+    dad: dict[int, int]
+    entries: dict[int, list[tuple[int, int]]]   # node -> [(to, alpha)]
+
+    def as_undirected(self) -> set[tuple[int, int]]:
+        return {(min(a, b), max(a, b)) for a, nbs in self.entries.items() for b, _ in nbs}
+
+
+def read_candidate_file(path: Path) -> CandidateSet:
+    raw = [t for t in Path(path).read_text().split()]
+    dim, i = int(raw[0]), 1
+    dad: dict[int, int] = {}
+    entries: dict[int, list[tuple[int, int]]] = {}
+    while i + 2 < len(raw):
+        try:
+            node, d, cnt = int(raw[i]), int(raw[i + 1]), int(raw[i + 2])
+        except ValueError:
+            break
+        i += 3
+        nbs = []
+        for _ in range(cnt):
+            nbs.append((int(raw[i]), int(raw[i + 1])))
+            i += 2
+        dad[node] = d
+        entries[node] = nbs
+    return CandidateSet(dim, dad, entries)
+
+
+def write_candidate_file(path: Path, cs: CandidateSet) -> Path:
+    lines = [str(cs.dimension)]
+    for node in sorted(cs.entries):
+        nbs = cs.entries[node]
+        body = " ".join(f"{t} {a}" for t, a in nbs)
+        lines.append(f"{node} {cs.dad.get(node, 0)} {len(nbs)} {body}")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(lines) + "\n")
+    return path
+
+
+def inject(cs: CandidateSet, pool: set[tuple[int, int]], plan: InjectionPlan,
+           nodes: list[int] | None = None) -> CandidateSet:
+    """Replace the first ``slots`` entries of each node's list with ``pool`` edges.
+
+    For ``source="random"`` the pool must already exclude reference edges.
+    Replacement (not appending) keeps the per-node count at ``MAX_CANDIDATES``,
+    so the comparison isolates edge *quality* at constant candidate count.
+    """
+    rng = random.Random(plan.seed)
+    slots = plan.slots()
+    out = CandidateSet(cs.dimension, dict(cs.dad), {n: list(v) for n, v in cs.entries.items()})
+    if slots == 0:
+        return out
+    pairs = sorted(pool)
+    if plan.source == "random":
+        rng.shuffle(pairs)
+    incident: dict[int, list[int]] = {n: [] for n in out.entries}
+    for a, b in pairs:
+        incident.setdefault(a, []).append(b)
+        incident.setdefault(b, []).append(a)
+    for n, inc in incident.items():
+        if n not in out.entries or not inc:
+            continue
+        keep = out.entries[n][slots:]
+        added = [(t, 0) for t in inc[:slots]]
+        out.entries[n] = added + keep
+    return out
+
+
 def edges_of_cycle(tour: list[int]) -> set[tuple[int, int]]:
-    """Undirected edges of a cycle given as a node sequence."""
     es: set[tuple[int, int]] = set()
     seq = list(tour) + [tour[0]]
     for a, b in zip(seq, seq[1:]):
@@ -60,7 +146,6 @@ def edges_of_cycle(tour: list[int]) -> set[tuple[int, int]]:
 
 
 def edges_of_routes(routes: list[list[int]], depot: int) -> set[tuple[int, int]]:
-    """Undirected edges of a CVRP/VRPTW solution, including depot legs."""
     es: set[tuple[int, int]] = set()
     for r in routes:
         if not r:
@@ -72,56 +157,17 @@ def edges_of_routes(routes: list[list[int]], depot: int) -> set[tuple[int, int]]
     return es
 
 
-def _distance_matrix(inst, nodes: list[int]) -> dict[tuple[int, int], int]:
-    return {(i, j): inst.dist(i, j) for i in nodes for j in nodes if i < j}
+def lkh_internal_dimension(inst, salesmen: int | None = None) -> int:
+    """The dimension LKH validates a CANDIDATE_FILE header against.
 
-
-def build_injection(inst, node_ids: list[int], pool: set[tuple[int, int]],
-                    plan: InjectionPlan, degree: int = 2) -> dict[int, list[int]]:
-    """Choose the edges each node receives.
-
-    Nodes are visited in a fixed order derived from ``plan.seed`` so the
-    random control is reproducible.  For the oracle source we prefer injected
-    edges that are incident to the node and whose partner is *not* already a
-    near neighbour, i.e. the informative case.
+    Routing problems add depot copies: with ``S = max(1, ceil(total_demand /
+    capacity))`` the observed dump header is ``n + S - 1`` (125 for X-n101-k25).
     """
-    rng = random.Random(plan.seed)
-    slots = plan.slots()
-    chosen: dict[int, list[int]] = {n: [] for n in node_ids}
-    if slots == 0:
-        return chosen
-
-    pairs = sorted(pool)
-    if plan.source == "random":
-        rng.shuffle(pairs)
-    else:
-        # oracle: keep tour edges, but order them deterministically per node
-        pairs = sorted(pairs)
-
-    # each undirected edge fills one slot at both endpoints
-    capacity = {n: slots for n in node_ids}
-    for a, b in pairs:
-        if capacity.get(a, 0) > 0 and capacity.get(b, 0) > 0:
-            chosen[a].append(b)
-            chosen[b].append(a)
-            capacity[a] -= 1
-            capacity[b] -= 1
-        if not any(capacity.values()):
-            break
-    return chosen
-
-
-def write_candidate_file(path: Path, node_ids: list[int], injected: dict[int, list[int]],
-                         alpha: int = 0) -> Path:
-    """Write a CANDIDATE_FILE adding ``injected`` edges to every node's list."""
-    lines = [str(len(node_ids))]
-    for n in node_ids:
-        tos = injected.get(n, [])
-        if not tos:
-            lines.append(f"{n} 0 0")
-        else:
-            body = " ".join(f"{t} {alpha}" for t in tos)
-            lines.append(f"{n} 0 {len(tos)} {body}")
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text("\n".join(lines) + "\n")
-    return path
+    if inst.problem_type == "TSP":
+        return inst.n
+    s = salesmen
+    if s is None:
+        total = sum(inst.demands.get(c, 0) for c in inst.customers)
+        cap = inst.capacity or 1
+        s = max(1, -(-total // cap))
+    return inst.n + s - 1

@@ -20,6 +20,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from lkhbench.injection import (  # noqa: E402
     InjectionPlan,
+    lkh_internal_dimension,
     edges_of_cycle,
     edges_of_routes,
     build_injection,
@@ -86,3 +87,23 @@ def test_candidate_file_format_matches_lkh_reader(tmp_path):
     for line in lines[1:]:
         toks = line.split()
         assert len(toks) == 3 + 2 * int(toks[2])
+
+
+def test_internal_dimension_matches_lkh_candidate_dump_header():
+    """LKH validates a CANDIDATE_FILE's header against its *internal* dimension.
+
+    Verified against a real dump: X-n101-k25 (101 nodes, capacity 206) is
+    written with header 125 = n + S - 1, S = ceil(total demand / capacity) = 25.
+    Getting this wrong makes LKH reject the file with "does not match problem",
+    which we saw silently turn every injected arm into a missing result.
+    """
+    from lkhbench.runner import load_instance
+
+    try:
+        inst, _ = load_instance("CVRP-X-n101-k25")
+    except FileNotFoundError:
+        pytest.skip("instance not downloaded")
+    total = sum(inst.demands.get(c, 0) for c in inst.customers)
+    s = -(-total // inst.capacity)
+    assert s == 25
+    assert lkh_internal_dimension(inst) == 125
