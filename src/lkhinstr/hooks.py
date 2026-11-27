@@ -55,7 +55,9 @@ def _wrap_function(text: str, sig: str, counter: str) -> str:
                              % (counter, tok, (" " + m.group(1).strip()) if m.group(1).strip() else "")),
                   body)
     head = f"\n    long long {tok} = INSTR_TICK({counter});\n"
-    return text[: brace + 1] + head + body + text[close:]
+    # a void function may simply fall off the end without any `return`
+    tail = "" if "INSTR_TOCK" in body else f"\n    INSTR_TOCK({counter}, {tok});\n"
+    return text[: brace + 1] + head + body + tail + text[close:]
 
 
 def apply(tree: Path) -> list[str]:

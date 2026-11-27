@@ -189,4 +189,6 @@ void CreateCandidateSet()
         printff("Preprocessing time = %0.2f sec.\n",
                 fabs(GetTime() - EntryTime));
     }
+
+    INSTR_TOCK(INSTR_ASCENT, instr_tok_ascent);
 }

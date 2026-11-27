@@ -1,0 +1,11 @@
+== TSP-eil101 [reference 0.0s] [instrumented 0.0s] -> total 0.01s ascent 0.01s trials 30.0 cost 629.0 overhead -2.6% same=True
+== TSP-att532 [reference 0.5s] [instrumented 0.6s] -> total 0.54s ascent 0.15s trials 30.0 cost 27686.0 overhead 3.7% same=True
+== TSP-pr1002 [reference 0.8s] [instrumented 0.9s] -> total 0.77s ascent 0.73s trials 30.0 cost 259051.0 overhead 10.4% same=True
+== TSP-vm1084 [reference 1.0s] [instrumented 1.1s] -> total 1.01s ascent 0.64s trials 30.0 cost 239310.0 overhead 13.6% same=True
+== TSP-pr2392 [reference 4.1s] [instrumented 4.3s] -> total 4.12s ascent 3.22s trials 30.0 cost 378075.0 overhead 5.0% same=True
+== TSP-pcb3038 [reference 6.9s] [instrumented 6.6s] -> total 6.59s ascent 5.34s trials 30.0 cost 137745.0 overhead -3.4% same=True
+== TSP-fnl4461 [reference 14.9s] [instrumented 15.3s] -> total 14.67s ascent 12.8s trials 30.0 cost 182601.0 overhead 2.5% same=True
+== TSP-rl5915 [reference 25.0s] [instrumented 27.1s] -> total 24.99s ascent 22.94s trials 30.0 cost 566573.0 overhead 8.2% same=True
+== TSP-pla7397 [reference 46.0s] [instrumented 51.1s] -> total 45.91s ascent 36.99s trials 30.0 cost 23274814.0 overhead 11.1% same=True
+== TSP-brd14051 [reference 195.1s] [instrumented 203.0s] -> total 192.12s ascent 175.48s trials 30.0 cost 469551.0 overhead 4.1% same=True
+== CVRP-X-n101-k25
