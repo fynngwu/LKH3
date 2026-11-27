@@ -130,9 +130,29 @@ def inject(cs: CandidateSet, pool: set[tuple[int, int]], plan: InjectionPlan,
     for n, inc in incident.items():
         if n not in out.entries or not inc:
             continue
-        keep = out.entries[n][slots:]
-        added = [(t, 0) for t in inc[:slots]]
-        out.entries[n] = added + keep
+        old = out.entries[n]
+        keep = old[slots:]
+        # An injected edge is only *usable* if its partner is not already in the
+        # kept part (LKH's AddCandidate ignores duplicates), and a routing
+        # reference solution provides few distinct partners per node.  To keep
+        # the comparison at constant candidate count, top up from the replaced
+        # entries until the list is back to its original length.
+        added: list[tuple[int, int]] = []
+        seen = {t for t, _ in keep}
+        for t in inc:
+            if len(added) == slots:
+                break
+            if t not in seen:
+                added.append((t, 0))
+                seen.add(t)
+        if len(added) < slots:
+            for entry in old:
+                if len(added) == slots:
+                    break
+                if entry[0] not in seen:
+                    added.append(entry)
+                    seen.add(entry[0])
+        out.entries[n] = added + [e for e in keep if e[0] not in {t for t, _ in added}]
     return out
 
 

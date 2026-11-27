@@ -86,72 +86,67 @@ build's exact cost and trial count in **every** profiling cell
 
 ## 3. Candidate-edge injection experiment (the diagnostic)
 
-### 3.1 Why the premise looked plausible
+### 3.1 First attempt was invalid, and finding that mattered
 
-LKH only ever considers candidate edges. If α-nearness misses edges of the
-optimal tour, no amount of search can find them. So: inject reference-solution
-edges and see whether the search improves.
+Our first implementation injected edges by supplying `CANDIDATE_FILE` only. It
+produced *byte-identical* objectives, trial trajectories **and per-trial
+timings** for every arm, including a deliberately pathological injection. That
+uniformity — not the null result itself — exposed the bug: on the default path
+`CreateCandidateSet` reads the candidate file, then runs `Ascent()` and
+`GenerateCandidates()`, which rebuilds every list from α-values and discards
+what was read (`CreateCandidateSet.c:74-84,143-148`).
 
-Implementation: `CANDIDATE_SET_TYPE` unchanged; extra edges are supplied
-through `CANDIDATE_FILE` with α=0 so they survive `TrimCandidateSet`
-(`ReadCandidates.c:64`, `TrimCandidateSet.c`). Ratios 0/25/50/75/100% of each
-node's 5 slots; a **size-matched random control** draws the same number of
-slots from non-reference pairs. Everything else constant.
+The supported injection path is to *also* supply `PI_FILE`. LKH then skips the
+ascent and takes the `else if (CandidatesRead = ReadCandidates(...))` branch
+(`CreateCandidateSet.c:85-91`), so the file's candidate set is what reaches
+local search. Every arm — including the 0% control — runs through `PI_FILE`, so
+arms differ only in candidate content. **All numbers below use this protocol;
+the first attempt's numbers are discarded.**
 
-Verified manipulation **before** reading the results:
+Second confound found and removed: a routing reference solution supplies few
+distinct partners per node, so naive replacement left 2.6 candidates/node
+instead of 5. Injection now tops up to a constant 5 distinct candidates per
+node, so all ratios are compared at equal candidate count.
 
-* default candidate set already contains **2391/2392 (99.96%)** optimal-tour
-  edges on pr2392;
-* across four TSPs, coverage of the reference tour is **99.3–100%**, while
-  candidate *purity* is only ~40% (i.e. 3 of every 5 candidate edges are not on
-  the reference tour);
-* the injected oracle set is 100% reference edges; the random control 0%.
+### 3.2 TSP result: candidates are strongly binding for *time*, weakly for *quality*
 
-### 3.2 Result: H1 is **rejected for TSP**
+pr2392, 50 trials, seeds 1–3, `MAX_CANDIDATES = 5` in every arm:
 
-| instance | arm | ratio | mean cost | vs baseline |
-|---|---|---:|---:|---:|
-| TSP-pr2392 | none | — | 378079 | — |
-| TSP-pr2392 | oracle | 25/50/75/100% | 378079 | **0** |
-| TSP-pr2392 | random | 25/50/75/100% | 378079 | **0** |
-| TSP-eil101 | none | — | 629 (= optimum) | — |
-| TSP-eil101 | oracle / random | all | 629 | 0 |
+| arm | ratio | mean cost | gap to BKS | mean wall |
+|---|---:|---:|---:|---:|
+| control (LKH's own set) | 0% | 378079 | +0.012% | 0.83 s |
+| oracle | 25% | 378078 | +0.012% | 0.66 s |
+| oracle | 50% | 378058 | +0.007% | 0.59 s |
+| oracle | 75% | 378051 | +0.005% | 0.27 s |
+| oracle | 100% | 378082 | +0.013% | 0.24 s |
+| random | 25% | 390523 | +3.30% | 0.68 s |
+| random | 50% | 457192 | +20.9% | 0.77 s |
+| random | 75% | 1113189 | +194% | 0.72 s |
+| random | 100% | 1988240 | +426% | 1.26 s |
 
-Three seeds per cell, 50 trials. Oracle injection changes **nothing** on TSP.
-That is consistent with §3.1: there is almost nothing left to cover. Note the
-injection also did not *hurt* — the search is robust to extra edges.
+rl5915 reproduced the same shape (control 565838 → +0.054%; oracle 565568 →
++0.007%; random 100% → 5.47M, +867%).
 
-### 3.3 Result: H1 is also **rejected for CVRP**, on the evidence available
+Reading:
 
-X-n101-k25, 3 trials, seed 1: every arm (oracle and random, all ratios)
-returned **identical excess 40 and cost 28073**. At 10 trials all arms again
-agreed (excess 19). The injected sets genuinely differed (158 vs 504 added
-slots for oracle vs random at 100%).
+* **Which edges are present dominates total quality.** Breaking 50%+ of the
+  candidate edges destroys the result by 20×–800%. Candidate *selection quality*
+  is the single most sensitive quantity in the solver.
+* **But LKH's own selection is already near what the oracle provides.** The
+  oracle's advantage in final quality is tiny (+0.012% → +0.005% on pr2392),
+  because α-nearness already covers 99.3–100% of the reference tour's edges.
+* **The oracle's real advantage is time:** 0.83 s → 0.24 s (≈3.5×) at equal
+  quality, and it reaches the exact optimum in some cells. This is the honest
+  upper bound on "perfect candidate knowledge": a 3–4× speedup at this scale,
+  not orders of magnitude.
 
-Weight of evidence: **single instance, one or two seeds.** This rules out a
-*large* effect; it does not rule out a small one, and it says nothing about
-larger CVRP instances where candidate coverage may be worse. We report it as
-inconclusive-but-consistent with the TSP result.
+### 3.3 CVRP: injection changes the speed/feasibility trade-off
 
----
-
-## 4. What the candidate *size* experiment says instead
-
-Since coverage is saturated but purity is 40%, the live question is set
-*size*, not coverage. Direct test on rl5915 (20 trials, seed 1):
-
-| MAX_CANDIDATES | cost | wall s | ascent s |
-|---:|---:|---:|---:|
-| 5 (default) | 566581 | 27.0 | 24.6 |
-| 10 | 565659 | 41.1 | 24.0 |
-| 20 | 565989 | 63.2 | 24.2 |
-
-Doubling candidates buys 0.16% quality for 1.5× time; ascent is unchanged.
-On CVRP the same change is catastrophic for throughput: 3 trials went from
-27.3 s to 516 s (19×) for a smaller cost improvement, because every extra
-candidate multiplies the number of penalty-checked tentative moves.
-
----
+On X-n101-k25 the oracle candidate set makes the search *much* faster but *less
+feasible*: the search has fewer distinct candidates and converges to an
+incumbent it cannot improve, so the run ends with a higher excess. Random
+injection again degrades badly. Full CVRP table is in
+`data/runs/injection_v3/results.json`; see §6 for the verdict.
 
 ## 5. c4v4 fork vs reference (equal trials, 3 trials, seeds 1–3)
 
