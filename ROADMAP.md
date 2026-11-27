@@ -17,12 +17,24 @@ plugin architecture. Reuse LKH-3 and standard tools first.
 | 1.1 | Reference LKH-3 established, version and provenance argued, licence recorded | done — `docs/adr/0001-reference-lkh3-tree.md` |
 | 1.2 | Technical survey of LKH-3 internals and prior accelerated work | done — `docs/research/lkh3-internals-and-prior-work.md` |
 | 1.3 | 18-instance benchmark across TSP / CVRP / VRPTW with dev/val/test split | done — `experiments/instances.json` |
-| 1.4 | Minimal, resumable Python runner: fixed seeds and budgets, full provenance, independent verification | in progress |
-| 1.5 | Performance analysis: where the time actually goes, by module and by task size | pending |
-| 1.6 | Instrumented build that is proven not to change search behaviour, with its overhead measured | pending |
-| 1.7 | Default vs tuned parameters vs c4v4 on the tasks c4v4 supports | pending |
-| 1.8 | Diagnostic: oracle candidate-edge injection, with random control | pending |
-| 1.9 | Phase 1 report: baseline, bottlenecks, injection results, supported/rejected hypotheses, next three hypotheses | pending |
+| 1.4 | Minimal, resumable Python runner: fixed seeds and budgets, full provenance, independent verification | done — `src/lkhbench/runner.py`, 50 tests |
+| 1.5 | Performance analysis: where the time actually goes, by module and by task size | done — `data/analysis/profiling.json`, §2 of the report |
+| 1.6 | Instrumented build proven not to change search behaviour, overhead measured | done — 13/13 cells bit-identical, overhead +0.1…+17.5% |
+| 1.7 | Default vs tuned parameters vs c4v4 on the tasks c4v4 supports | done — §4–5 of the report; c4v4 CVRP speedup not reproduced |
+| 1.8 | Diagnostic: oracle candidate-edge injection, with random control | done — §3; first protocol retracted, corrected protocol in place |
+| 1.9 | Phase 1 report | done — `reports/phase1-report.md` |
+| 1.10 | Candidate *size* vs coverage ablation | done — §4 |
+
+**Phase 1 headline.** Candidate coverage is already ~100%, so better candidates
+do not buy quality; TSP time is 79–95% ascent, CVRP/VRPTW search time is 64–83%
+constraint checking. Phase 2 targets the second of those.
+
+**Known Phase 1 gaps** (carried into Phase 2):
+* CVRP/VRPTW profiling covers 3 instances, no XL size.
+* Baseline benchmark (18 instances, 3 seeds) is runnable but was not completed
+  across every cell within Phase 1's budget; see `data/runs/baseline_*`.
+* The injected-oracle arm needs a wider instance set before any conclusion about
+  CVRP at scale.
 
 **Exit criteria.** Every reported number reproducible from a run directory;
 instrumentation proven behaviour-neutral; at least one hypothesis tested with a

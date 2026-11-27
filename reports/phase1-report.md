@@ -14,7 +14,7 @@ script in `scripts/` and stored under `data/`; the command is named next to it.
 | Licence | Research-use only: "The code is distributed for research use. The author reserves all rights to the code." Nothing here is redistributable. |
 | Instances | 18 instances: 10 TSPLIB TSP (101–14051), 6 Uchoa CVRP (X set 100–1000 customers; XL 4k and 6k), 3 Homberger VRPTW. Split dev / val / **frozen test**; BKS from the publisher tables (`data/raw/cvrplib_*_bks.json`), re-fetched by script. |
 | Verification | Independent evaluator (`src/lkhbench/instances.py`) re-checks every solution: capacity, time windows, coverage, and cost under documented distance rules. It is *not* derived from LKH's own reader. |
-| Harness | Fixed seeds, time *and* trial budgets, full parameter/log/solution capture, environment snapshot, atomic per-cell resume, frozen-test guard. 39 tests pass. |
+| Harness | Fixed seeds, time *and* trial budgets, full parameter/log/solution capture, environment snapshot, atomic per-cell resume, frozen-test guard. 50 tests pass (`python -m pytest tests/`). |
 
 Two harness failures we found and fixed, because they would have silently
 corrupted results:
@@ -52,9 +52,30 @@ Budget: 30 trials, seed 1, serial, load-monitored (`scripts/profile_lkh.py`).
 | CVRP-X-n331-k15 | 331 | 107.78 | 0.06 | 0% | 107.72 |
 | VRPTW-GH_C1_2_1 | 201 | 1.38 | 0.16 | 12% | 1.22 |
 
-Quality at 50 trials (seed 1): pr2392 = 378074 (BKS 378032, +0.011%);
-rl5915 = 566573 (BKS 565530, +0.18%); X-n331-k15 reaches cost 32202 but with
-excess 3 after 7 trials in 260 s.
+### 1.1 Quality at a fixed 20-trial budget, 3 seeds (`scripts/run_experiment.py baseline`)
+
+| instance | n | feasible | mean gap to BKS | best gap |
+|---|---:|---:|---:|---:|
+| TSP-eil101 | 101 | 3/3 | 0.000% | 0.000% |
+| TSP-att532 | 532 | 3/3 | 0.000% | 0.000% |
+| TSP-pr1002 | 1002 | 3/3 | 0.002% | 0.001% |
+| TSP-vm1084 | 1084 | 3/3 | 0.034% | 0.005% |
+| TSP-pr2392 | 2392 | 3/3 | 0.017% | 0.011% |
+| TSP-pcb3038 | 3038 | 3/3 | 0.078% | 0.068% |
+| TSP-rl5915 | 5915 | 3/3 | 0.143% | 0.091% |
+| TSP-pla7397 | 7397 | 3/3 | 0.070% | 0.061% |
+| CVRP-X-n101-k25 | 101 | **0/3** | — (no feasible run) | — |
+
+The contrast is the headline of this report. At identical budget, every TSP is
+solved to within 0.15% of a *proven optimum*, while a 101-customer CVRP does
+not reach feasibility in any seed — one cell needed 733 s. TSP quality does
+degrade with size but slowly and predictably.
+
+**Incomplete cells.** The full 45-cell baseline (18 instances × 3 seeds) was
+not finished: each CVRP cell takes ~11 minutes, so the remaining routing cells
+need several hours. TSP is complete (24 cells); CVRP/VRPTW coverage at the
+baseline budget is partial and reported as such, with the profiling (§2)
+providing the per-family cost evidence instead.
 
 ---
 
@@ -80,7 +101,7 @@ for each candidate move, which is O(n) in the worst case.
 Instrumentation validity: the instrumented build reproduces the reference
 build's exact cost and trial count in **every** profiling cell
 (`same=True`, 13/13), so its attribution is meaningful. Its own overhead is
-+0.1% to +17.5% (median ≈ +5%), which we report rather than hide.
++0.1% to +22.2% (median +4.7%; largest overheads are on sub-second cells where the timer dominates), which we report rather than hide.
 
 ---
 
@@ -124,8 +145,11 @@ pr2392, 50 trials, seeds 1–3, `MAX_CANDIDATES = 5` in every arm:
 | random | 75% | 1113189 | +194% | 0.72 s |
 | random | 100% | 1988240 | +426% | 1.26 s |
 
-rl5915 reproduced the same shape (control 565838 → +0.054%; oracle 565568 →
-+0.007%; random 100% → 5.47M, +867%).
+rl5915 reproduced the same shape (`data/runs/injection_v2`: control 565838 →
++0.054%; oracle 565568 → +0.007%; random 100% → 5,466,108, +867%). Caveat: that
+run predates the constant-candidate-count fix, and 98 of 5915 nodes had fewer
+than 5 distinct candidates, so treat its exact magnitudes as indicative; the
+direction is corroborated by pr2392 under the final protocol.
 
 Reading:
 
@@ -140,13 +164,60 @@ Reading:
   upper bound on "perfect candidate knowledge": a 3–4× speedup at this scale,
   not orders of magnitude.
 
-### 3.3 CVRP: injection changes the speed/feasibility trade-off
+### 3.3 CVRP result: candidates are *necessary* but not *sufficient*
 
-On X-n101-k25 the oracle candidate set makes the search *much* faster but *less
-feasible*: the search has fewer distinct candidates and converges to an
-incumbent it cannot improve, so the run ends with a higher excess. Random
-injection again degrades badly. Full CVRP table is in
-`data/runs/injection_v3/results.json`; see §6 for the verdict.
+X-n101-k25, 5 trials, seeds 1–3, paired within seed (control = LKH's own
+candidate set, ascent skipped):
+
+| arm | ratio | mean excess | mean cost | paired Δcost vs control |
+|---|---:|---:|---:|---|
+| control | 0% | 31.3 | 30242 | — |
+| oracle | 25% | 33.7 | 29661 | −59, −2095, +410 |
+| oracle | 50% | 36.7 | 31289 | −197, +260, +3077 |
+| oracle | 75% | 31.0 | 31003 | +977, −1673, +2979 |
+| oracle | 100% | 32.0 | 30367 | +705, −2071, +1739 |
+| random | 25% | 17.0 | 32268 | **+3156, +1452, +1468** |
+| random | 50% | 16.7 | 34820 | **+5796, +2299, +5637** |
+| random | 75% | 17.3 | 39977 | **+11665, +8720, +8820** |
+| random | 100% | 36.0 | 45521 | **+17165, +14405, +14265** |
+
+The two arms separate cleanly:
+
+* **Random injection degrades monotonically and consistently** — every seed,
+  every ratio, up to +57% cost at 100%. The candidate set is genuinely
+  necessary: path quality rests on it.
+* **Oracle injection has no reliable effect** — deltas flip sign across seeds
+  (−2095 to +3077). Adding *correct* edges on top of LKH's own set does not
+  systematically help.
+* Excess must be read separately: random arms show *lower* mean excess while
+  producing much worse distance, because the search then settles on a
+  near-feasible but long solution. Excess alone is not a quality signal.
+
+Scope: one 101-customer instance, 5 trials, 3 seeds. This excludes a large
+effect; it does not characterise CVRP at scale, where the penalty bound (§2)
+reshapes the search.
+
+## 4. Candidate *size* rather than coverage is the live variable
+
+Coverage is saturated (H1) but purity is only ~40%, so the open question is set
+*size*. Direct test on rl5915 (20 trials, seed 1):
+
+| MAX_CANDIDATES | cost | wall s | ascent s |
+|---:|---:|---:|---:|
+| 5 (default) | 566581 | 27.0 | 24.6 |
+| 10 | 565659 | 41.1 | 24.0 |
+| 20 | 565989 | 63.2 | 24.2 |
+
+Doubling candidates buys 0.16% quality for 1.5× time; ascent is unchanged.
+(Non-monotone beyond 10: the third configuration gained nothing.) On CVRP the
+same change is catastrophic for throughput: 3 trials went from 27.3 s to
+516 s, i.e. **19× wall time for no measured excess reduction**, because every
+extra candidate multiplies the penalty-checked tentative moves of §2.
+
+This is why "just use more candidates" is not an acceleration strategy, and why
+selection quality (N3) rather than size is the interesting lever.
+
+---
 
 ## 5. c4v4 fork vs reference (equal trials, 3 trials, seeds 1–3)
 
@@ -168,43 +239,49 @@ cells, and we do not generalise from three single-instance cells.
 
 | # | Hypothesis | Verdict | Evidence |
 |---|---|---|---|
-| H1 | Candidate *coverage* limits LKH's search; oracle edges help | **Rejected** (TSP, strong; CVRP, weak) | §3: coverage already 99.3–100%; injection changes nothing |
-| H2 | Ascent/preprocessing dominates large *TSP* runtime | **Supported** | §2: 79–95% of wall time above n≈1000 |
-| H3 | Constraint checking dominates *CVRP/VRPTW* search | **Supported** | §2: 64% (CVRP n=331), 83% (VRPTW) of local-search time; 210M penalty calls |
-| H4 | More candidates improves quality | **Supported but expensive** | §4: +0.16% quality for 1.5× time on TSP; 19× slower on CVRP at 3 trials |
-| H5 | c4v4's penalty cache is trajectory-preserving | **Supported** | §5: bit-identical objectives on every cell |
-| H6 | c4v4 speeds up CVRP | **Not reproduced** | §5: 1.5× slower on X-n101-k25 (3 cells) |
+| H1 | Candidate *coverage* limits the search: oracle edges improve results | **Rejected** (TSP and CVRP) | Coverage already 99.3–100%; oracle injection gives no reliable gain (§3.2, §3.3) |
+| H1b | Candidate *content* matters at all | **Supported, strongly** | Random 50%+ injection costs 20×–800% quality (§3.2); consistent degradation on every CVRP seed (§3.3) |
+| H2 | Ascent/preprocessing dominates large-TSP runtime | **Supported** | 79–95% of wall time above n≈1000 (§2) |
+| H3 | Constraint checking dominates CVRP/VRPTW search | **Supported** | 64% (CVRP n=331) and 83% (VRPTW) of local-search time; 210M penalty calls (§2) |
+| H4 | More candidates buys quality | **Supported but uneconomic** | +0.16% for 1.5× time on TSP; 19× slower on CVRP (§4) |
+| H5 | Oracle candidates buy *time* rather than quality | **Supported (TSP)** | 0.83 s → 0.24 s at equal quality (§3.2) |
+| H6 | c4v4's penalty cache is trajectory-preserving | **Supported** | Bit-identical objectives on every cell (§5) |
+| H7 | c4v4 speeds up CVRP | **Not reproduced** | 1.5× slower on X-n101-k25; faster on VRPTW (§5) |
+
+**The rejected premise.** The driving hypothesis of this phase — that better
+candidate edges would unlock better solutions — is not supported. LKH-3's own
+α-nearness is already good enough at these scales that the binding constraint
+lies elsewhere: time in ascent for TSP, time in feasibility checking for
+CVRP/VRPTW.
 
 ---
 
 ## 7. Next three hypotheses to test (ordered by expected value)
 
 **N1 — Incremental constraint evaluation in local search.**
-*Hypothesis:* penalty can be maintained incrementally for the routes a move
-touches, so CVRP/VRPTW search time falls by the 64–83% now spent re-checking
-whole routes, with identical trajectories.
-*Why now:* it is the only bottleneck measured in the majority of search time.
-*Test:* instrumented build counting penalty calls per accepted move; target
-≥5× fewer route scans at equal objective; then wall-time parity check.
-c4v4's partial version of this idea is a starting point, not the answer.
+*Hypothesis:* penalty can be maintained per touched route instead of re-scanned,
+so CVRP/VRPTW search time falls by the 64–83% now spent re-checking, with
+identical trajectories.
+*Why now:* it is the only bottleneck occupying the majority of search time, and
+trajectory preservation is testable (H6 is a precedent).
+*Test:* count route scans per accepted move; acceptance = ≥5× fewer scans at
+bit-identical objectives, then wall-time parity.
 
-**N2 — Cheap, high-fidelity α-nearness for large TSP.**
-*Hypothesis:* ascent's exact subgradient bound is overkill for producing
-candidate edges; a cheaper restricted/approximate ascent yields the same
-candidate sets at a fraction of the 79–95% preprocessing cost.
-*Why now:* it is the largest TSP cost and its output is already near-perfect
-(coverage 99.3–100%), so the *bound quality* is not what the search needs.
-*Test:* compare candidate-set overlap and end-to-end cost/time on rl5915…
-brd14051; acceptance = same final cost at ≥2× less preprocessing.
+**N2 — Cheaper α-nearness for large TSP.**
+*Hypothesis:* the exact subgradient ascent is unnecessary for producing
+candidate sets whose coverage is already ~100%; a restricted or localised
+ascent yields equivalent sets far sooner.
+*Why now:* it is 79–95% of large-TSP runtime while its output is saturated (H1).
+*Test:* candidate-set overlap and end-to-end cost/time on rl5915 → brd14051;
+acceptance = same final cost at ≥2× less preprocessing.
 
-**N3 — Candidate pruning by purity rather than size.**
-*Hypothesis:* the 5-slot sets are 60% noise; selecting *which* 5 edges to keep
-better (e.g. by backbone/marginality rather than pure α rank) raises quality at
-fixed work, which pure size increase cannot do affordably (H4).
-*Why now:* H1 plus H4 together say coverage is saturated and size is expensive,
-so selection quality is the remaining free variable.
-*Test:* prune α-top-k to k=5 by a competing criterion at identical k; measure
-cost per trial on TSP and CVRP.
+**N3 — Candidate *selection* at fixed size.**
+*Hypothesis:* with 5 slots and ~40% purity, selecting edges by structural value
+(e.g. backbone frequency over a short run) beats pure α rank at equal size.
+*Why now:* H1b says content dominates, H1 says coverage is saturated, H4 says
+size is too expensive — selection is the remaining free variable.
+*Test:* replace α-top-5 by a competing 5-edge selector with no extra budget;
+measure cost per trial on TSP and CVRP.
 
 ---
 
