@@ -4,7 +4,7 @@
 and what each prior "accelerated LKH" effort changes, claims, and fails to cover — as grounding for
 *large-scale + cross-task + long-run* LKH-3 research.
 
-**Reading convention.** `SRC/X.c:12` means `vendor/lkh3-official/SRC/X.c` line 12 **in the tree as settled on
+**Reading convention.** `SRC/X.c:12` means `vendor/c4v4/lkh3/SRC/X.c` line 12 **in the tree as settled on
 2026-11-27 ~17:56** (see §0 for that tree's provenance and caveats). Citations that could not be verified are
 marked **UNVERIFIED**. Claims I infer rather than read are in §9 ("Facts vs. interpretation") and are marked *[interp]*.
 
@@ -328,8 +328,8 @@ source (no arXiv ID, no DOI) within the time budget. Not used further.
 
 ## 8. Appendix: provenance snapshot
 
-- `vendor/lkh3-official/SRC` ≡ `vendor/c4v4/lkh3/SRC` (byte-identical, verified by `diff -r`), 154 `.c` files.
-- Pre-built `vendor/lkh3-official/LKH` md5 `581ab2b35ff92655c7d8ce815fbe1288`; my `-O3 -flto -DCAVA_*` build md5
+- **[SUPERSEDED — see the correction box at the top]** the two trees were byte-identical in the mid-setup snapshot; in the final layout `vendor/lkh3-official` is the derived tree and differs in the 10 files that carried `CAVA_*` code.
+- **[SUPERSEDED]** Pre-built `vendor/lkh3-official/LKH` md5 `581ab2b35ff92655c7d8ce815fbe1288` (fork build); my `-O3 -flto -DCAVA_*` build md5
   `c73f5002dc60e1eae9375742d4d605c1`; `-O2` build `babc9d44563aaeebf379f7e847348abb`.
 - Default (no-define) build of **both** trees fails: `Penalty_CVRPTW.c:337: 'petalP' undeclared`.
 - Line counts (settled tree): `LKH.h` 800, `LKHmain.c` 239, `FindTour.c` 164, `CreateCandidateSet.c` 189,
@@ -342,7 +342,7 @@ source (no arXiv ID, no DOI) within the time budget. Not used further.
 
 ## 9. Facts vs. my interpretation
 
-**Facts (read or run):** every file:line and quoted paper text above, plus: the two trees are byte-identical; the default
+**Facts (read or run):** every file:line and quoted paper text above, plus (superseded where noted): the two trees were byte-identical mid-setup; the default
 build fails while the CAVA build works (50 trials on pr2392: LB 373488.5, ascent 3.44 s, preprocessing 3.50 s, run 1.08 s,
 cost 378074); the `EXCESS` default mismatch (doc `ReadParameters.c:90-93` "1.0/DIMENSION" vs code
 `ReadProblem.c:502-503` "1.0/DIMENSION×SALESMEN"); stock CVRP penalty has no empty-route term; 1-vehicle CVRP becomes
