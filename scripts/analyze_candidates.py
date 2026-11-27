@@ -34,9 +34,10 @@ OUT = ROOT / "data" / "analysis" / "candidate_coverage.json"
 
 
 def read_candidate_file(path: Path) -> tuple[int, dict[int, list[int]]]:
-    toks = path.read_text().split()
+    """Parse LKH's candidate file; ignores the trailing `EOF` marker."""
+    toks = [t for t in path.read_text().split() if t.lstrip("-").isdigit()]
     n, i, out = int(toks[0]), 1, {}
-    while i < len(toks):
+    while i + 2 < len(toks):
         node, _dad, cnt = int(toks[i]), int(toks[i + 1]), int(toks[i + 2])
         i += 3
         nb = []

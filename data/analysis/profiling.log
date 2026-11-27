@@ -8,4 +8,7 @@
 == TSP-rl5915 [reference 25.0s] [instrumented 27.1s] -> total 24.99s ascent 22.94s trials 30.0 cost 566573.0 overhead 8.2% same=True
 == TSP-pla7397 [reference 46.0s] [instrumented 51.1s] -> total 45.91s ascent 36.99s trials 30.0 cost 23274814.0 overhead 11.1% same=True
 == TSP-brd14051 [reference 195.1s] [instrumented 203.0s] -> total 192.12s ascent 175.48s trials 30.0 cost 469551.0 overhead 4.1% same=True
-== CVRP-X-n101-k25
+== CVRP-X-n101-k25 [reference 471.4s] [instrumented 426.1s] -> total 470.93s ascent 0.01s trials 17.0 cost 30566.0 overhead -9.6% same=False
+== CVRP-X-n331-k15 [reference 427.6s] [instrumented 445.1s] -> total 427.54s ascent 0.07s trials 10.0 cost 32375.0 overhead 4.1% same=True
+== CVRP-X-n513-k21 [reference 455.1s] [instrumented 488.0s] -> total 454.18s ascent 0.14s trials 5.0 cost 25622.0 overhead 7.2% same=True
+== CVRP-X-n1001-k43

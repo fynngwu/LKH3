@@ -1,0 +1,5 @@
+== CVRP-X-n101-k25 [reference 25.8s] [instrumented 27.0s] -> total 25.84s ascent 0.02s trials 3.0 cost 28073.0 overhead 4.4% same=True
+== CVRP-X-n331-k15 [reference 107.8s] [instrumented 113.0s] -> total 107.78s ascent 0.06s trials 3.0 cost 29159.0 overhead 4.9% same=True
+== VRPTW-GH_C1_2_1 [reference 1.4s] [instrumented 1.5s] -> total 1.38s ascent 0.14s trials 3.0 cost 85901447.0 overhead 4.7% same=True
+
+wrote /home/wufy/projects/LKH3/data/analysis/profiling.json
