@@ -1,0 +1,93 @@
+PARAMETER_FILE = p.par
+Reading PROBLEM_FILE: "fnl4461.tsp" ... done
+ASCENT_CANDIDATES = 50
+BACKBONE_TRIALS = 0
+BACKTRACKING = NO
+# BWTSP =
+# CANDIDATE_FILE =
+CANDIDATE_SET_TYPE = ALPHA
+# DEPOT =
+# EDGE_FILE =
+EXCESS = 0.000224165
+EXTERNAL_SALESMEN = 0
+EXTRA_CANDIDATES = 0 
+EXTRA_CANDIDATE_SET_TYPE = QUADRANT
+GAIN23 = YES
+GAIN_CRITERION = YES
+INITIAL_PERIOD = 2230
+INITIAL_STEP_SIZE = 1
+INITIAL_TOUR_ALGORITHM = WALK
+# INITIAL_TOUR_FILE = 
+INITIAL_TOUR_FRACTION = 1.000
+# INPUT_TOUR_FILE = 
+KICK_TYPE = 0
+KICKS = 1
+# MAX_BREADTH =
+MAKESPAN = NO
+MAX_CANDIDATES = 5 
+MAX_SWAPS = 4461
+MAX_TRIALS = 30
+# MERGE_TOUR_FILE =
+MOVE_TYPE = 5 
+# MTSP_MIN_SIZE =
+# MTSP_MAX_SIZE =
+# MTSP_OBJECTIVE =
+# MTSP_SOLUTION_FILE = 
+# NONSEQUENTIAL_MOVE_TYPE = 5
+# OPTIMUM =
+# OUTPUT_TOUR_FILE = 
+PATCHING_A = 1 
+PATCHING_C = 0 
+# PI_FILE = 
+POPMUSIC_INITIAL_TOUR = NO
+POPMUSIC_MAX_NEIGHBORS = 5
+POPMUSIC_SAMPLE_SIZE = 10
+POPMUSIC_SOLUTIONS = 50
+POPMUSIC_TRIALS = 1
+# POPULATION_SIZE = 0
+PRECISION = 100
+PROBLEM_FILE = fnl4461.tsp
+RECOMBINATION = IPT
+RESTRICTED_SEARCH = YES
+RUNS = 1
+SALESMEN = 1
+SCALE = 1
+SEED = 1
+STOP_AT_OPTIMUM = YES
+SUBGRADIENT = YES
+# SUBPROBLEM_SIZE =
+# SUBPROBLEM_TOUR_FILE = 
+SUBSEQUENT_MOVE_TYPE = 5 
+SUBSEQUENT_PATCHING = YES
+TIME_LIMIT = 400.0
+# TOUR_FILE = 
+TRACE_LEVEL = 1
+VEHICLES = 1
+
+Lower bound = 181566.1, Ascent time = 12.80 sec.
+Cand.min = 4, Cand.avg = 5.0, Cand.max = 5
+Preprocessing time = 13.18 sec.
+* 1: Cost = 182679, Time = 0.19 sec. 
+* 2: Cost = 182676, Time = 0.25 sec. 
+* 4: Cost = 182675, Time = 0.30 sec. 
+* 6: Cost = 182673, Time = 0.40 sec. 
+* 8: Cost = 182660, Time = 0.45 sec. 
+* 9: Cost = 182651, Time = 0.47 sec. 
+* 12: Cost = 182646, Time = 0.73 sec. 
+* 14: Cost = 182644, Time = 0.76 sec. 
+* 15: Cost = 182643, Time = 0.77 sec. 
+* 17: Cost = 182616, Time = 0.83 sec. 
+* 18: Cost = 182615, Time = 0.85 sec. 
+* 21: Cost = 182603, Time = 0.94 sec. 
+* 28: Cost = 182601, Time = 1.43 sec. 
+Run 1: Cost = 182601, Time = 1.47 sec. 
+
+Successes/Runs = 0/1 
+Cost.min = 182601, Cost.avg = 182601.00, Cost.max = 182601
+Gap.min = 0.0000%, Gap.avg = 0.0000%, Gap.max = 0.0000%
+Trials.min = 30, Trials.avg = 30.0, Trials.max = 30
+Time.min = 1.47 sec., Time.avg = 1.47 sec., Time.max = 1.47 sec.
+Time.total = 14.67 sec.
+
+
+--- stderr ---
