@@ -33,7 +33,8 @@ corrupted results:
 
 ## 1. Baseline performance of stock LKH-3
 
-Budget: 30 trials, seed 1, serial, load-monitored (`scripts/profile_lkh.py`).
+Budget: 30 trials, seed 1, serial, load-monitored (`scripts/profile_lkh.py`). These are
+profiling runs — chosen to isolate *where time goes*, not to measure quality.
 "Search s" = total − ascent.
 
 | instance | n | total s | ascent s | ascent share | search s |
@@ -66,16 +67,28 @@ Budget: 30 trials, seed 1, serial, load-monitored (`scripts/profile_lkh.py`).
 | TSP-pla7397 | 7397 | 3/3 | 0.070% | 0.061% |
 | CVRP-X-n101-k25 | 101 | **0/3** | — (no feasible run) | — |
 
+The CVRP cells in detail — all three seeds infeasible, none close to a solution:
+
+| seed | excess at 20 trials | distance | wall |
+|---:|---:|---:|---:|
+| 1 | 15 | 30566 | 733 s |
+| 2 | 10 | 33579 | 580 s |
+| 3 | 14 | 29330 | 577 s |
+
 The contrast is the headline of this report. At identical budget, every TSP is
-solved to within 0.15% of a *proven optimum*, while a 101-customer CVRP does
-not reach feasibility in any seed — one cell needed 733 s. TSP quality does
-degrade with size but slowly and predictably.
+solved to within 0.15% of a *proven optimum* in under 200 s, while a
+**101-customer** CVRP spends 577–733 s and still violates capacity by 10–15
+units on every seed. The same number of nodes takes 0.02 s on TSP. LKH-3 is
+excellent at TSP and *painfully* slow at even small CVRP — the acceleration
+headroom in Phase 2 is almost entirely on the routing side.
 
 **Incomplete cells.** The full 45-cell baseline (18 instances × 3 seeds) was
-not finished: each CVRP cell takes ~11 minutes, so the remaining routing cells
-need several hours. TSP is complete (24 cells); CVRP/VRPTW coverage at the
-baseline budget is partial and reported as such, with the profiling (§2)
-providing the per-family cost evidence instead.
+not finished within the phase: each CVRP cell takes ~10–12 minutes, and the XL
+instances (4000–6000 customers) would each need hours. Completed: all 10 TSP
+instances × 3 seeds (30 cells) and CVRP-X-n101-k25 × 3 seeds. Remaining routing
+instances are deferred to Phase 2 with the same runner (`--workers` bound,
+resumable), and the profiling in §2 supplies the per-family cost evidence that
+the budget-limited benchmark could not.
 
 ---
 
