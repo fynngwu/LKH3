@@ -2,6 +2,7 @@
 #include "Genetic.h"
 #include "BIT.h"
 #include "lkhinstr.h"
+#include "Contract.h"
 
 /*
  * This file contains the main function of the program.
@@ -18,6 +19,7 @@ int main(int argc, char *argv[])
     if (argc >= 2)
         ParameterFileName = argv[1];
     instrumentation_init();
+    contract_init();
     ReadParameters();
     StartTime = LastTime = GetTime();
     MaxMatrixDimension = 20000;
@@ -237,6 +239,7 @@ int main(int argc, char *argv[])
         SOP_Report(BestCost);
     }
     instrumentation_report();
+    contract_finish();
     printff("\n");
     return EXIT_SUCCESS;
 }

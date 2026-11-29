@@ -1,0 +1,56 @@
+{
+  "CVRP-X-n101-k25": {
+    "25": {
+      "cost": 30365.0,
+      "feasible": true,
+      "vehicles": 25,
+      "verifier_cost": 30365.0,
+      "verifier_reason": "",
+      "bks": 27591.0
+    },
+    "27": {
+      "cost": 27591.0,
+      "feasible": true,
+      "vehicles": 26,
+      "verifier_cost": 27591.0,
+      "verifier_reason": "",
+      "bks": 27591.0
+    }
+  },
+  "CVRP-X-n513-k21": {
+    "21": {
+      "cost": 24365.0,
+      "feasible": true,
+      "vehicles": 21,
+      "verifier_cost": 24365.0,
+      "verifier_reason": "",
+      "bks": 24201.0
+    },
+    "23": {
+      "cost": 24441.0,
+      "feasible": true,
+      "vehicles": 21,
+      "verifier_cost": 24441.0,
+      "verifier_reason": "",
+      "bks": 24201.0
+    }
+  },
+  "CVRP-X-n1001-k43": {
+    "43": {
+      "cost": 73604.0,
+      "feasible": true,
+      "vehicles": 43,
+      "verifier_cost": 73604.0,
+      "verifier_reason": "",
+      "bks": 72332.0
+    },
+    "45": {
+      "cost": 73227.0,
+      "feasible": true,
+      "vehicles": 43,
+      "verifier_cost": 73227.0,
+      "verifier_reason": "",
+      "bks": 72332.0
+    }
+  }
+}

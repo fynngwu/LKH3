@@ -147,9 +147,31 @@ def cell_path(exp_dir: Path, cfg: Config, iid: str, seed: int) -> Path:
     return exp_dir / "cells" / f"{cfg.name}__{iid}__s{seed}.json"
 
 
+def fleet_params(inst: Instance, cfg: Config, slack: float | None = None) -> dict:
+    """Vehicle count to pin in the parameter file (Gate 0, see lkhbench.problems).
+
+    LKH fixes the CVRP fleet for the whole search and defaults to the *minimum*
+    fleet, which leaves zero capacity slack on instances generated to be tight.
+    Every routing cell therefore states its fleet explicitly: the config may
+    pin its own ``VEHICLES`` (an experimental variable), otherwise the harness
+    rule ``K_min + slack`` applies.
+    """
+    from .problems import fleet_for
+
+    if inst.problem_type == "TSP" or "VEHICLES" in cfg.extra_params:
+        return {}
+    k = fleet_for(inst, slack)
+    return {"VEHICLES": str(k)} if k else {}
+
+
 def run_cell(inst: Instance, entry: dict, cfg: Config, seed: int, time_limit_s: float,
-             workdir: Path) -> dict:
+             workdir: Path, slack: float | None = None) -> dict:
     """Execute one (config, instance, seed) cell and return its record."""
+    from .problems import describe
+
+    fleet = fleet_params(inst, cfg, slack)
+    if fleet:
+        cfg = Config(**{**asdict(cfg), "extra_params": dict(cfg.extra_params) | fleet})
     res = run_lkh(inst, cfg.spec(time_limit_s, seed), workdir)
     obj, reason = objective_of(inst, res.routes)
     feasible = reason == ""
@@ -178,6 +200,7 @@ def run_cell(inst: Instance, entry: dict, cfg: Config, seed: int, time_limit_s: 
         "timed_out": res.timed_out,
         "returncode": res.returncode,
         "n_routes": len([r for r in res.routes if r]),
+        "fleet": describe(inst, int(fleet["VEHICLES"]) if fleet else None),
         "config_definition": asdict(cfg) | {"binary": _rel(cfg.binary)},
         "run_dir": _rel(workdir),
         "finished_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
@@ -192,7 +215,8 @@ def run_cell(inst: Instance, entry: dict, cfg: Config, seed: int, time_limit_s: 
 
 def run_experiment(exp: Experiment, max_workers: int = 1, resume: bool = True,
                    runs_dir: Path | None = None, only: list[str] | None = None,
-                   progress: Callable[[dict], None] | None = None) -> Path:
+                   progress: Callable[[dict], None] | None = None,
+                   vehicle_slack: float | None = None) -> Path:
     """Run every pending cell of ``exp``; returns the experiment directory."""
     exp_dir = (runs_dir or DEFAULT_RUNS_DIR) / exp.name
     (exp_dir / "cells").mkdir(parents=True, exist_ok=True)
@@ -225,12 +249,13 @@ def run_experiment(exp: Experiment, max_workers: int = 1, resume: bool = True,
 
     if max_workers <= 1:
         for cfg, iid, seed in pending:
-            _execute(exp, exp_dir, cfg, iid, seed, manifest, progress)
+            _execute(exp, exp_dir, cfg, iid, seed, manifest, progress, vehicle_slack)
     else:
         from concurrent.futures import ThreadPoolExecutor, as_completed
         with ThreadPoolExecutor(max_workers=max_workers) as pool:
             futures = {
-                pool.submit(_execute, exp, exp_dir, cfg, iid, seed, manifest, progress): (cfg, iid, seed)
+                pool.submit(_execute, exp, exp_dir, cfg, iid, seed, manifest, progress,
+                            vehicle_slack): (cfg, iid, seed)
                 for cfg, iid, seed in pending
             }
             for fut in as_completed(futures):
@@ -239,10 +264,10 @@ def run_experiment(exp: Experiment, max_workers: int = 1, resume: bool = True,
 
 
 def _execute(exp: Experiment, exp_dir: Path, cfg: Config, iid: str, seed: int,
-             manifest: dict, progress) -> None:
+             manifest: dict, progress, vehicle_slack: float | None = None) -> None:
     inst, entry = load_instance(iid)
     workdir = exp_dir / "runs" / cfg.name / iid / f"s{seed}"
-    record = run_cell(inst, entry, cfg, seed, exp.time_limit_s, workdir)
+    record = run_cell(inst, entry, cfg, seed, exp.time_limit_s, workdir, vehicle_slack)
     target = cell_path(exp_dir, cfg, iid, seed)
     tmp = target.with_suffix(".json.tmp")
     tmp.write_text(json.dumps(record, indent=2) + "\n")

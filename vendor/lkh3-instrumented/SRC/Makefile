@@ -69,7 +69,7 @@ _OBJ = Activate.o AddCandidate.o AddExtraCandidates.o                  \
        TrimCandidateSet.o TSPDL_InitialTour.o TSPTW_MakespanCost.o     \
 	   TSPTW_Reduce.o VRPB_Reduce.o BIT.o                              \
        WriteCandidates.o WritePenalties.o WriteTour.o                  \
-       MergeWithTourGPX2.o gpx.o Instrumentation.o
+       MergeWithTourGPX2.o gpx.o Instrumentation.o Contract.o
 
 OBJ = $(patsubst %,$(ODIR)/%,$(_OBJ))
 

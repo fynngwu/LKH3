@@ -6,6 +6,7 @@ Usage:
     python scripts/run_experiment.py baseline --workers 8
     python scripts/run_experiment.py scan --split scan --only TSP-rl5915
     python scripts/run_experiment.py baseline --report # aggregate only
+    python scripts/run_experiment.py baseline --vehicle-slack -1  # Phase 1 fleet rule
 
 Every experiment is defined in `experiments/<name>.py` as a function
 ``build(**kwargs) -> Experiment``.  Keeping definitions in code (not a DSL)
@@ -52,6 +53,10 @@ def main() -> int:
     ap.add_argument("--runs", type=int, default=None, help="override RUNS")
     ap.add_argument("--max-trials", type=int, default=None,
                     help="equal-work budget: fix MAX_TRIALS instead of wall clock")
+    ap.add_argument("--vehicle-slack", type=float, default=0.05,
+                    help="fleet = smallest K with capacity slack >= this fraction "
+                         "(Phase 2 Gate 0 calibration); use -1 for LKH's own "
+                         "inference, as Phase 1 did")
     args = ap.parse_args()
 
     mod = load_def(args.experiment)
@@ -73,6 +78,7 @@ def main() -> int:
             max_workers=args.workers,
             resume=not args.fresh,
             only=args.only,
+            vehicle_slack=None if args.vehicle_slack < 0 else args.vehicle_slack,
         )
     rows = collect(exp_dir)
     write_csv(rows, exp_dir / "results.csv")
