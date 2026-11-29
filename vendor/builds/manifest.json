@@ -2,7 +2,7 @@
   "origin": {
     "name": "origin",
     "source": "vendor/c4v4/lkh3",
-    "git_commit": "0018bb12afc3bfcc8615ff6c01697fcf000be10b",
+    "git_commit": "d09fb80889fbb37e65bd441c65fd62af4f3aca6f",
     "tree_digest_sha256": "24f87a9b3c22ba304f2ac31bbc089ff9a50d230ca28146f0aea755920e5de8b1",
     "n_source_files": 165,
     "macros": "",
@@ -17,6 +17,7 @@
     "binary_sha256": "d9144c6bfacf020b8ec338259cc438728c9f607d716af26b0315c6b7dabcf0c7",
     "binary_bytes": 446144,
     "warnings": 4,
+    "macro_redefinition_warnings": 0,
     "warnings_note": "includes 'CAVA_* redefined' from LKH.h's #ifdef CAVA_CUSTOM block; harmless, kept rather than patching upstream",
     "fork_symbols_in_binary": [],
     "licence": "research use only; all rights reserved to K. Helsgaun (README.txt); not redistributed"
@@ -24,7 +25,7 @@
   "cache": {
     "name": "cache",
     "source": "vendor/c4v4/lkh3",
-    "git_commit": "0018bb12afc3bfcc8615ff6c01697fcf000be10b",
+    "git_commit": "d09fb80889fbb37e65bd441c65fd62af4f3aca6f",
     "tree_digest_sha256": "24f87a9b3c22ba304f2ac31bbc089ff9a50d230ca28146f0aea755920e5de8b1",
     "n_source_files": 165,
     "macros": "-DCAVA_CACHE",
@@ -39,6 +40,7 @@
     "binary_sha256": "6d8ece620e60712358c376222d77af9bd638b078fbbfc226bbfbcaad8adcb3ca",
     "binary_bytes": 463248,
     "warnings": 4,
+    "macro_redefinition_warnings": 0,
     "warnings_note": "includes 'CAVA_* redefined' from LKH.h's #ifdef CAVA_CUSTOM block; harmless, kept rather than patching upstream",
     "fork_symbols_in_binary": [],
     "licence": "research use only; all rights reserved to K. Helsgaun (README.txt); not redistributed"
@@ -46,7 +48,7 @@
   "penalty": {
     "name": "penalty",
     "source": "vendor/c4v4/lkh3",
-    "git_commit": "0018bb12afc3bfcc8615ff6c01697fcf000be10b",
+    "git_commit": "d09fb80889fbb37e65bd441c65fd62af4f3aca6f",
     "tree_digest_sha256": "24f87a9b3c22ba304f2ac31bbc089ff9a50d230ca28146f0aea755920e5de8b1",
     "n_source_files": 165,
     "macros": "-DCAVA_CUSTOM -DCAVA_CACHE -DCAVA_PENALTY",
@@ -58,7 +60,8 @@
     "binary": "vendor/builds/penalty/LKH",
     "binary_sha256": "cf098764c3087d73a775338e8a0d726e6ad41f3f031b16ee7d7679b02328d55b",
     "binary_bytes": 471656,
-    "warnings": 302,
+    "warnings": 4,
+    "macro_redefinition_warnings": 298,
     "warnings_note": "includes 'CAVA_* redefined' from LKH.h's #ifdef CAVA_CUSTOM block; harmless, kept rather than patching upstream",
     "fork_symbols_in_binary": [
       "cava_NodeCache",
@@ -69,7 +72,7 @@
   "all": {
     "name": "all",
     "source": "vendor/c4v4/lkh3",
-    "git_commit": "0018bb12afc3bfcc8615ff6c01697fcf000be10b",
+    "git_commit": "d09fb80889fbb37e65bd441c65fd62af4f3aca6f",
     "tree_digest_sha256": "24f87a9b3c22ba304f2ac31bbc089ff9a50d230ca28146f0aea755920e5de8b1",
     "n_source_files": 165,
     "macros": "-DCAVA_CUSTOM -DCAVA_PENALTY -DCAVA_CACHE -DCAVA_FLIP",
@@ -81,7 +84,8 @@
     "binary": "vendor/builds/all/LKH",
     "binary_sha256": "22d3be9990c25d9ef248f593925920d992b0003123428b44d17de3c51dddc576",
     "binary_bytes": 463200,
-    "warnings": 451,
+    "warnings": 4,
+    "macro_redefinition_warnings": 447,
     "warnings_note": "includes 'CAVA_* redefined' from LKH.h's #ifdef CAVA_CUSTOM block; harmless, kept rather than patching upstream",
     "fork_symbols_in_binary": [
       "cava_NodeCache",
@@ -92,7 +96,7 @@
   "reference": {
     "name": "reference",
     "source": "vendor/lkh3-official",
-    "git_commit": "0018bb12afc3bfcc8615ff6c01697fcf000be10b",
+    "git_commit": "d09fb80889fbb37e65bd441c65fd62af4f3aca6f",
     "tree_digest_sha256": "7f1e18b9d2a4978f8b1d889c466ff9d27557c6ae8c306113d3d51f819ba580a4",
     "n_source_files": 165,
     "macros": "",
@@ -105,6 +109,7 @@
     "binary_sha256": "a9a2d03cd01af01241f1f607427a4b8a351c9192c8e582c8b78b8ff17f06f90c",
     "binary_bytes": 446144,
     "warnings": 4,
+    "macro_redefinition_warnings": 0,
     "warnings_note": "includes 'CAVA_* redefined' from LKH.h's #ifdef CAVA_CUSTOM block; harmless, kept rather than patching upstream",
     "fork_symbols_in_binary": [],
     "licence": "research use only; all rights reserved to K. Helsgaun (README.txt); not redistributed"
