@@ -1,0 +1,2 @@
+CVRP-X-n1001-k43|slack0|T300s|s1|frozen      K=43 feas=False cost=46026 gap=None wall=986 finite=None
+CVRP-X-n1001-k43|slack0.05|T300s|s1|frozen   K=45 feas=False cost=44186 gap=None wall=733 finite=None

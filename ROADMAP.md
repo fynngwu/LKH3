@@ -3,14 +3,14 @@
 **Goal.** Improve large-scale route-optimisation performance *without*
 sacrificing LKH-3's cross-task generality (one solver, TSP/CVRP/VRPTW and
 beyond) or its long-run search ability (quality keeps improving under a large
-budget). We do not claim to beat LKH-3; Phase 1 measures and explains.
+budget). We do not claim to beat LKH-3; Phases 1-2 measure and explain.
 
 **Non-goals for now.** No RL framework, no multi-agent orchestration, no
 plugin architecture. Reuse LKH-3 and standard tools first.
 
 ---
 
-## Phase 1 — Baseline, instrumentation, diagnosis *(this phase)*
+## Phase 1 — Baseline, instrumentation, diagnosis *(complete)*
 
 | # | Deliverable | Status |
 |---|---|---|
@@ -52,20 +52,70 @@ pre-registered control.
 
 ---
 
-## Phase 2 — Candidate-set construction at scale
+## Phase 2 — Baseline audit and search-bottleneck mechanisms *(this phase: complete)*
 
-Motivated by Phase 1 if ascent/preprocessing dominates at large `n` (the
-survey's central hypothesis). Candidate: **incremental or localised
-α-nearness** — recompute α-values only where the incumbent changed — and
-**hierarchical candidate sets** (coarse-to-fine). Success = same final cost at
-a fraction of construction time, across all three families.
+**Goal restated at the start of the phase:** with cross-task generality and
+long-run search preserved, find mechanism-level improvements that depend on no
+particular training set. No RL or NN training in this phase.
 
-## Phase 3 — Local-search throughput
+| # | Deliverable | Status |
+|---|---|---|
+| 2.0 | Gate 0: baseline correctness audit — source provenance, CVRP anomaly root cause, independent-solver cross-check, five-build control matrix, harness fixes | done — `reports/phase2-gate0.md` |
+| 2.1 | Fleet rule calibrated on dev instances (5 % capacity slack), recorded per cell | done — `src/lkhbench/problems.py`, `tests/test_phase2_gate0.py` |
+| 2.2 | Experiment A: ascent cost — parameter sweep, POPMUSIC, gprof attribution, 1-tree prototype | done — §Q4 of `reports/phase2-report.md` |
+| 2.3 | Experiment B: constraint checking — build matrix at equal work, route-scan contract accounting, VRPTW time share | done — §Q3, §Q5 |
+| 2.4 | Experiment C: initial tour and fleet at equal work and equal time, fixed-time protocol | done — §Q6 |
+| 2.5 | Phase 2 report, raw data, scripts, reproducible commands | done — `reports/phase2-report.md`, `scripts/run_phase2_pipeline.sh` |
 
-Exploit that a move touches few routes: incremental penalty (as c4v4 does for
-CVRP/VRPTW) generalised, plus cheaper candidate enumeration during k-opt.
-Success = more trials per second at *equal* solution quality, and no loss of
-long-run improvement.
+**Phase 2 headline.**
+
+* Gate 0's CVRP anomaly was a modelling error — LKH's *minimum* fleet on a
+  0.06 %-slack instance. With a 5 %-slack fleet the same instance is feasible in
+  3 trials, and PyVRP/HGS finds the published BKS at 27 vehicles.
+* c4v4's penalty cache **is** trajectory-preserving but is **1.3-2.4x slower**
+  here; its flip build diverges and is a coin toss on quality.
+* Preprocessing can be cut **5-7x** with `INITIAL_PERIOD` 30-80 at no measured
+  quality loss (5 trials); the ascent is a chain of minimum-1-tree
+  computations (`Minimum1TreeCost` ≈ 70 %), not candidate generation.
+* Constraint checking is **58 %** (CVRP n=513) to **88 %** (VRPTW n=801) of
+  search time, with **~10^5 route scans per accepted improvement** and a
+  size-early-exit that **never fires** at `MTSP_MIN_SIZE = 1`.
+* Initial tour quality shifts small-budget results by up to 1.5 points and is
+  erased by 20 trials; a feasible start alone buys nothing.
+
+**Known Phase 2 gaps** (carried into Phase 3):
+* Timing on this host is shared-machine noise: 3 % typical, 20 % observed; the
+  fixed-time ladder is 60 s / 300 s, not 10 s / 1800 s.
+* VRPTW constraint counters are not instrumented (time share only).
+* X-n1001-k43's contract cell needs > 20 min at 1 trial and was not run.
+* The frozen test set was used only for final reporting (`RC2_8_1` anytime,
+  `X-n1001-k43` stdio probe), never for design.
+
+**Exit criteria met.** Every number reproducible from a run directory;
+instrumentation factor measured back to back; negative results kept (§Q3).
+
+---
+
+## Phase 3 — Constraint-checking mechanisms (proposed, pending approval)
+
+The Phase 2 measurements point at three hypotheses, ordered by expected value
+(`reports/phase2-report.md` §Q7):
+
+1. **Budget-relative preprocessing policy** — choose the ascent's period from
+   instance size and remaining budget (5-7x cheaper preprocessing exists as a
+   parameter; the research question is the policy). Test on TSP and routing at
+   10/60/300/1800 s.
+2. **Per-route feasibility contract with cheap accept-time updates** — walk
+   only touched routes, keep trajectory identical, and measure walked units
+   (target ≥ 2x fewer) before wall time. c4v4 as the negative control.
+3. **VRPTW-first contract accounting** — instrument `Penalty_CVRPTW`, then
+   apply (2) to the worst case (75-89 % of search time).
+
+**Candidate-set construction is deprioritised**: coverage is saturated
+(Phase 1), a 5-7x cheaper construction already exists as parameters, and an
+ideal distance cache buys ≲ 12 % of preprocessing.
+
+---
 
 ## Phase 4 — Budget-aware search control
 

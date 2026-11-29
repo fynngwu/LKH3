@@ -231,3 +231,30 @@ def test_lkh_cannot_read_a_routing_solution_as_input(tmp_path):
     proc = subprocess.run([str(LKH), "lkh.par"], cwd=work, capture_output=True, text=True)
     out = proc.stdout[proc.stdout.find("Reading INITIAL_TOUR_FILE"):] + proc.stderr
     assert "Error" in out and ("TOUR_SECTION" in out or "DIMENSION" in out), out[-300:]
+
+
+def test_sintef_reader_accepts_whitespace_separators(tmp_path):
+    """The SINTEF writer emits a space after the colon; other writers use tabs.
+
+    A literal space split made every route of a tab-written file invisible, and
+    read_sol reported "100 customers not visited" for a feasible solution.
+    """
+    from lkhbench.lkh import read_sintef_solution
+
+    f = tmp_path / "s.sol"
+    f.write_text("Instance name : x\nNumber of routes : 2\n"
+                 "Route 1 :\t3\t4 5\t\nRoute 2 : 6\t7\n")
+    assert read_sintef_solution(f) == [[3, 4, 5], [6, 7]]
+
+
+def test_harness_reads_lkh_output_with_the_sintef_reader():
+    """LKH writes SINTEF routes with its own header; read_sol() is for .sol files.
+
+    A harness that used read_sol() on LKH's output reported "100 customers not
+    visited" for every feasible routing solution.
+    """
+    import inspect
+    sys.path.insert(0, str(ROOT))
+    from experiments import harness
+
+    assert "read_sintef_solution" in inspect.getsource(harness.run_cell)

@@ -1,0 +1,4 @@
+CVRP-X-n101-k25  origin wall=    9.3s penalty=   0.00s LS=   9.25s calls=         0 accepted=    0 early=0
+CVRP-X-n101-k25  instr  wall=    9.5s penalty=   1.42s LS=   9.51s calls=14,423,378 accepted=  274 early=0
+CVRP-X-n513-k21  origin wall=   85.8s penalty=   0.00s LS=  85.83s calls=         0 accepted=    0 early=0
+CVRP-X-n513-k21  instr  wall=   91.3s penalty=  53.21s LS=  91.07s calls=66,976,224 accepted=1,012 early=0

@@ -30,6 +30,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from lkhbench.instances import Instance, evaluate_routes, read_sol, to_tsplib_nodes  # noqa: E402
+from lkhbench.lkh import read_sintef_solution  # noqa: E402
 from lkhbench.problems import customer_demand, describe, fleet_for  # noqa: E402
 from lkhbench.runner import load_instance, manifest_entries  # noqa: E402
 
@@ -157,8 +158,10 @@ def run_cell(exp: str, cell: Cell, repeat: int = 0, warm: bool = True) -> dict:
     params.update(cell.extra_params)
 
     if warm:
-        run_once(cell.binary, d / "warm", dict(params, SINTEF_SOLUTION_FILE="warm.sol",
-                                               TOUR_FILE="warm.tour", TIME_LIMIT="7200"))
+        w = d / "warm"
+        run_once(cell.binary, w, dict(params, SINTEF_SOLUTION_FILE="warm.sol",
+                                      TOUR_FILE="warm.tour", TIME_LIMIT="7200"))
+        shutil.rmtree(w, ignore_errors=True)      # page cache stays warm; disk does not fill
     if (d / "lkh.log").exists():
         (d / "lkh.log").unlink()
     res = run_once(cell.binary, d, params)
@@ -168,7 +171,8 @@ def run_cell(exp: str, cell: Cell, repeat: int = 0, warm: bool = True) -> dict:
     sol_path = d / params["SINTEF_SOLUTION_FILE"]
     obj = reason = routes = None
     if sol_path.exists():
-        routes, _ = read_sol(sol_path)
+        # LKH's own output format; read_sol() reads published .sol files
+        routes = read_sintef_solution(sol_path)
         offset = 1 if inst.problem_type != "TSP" else 0
         routes = to_tsplib_nodes(routes, offset) if inst.problem_type != "TSP" else routes
         obj, reason = evaluate_routes(inst, routes)

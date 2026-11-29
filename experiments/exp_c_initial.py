@@ -45,8 +45,11 @@ from experiments.harness import (  # noqa: E402
 )
 
 ALGORITHMS = ("WALK", "CVRP", "GREEDY")
-TASK_A = {"CVRP-X-n101-k25": (5, 50), "VRPTW-GH_C1_2_1": (5, 50),
-          "CVRP-X-n331-k15": (5, 30)}
+# Budgets are chosen so that a cell costs <= ~150 s on this machine (X-n513
+# needs ~20 s per trial at 3 trials' worth of search, X-n331 ~30 s); the
+# question at small budgets is whether the start matters, not final quality.
+TASK_A = {"CVRP-X-n101-k25": (3, 20), "VRPTW-GH_C1_2_1": (3, 30),
+          "CVRP-X-n331-k15": (3,), "CVRP-X-n513-k21": (5,)}
 TASK_B = {"CVRP-X-n513-k21": (1, 3), "CVRP-X-n1001-k43": (1, 2),
           "VRPTW-GH_R1_4_1": (1, 2)}
 
@@ -57,10 +60,11 @@ def slack_from_rule() -> float:
     return DEFAULT_SLACK_FRACTION
 
 
-def task_a(seeds, slack: float) -> list[dict]:
+def task_a(seeds, slack: float, instances=None) -> list[dict]:
     binary = build_from_manifest("origin")
     cells = []
-    for iid, budgets in TASK_A.items():
+    budgets = {iid: TASK_A.get(iid, (5,)) for iid in (instances or TASK_A)}
+    for iid, budgets in budgets.items():
         for budget in budgets:
             for alg in ALGORITHMS:
                 for seed in seeds:
@@ -75,7 +79,11 @@ def task_b(instances, trials, seeds, slack: float) -> list[dict]:
     """Feasibility vs fleet at the smallest budgets where it is measurable."""
     binary = build_from_manifest("origin")
     cells = []
-    for iid, tmax in (dict(zip(instances, trials)) if instances else TASK_B).items():
+    budget = dict(zip(instances, trials)) if instances else TASK_B
+    for iid in budget:
+        if iid not in TASK_B:
+            raise SystemExit(f"task B has no default budget for {iid}; pass --instances and --trials")
+    for iid, tmax in budget.items():
         for sl in (0, slack):
             for seed in seeds:
                 cells.append(Cell(
@@ -109,10 +117,13 @@ def main() -> int:
     args = ap.parse_args()
     slack = args.slack if args.slack is not None else slack_from_rule()
     if args.task == "A":
-        task_a(args.seeds, slack)
+        task_a(args.seeds, slack, args.instances)
     elif args.task == "B":
-        trials = args.trials or [TASK_B[i][1] for i in (args.instances or TASK_B)]
-        task_b(args.instances, trials, args.seeds, slack)
+        ids = args.instances or list(TASK_B)
+        trials = args.trials or [TASK_B[i][1] for i in ids]
+        if len(trials) != len(ids):
+            raise SystemExit("--trials must give one budget per --instances entry")
+        task_b(ids, trials, args.seeds, slack)
     else:
         task_c(args.instances or ["CVRP-X-n331-k15", "CVRP-X-n513-k21"],
                args.times, slack, args.seeds)

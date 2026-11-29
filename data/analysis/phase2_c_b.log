@@ -1,0 +1,4 @@
+[1/18] CVRP-X-n513-k21|slack0|t3|s1 r0: pen=(0,26054) wall=411.6s sched=1.000
+[2/18] CVRP-X-n513-k21|slack0|t3|s2 r0: pen=(0,27045) wall=331.7s sched=1.000
+[3/18] CVRP-X-n513-k21|slack0|t3|s3 r0: pen=(0,26238) wall=438.0s sched=1.000
+[4/18] CVRP-X-n513-k21|slack0.05|t3|s1 r0: pen=(0,25956) wall=337.3s sched=1.000

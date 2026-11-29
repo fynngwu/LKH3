@@ -35,6 +35,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from experiments.harness import (  # noqa: E402
     ROOT as _ROOT,
+    RUNS,
     Cell,
     build_from_manifest,
     load_instance,
@@ -68,8 +69,14 @@ def contract(instances, trials: int, slack: float) -> list[dict]:
     if not binary.exists():
         raise SystemExit("instrumented build missing: python scripts/build_profiled.py --which instrumented")
     cells = [Cell(name=f"instr|{iid}|t{trials}", binary=binary, instance=iid,
-                  max_trials=trials, vehicle_slack=slack)
+                  max_trials=trials, vehicle_slack=slack, workdir=RUNS / "phase2_b_contract_t3" / "cells" / f"instr|{iid}|t{trials}" / "s1")
              for iid in instances]
+    # One trial is where the constraint problem is sharpest: no trial by trial
+    # recovery, the first attempt has to cope with the initial tour.
+    cells += [Cell(name=f"instr|{iid}|t1", binary=binary, instance=iid, max_trials=1,
+                   vehicle_slack=slack,
+                   workdir=RUNS / "phase2_b_contract_t3" / "cells" / f"instr|{iid}|t1" / "s1")
+              for iid in instances]
     return run_experiment(f"phase2_b_contract_t{trials}", cells)
 
 

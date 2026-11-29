@@ -1,0 +1,64 @@
+TSP-eil101     baseline         pre=   0.01s ascent=   0.01s total=   0.01s cost=629 cand_avg=5.0
+ERR FileNotFoundError(2, 'No such file or directory')
+TSP-pr1002     baseline         pre=   0.94s ascent=   0.93s total=   0.96s cost=259051 cand_avg=5.0
+ERR FileNotFoundError(2, 'No such file or directory')
+TSP-pr2392     baseline         pre=   4.13s ascent=   4.07s total=   4.51s cost=378633 cand_avg=5.0
+ERR FileNotFoundError(2, 'No such file or directory')
+TSP-pr2392     period-10        pre=   0.53s ascent=   0.47s total=   0.78s cost=378600 cand_avg=4.9
+TSP-pr2392     period-30        pre=   0.59s ascent=   0.54s total=   0.90s cost=378117 cand_avg=5.0
+TSP-pr2392     period-80        pre=   0.85s ascent=   0.80s total=   1.07s cost=378101 cand_avg=5.0
+TSP-pr2392     ascentcand-20    pre=   2.33s ascent=   2.28s total=   2.85s cost=378785 cand_avg=5.0
+TSP-pr2392     ascentcand-100   pre=   5.81s ascent=   5.77s total=   6.18s cost=378456 cand_avg=5.0
+TSP-pr2392     maxcand-10       pre=   3.80s ascent=   3.75s total=   6.13s cost=378803 cand_avg=8.6
+TSP-pr2392     popmusic         pre=   1.70s ascent=   1.70s total=   1.89s cost=378115 cand_avg=4.8
+TSP-pr2392     popmusic-s20     pre=   2.31s ascent=   2.30s total=   2.42s cost=378211 cand_avg=4.5
+TSP-pcb3038    baseline         pre=   6.66s ascent=   6.53s total=   7.11s cost=137889 cand_avg=5.0
+ERR FileNotFoundError(2, 'No such file or directory')
+TSP-pcb3038    period-10        pre=   0.85s ascent=   0.73s total=   1.91s cost=137915 cand_avg=5.0
+TSP-pcb3038    period-30        pre=   0.93s ascent=   0.81s total=   1.39s cost=137864 cand_avg=5.0
+TSP-pcb3038    period-80        pre=   1.04s ascent=   0.92s total=   1.37s cost=137714 cand_avg=5.0
+TSP-pcb3038    ascentcand-20    pre=   3.94s ascent=   3.81s total=   4.34s cost=137875 cand_avg=5.0
+TSP-pcb3038    ascentcand-100   pre=   9.55s ascent=   9.43s total=  10.52s cost=137826 cand_avg=5.0
+TSP-pcb3038    maxcand-10       pre=   6.33s ascent=   6.21s total=   8.34s cost=137763 cand_avg=8.8
+TSP-pcb3038    popmusic         pre=   2.99s ascent=   2.98s total=   3.35s cost=137793 cand_avg=4.9
+TSP-pcb3038    popmusic-s20     pre=   3.81s ascent=   3.81s total=   4.13s cost=137980 cand_avg=4.7
+TSP-fnl4461    baseline         pre=  17.27s ascent=  16.74s total=  17.74s cost=182675 cand_avg=5.0
+ERR FileNotFoundError(2, 'No such file or directory')
+TSP-fnl4461    period-10        pre=   2.64s ascent=   2.14s total=   3.08s cost=182649 cand_avg=5.0
+TSP-fnl4461    period-30        pre=   2.64s ascent=   2.15s total=   3.09s cost=182646 cand_avg=5.0
+TSP-fnl4461    period-80        pre=   3.13s ascent=   2.62s total=   3.44s cost=182614 cand_avg=5.0
+TSP-fnl4461    ascentcand-20    pre=  10.36s ascent=   9.84s total=  10.75s cost=182659 cand_avg=5.0
+TSP-fnl4461    ascentcand-100   pre=  23.77s ascent=  23.23s total=  24.23s cost=182707 cand_avg=5.0
+TSP-fnl4461    maxcand-10       pre=  16.22s ascent=  15.69s total=  22.99s cost=182602 cand_avg=9.0
+TSP-fnl4461    popmusic         pre=   7.26s ascent=   7.25s total=   7.96s cost=182739 cand_avg=4.9
+TSP-fnl4461    popmusic-s20     pre=   8.99s ascent=   8.98s total=   9.50s cost=182648 cand_avg=4.8
+TSP-rl5915     baseline         pre=  34.05s ascent=  32.88s total=  34.89s cost=567756 cand_avg=5.0
+ERR FileNotFoundError(2, 'No such file or directory')
+TSP-rl5915     period-10        pre=   5.37s ascent=   4.27s total=   6.61s cost=574755 cand_avg=4.9
+TSP-rl5915     period-30        pre=   5.54s ascent=   4.52s total=   6.62s cost=570906 cand_avg=4.9
+TSP-rl5915     period-80        pre=   5.84s ascent=   4.83s total=   6.57s cost=570706 cand_avg=4.9
+TSP-rl5915     ascentcand-20    pre=  20.53s ascent=  19.41s total=  21.54s cost=611889 cand_avg=4.9
+TSP-rl5915     ascentcand-100   pre=  45.68s ascent=  44.70s total=  46.34s cost=568508 cand_avg=5.0
+TSP-rl5915     maxcand-10       pre=  31.45s ascent=  30.49s total=  42.94s cost=566106 cand_avg=8.9
+TSP-rl5915     popmusic         pre=  12.98s ascent=  12.97s total=  13.71s cost=566117 cand_avg=4.6
+TSP-rl5915     popmusic-s20     pre=  15.08s ascent=  15.07s total=  15.57s cost=566688 cand_avg=4.2
+TSP-pla7397    baseline         pre=  57.10s ascent=  55.61s total=  61.24s cost=23313206 cand_avg=4.9
+ERR FileNotFoundError(2, 'No such file or directory')
+TSP-pla7397    period-10        pre=   6.06s ascent=   4.68s total=   8.19s cost=24007024 cand_avg=4.8
+TSP-pla7397    period-30        pre=   7.72s ascent=   6.31s total=   9.39s cost=23287734 cand_avg=4.9
+TSP-pla7397    period-80        pre=   8.77s ascent=   7.42s total=  11.51s cost=23309076 cand_avg=4.9
+TSP-pla7397    ascentcand-20    pre=  33.17s ascent=  31.70s total=  36.42s cost=23298439 cand_avg=4.9
+TSP-pla7397    ascentcand-100   pre=  77.85s ascent=  76.55s total=  80.05s cost=23291552 cand_avg=4.9
+TSP-pla7397    maxcand-10       pre=  50.47s ascent=  49.23s total= 113.82s cost=23290815 cand_avg=8.8
+TSP-pla7397    popmusic         pre=  19.41s ascent=  19.38s total=  24.40s cost=23305981 cand_avg=4.9
+TSP-pla7397    popmusic-s20     pre=  21.67s ascent=  21.65s total=  25.23s cost=23287980 cand_avg=4.7
+TSP-brd14051   baseline         pre= 294.08s ascent= 282.84s total= 299.00s cost=469773 cand_avg=5.0
+ERR FileNotFoundError(2, 'No such file or directory')
+TSP-brd14051   period-10        pre=  41.37s ascent=  34.44s total=  46.37s cost=469941 cand_avg=5.0
+TSP-brd14051   period-30        pre=  46.44s ascent=  38.02s total=  51.95s cost=469728 cand_avg=5.0
+TSP-brd14051   period-80        pre=  60.54s ascent=  51.69s total=  65.45s cost=469747 cand_avg=5.0
+TSP-brd14051   ascentcand-20    pre= 175.63s ascent= 166.55s total= 181.70s cost=469810 cand_avg=5.0
+TSP-brd14051   ascentcand-100   pre= 366.28s ascent= 359.93s total= 370.13s cost=469765 cand_avg=5.0
+TSP-brd14051   maxcand-10       pre= 282.24s ascent= 274.56s total= 344.52s cost=469799 cand_avg=9.0
+TSP-brd14051   popmusic         pre= 116.04s ascent= 115.90s total= 121.66s cost=469697 cand_avg=4.9
+TSP-brd14051   popmusic-s20     pre= 110.59s ascent= 110.47s total= 115.81s cost=469724 cand_avg=4.8
