@@ -120,3 +120,15 @@ def test_run_is_reproducible_from_its_directory(tmp_path):
     b = run_lkh(inst, RunSpec(LKH, time_limit_s=60, runs=1, max_trials=10, seed=7), tmp_path / "b")
     assert a.gain == b.gain
     assert (tmp_path / "a" / "lkh.par").read_text() == (tmp_path / "b" / "lkh.par").read_text()
+
+
+def test_extra_params_reach_the_parameter_file_and_win(tmp_path):
+    """Regression: extra_params (e.g. VEHICLES) must appear in the .par, last."""
+    from lkhbench.lkh import RunSpec
+
+    spec = RunSpec(lkh_binary=Path("x"), time_limit_s=1, extra_params={"VEHICLES": "26", "SEED": "7"})
+    lines = spec.parameter_lines("p.vrp", "p.sol")
+    text = "\n".join(lines)
+    assert "VEHICLES = 26" in lines
+    assert "SEED = 7" in lines
+    assert text.count("SEED =") == 1, "no duplicate keywords: the override replaces the default"

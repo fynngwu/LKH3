@@ -1,4 +1,5 @@
 #include "LKH.h"
+#include "Contract.h"
 #include "lkhinstr.h"
 #include "Segment.h"
 
@@ -49,7 +50,7 @@
  * with its previous penalty.
  */
 //#define REDUNDANT_CHECK /* ONLY DEBUG: checks old and new and assert they are the same. */
-GainType Penalty_CVRP()
+GainType Penalty_CVRP_Counted()
 
 {
     long long instr_tok_penalty = INSTR_TICK(INSTR_PENALTY);
@@ -65,12 +66,12 @@ GainType Penalty_CVRP()
     N = StartRoute;
     do
     {
-        CurrentRoute = N;
+        CurrentRoute = N; ++Contract_ScanRoutes;
         DemandSum = 0;
         Size = -1;
         do
         {
-            ++Size;
+            ++Size; ++Contract_ScanUnits;
             DemandSum += N->Demand;
         } while ((N = SUCC(N))->DepotId == 0);
         if (Size < MTSPMinSize)
@@ -103,4 +104,19 @@ GainType Penalty_CVRP()
         }
     } while (N != StartRoute);
     { INSTR_TOCK(INSTR_PENALTY, instr_tok_penalty); return  P; }
+}
+/* Contract wrapper: measurement only, see src/lkhinstr/Contract.h */
+GainType Penalty_CVRP()
+{
+    GainType P;
+    Contract_ScanRoutes = Contract_ScanUnits = 0;
+    P = Penalty_CVRP_Counted();
+    Contract_Total.calls++;
+    Contract_Total.route_entries += Contract_ScanRoutes;
+    Contract_Total.units_walked += Contract_ScanUnits;
+    if (P < CurrentPenalty || (P == CurrentPenalty && CurrentGain > 0))
+        Contract_Total.accepted++;
+    else
+        Contract_Total.rejected++;
+    return P;
 }

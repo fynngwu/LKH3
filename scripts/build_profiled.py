@@ -49,8 +49,8 @@ def build_gprof() -> Path:
     # -pg needs no -flto (LTO and gprof interact badly); -fno-inline keeps
     # function boundaries so gprof can attribute time to real functions.
     m = m.replace(
-        "CFLAGS = -O3 -Wall -I$(IDIR) -D$(TREE_TYPE) -flto $(OPTIONS)",
-        "CFLAGS = -O2 -g -pg -fno-inline -Wall -I$(IDIR) -D$(TREE_TYPE) $(OPTIONS)",
+        "CFLAGS = -O3 -Wall -I$(IDIR) -D$(TREE_TYPE) -flto -DCONTRACT $(OPTIONS)",
+        "CFLAGS = -O2 -g -pg -Wall -I$(IDIR) -D$(TREE_TYPE) $(OPTIONS)",
     )
     m = m.replace("$(CC) -o ../LKH $(OBJ) $(CFLAGS) -lm", "$(CC) -o ../LKH $(OBJ) $(CFLAGS) -lm -pg")
     mk.write_text(m)
@@ -72,6 +72,8 @@ def build_instrumented() -> Path:
     instr = ROOT / "src" / "lkhinstr"
     shutil.copy(instr / "Instrumentation.c", tree / "SRC" / "Instrumentation.c")
     shutil.copy(instr / "lkhinstr.h", tree / "SRC" / "INCLUDE" / "lkhinstr.h")
+    shutil.copy(instr / "Contract.h", tree / "SRC" / "INCLUDE" / "Contract.h")
+    shutil.copy(instr / "Contract.c", tree / "SRC" / "Contract.c")
     touched = apply_hooks(tree)
     print("  hooked:", ", ".join(touched))
     # LTO inlines the instrumentation globals into each translation unit, so the

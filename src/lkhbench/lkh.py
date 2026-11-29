@@ -61,22 +61,28 @@ class RunSpec:
     kill_grace_s: float = 120.0
 
     def parameter_lines(self, problem_file: str, sintef_file: str, tour_file: str = "lkh.tour") -> list[str]:
+        """The exact .par content for this run.
+
+        Every caller that builds a parameter file goes through here.  Gate 0
+        found that a test assembled its own lines and silently dropped
+        ``extra_params`` (VEHICLES), which reproduced the Phase 1 anomaly
+        instead of testing the fix.  ``extra_params`` override the defaults.
+        """
         # TOUR_FILE serves single-cycle problems (TSP); SINTEF_SOLUTION_FILE serves
         # multi-route ones (CVRP/VRPTW).  Both are set so either can be read.
-        lines = [
-            f"PROBLEM_FILE = {problem_file}",
-            f"SINTEF_SOLUTION_FILE = {sintef_file}",
-            f"TOUR_FILE = {tour_file}",
-            f"RUNS = {self.runs}",
-            f"SEED = {self.seed}",
-            f"TIME_LIMIT = {self.time_limit_s:g}",
-            "TRACE_LEVEL = 1",
-        ]
+        params = {
+            "PROBLEM_FILE": problem_file,
+            "SINTEF_SOLUTION_FILE": sintef_file,
+            "TOUR_FILE": tour_file,
+            "RUNS": str(self.runs),
+            "SEED": str(self.seed),
+            "TIME_LIMIT": f"{self.time_limit_s:g}",
+            "TRACE_LEVEL": "1",
+        }
         if self.max_trials is not None:
-            lines.append(f"MAX_TRIALS = {self.max_trials}")
-        for k, v in sorted(self.extra_params.items()):
-            lines.append(f"{k} = {v}")
-        return lines
+            params["MAX_TRIALS"] = str(self.max_trials)
+        params.update(self.extra_params)  # explicit overrides win
+        return [f"{k} = {v}" for k, v in params.items()]
 
 
 @dataclass
@@ -137,7 +143,15 @@ def _to_gain(token: str) -> int:
 
 
 def read_sintef_solution(path: Path, depot: int = 1) -> list[list[int]]:
-    """Read SINTEF-format routes (``Route k : n1 n2 ...``)."""
+    """Read SINTEF-format routes.
+
+    ``SINTEF_WriteSolution.c`` also writes an instance header, a route count
+    (``Number of routes : 27``) and a route total per line.  Only ``Route``
+    lines are parsed, and the contract instrumentation appends ``# contract.``
+    lines that are ignored -- Gate 0 found a harness that reported 0 routes on
+    a feasible solution, so the parser is pinned by a test on a real file.
+    """
+    path = Path(path)
     routes: list[list[int]] = []
     if not path.exists():
         return routes
@@ -145,8 +159,9 @@ def read_sintef_solution(path: Path, depot: int = 1) -> list[list[int]]:
         m = re.match(r"\s*Route\s+\d+\s*:\s*(.*)$", line)
         if not m:
             continue
-        nodes = [int(v) for v in m.group(1).split()]
-        routes.append(nodes)
+        tokens = [t for t in m.group(1).split() if t.isdigit()]
+        if tokens:
+            routes.append([int(v) for v in tokens])
     return routes
 
 
