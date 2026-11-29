@@ -135,7 +135,9 @@ def run_cell(exp: str, cell: Cell, repeat: int = 0, warm: bool = True) -> dict:
         return json.loads(rec_path.read_text())
     inst, entry = load_instance(cell.instance)
     d = cell_dir(exp, cell)
-    d.mkdir(parents=True, exist_ok=True)
+    if d.exists():
+        shutil.rmtree(d)          # never share a directory between concurrent cells
+    d.mkdir(parents=True)
     problem = d / inst.source_path.name
     if not problem.exists():
         shutil.copyfile(inst.source_path, problem)
@@ -157,6 +159,8 @@ def run_cell(exp: str, cell: Cell, repeat: int = 0, warm: bool = True) -> dict:
     if warm:
         run_once(cell.binary, d / "warm", dict(params, SINTEF_SOLUTION_FILE="warm.sol",
                                                TOUR_FILE="warm.tour", TIME_LIMIT="7200"))
+    if (d / "lkh.log").exists():
+        (d / "lkh.log").unlink()
     res = run_once(cell.binary, d, params)
     timing = parse_timing(res["log"])
     sol_path = d / params["SINTEF_SOLUTION_FILE"]
