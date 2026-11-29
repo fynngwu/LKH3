@@ -155,11 +155,13 @@ def read_sintef_solution(path: Path, depot: int = 1) -> list[list[int]]:
     routes: list[list[int]] = []
     if not path.exists():
         return routes
+    # Node ids can be separated by tabs (the Homberger writer does): \s+ splits
+    # on any whitespace, a literal space split silently drops such routes.
     for line in path.read_text(errors="replace").splitlines():
         m = re.match(r"\s*Route\s+\d+\s*:\s*(.*)$", line)
         if not m:
             continue
-        tokens = [t for t in m.group(1).split() if t.isdigit()]
+        tokens = [t for t in re.split(r"\s+", m.group(1).strip()) if t.isdigit()]
         if tokens:
             routes.append([int(v) for v in tokens])
     return routes

@@ -1,0 +1,28 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/wufy/projects/LKH3/experiments/exp_b_constraint.py", line 130, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/wufy/projects/LKH3/experiments/exp_b_constraint.py", line 121, in main
+    recs = builds(args.instances or routing_instances(), args.trials or 3, slack)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wufy/projects/LKH3/experiments/exp_b_constraint.py", line 59, in builds
+    recs = run_experiment(f"phase2_b_builds_t{trials}", cells)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wufy/projects/LKH3/experiments/harness.py", line 217, in run_experiment
+    rec = run_cell(name, cell, r)
+          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wufy/projects/LKH3/experiments/harness.py", line 158, in run_cell
+    run_once(cell.binary, d / "warm", dict(params, SINTEF_SOLUTION_FILE="warm.sol",
+  File "/home/wufy/projects/LKH3/experiments/harness.py", line 53, in run_once
+    proc = subprocess.run([str(binary), "lkh.par"], cwd=workdir, capture_output=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: '/home/wufy/projects/LKH3/vendor/builds/origin/LKH'

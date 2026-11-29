@@ -1,0 +1,7 @@
+[1/5] instr|CVRP-X-n101-k25|t3 r0: pen=(0,28788) wall=26.7s sched=1.016
+[2/5] instr|CVRP-X-n513-k21|t3 r0: pen=(0,25956) wall=355.9s sched=1.018
+[1/10] instr|CVRP-X-n101-k25|t3 r0: pen=(0,28788) wall=26.7s sched=1.016
+[2/10] instr|CVRP-X-n513-k21|t3 r0: pen=(0,25956) wall=355.9s sched=1.018
+[1/12] instr|CVRP-X-n101-k25|t3 r0: pen=(0,28788) wall=25.4s sched=1.000
+[2/12] instr|VRPTW-GH_C1_2_1|t3 r0: pen=(204020722,32214887) wall=1.2s sched=0.998
+[3/12] instr|CVRP-X-n513-k21|t3 r0: pen=(0,25956) wall=345.3s sched=1.003

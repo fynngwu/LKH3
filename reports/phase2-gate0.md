@@ -86,10 +86,9 @@ about it.
 Phase 1 records are untouched (`data/runs/baseline_trials_20` keeps the old
 fleet). Every Phase 2 CVRP number states its fleet.
 
-**Second finding (VRPTW).** The closing-time term interacts with the same
-default: Homberger instances have no `VEHICLES` keyword, so LKH infers
-`K_min` (18 for C1_2_1) and picks 50 depot copies, which puts **32 empty
-routes** in the tour. At 3 trials seed 1, penalty is 6.6e8 with the inference
+**Second finding (VRPTW).** The same default mis-sizes VRPTW fleets: Homberger
+instances have no `VEHICLES` keyword, so LKH infers `K_min` (18 for C1_2_1) and
+picks 50 depot copies, which puts **32 empty routes** in the tour. At 3 trials seed 1, penalty is 6.6e8 with the inference
 and 2.0e8 when the fleet is K = 19 (the harness rule gives 19 as well). Phase 1's VRPTW cells were run with the inferred
 fleet and therefore report an objectively worse starting geometry. Verified
 that the parameter file's `VEHICLES` overrides the instance default.
@@ -112,6 +111,7 @@ change, and the fleet is an experimental variable in experiment C.
 | independent verifier vs published solutions | all CVRP instances reproduce their published cost exactly; the verifier flags capacity violations (`tests/test_phase2_gate0.py`) |
 | same instance with an independent CVRP solver (PyVRP/HGS 0.14.1) | X-n101-k25 at 27 vehicles: HGS reaches **27591.0, the published BKS**, and our verifier reproduces cost 27591.0 with zero violations; X-n513-k21 (24365 vs BKS 24201) and X-n1001-k43 (73604 vs 72332) are feasible and close at 60 s. So the instance, the distance rule and the evaluator agree with a professional solver; the Phase 1 anomaly was the fleet, not the data (`scripts/pyvrp_check.py`, `data/analysis/phase2_pyvrp.json`). |
 | LKH cost vs verifier cost | agree within 1e-4 on every cell measured (CVRP and VRPTW) |
+| routing tour files | `INITIAL_TOUR_FILE` cannot address a routing problem in this tree: rejected for K = 25-46, and the run segfaults in `CreateCandidateSet` once the matrix build sees an untransformed `Dim` (see the Phase 2 report, §Q1) |
 | oracle: published BKS as LKH's initial tour | **not expressible in routing in this tree**. `MTSP2TSP()` runs inside `ReadProblem()` *before* `INITIAL_TOUR_FILE`/`TOUR_SECTION` are read, so tour files are addressed in the transformed `n + K - 1` node array where depot‑copy ids collide with customer ids: an `n`-node tour is rejected ("does not match problem dimension") for every K measured (25, 26, 27, 30, 35, 40, 46). Under the same call flow, `CostMatrix` is built with the untransformed `Dim` and `INITIAL_TOUR_FILE` makes the binary segfault in `CreateCandidateSet` — so the existing `INITIAL_TOUR_FILE` feature is not usable for CVRP in this code revision at all. A reorder of `MTSP2TSP()` after tour reading was prototyped: it accepted the file but changed TSP results and segfaulted for this instance; it was **reverted** and is not released. Experiment C therefore uses a *cost* oracle (published objective) and a *fleet* oracle, and says so. |
 | runtime parameters in effect | `RUNS = 1`, `MAX_TRIALS` = 20 (Phase 1), `TIME_LIMIT` 1800 (never reached), `SALESMEN` = `VEHICLES` = fleet, `TRACE_LEVEL = 1` — all printed by LKH in every log |
 | Phase 1 timing anomaly (n331: ~210 M penalty calls in 108 s ≈ 0.5 µs/call) | in the instrumented build a penalty call on X-n101-k25 costs ≈ 0.09 µs; Phase 1's numbers were taken under a loaded machine **with instrumentation overhead of up to 22 %**; Phase 2 does not reuse them (see §5) |

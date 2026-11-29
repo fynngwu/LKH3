@@ -17,16 +17,23 @@ windows. Always stored in its published format; never re-serialised.
 minimum total length. No depot, no capacity, one route.
 
 **CVRP (Capacitated Vehicle Routing Problem)** — one depot, `K` capacity
-`Q`, each customer `i` has demand `q_i`; find a set of routes from the depot
-that visits every customer exactly once, each route's load `<= Q`, minimising
-total distance. `K` is not fixed: the instance file's `VEHICLES` line is an
-*upper bound* on the number of routes.
+`Q`, each customer `i` has demand `q_i`; find routes from the depot that visit
+every customer exactly once, each route's load `<= Q`, minimising total
+distance. LKH-3 fixes `K` for the whole search (see **Fleet**).
 
 **VRPTW** — CVRP plus, for every customer, a service time and a time window
 `[e_i, l_i]`; a route is feasible iff it can be scheduled so that service
 starts inside each window and the vehicle returns to the depot by its closing
-time. **Distance is the objective; time is only a constraint** — a subtlety
-that makes VRPTW costs comparable to CVRP costs only within their own family.
+time. **Distance is the objective; time is only a constraint**.
+
+**Fleet** *(LKH: `Salesmen` / `VEHICLES`)* — the number of routes. LKH-3 fixes
+it before search (`MTSP2TSP` turns the problem into a single tour of
+`n + K - 1` nodes) and defaults to the **minimum fleet**
+`ceil(total demand / capacity)`. The parameter file overrides the instance.
+
+**Capacity slack** — `K * Q - total customer demand`, in capacity units. The
+harness requests the smallest fleet whose slack is at least 5 % of `K * Q`;
+every routing cell records the fleet it used.
 
 **Objective** — total travelled distance (all three families). LKH-3 prints it
 in fixed-point units of `1/Precision` (default `Precision = 100`).
@@ -35,104 +42,87 @@ in fixed-point units of `1/Precision` (default `Precision = 100`).
 CVRP/VRPTW constraints as **soft**: it searches over routes that may violate
 capacity or time windows and minimises a weighted violation.
 
-**Penalty / excess** *(LKH)* — the total weighted constraint violation of the
-current tour. Feasible iff zero. LKH-3 prints its objective as
-`Cost = <penalty>_<cost>`.
+**Penalty / excess** *(LKH)* — the total constraint violation of the current
+tour, as a **sum of demand overflows** for CVRP (one unit per unit of overload,
+per route). Feasible iff zero. Printed as `Cost = <penalty>_<cost>`.
 
 **Best-known solution (BKS)** — the best published solution for an instance
-with a documented provenance. Two kinds matter here: **optimum** (proven
-optimal, TSPLIB) and **best known** (best found, Uchoa/Homberger).
+with a documented provenance: **optimum** (TSPLIB) or **best known**
+(Uchoa/Homberger).
 
 **Optimality gap** — `(our cost - BKS) / BKS`, as a percentage. Only
-meaningful when our solution is feasible; an infeasible solution has no gap.
+meaningful when our solution is feasible.
 
 ## Search side (LKH vocabulary)
 
 **Candidate edge** — an edge `(i, j)` that local search is allowed to
-consider. LKH builds a **candidate set** of at most `MAX_CANDIDATES` edges per
-node, by α-nearness. Non-candidate edges are essentially unreachable for the
-move generator, so *candidate quality bounds solution quality*.
+consider; LKH keeps at most `MAX_CANDIDATES` per node.
 
 **α-nearness** — the price by which edge `(i, j)` exceeds its minimum
-1-tree lower-bound contribution; small α means "plausibly optimal". Computed
-by the ascent procedure.
+1-tree lower-bound contribution; small α means "plausibly optimal".
 
-**Ascent** *(LKH)* — the subgradient optimisation of node penalties (`Pi`) used
-to compute α-values. It is **preprocessing**: it runs once before any trial.
+**Ascent** *(LKH)* — the subgradient optimisation of node penalties (`Pi`) that
+produces α-values. **Preprocessing**: it runs once before any trial, and is the
+dominant cost of large TSP runs.
 
-**Trial** — one run of local search from a perturbed tour. `MAX_TRIALS`
-bounds trials per `RUN`; default is `Dimension`.
+**Minimum 1-tree** — the lower-bound structure the ascent iterates on: a
+minimum spanning tree plus one extra edge. `Minimum1TreeCost` is the function
+that computes it, and is ~70 % of total time on the large TSP instances here.
 
-**Run** *(LKH)* — a restart that re-initialises the search **from the best
-tour found so far**. `RUNS` counts these. A `RUN` is *not* a fresh random
-restart; it is a restart-from-incumbent.
+**Trial** — one run of local search from a perturbed tour. `MAX_TRIALS` bounds
+trials per `RUN`; default is `Dimension`.
 
-**Kick** — a random perturbation applied to the tour at the start of a trial,
-of size `KICKS` (default 1). Perturbation is how the search escapes local
-optima.
+**Run** *(LKH)* — a restart from the best tour found so far. `RUNS` counts
+these.
 
-**Move / k-opt move** — replacing `k` tour edges to obtain a shorter tour.
-LKH's core primitive `MOVE_TYPE` (default 5) is a sequential 5-opt search.
-
-**Patching** — LKH's repair of the tour breaks produced by a k-opt move so a
-single cycle is restored (rather than using a `k`-opt move that happens to
-remain a tour).
+**Kick** — the random perturbation applied at the start of a trial.
 
 **Improvement / trial acceptance** — a trial's result is kept only if its
 `(penalty, cost)` lexicographically improves the best so far.
 
 ## Experimental vocabulary
 
-**Budget** — the resource limit of a run: wall-clock **time limit** (`TIME_LIMIT`,
-checked between trials, so a run can overshoot) and/or work limit
-(`RUNS × MAX_TRIALS`). LKH has **no target-cost stopping rule**.
+**Budget** — wall-clock `TIME_LIMIT` (checked between trials, so a run can
+overshoot) and/or work (`RUNS × MAX_TRIALS`).
 
 **Seed** — LKH's `SEED`. LKH is deterministic given `(instance, seed,
 parameters)`, which is what makes paired comparisons possible.
 
 **Paired comparison** — two configurations evaluated on the same
-`(instance, seed, budget)` cells so that per-cell differences cancel instance
-and seed noise.
+`(instance, seed, budget)` cells.
 
-**Profiles** — `dev` (used for tuning and exploration), `val` (model and
-configuration selection), `test` (**frozen**: touched only for final reporting).
+**Profiles** — `dev` (tuning and exploration), `val` (selection), `test`
+(**frozen**: only for final reporting).
 
 **Oracle experiment** — an experiment that injects information obtainable only
-by solving a related problem exactly (e.g. candidate edges from a
-known-optimal solution). It measures an **upper bound on achievable gain** and
-must never be reported as an algorithm result.
+by solving a related problem exactly. It bounds what a mechanism could buy and
+is never reported as an algorithm result.
 
-**Random-control** — the same injection experiment with edges drawn at random
-but size-matched, so that the oracle's advantage is attributable to edge
-*quality*, not to set size or search perturbation.
+**Trajectory-preserving** — a change that leaves the sequence of accepted tours
+unchanged. Measured here as bit-identical `(penalty, cost)` across builds at
+equal parameters.
 
-**Injection ratio** — the fraction of a node's candidate set replaced by
-injected edges.
+**Candidate coverage vs purity** — the fraction of a reference solution's edges
+present in the candidate sets, versus the fraction of candidate edges that
+belong to it. LKH's default sets show coverage ≈99–100 % with purity ≈40 %.
 
-**Zero-overhead / exact-instrumentation** — an instrumented build whose search
-trajectory is bit-identical to the unmodified build, so its timing can be
-attributed to modules. Verified by comparing final costs and trial counts.
+**Constraint contract** *(this project)* — the set of routes a tentative move
+must re-check to decide feasibility, and the work needed to decide it.
+LKH's CVRP contract re-scans the whole tour per call; an incremental contract
+would walk only the touched routes.
 
-**Trajectory-preserving** — a change that leaves the sequence of accepted
-tours, and therefore the final objective, unchanged. c4v4's penalty cache aims
-for this; a *speedup without trajectory change* is the cheapest kind of
-improvement because it needs no quality re-validation.
+**Route scan / walked units** — one pass over one route / one visit to one
+customer during a penalty evaluation. Counted by the instrumented build.
 
-**Candidate coverage** — the fraction of a reference solution's edges that are
-present in the candidate sets. Distinct from:
+**Early exit** — a penalty evaluation that returns before completing its scan
+because the partial violation already exceeds the bound. Distribution-valued,
+and **zero** on the CVRP instances measured here when `MTSP_MIN_SIZE` is 1.
 
-**Candidate purity** — the fraction of candidate edges that belong to the
-reference solution. LKH's default sets here show coverage ≈99–100% with purity
-≈40%: nearly every needed edge is present, but most listed edges are not needed.
+**Instrumentation factor** — wall-time ratio instrumented/origin build on the
+same cell and machine state (1.03x at n=101, 1.06x at n=513). Counts are exact;
+shares are only read from times scaled by this factor.
 
-**No-op injection** — a candidate-injection experiment whose edges never reach
-the search, so every arm reports the same objective regardless of content. It
-looks like a negative result and is not one. Detected by injecting a
-deliberately pathological edge set and confirming the trajectory *does* change.
-
-**Ascent** *(LKH)* — also the dominant preprocessing cost for large TSP
-instances (79–95% of wall time above n≈1000 in Phase 1).
-
-**Constraint-bound search** — search where feasibility, not distance, drives
-the work. In CVRP/VRPTW, evaluating a tentative move's feasibility re-scans the
-touched routes, and that evaluation is 64–83% of local-search time.
+**Measurement epoch** — a stretch of a run during which no binary or
+experiment code changed and the machine's load was characterised. Records are
+compared only within an epoch; cells measured while code changed are
+**quarantined** and never analysed.

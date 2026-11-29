@@ -1,0 +1,8 @@
+[1/8] VRPTW-GH_RC2_8_1|slack0|T60.0s|s1 r0: pen=(20082,21672) wall=149.5s sched=1.029
+[2/8] VRPTW-GH_RC2_8_1|slack0|T60.0s|s2 r0: pen=(43441,23844) wall=172.8s sched=1.005
+[3/8] VRPTW-GH_RC2_8_1|slack0.05|T60.0s|s1 r0: pen=(21497442,10760514) wall=74.3s sched=1.012
+[4/8] VRPTW-GH_RC2_8_1|slack0.05|T60.0s|s2 r0: pen=(139653894,32236010) wall=78.5s sched=1.020
+[5/8] VRPTW-GH_RC2_8_1|slack0|T300.0s|s1 r0: pen=(10359,21470) wall=402.6s sched=1.017
+[6/8] VRPTW-GH_RC2_8_1|slack0|T300.0s|s2 r0: pen=(27100,24103) wall=436.7s sched=0.000
+[7/8] VRPTW-GH_RC2_8_1|slack0.05|T300.0s|s1 r0: pen=(11530,21611) wall=314.7s sched=1.008
+[8/8] VRPTW-GH_RC2_8_1|slack0.05|T300.0s|s2 r0: pen=(10344,20845) wall=317.2s sched=1.000
