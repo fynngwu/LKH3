@@ -26,8 +26,18 @@ plugin architecture. Reuse LKH-3 and standard tools first.
 | 1.10 | Candidate *size* vs coverage ablation | done — §4 |
 
 **Phase 1 headline.** Candidate coverage is already ~100%, so better candidates
-do not buy quality; TSP time is 79–95% ascent, CVRP/VRPTW search time is 64–83%
-constraint checking. Phase 2 targets the second of those.
+do not buy quality (rejected hypothesis, random-control-verified). TSP time is
+79–95% ascent. The Phase 1 claim that CVRP/VRPTW search time is 64–83%
+constraint checking was measured at LKH's inferred minimum fleet and is
+**provisional** — see `reports/phase2-gate0.md`; it must be re-measured with an
+explicit fleet before Phase 2 builds on it.
+
+**Phase 1 corrections found by Phase 2 gate 0** (all applied to the report):
+* CVRP "0/3 feasible" was LKH's default fleet inference (K = K_min, 0.06% slack),
+  i.e. a tight bin-packing task, not a statement about CVRP.
+* The runner did not record the fleet; it now does, for every routing cell.
+* `extra_params` was bypassed on one code path, so a pinned fleet could be
+  silently ignored — fixed and pinned by a test.
 
 **Known Phase 1 gaps** (carried into Phase 2):
 * CVRP/VRPTW profiling covers 3 instances, no XL size.
