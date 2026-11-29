@@ -6,6 +6,28 @@ script in `scripts/` and stored under `data/`; the command is named next to it.
 
 ---
 
+> **CORRECTION (2026-11-29, after Phase 2 gate 0).** The CVRP results in this
+> report — the "0/3 feasible, 577–733 s" baseline and the CVRP arm of the
+> injection experiment — were produced with LKH's **default fleet inference**,
+> which sets `Salesmen = ceil(total_demand / capacity)`. For X-n101-k25 that is
+> `K = 25`, i.e. 5147 demand over 25×206 = 5150 capacity: **3 units of slack
+> across 25 routes (0.06%)**. Under that fleet, reaching zero penalty requires
+> solving an exact bin-packing problem, which is a far harder task than "route
+> 101 customers". The same instance with `K = 27` reaches a feasible solution
+> (cost 28788) within 3 trials.
+>
+> So the CVRP findings below measure **LKH-3 on a tight-packing instance**,
+> not "LKH-3 is slow at CVRP" in general. The TSP findings are unaffected: TSP
+> has no fleet, and its results do not depend on this setting. The corrected
+> comparison is in `reports/phase2-gate0.md` §3, and Phase 2 records the fleet
+> in every routing cell.
+>
+> The transferable lesson, which stands: **an experimental harness must record
+> every solving parameter it does not explicitly set.** We did not, so a default
+> silently determined the difficulty of the task.
+
+---
+
 ## 0. What we actually ran
 
 | Item | Finding |
@@ -75,12 +97,13 @@ The CVRP cells in detail — all three seeds infeasible, none close to a solutio
 | 2 | 10 | 33579 | 580 s |
 | 3 | 14 | 29330 | 577 s |
 
-The contrast is the headline of this report. At identical budget, every TSP is
-solved to within 0.15% of a *proven optimum* in under 200 s, while a
-**101-customer** CVRP spends 577–733 s and still violates capacity by 10–15
-units on every seed. The same number of nodes takes 0.02 s on TSP. LKH-3 is
-excellent at TSP and *painfully* slow at even small CVRP — the acceleration
-headroom in Phase 2 is almost entirely on the routing side.
+TSP is solved to within 0.15% of a proven optimum on every instance. The CVRP
+row is **not** a like-for-like comparison — see the correction at the top: it
+was run at LKH's inferred minimum fleet (K = 25), which turns feasibility into
+tight bin packing. Read the CVRP numbers as "tight-packing CVRP is hard", not
+as a statement about CVRP in general. What does transfer is the *shape* of the
+cost: an identical 20-trial budget buys 3.7 s on a 2392-city TSP and over ten
+minutes on a 101-customer CVRP.
 
 **Incomplete cells.** The full 45-cell baseline (18 instances × 3 seeds) was
 not finished within the phase: each CVRP cell takes ~10–12 minutes, and the XL
@@ -206,9 +229,12 @@ The two arms separate cleanly:
   producing much worse distance, because the search then settles on a
   near-feasible but long solution. Excess alone is not a quality signal.
 
-Scope: one 101-customer instance, 5 trials, 3 seeds. This excludes a large
-effect; it does not characterise CVRP at scale, where the penalty bound (§2)
-reshapes the search.
+Scope: one 101-customer instance, 5 trials, 3 seeds, and — see the correction at
+the top — run at the **inferred minimum fleet K = 25**. Under K = 25 the penalty
+is dominated by a near-exact packing requirement, so the injected edges are
+being judged on a task whose difficulty is capacity, not geometry. The CVRP arm
+must therefore be regarded as **unspecific about CVRP in general** and should be
+re-run with an explicit fleet before any Phase 2 decision rests on it.
 
 ## 4. Candidate *size* rather than coverage is the live variable
 
@@ -255,7 +281,7 @@ cells, and we do not generalise from three single-instance cells.
 | H1 | Candidate *coverage* limits the search: oracle edges improve results | **Rejected** (TSP and CVRP) | Coverage already 99.3–100%; oracle injection gives no reliable gain (§3.2, §3.3) |
 | H1b | Candidate *content* matters at all | **Supported, strongly** | Random 50%+ injection costs 20×–800% quality (§3.2); consistent degradation on every CVRP seed (§3.3) |
 | H2 | Ascent/preprocessing dominates large-TSP runtime | **Supported** | 79–95% of wall time above n≈1000 (§2) |
-| H3 | Constraint checking dominates CVRP/VRPTW search | **Supported** | 64% (CVRP n=331) and 83% (VRPTW) of local-search time; 210M penalty calls (§2) |
+| H3 | Constraint checking dominates CVRP/VRPTW search | **Supported, but partly an artifact of the inferred fleet** | 64% (CVRP n=331) and 83% (VRPTW) of local-search time (§2). Phase 2 gate 0 found these runs used `K = K_min`, which inflates capacity pressure; the share must be re-measured with an explicit fleet |
 | H4 | More candidates buys quality | **Supported but uneconomic** | +0.16% for 1.5× time on TSP; 19× slower on CVRP (§4) |
 | H5 | Oracle candidates buy *time* rather than quality | **Supported (TSP)** | 0.83 s → 0.24 s at equal quality (§3.2) |
 | H6 | c4v4's penalty cache is trajectory-preserving | **Supported** | Bit-identical objectives on every cell (§5) |
