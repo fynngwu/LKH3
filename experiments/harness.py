@@ -162,7 +162,9 @@ def run_cell(exp: str, cell: Cell, repeat: int = 0, warm: bool = True) -> dict:
     if (d / "lkh.log").exists():
         (d / "lkh.log").unlink()
     res = run_once(cell.binary, d, params)
-    timing = parse_timing(res["log"])
+    extra = (d / "instrumentation.log").read_text(errors="replace") \
+        if (d / "instrumentation.log").exists() else ""
+    timing = parse_timing(res["log"] + "\n" + extra)
     sol_path = d / params["SINTEF_SOLUTION_FILE"]
     obj = reason = routes = None
     if sol_path.exists():

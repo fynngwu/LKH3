@@ -15,10 +15,11 @@ void contract_init(void)
 void contract_finish(void)
 {
     const ContractCounter *c = &Contract_Total;
-    FILE *f = SINTEFSolutionFileName ? fopen(SINTEFSolutionFileName, "a") : stdout;
+    FILE *f = fopen("instrumentation.log", "a");
     double per_accept = c->accepted ? (double) c->route_entries / c->accepted : 0.0;
     if (!f)
         return;
+    fprintf(f, "# CONTRACT\n");
     fprintf(f,
         "# contract.calls = %lld\n"
         "# contract.accepted = %lld\n"
@@ -30,6 +31,5 @@ void contract_finish(void)
         "# contract.early_exit_share = %.4f\n",
         c->calls, c->accepted, c->rejected, c->early_exit, c->route_entries,
         c->units_walked, per_accept, c->calls ? (double) c->early_exit / c->calls : 0.0);
-    if (f != stdout)
-        fclose(f);
+    fclose(f);
 }
