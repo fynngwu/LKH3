@@ -64,12 +64,16 @@ void instrumentation_report(void)
     for (k = 0; k < INSTR_NCOUNTERS; k++)
         if (k != INSTR_PENALTY)
             total += Counters[k].seconds;
-    fprintf(stderr, "# INSTRUMENTATION (exclusive-of-penalty total = %.6f s)\n", total);
+    FILE *f = fopen("instrumentation.log", "a");
+    if (!f)
+        return;
+    fprintf(f, "# INSTRUMENTATION (exclusive-of-penalty total = %.6f s)\n", total);
     for (k = 0; k < INSTR_NCOUNTERS; k++)
-        fprintf(stderr, "# instr.%s.calls = %lld\n# instr.%s.sec = %.6f\n",
+        fprintf(f, "# instr.%s.calls = %lld\n# instr.%s.sec = %.6f\n",
                 Counters[k].name, Counters[k].calls,
                 Counters[k].name, Counters[k].seconds);
-    fprintf(stderr, "# instr.penalty_share_in_local_search = %.4f\n",
+    fprintf(f, "# instr.penalty_share_in_local_search = %.4f\n",
             Counters[INSTR_LOCAL_SEARCH].seconds > 0
                 ? instr_nested_penalty / Counters[INSTR_LOCAL_SEARCH].seconds : 0.0);
+    fclose(f);
 }
