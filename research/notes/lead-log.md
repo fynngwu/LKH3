@@ -368,3 +368,40 @@ predecessor claims* to new theorems, because each generation re-derives instead
 of trusting. That is the intended behaviour of the charter, but it also means
 steady-state requires blocks long enough to finish a record — the 75-minute
 kill window is shorter than the fix-then-produce cycle.
+
+## 2026-12-02 — round 2 status after ten route-blocks
+
+Committed through 1fbb2e5. Route state:
+
+| route | state | headline |
+|---|---|---|
+| M-A | block complete | L-MA-003: **3-opt-local ⇒ optimal for n≤5, no metric needed**; 4-opt exact at n=6; 3-opt first fails at n=6. Exact Farkas certificates. Corrected the Lead's hardcoded "two decompositions" → transition systems, 2^z counts TS not decompositions. Superposition obstruction OPEN (n=6 scan found no witness). |
+| M-B | block complete | T-MB-001 uncrossing proved (a′,a″); **non-crossing ⇏ 2-opt optimal** verified with exact 2^-100 interval arithmetic; β*=√2 lemma assembled but deliberately withheld pending independent check. |
+| M-C | block complete | Four distributions separated; **generic Euclidean n≤12 almost always has a UNIQUE optimum**, so (A)/(B)/(C) only differ on tie-rich/clustered data; L-MC-001 E|T1∩T2|=Σp² proved for all m; 33 rows void (att532 "lattice" was collinear). |
+| M-D | block complete, 14 records | **C-draft-1 refuted**: K ∈ {1..6}, no exponential growth, optimal-basin mass never below 0.75. Basins connected (0/300 disconnected). **Kick-graph distance is constant (75.9% pairs adjacent, max 2) and carries zero information about barrier height**; barriers < 3% of cost range. |
+| M-E | block interrupted | LKH α ≠ L-ME-001's MST formula (dense 1-tree, BestPi, Beta ancestors). E-ME-001's AUC comparison invalid as stated. Not yet written up. |
+| M-F | block complete (parsers) | **LKH trace parser defect is programme-wide**; R1 n_trials/anytime columns VOID; harness `_parse_anytime_lkh` latent defect. **"Age is not a state variable"**: power law α≈1.46 beats age in 0/8 held-out runs. |
+| M-G | block complete | Sobolev line retracted; **T-MG2-001(4) LB(y)=2Σy+Σmin(r_e,0) valid for every y**; **degree-2 LP integral in 700/700 but = OPT in only 14/700 → gap is the subtour gap**. |
+| TOOL | drop 3 | 84-green selftest; tourio/exact/altstruct/lpmatrix/local/enumerate usable. Two LP bugs found and fixed (missing far-tour row; only 1 of 3 triangle rows). |
+
+**Systemic observations for the next Lead.**
+
+1. **The single most valuable output this round was corrections, not theorems.** Three
+   independent trace/probe defects (LKH trace regexes, enumtours directed counting,
+   descent gain tolerance) had silently produced *plausible* numbers. Every one was
+   found by a successor re-deriving rather than trusting.
+2. **Two Lead claims were wrong** (m=2 overlap formula; "two decompositions") and were
+   caught by route labs. Both conclusions survived; both arguments died. The audit
+   template must therefore treat the *argument*, not the conclusion, as the object.
+3. **Selftests that encode a mistaken identity pass reliably.** `len(set(decs))==2**z`
+   and the LP that was "optimal at δ=n" are the same failure: the test was derived from
+   the same wrong belief as the code. Only an independent quantity catches it.
+4. **The n≤10 landscape is not a rugged landscape.** Funnels, unimodal convex
+   instances, connected basins, sub-3% barriers, constant kick distance. Any theory of
+   TSP search difficulty must explain why difficulty appears at large n while the small-n
+   landscape has none of the expected structure — that is now the sharpest open question
+   in the programme, and it directly threatens the F3 fusion premise ("landscape-based
+   search control").
+5. Threads still open: M-E's α work unwritten; M-A's superposition obstruction;
+   M-B's β*=√2 splice gap; M-G's dhk_exact (invalid, unused); the m≫20 testbed for the
+   joint-entropy question; route V has never run a formal audit.
