@@ -1,158 +1,104 @@
 # HANDOFF — M-D (dynamics & topology of TSP solution space)
 
-- **Route:** M-D (`math-dyn` in registry; this session owner `large-n`)
-- **Shared task:** `task-10` (released for reassignment at session end)
-- **Status:** **code-ready, unmeasured** — definitions drafted, exact engine written and
-  self-tested; family sweep not executed; no KB records published.
-- **Date:** 2026-12-01 (session ended by user; handoff written last)
+- **Route:** M-D (`math-dyn` in registry; this block's owner `route-md`)
+- **Shared task:** `task-10`
+- **Status:** **measured and published.** Sweep done (n = 6..10, exhaustive), records
+  D-MD-001..005, E-MD-001/002, C-MD-001/002, X-MD-001 written. Engine green.
+- **Date:** 2026-12-02 (end of block 3)
 
-## Current math problem
+## Current math problem (next block)
 
-Exact discrete dynamics of the 2-opt descent map on the full tour space `X_n` for
-`n <= 9`: attractor count `K`, basin partition and basin-size distribution, optimal-basin
-mass, depth distribution, connectivity of basins inside the 2-opt move graph; and the
-attractor transition graph under double-bridge kicks (connectivity, diameter, kick
-failure rate, spectral gap). First question: how do `K(n)`, optimal-basin mass and the
-transition-graph structure depend on `n` and on instance family (uniform vs convex/
-circle vs collinear vs clustered)?
+Everything below `n <= 10` is now exact and recorded. The live questions are the *growth*
+questions: does `K` leave `{1..6}` for uniform instances, and does the barrier
+`beta_max` grow, at `n = 11`? Exhaustive `n = 11` (`|X_11| = 1,814,400`) is the smallest
+decisive experiment and is feasible (n = 10 took 20 min with 24 uniform seeds, so ~30–40
+min at n = 11 for the full family set, or ~5 min for uniform alone).
 
-## Established definitions (drafts, unverified — copy into KB records after one read)
+## Established (published, unreviewed)
 
-- **D-MD-001** canonical tour space `X_n` (rotations fixed at 0, orientation fixed by
-  `p1 < p_{n-1}`, so `|X_n| = (n-1)!/2`) and the 2-opt move graph (fixed move order
-  `(i,j)`, `j>=i+2`, exclude `(0,n-1)`; move reverses positions `i+1..j`).
-- **D-MD-002** best-improvement / first-improvement strictly-descending maps; attractors
-  = 2-opt local optima = fixed points; basin `Bas(a)`; basin-size distribution; basin
-  entropy; optimal-basin mass; descent depth.
-- **D-MD-003** double-bridge kick set (4 cut edges; 2 non-identity single-cycle
-  reconnections per 4-subset) and the directed attractor transition graph with
-  multiplicities, kick-failure (self-loop) rate, components/diameter, spectral gap
-  `1-|lambda_2|`.
-- **D-MD-004** barrier distance `beta(a,b)` between basins (kick-graph distance) — defined
-  only, no computation.
+- **D-MD-001** `X_n`, 2-opt move graph `G_n`, fixed move order, `M = C(n,2) - n`.
+- **D-MD-002** best/first-improvement maps with `TIE_EPS = 1e-12`, attractors, basins,
+  entropy, optimal-basin mass, depth, basin connectedness.
+- **D-MD-003** double bridge = single alternating 8-cycle; kick set exact; `H_n`,
+  `self_loop_frac`, spectral gap. **`|Kick(t)|` = 15/91/292/702/1425 for n = 6..10, the
+  same for every tour, and NOT `2*C(n,4)` nor `C(n,4)`.**
+- **D-MD-004** WITHDRAWN (was "kick-graph distance", which is not a barrier).
+- **D-MD-005** barrier height `beta(a,b)`; verified vs brute force.
+- **E-MD-001** exact landscape statistics, n = 6..10, 5 families.
+- **E-MD-002** barriers vs kick distance (distance carries no information).
+- **C-MD-001** basins are connected in `G_n` (exact n ≤ 10, no counterexample).
+- **C-MD-002** convex position ⇒ `K = 1` at the optimum; `K` is operator-invariant.
+- **X-MD-001** C-draft-1 (exponential K on uniform) and C-draft-2's decay half refuted.
 
-## Unproven conjectures (draft only, NOT tested — do not publish as C-MD yet)
+## The two engine bugs (both found and fixed this block — read before trusting old numbers)
 
-- **C-draft-1:** For uniform Euclidean instances, the number of 2-opt attractors `K(n)`
-  grows (at least) exponentially in `n`, while optimal-basin mass decays to 0.
-  Prediction to test: `K(9) > K(8) > K(7)` across seeds and `optimal_basin_mass(9) <
-  optimal_basin_mass(7)`.
-- **C-draft-2:** The double-bridge attractor transition graph is connected for generic
-  Euclidean instances at every `n >= 6`, and the kick-failure rate `self_loop_frac`
-  decreases with `n`. (Test with `transition_stats.csv`; note the regular-polygon family
-  is deliberately tie-heavy and may be a counterexample source.)
-- **C-draft-3:** Best-improvement and first-improvement maps have substantially
-  different attractor counts and basin-size distributions even on the same instance
-  (first-improvement expected to have more attractors / more spread-out basins).
-  (Test by comparing the two `op` rows.)
-- **Conjecture to attack, not assume:** basins are connected subgraphs of the 2-opt move
-  graph. This is *not* obvious and may be false; `n_multi_component_basins` in
-  `descent_stats.csv` is the exact test for n <= 9.
+1. **Kick enumerator/selftest** — directed-edge counting (the predecessor's report),
+   *plus* an order-only generator that could never produce an interleaving, *plus* a
+   wrong `2*C(n,4)` premise. Replaced by the exact single-8-cycle test and exact
+   enumeration. `--selftest --selftest-n 6,7,8` green.
+2. **`descent_map` floating-point ties** — `gain > 0` with no tolerance while asserting
+   at `1e-12`; on tie-heavy families two distinct tours differ by 1.8e-15, so
+   first-improvement took non-improving steps and the assertion fired. One `TIE_EPS`
+   constant now governs both. **Any sweep predating this fix is void.**
 
-## Exact position
+## Exact position / how to reproduce
 
-- Code complete and cross-checked: `tsp/routes/md_dyn/descent.py`.
-  `--selftest --selftest-n 6` and `7` PASS (vectorised engine == naive pure-Python
-  implementation on root assignment and basin sizes, for both descent operators).
-- One-instance selftest observations (random `rng(12345)`, coords `[0,1)^2`): n=6 -> K=1
-  attractor (all 60 canonical tours descend to it); n=7 -> K=1 (all 360). Selftest
-  artifact only, no family sampling.
-- No sweep output: `tsp/routes/md_dyn/data/` was created empty; `descent_stats.csv`,
-  `transition_stats.csv`, `raw/*.npz` do not exist yet.
-- No KB records in `research/{definitions,conjectures,empirical-findings,...}` for MD.
-- No experiments running; nothing to resume mid-flight.
+```
+cd /home/wufy/projects/LKH3
+taskset -c 11 .venv/bin/python tsp/routes/md_dyn/descent.py --selftest --selftest-n 6   # engine+kick+barrier
+taskset -c 11 .venv/bin/python tsp/routes/md_dyn/descent.py --selftest --selftest-n 7
+taskset -c 11 .venv/bin/python tsp/routes/md_dyn/descent.py --n 6,7,8,9            # 39 s
+taskset -c 11 .venv/bin/python tsp/routes/md_dyn/descent.py --n 6,7,8,9,10         # 19 min 37 s
+taskset -c 11 .venv/bin/python tsp/routes/md_dyn/aggregate.py                      # tables
+```
 
-## Failed methods
+Outputs: `data/{descent,transition,barrier}_stats.csv`, `data/agg_*.csv`,
+`data/SUMMARY.md`, `data/instances.json`, `data/raw/*.npz`, `data/raw/*_barrier.npy`.
 
-None in M-D (block ended before obtaining data). Note for the next owner: the R4 solver
-session before the pivot is not part of M-D; its artifacts are under
-`tsp/solvers/large_n/` and `research/notes/r4-large-n.md` (marked AUXILIARY).
+## Key numbers (use these; do not re-derive)
 
-## Main obstacle
+| quantity | value |
+|---|---|
+| `\|X_n\|` (n=6..10) | 60 / 360 / 2520 / 20160 / 181440 |
+| `M = C(n,2)-n` (n=6..10) | 9 / 14 / 20 / 27 / 35 |
+| `\|Kick(t)\|` (n=6..10) | 15 / 91 / 292 / 702 / 1425 |
+| uniform mean `K` (24 seeds, n=6..10) | 1.13 / 1.29 / 1.75 / 1.58 / 2.04 |
+| uniform optimal-basin mass | 0.967 / 0.947 / 0.835 / 0.886 / 0.838 |
+| collinear `K` | exactly `2^(n-3)`, all attractors optimal |
+| circle & circle_jitter | `K = 1` at the optimum, every n |
+| basins disconnected | **0 of 300** instance cells |
+| `K_best != K_first` | **0 of 150** instances |
+| kick-graph mean distance | 1.00–1.31 (max 2) |
+| `beta_max` (n=6..10) | 0.015 / 0.021 / 0.038 / 0.034 / 0.033 |
 
-Only the session boundary: the first M-D work block was cut short before the family sweep.
-No scientific obstacle has been encountered.
+## Failed methods / dead ends (do not retry)
 
-## Next concrete questions / steps (in order, all cheap: ~1-2 min CPU total)
+- Geometric cut-and-splice kick construction: ten variants tried, all failed silently
+  (only re-orderings produced; shared-endpoint splicing; duplicate-label collapse
+  destroying closure; wrap-around arc tuples used out of cyclic order; "pairwise
+  non-adjacent 4-cuts", which do not exist for n ≤ 9). The exact 8-cycle test over `X_n`
+  is simpler *and* correct; it is what the code uses.
+- Barrier as "excess above `max(c(a),c(b))` with zero floor": returns negative barriers on
+  collinear/clustered instances. Use raw cost heights (D-MD-005).
+- Transition-graph diameter as a landscape descriptor: 0–2 everywhere, uninformative.
 
-1. Run the exact sweep pinned to core 11:
-   `taskset -c 11 .venv/bin/python tsp/routes/md_dyn/descent.py --n 6,7,8,9`
-   (single process; n=9 costs ~1-2 s/instance, 36 instances total; writes
-   `data/descent_stats.csv`, `data/transition_stats.csv`, `data/transition_graphs.json`,
-   `data/raw/*`). Optional: `--n 10` (9!/2 = 181440 states) is still feasible but was
-   never tested; start with 6..9.
-2. Aggregate: `K(n)` by family/seed, largest-basin fraction, basin entropy, optimal-basin
-   mass vs n, `n_multi_component_basins` (tests basin-connectivity conjecture), and
-   transition-graph connectivity/diameter/self-loop/spectral-gap vs n.
-3. Publish: D-MD-001..004 (verified drafts), one E-MD-001 exact result (the sweep; state
-   exhaustive n and families), then at most 2 C-MD conjectures that the data actually
-   supports; record refutations as X-MD / keep IDs permanent.
-4. Attack the basin-connectivity question first (cheap exact counterexample hunt in the
-   sweep output); it is the most likely short lemma/counterexample pair.
+## Obstacles
 
-## Must-read files / IDs
+None scientific. Only wall-clock: the full n = 6..10 sweep is ~20 min and must stay a
+single pinned process.
 
-- `research/MATHEMATICS_PROGRAM.md`, `research/registry.md` (route M-D row, ID namespacing
-  `<TYPE>-MD-nnn`), `research/routes/MD/REPORT.md` (definitions in full).
-- `tsp/routes/md_dyn/descent.py` (engine; `--selftest` is the reproducibility check).
-- `research/templates/KNOWLEDGE_RECORD.md` (mandatory record fields).
-- After publishing: ids D-MD-001..004, E-MD-001, C-MD-00x.
+## Must-read files
 
-## Running experiments + resume
+`research/MATHEMATICS_PROGRAM.md`, `research/registry.md`, this file,
+`research/routes/MD/REPORT.md` (**note: §1 first paragraphs of D-MD-004 are stale — the
+record is withdrawn**), `research/notes/md-dyn.md` (full block log),
+`tsp/routes/md_dyn/descent.py`, `tsp/routes/md_dyn/aggregate.py`.
 
-None running. Resume = just execute step 1 above; no state to restore beyond the code
-(and the empty `data/` directory).
+## Next concrete steps
 
----
-
-# HANDOFF — 2026-12-02 block 2 (STOP order arrived during STEP 1)
-
-## True state at STOP (supersedes "code-ready, unmeasured" above)
-
-- **No KB records published** (D-MD-001..004, E-MD-001/002, C-MD, X-MD all still unwritten).
-- **No family sweep run.** `data/` still holds only the predecessor's
-  `uniform_n6_s0_best.npz` / `_first.npz`. K(n), basin mass, entropy, barrier: **all
-  unmeasured.** Do not cite any K(n) number.
-- **`tsp/routes/md_dyn/descent.py` changes were swept into commit `71012f8`** by the
-  concurrent Lead consolidation (this file too); they are on disk, not lost. The
-  descent/basin engine is green; the kick machinery is **RED**.
-
-## The kick bug: confirmed, root-caused, half-fixed
-
-Confirmed independent of the predecessor's claim: `--selftest --selftest-n 6` failed on
-`selftest_kicks` trial 0 (`|got|=5 |want|=6`). Root cause was in **both** places — the
-test *and* the enumerator compared **directed** edge sets, so a kick whose path comes
-out reversed looks entirely different; the test's `want` set therefore contained every
-genuine kick **together with its reversal** (6 vs 3 real kicks at n=6 — the reported
-"counts reversed 2-opt-type cycles"), and the enumerator's `require_4edge` filter kept 3
-undirected **3-edge** reconnections while dropping 1 genuine double bridge.
-
-Applied (uncommitted): `_undirected_edges()`, undirected `require_4edge` filter, and a
-rewritten `selftest_kicks` using two independent undirected characterisations (U:
-shared-edge count n-4; R: |symdiff|=8 with vertex-disjoint alternating cycles), the
-combinatorial count `2*C(n,4)`, and reversal-invariance. `selftest` (descent) still PASS.
-
-**Still failing:** with the fix, n=6 trial 0 gives `|got|=1`, `|U|=15`, `|R|=0`.
-U != R and got != U != R, so either the path-splicing enumerator still loses candidates
-(code bug) or `_alternating_cycles`/R is mis-specified at n=6 (degenerate single-vertex
-paths). **Do not run the sweep or publish transition statistics until U == R == got**
-(the `--selftest` assertion enforces it).
-
-## Next steps in order
-
-1. Fix `double_bridge_kicks` so it returns exactly the U set (15 at n=6 for the failing
-   t) and make R agree (allow degenerate cycles at small n). Then run
-   `--selftest --selftest-n 6,7` (n=8/9 brute force is O(|X_n|^2), keep it at 6/7 only
-   or sample). Commit.
-2. Run `taskset -c 11 .venv/bin/python tsp/routes/md_dyn/descent.py --n 6,7,8,9`
-   (descent/basin part is trustworthy already: it never calls the kick code).
-3. Aggregate, then publish D-MD-001..004 (drafts in REPORT.md are consistent with the
-   code except D-MD-004, which must be **barrier height**, not kick-graph distance —
-   the external reviewer's EXT1-05 point), E-MD-001, at most C-MD-001..002, X-MD for the
-   basin-connectivity question (test with `n_multi_component_basins`).
-4. Barrier `beta(a,b)` (STEP 4) never implemented: not started.
-
-## Obstacle
-
-Wall-clock: the block was stopped after ~1 h, before any data or record was produced.
-No scientific blocker beyond the open kick-enumerator defect.
+1. Exhaustive `n = 11` for uniform only (fast), then all families: does `K` exceed 6?
+2. Promote C-MD-002 Part B to a lemma (`L-MD-*)` — the one-line proof is in the record.
+3. Get V review of D-MD-001..005 and E-MD-001/002; the `selftest` commands above are the
+   audit script.
+4. A barrier statistic at `n = 11..12` on a sampled neighbourhood for the funnel →
+   multi-funnel question.

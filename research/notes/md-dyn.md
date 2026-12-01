@@ -274,3 +274,46 @@ and K ≤ 3 at every n. First-improvement: 1.000, 0.732, 0.765, 0.897, 0.689 —
    Diameter of the transition graph is 0–2 everywhere: with K ≤ 128 attractors and
    702 kicks per attractor the kick graph is nearly complete, so **diameter is
    uninformative** and must not be reported as a landscape descriptor.
+
+## 2026-12-02 — block 3, STEP 3-4: records published; barrier height (D-MD-005) implemented, selftested, measured
+
+**Records written** (all `unreviewed`, all committed):
+`D-MD-001` (X_n, G_n), `D-MD-002` (descent maps, basins, TIE_EPS), `D-MD-003`
+(double bridge — corrected, with the three-defect table), `D-MD-004` (**withdrawn**,
+superseded by D-MD-005), `D-MD-005` (barrier height), `E-MD-001` (exact landscapes),
+`E-MD-002` (barriers vs kick distance), `C-MD-001` (basin connectivity),
+`C-MD-002` (convex unimodality + operator invariance), `X-MD-001` (two refutations).
+
+**STEP 4 — barrier height, not graph distance (EXT1-05).** Implemented
+`barrier_matrix` (max-min Dijkstra over `G_n`, multi-source over `Bas(a)`),
+`barrier_vs_distance`, and `selftest_barrier`, which checks it against a *brute-force
+minimax over threshold graphs* — the literal definition — on the sweep instances
+themselves, for **every ordered attractor pair**: n=6 → 114 pairs (K=8,8,2,1),
+n=7 → 480 pairs (K=16,16); all exact, max |diff| = 0.
+
+The **first formulation was wrong and the selftest caught it**: defining the height as
+the excess with a zero floor gave `beta = -0.0110396` at `collinear_n6_s0` pair (0,1),
+because a basin legitimately contains tours cheaper than *both* attractors. Fixed by
+taking the raw cost height `beta = (min over walks of max cost) - max(c(a), c(b))`.
+
+**Headline measurement.** Over 60 multi-attractor instances at n ≤ 10:
+* `beta_max` = 0.0152 / 0.0210 / 0.0384 / 0.0339 / 0.0329 for n = 6..10 — **≤ 3 % of
+  the cost range**, no growth with n;
+* `d_kick(a,b) = 1` for **32 916 of 43 376 ordered pairs (75.9 %)**; mean distance per
+  instance 1.00–1.31, max 2 (collinear only);
+* Spearman `beta` vs `d_kick` is **defined for only 1 of 60 instances** (the other 59
+  have constant `d_kick`), and there rho = +0.072.
+
+So kick-graph distance is *measured* to carry no information about barrier height —
+the reviewer's warning is now a number, not a caution.
+
+**Other exact results.** `phi_out = beta_max` in 60/60 instances (the optimal basin is
+not specially protected). Collinear instances have `beta = 0` for **all** pairs at every
+n — their `2^(n-3)` attractors all have the optimal cost. `K_best = K_first` in
+**150/150** instances (`n_multi_component_basins = 0` in **300/300** rows).
+
+**Cost.** Full sweep n = 6..10: **19 min 37 s**, one core, ≤ 300 MB (n ≤ 9 alone 39 s).
+Uniform seeds raised from 3 to 24 because `K > 1` is rare (only ~13/24 instances have
+`K > 1` at n = 9), so the barrier statistics needed the sample.
+
+**Also fixed this block:** `gen_instances` `N_UNIFORM_SEEDS = 24` (was 3).

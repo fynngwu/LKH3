@@ -98,3 +98,17 @@ No other lab should import `exact` until `selftest` exists; `tourio` is usable n
 | `tsp/mathtools/selftest.py` | **new**, green, `--quick` / `--only tourio,exact` / `--list` |
 
 Usable now: `tourio`, `exact`. Not yet: `altstruct`, `lpmatrix`, `local`, `enumerate`, `dual`, `refdiff`, `geometry`, `stats`, `basin`, `README.md`.
+
+## State note 2026-12-01 23:05 (mathtools drop3)
+
+**Green:** `taskset -c 15 .venv/bin/python -m tsp.mathtools.selftest` → `84 checks passed, 0 failed` (12 s).
+
+| module | state |
+|---|---|
+| `exact.py` | fixed+tested (see drop2 note) |
+| `altstruct.py` | **new, tested.** Transition-system decomposition (D-MA-001 (B)); 3 200 random pairs × 2 transition systems verify; reproduces the EXT1-01 5-point artifact exactly. |
+| `lpmatrix.py` | **new, tested.** Σc_e=1 form; n=5,k=3,metric δ*=0 and n=6,k=3,metric δ*=0.0625, both brute-force verified. |
+| `local.py` | **new, tested.** 2-opt/Or-opt/3-opt generators, O(1) gains, exhaustive `neighbours_exhaustive`, deterministic `descend` (108 s → 0.7 s at n=101), seeded ILS. |
+| `enumerate.py` | **new, tested.** all tours, rank bijection, all local optima n≤10, basins, descent targets, seeded instances. |
+
+Gaps: `dual.py`, `geometry.py`, `stats.py`, `basin.py`, `refdiff.py`, `README.md`.
