@@ -1,0 +1,4196 @@
+{
+ "generated_utc": "2026-12-01T09:23:52Z",
+ "library": "TSPLIB95 symmetric TSP case library (validated)",
+ "data_root": "data/raw/tsplib",
+ "provenance": {
+  "instances": "mastqe/tsplib GitHub mirror of the Heidelberg TSPLIB95 symmetric-TSP files: https://github.com/mastqe/tsplib (raw: https://raw.githubusercontent.com/mastqe/tsplib/master/<name>.tsp); 111 files, all downloaded 2026-12-01 UTC",
+  "published_optima": {
+   "file": "data/raw/tsplib/published_optima.json",
+   "primary": "https://web.archive.org/web/20120121114754id_/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html",
+   "corroboration": "https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "note": "Heidelberg/ZIB hosts are dead; values recovered from the Wayback snapshot of Reinelt's STSP page and cross-checked against the mastqe solutions file."
+  },
+  "published_tours": {
+   "pla85900": "https://www.math.uwaterloo.ca/tsp/pla85900/data/pla85900_opt.tour (official Concorde optimal tour, length 142382641)",
+   "d18512": "https://www.math.uwaterloo.ca/tsp/d18512/d18512.tour (published tour, length 645244 = 6 above optimum; not optimal)"
+  },
+  "generated": "LKH-3.0.6 (vendor/lkh3-official/LKH), per-instance provenance in data/raw/tsplib/generation_ledger.json"
+ },
+ "verification": {
+  "method": "every tour is parsed as a permutation of 1..n and its length recomputed from the instance with two independent parsers (tsp/harness.py and tsp/analysis/tsplib/tsplib_lib.py); verified=true requires both to agree and, when a header length is present, to match it",
+  "note": "tour_length is the harness recomputation (identical to the independent recomputation for every tour in this library)"
+ },
+ "size_class_definitions": {
+  "small_exact": "n <= 300",
+  "medium": "300 < n <= 3000",
+  "large": "3000 < n <= 20000",
+  "xl": "n > 20000"
+ },
+ "summary": {
+  "n_instances": 111,
+  "n_parse_ok": 111,
+  "n_tours": 19,
+  "n_verified": 19,
+  "n_optimal_tour": 18,
+  "n_optimum_known": 111,
+  "n_generated_refs": 0,
+  "by_size_class": {
+   "small_exact": 58,
+   "medium": 40,
+   "large": 11,
+   "xl": 2
+  },
+  "by_edge_weight_type": {
+   "EUC_2D": 78,
+   "GEO": 10,
+   "ATT": 2,
+   "EXPLICIT": 17,
+   "CEIL_2D": 4
+  },
+  "errors": []
+ },
+ "instances": [
+  {
+   "name": "a280",
+   "n": 280,
+   "dimension": 280,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 280,
+   "instance_file": "data/raw/tsplib/instances/a280.tsp",
+   "instance_sha256": "3fb489af4be6d04f2e84e73ec8302c32c65e6d344187b2347685fb311416e7bf",
+   "comment": "drilling problem (Ludwig)",
+   "type_meta": "TSP",
+   "size_class": "small_exact",
+   "optimum": 2579,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d"
+   ],
+   "stats": {
+    "nn_ratio": 1.265,
+    "nn_ratio_estimator": "full",
+    "documented_classes": []
+   },
+   "tour_file": "data/raw/tsplib/tours/a280.tour",
+   "tour_length": 2579,
+   "tour_length_own": 2579,
+   "tour_length_lkh_claim": 2579,
+   "tour_permutation_ok": true,
+   "verifier_agreement": true,
+   "verified": true,
+   "tour_note": "own: ok; harness: ok",
+   "tour_source": "LKH-3.0.6 generated, not published; recomputed length equals the published optimum 2579 -> certified optimal by length equality (seed=1, TIME_LIMIT=4s, MAX_TRIALS=None, OPTIMUM=2579)",
+   "tour_optimal": true,
+   "generation_attempts": [
+    {
+     "tag": "A",
+     "seed": 1,
+     "time_limit": 4,
+     "max_trials": null,
+     "wall_s": 0.07,
+     "recomputed_length": 2579,
+     "lkh_claimed_length": 2579,
+     "ok": true,
+     "verified": true
+    }
+   ]
+  },
+  {
+   "name": "ali535",
+   "n": 535,
+   "dimension": 535,
+   "edge_weight_type": "GEO",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 535,
+   "instance_file": "data/raw/tsplib/instances/ali535.tsp",
+   "instance_sha256": "1c4311ae8004b217b3fac7c54e1acaa8fa0ecd11ae814790d297b5d45f36b356",
+   "comment": "535 Airports around the globe (Padberg/Rinaldi)",
+   "type_meta": "TSP",
+   "size_class": "medium",
+   "optimum": 202339,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "GEO",
+   "tags": [
+    "geographic",
+    "geo",
+    "clustered"
+   ],
+   "stats": {
+    "nn_ratio": 0.324,
+    "nn_ratio_estimator": "full",
+    "structure_note": "empirical clustered (nn_ratio=0.324)",
+    "documented_classes": [
+     "geographic"
+    ]
+   },
+   "tour_file": "data/raw/tsplib/tours/ali535.tour",
+   "tour_length": 202339,
+   "tour_length_own": 202339,
+   "tour_length_lkh_claim": 202339,
+   "tour_permutation_ok": true,
+   "verifier_agreement": true,
+   "verified": true,
+   "tour_note": "own: ok; harness: ok",
+   "tour_source": "LKH-3.0.6 generated, not published; recomputed length equals the published optimum 202339 -> certified optimal by length equality (seed=1, TIME_LIMIT=6s, MAX_TRIALS=None, OPTIMUM=202339)",
+   "tour_optimal": true,
+   "generation_attempts": [
+    {
+     "tag": "A",
+     "seed": 1,
+     "time_limit": 6,
+     "max_trials": null,
+     "wall_s": 0.37,
+     "recomputed_length": 202339,
+     "lkh_claimed_length": 202339,
+     "ok": true,
+     "verified": true
+    }
+   ]
+  },
+  {
+   "name": "att48",
+   "n": 48,
+   "dimension": 48,
+   "edge_weight_type": "ATT",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 48,
+   "instance_file": "data/raw/tsplib/instances/att48.tsp",
+   "instance_sha256": "7a7b04423c4463e873ec5d1f0592ad4a5cba168018e3f4edfd7f7e541fde03ac",
+   "comment": "48 capitals of the US (Padberg/Rinaldi)",
+   "type_meta": "TSP",
+   "size_class": "small_exact",
+   "optimum": 10628,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "ATT",
+   "tags": [
+    "att",
+    "geographic"
+   ],
+   "stats": {
+    "nn_ratio": 0.965,
+    "nn_ratio_estimator": "full",
+    "documented_classes": [
+     "geographic"
+    ]
+   },
+   "tour_file": "data/raw/tsplib/tours/att48.tour",
+   "tour_length": 10628,
+   "tour_length_own": 10628,
+   "tour_length_lkh_claim": 10628,
+   "tour_permutation_ok": true,
+   "verifier_agreement": true,
+   "verified": true,
+   "tour_note": "own: ok; harness: ok",
+   "tour_source": "LKH-3.0.6 generated, not published; recomputed length equals the published optimum 10628 -> certified optimal by length equality (seed=1, TIME_LIMIT=4s, MAX_TRIALS=None, OPTIMUM=10628)",
+   "tour_optimal": true,
+   "generation_attempts": [
+    {
+     "tag": "A",
+     "seed": 1,
+     "time_limit": 4,
+     "max_trials": null,
+     "wall_s": 0.01,
+     "recomputed_length": 10628,
+     "lkh_claimed_length": 10628,
+     "ok": true,
+     "verified": true
+    }
+   ]
+  },
+  {
+   "name": "att532",
+   "n": 532,
+   "dimension": 532,
+   "edge_weight_type": "ATT",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 532,
+   "instance_file": "data/raw/tsplib/instances/att532.tsp",
+   "instance_sha256": "ac1707613da7f07e65604dbfb52bdbcfe572747f01e776cc82d39659b52b18fc",
+   "comment": "532-city problem (Padberg/Rinaldi)",
+   "type_meta": "TSP",
+   "size_class": "medium",
+   "optimum": 27686,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "ATT",
+   "tags": [
+    "att",
+    "clustered"
+   ],
+   "stats": {
+    "nn_ratio": 0.595,
+    "nn_ratio_estimator": "full",
+    "structure_note": "empirical clustered (nn_ratio=0.595)",
+    "documented_classes": []
+   },
+   "tour_file": "data/raw/tsplib/tours/att532.tour",
+   "tour_length": 27686,
+   "tour_length_own": 27686,
+   "tour_length_lkh_claim": 27686,
+   "tour_permutation_ok": true,
+   "verifier_agreement": true,
+   "verified": true,
+   "tour_note": "own: ok; harness: ok",
+   "tour_source": "LKH-3.0.6 generated, not published; recomputed length equals the published optimum 27686 -> certified optimal by length equality (seed=1, TIME_LIMIT=6s, MAX_TRIALS=None, OPTIMUM=27686)",
+   "tour_optimal": true,
+   "generation_attempts": [
+    {
+     "tag": "A",
+     "seed": 1,
+     "time_limit": 6,
+     "max_trials": null,
+     "wall_s": 0.27,
+     "recomputed_length": 27686,
+     "lkh_claimed_length": 27686,
+     "ok": true,
+     "verified": true
+    }
+   ]
+  },
+  {
+   "name": "bayg29",
+   "n": 29,
+   "dimension": 29,
+   "edge_weight_type": "EXPLICIT",
+   "edge_weight_format": "UPPER_ROW",
+   "has_coords": false,
+   "coord_count": 0,
+   "instance_file": "data/raw/tsplib/instances/bayg29.tsp",
+   "instance_sha256": "6b6a501a2a4933e9b6614f905b79e1d3f9e5093a56ef0d3deaf8fbf440a17a3b",
+   "comment": "29 Cities in Bavaria, geographical distances (Groetschel,Juenger,Reinelt)",
+   "type_meta": "TSP",
+   "size_class": "small_exact",
+   "optimum": 1610,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EXPLICIT",
+   "tags": [
+    "explicit",
+    "geographic"
+   ],
+   "stats": {
+    "documented_classes": [
+     "geographic"
+    ]
+   },
+   "tour_file": "data/raw/tsplib/tours/bayg29.tour",
+   "tour_length": 1610,
+   "tour_length_own": 1610,
+   "tour_length_lkh_claim": 1610,
+   "tour_permutation_ok": true,
+   "verifier_agreement": true,
+   "verified": true,
+   "tour_note": "own: ok; harness: ok",
+   "tour_source": "LKH-3.0.6 generated, not published; recomputed length equals the published optimum 1610 -> certified optimal by length equality (seed=1, TIME_LIMIT=4s, MAX_TRIALS=None, OPTIMUM=1610)",
+   "tour_optimal": true,
+   "generation_attempts": [
+    {
+     "tag": "A",
+     "seed": 1,
+     "time_limit": 4,
+     "max_trials": null,
+     "wall_s": 0.01,
+     "recomputed_length": 1610,
+     "lkh_claimed_length": 1610,
+     "ok": true,
+     "verified": true
+    }
+   ]
+  },
+  {
+   "name": "bays29",
+   "n": 29,
+   "dimension": 29,
+   "edge_weight_type": "EXPLICIT",
+   "edge_weight_format": "FULL_MATRIX",
+   "has_coords": false,
+   "coord_count": 0,
+   "instance_file": "data/raw/tsplib/instances/bays29.tsp",
+   "instance_sha256": "385c381b3bf28ed9f1065cb1672d02d1909b0eb66eab111d7c9887f9a796dc8f",
+   "comment": "29 cities in Bavaria, street distances (Groetschel,Juenger,Reinelt)",
+   "type_meta": "TSP",
+   "size_class": "small_exact",
+   "optimum": 2020,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EXPLICIT",
+   "tags": [
+    "explicit",
+    "geographic"
+   ],
+   "stats": {
+    "documented_classes": [
+     "geographic"
+    ]
+   },
+   "tour_file": "data/raw/tsplib/tours/bays29.tour",
+   "tour_length": 2020,
+   "tour_length_own": 2020,
+   "tour_length_lkh_claim": 2020,
+   "tour_permutation_ok": true,
+   "verifier_agreement": true,
+   "verified": true,
+   "tour_note": "own: ok; harness: ok",
+   "tour_source": "LKH-3.0.6 generated, not published; recomputed length equals the published optimum 2020 -> certified optimal by length equality (seed=1, TIME_LIMIT=4s, MAX_TRIALS=None, OPTIMUM=2020)",
+   "tour_optimal": true,
+   "generation_attempts": [
+    {
+     "tag": "A",
+     "seed": 1,
+     "time_limit": 4,
+     "max_trials": null,
+     "wall_s": 0.0,
+     "recomputed_length": 2020,
+     "lkh_claimed_length": 2020,
+     "ok": true,
+     "verified": true
+    }
+   ]
+  },
+  {
+   "name": "berlin52",
+   "n": 52,
+   "dimension": 52,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 52,
+   "instance_file": "data/raw/tsplib/instances/berlin52.tsp",
+   "instance_sha256": "8496a5838133e3c3eb25a9fa8893b1ac302593fc8dc325350643a0cabd8abadc",
+   "comment": "52 locations in Berlin (Groetschel)",
+   "type_meta": "TSP",
+   "size_class": "small_exact",
+   "optimum": 7542,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d",
+    "geographic"
+   ],
+   "stats": {
+    "nn_ratio": 0.795,
+    "nn_ratio_estimator": "full",
+    "documented_classes": [
+     "geographic"
+    ]
+   },
+   "tour_file": "data/raw/tsplib/tours/berlin52.tour",
+   "tour_length": 7542,
+   "tour_length_own": 7542,
+   "tour_length_lkh_claim": 7542,
+   "tour_permutation_ok": true,
+   "verifier_agreement": true,
+   "verified": true,
+   "tour_note": "own: ok; harness: ok",
+   "tour_source": "LKH-3.0.6 generated, not published; recomputed length equals the published optimum 7542 -> certified optimal by length equality (seed=1, TIME_LIMIT=4s, MAX_TRIALS=None, OPTIMUM=7542)",
+   "tour_optimal": true,
+   "generation_attempts": [
+    {
+     "tag": "A",
+     "seed": 1,
+     "time_limit": 4,
+     "max_trials": null,
+     "wall_s": 0.01,
+     "recomputed_length": 7542,
+     "lkh_claimed_length": 7542,
+     "ok": true,
+     "verified": true
+    }
+   ]
+  },
+  {
+   "name": "bier127",
+   "n": 127,
+   "dimension": 127,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 127,
+   "instance_file": "data/raw/tsplib/instances/bier127.tsp",
+   "instance_sha256": "a4c944ca4b32fc9facd00ab664e47ebc37853f4349b971e5094cea4215ff71da",
+   "comment": "127 Biergaerten in Augsburg (Juenger/Reinelt)",
+   "type_meta": "TSP",
+   "size_class": "small_exact",
+   "optimum": 118282,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d",
+    "geographic",
+    "clustered"
+   ],
+   "stats": {
+    "nn_ratio": 0.471,
+    "nn_ratio_estimator": "full",
+    "structure_note": "empirical clustered (nn_ratio=0.471)",
+    "documented_classes": [
+     "geographic"
+    ]
+   },
+   "tour_file": "data/raw/tsplib/tours/bier127.tour",
+   "tour_length": 118282,
+   "tour_length_own": 118282,
+   "tour_length_lkh_claim": 118282,
+   "tour_permutation_ok": true,
+   "verifier_agreement": true,
+   "verified": true,
+   "tour_note": "own: ok; harness: ok",
+   "tour_source": "LKH-3.0.6 generated, not published; recomputed length equals the published optimum 118282 -> certified optimal by length equality (seed=1, TIME_LIMIT=4s, MAX_TRIALS=None, OPTIMUM=118282)",
+   "tour_optimal": true,
+   "generation_attempts": [
+    {
+     "tag": "A",
+     "seed": 1,
+     "time_limit": 4,
+     "max_trials": null,
+     "wall_s": 0.03,
+     "recomputed_length": 118282,
+     "lkh_claimed_length": 118282,
+     "ok": true,
+     "verified": true
+    }
+   ]
+  },
+  {
+   "name": "brazil58",
+   "n": 58,
+   "dimension": 58,
+   "edge_weight_type": "EXPLICIT",
+   "edge_weight_format": "UPPER_ROW",
+   "has_coords": false,
+   "coord_count": 0,
+   "instance_file": "data/raw/tsplib/instances/brazil58.tsp",
+   "instance_sha256": "7bd4c233951e3ddcf08118798d38dd42a8d3eb679988e389bf793b7dba231790",
+   "comment": "58 cities in Brazil (Ferreira)",
+   "type_meta": "TSP",
+   "size_class": "small_exact",
+   "optimum": 25395,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EXPLICIT",
+   "tags": [
+    "explicit",
+    "geographic"
+   ],
+   "stats": {
+    "documented_classes": [
+     "geographic"
+    ]
+   },
+   "tour_file": "data/raw/tsplib/tours/brazil58.tour",
+   "tour_length": 25395,
+   "tour_length_own": 25395,
+   "tour_length_lkh_claim": 25395,
+   "tour_permutation_ok": true,
+   "verifier_agreement": true,
+   "verified": true,
+   "tour_note": "own: ok; harness: ok",
+   "tour_source": "LKH-3.0.6 generated, not published; recomputed length equals the published optimum 25395 -> certified optimal by length equality (seed=1, TIME_LIMIT=4s, MAX_TRIALS=None, OPTIMUM=25395)",
+   "tour_optimal": true,
+   "generation_attempts": [
+    {
+     "tag": "A",
+     "seed": 1,
+     "time_limit": 4,
+     "max_trials": null,
+     "wall_s": 0.01,
+     "recomputed_length": 25395,
+     "lkh_claimed_length": 25395,
+     "ok": true,
+     "verified": true
+    }
+   ]
+  },
+  {
+   "name": "brd14051",
+   "n": 14051,
+   "dimension": 14051,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 14051,
+   "instance_file": "data/raw/tsplib/instances/brd14051.tsp",
+   "instance_sha256": "ddfb0884fef819603869179f887b6a653f945b522c087b95c14a35babc1086ca",
+   "comment": "BR Deutschland in den Grenzen von 1989 (Bachem/Wottawa)",
+   "type_meta": "TSP",
+   "size_class": "large",
+   "optimum": 469385,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d",
+    "geographic"
+   ],
+   "stats": {
+    "nn_ratio": 0.864,
+    "nn_ratio_estimator": "sampled",
+    "documented_classes": [
+     "geographic"
+    ]
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "brg180",
+   "n": 180,
+   "dimension": 180,
+   "edge_weight_type": "EXPLICIT",
+   "edge_weight_format": "UPPER_ROW",
+   "has_coords": false,
+   "coord_count": 0,
+   "instance_file": "data/raw/tsplib/instances/brg180.tsp",
+   "instance_sha256": "08aa555527b2434f02ca52d8f9e45251297ccb0742c70d87e367b05b4960ffe2",
+   "comment": "Bridge tournament problem (Rinaldi)",
+   "type_meta": "TSP",
+   "size_class": "small_exact",
+   "optimum": 1950,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EXPLICIT",
+   "tags": [
+    "explicit"
+   ],
+   "stats": {
+    "documented_classes": []
+   },
+   "tour_file": "data/raw/tsplib/tours/brg180.tour",
+   "tour_length": 1950,
+   "tour_length_own": 1950,
+   "tour_length_lkh_claim": 1950,
+   "tour_permutation_ok": true,
+   "verifier_agreement": true,
+   "verified": true,
+   "tour_note": "own: ok; harness: ok",
+   "tour_source": "LKH-3.0.6 generated, not published; recomputed length equals the published optimum 1950 -> certified optimal by length equality (seed=1, TIME_LIMIT=4s, MAX_TRIALS=None, OPTIMUM=1950)",
+   "tour_optimal": true,
+   "generation_attempts": [
+    {
+     "tag": "A",
+     "seed": 1,
+     "time_limit": 4,
+     "max_trials": null,
+     "wall_s": 0.02,
+     "recomputed_length": 1950,
+     "lkh_claimed_length": 1950,
+     "ok": true,
+     "verified": true
+    }
+   ]
+  },
+  {
+   "name": "burma14",
+   "n": 14,
+   "dimension": 14,
+   "edge_weight_type": "GEO",
+   "edge_weight_format": "FUNCTION",
+   "has_coords": true,
+   "coord_count": 14,
+   "instance_file": "data/raw/tsplib/instances/burma14.tsp",
+   "instance_sha256": "c2f10b100ad1a00bba19094e33ab3c05fb50203352151e23252eba6f85d5c3e7",
+   "comment": "14-Staedte in Burma (Zaw Win)",
+   "type_meta": "TSP",
+   "size_class": "small_exact",
+   "optimum": 3323,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "GEO",
+   "tags": [
+    "geographic",
+    "geo"
+   ],
+   "stats": {
+    "nn_ratio": 1.01,
+    "nn_ratio_estimator": "full",
+    "documented_classes": [
+     "geographic"
+    ]
+   },
+   "tour_file": "data/raw/tsplib/tours/burma14.tour",
+   "tour_length": 3323,
+   "tour_length_own": 3323,
+   "tour_length_lkh_claim": 3323,
+   "tour_permutation_ok": true,
+   "verifier_agreement": true,
+   "verified": true,
+   "tour_note": "own: ok; harness: ok",
+   "tour_source": "LKH-3.0.6 generated, not published; recomputed length equals the published optimum 3323 -> certified optimal by length equality (seed=1, TIME_LIMIT=4s, MAX_TRIALS=None, OPTIMUM=3323)",
+   "tour_optimal": true,
+   "generation_attempts": [
+    {
+     "tag": "A",
+     "seed": 1,
+     "time_limit": 4,
+     "max_trials": null,
+     "wall_s": 0.0,
+     "recomputed_length": 3323,
+     "lkh_claimed_length": 3323,
+     "ok": true,
+     "verified": true
+    }
+   ]
+  },
+  {
+   "name": "ch130",
+   "n": 130,
+   "dimension": 130,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 130,
+   "instance_file": "data/raw/tsplib/instances/ch130.tsp",
+   "instance_sha256": "b9304715dff0085925598a51f36c24b7cf390cb991bd8262f061dd7497bd8742",
+   "comment": "130 city problem (Churritz)",
+   "type_meta": "TSP",
+   "size_class": "small_exact",
+   "optimum": 6110,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d",
+    "uniform"
+   ],
+   "stats": {
+    "nn_ratio": 0.962,
+    "nn_ratio_estimator": "full",
+    "structure_note": "empirical uniform (nn_ratio=0.962)",
+    "documented_classes": []
+   },
+   "tour_file": "data/raw/tsplib/tours/ch130.tour",
+   "tour_length": 6110,
+   "tour_length_own": 6110,
+   "tour_length_lkh_claim": 6110,
+   "tour_permutation_ok": true,
+   "verifier_agreement": true,
+   "verified": true,
+   "tour_note": "own: ok; harness: ok",
+   "tour_source": "LKH-3.0.6 generated, not published; recomputed length equals the published optimum 6110 -> certified optimal by length equality (seed=1, TIME_LIMIT=4s, MAX_TRIALS=None, OPTIMUM=6110)",
+   "tour_optimal": true,
+   "generation_attempts": [
+    {
+     "tag": "A",
+     "seed": 1,
+     "time_limit": 4,
+     "max_trials": null,
+     "wall_s": 0.03,
+     "recomputed_length": 6110,
+     "lkh_claimed_length": 6110,
+     "ok": true,
+     "verified": true
+    }
+   ]
+  },
+  {
+   "name": "ch150",
+   "n": 150,
+   "dimension": 150,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 150,
+   "instance_file": "data/raw/tsplib/instances/ch150.tsp",
+   "instance_sha256": "05abd424f773269b13477d367e534797aac080fb536a28074a72a9c0ba8064f5",
+   "comment": "150 city Problem (churritz)",
+   "type_meta": "TSP",
+   "size_class": "small_exact",
+   "optimum": 6528,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d",
+    "uniform"
+   ],
+   "stats": {
+    "nn_ratio": 1.074,
+    "nn_ratio_estimator": "full",
+    "structure_note": "empirical uniform (nn_ratio=1.074)",
+    "documented_classes": []
+   },
+   "tour_file": "data/raw/tsplib/tours/ch150.tour",
+   "tour_length": 6528,
+   "tour_length_own": 6528,
+   "tour_length_lkh_claim": 6528,
+   "tour_permutation_ok": true,
+   "verifier_agreement": true,
+   "verified": true,
+   "tour_note": "own: ok; harness: ok",
+   "tour_source": "LKH-3.0.6 generated, not published; recomputed length equals the published optimum 6528 -> certified optimal by length equality (seed=1, TIME_LIMIT=4s, MAX_TRIALS=None, OPTIMUM=6528)",
+   "tour_optimal": true,
+   "generation_attempts": [
+    {
+     "tag": "A",
+     "seed": 1,
+     "time_limit": 4,
+     "max_trials": null,
+     "wall_s": 0.07,
+     "recomputed_length": 6528,
+     "lkh_claimed_length": 6528,
+     "ok": true,
+     "verified": true
+    }
+   ]
+  },
+  {
+   "name": "d1291",
+   "n": 1291,
+   "dimension": 1291,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 1291,
+   "instance_file": "data/raw/tsplib/instances/d1291.tsp",
+   "instance_sha256": "e87b34da0fb1176480c0f25bf5e7fde5cfe5b6e2081a20ab93b29906bbe6d17c",
+   "comment": "Drilling problem (Reinelt)",
+   "type_meta": "TSP",
+   "size_class": "medium",
+   "optimum": 50801,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d",
+    "drilling",
+    "clustered"
+   ],
+   "stats": {
+    "nn_ratio": 0.524,
+    "nn_ratio_estimator": "full",
+    "structure_note": "empirical clustered (nn_ratio=0.524)",
+    "documented_classes": [
+     "drilling"
+    ]
+   },
+   "tour_file": "data/raw/tsplib/tours/d1291.tour",
+   "tour_length": 50801,
+   "tour_length_own": 50801,
+   "tour_length_lkh_claim": 50801,
+   "tour_permutation_ok": true,
+   "verifier_agreement": true,
+   "verified": true,
+   "tour_note": "own: ok; harness: ok",
+   "tour_source": "LKH-3.0.6 generated, not published; recomputed length equals the published optimum 50801 -> certified optimal by length equality (seed=1, TIME_LIMIT=12s, MAX_TRIALS=None, OPTIMUM=50801)",
+   "tour_optimal": true,
+   "generation_attempts": [
+    {
+     "tag": "A",
+     "seed": 1,
+     "time_limit": 12,
+     "max_trials": null,
+     "wall_s": 5.43,
+     "recomputed_length": 50801,
+     "lkh_claimed_length": 50801,
+     "ok": true,
+     "verified": true
+    }
+   ]
+  },
+  {
+   "name": "d15112",
+   "n": 15112,
+   "dimension": 15112,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 15112,
+   "instance_file": "data/raw/tsplib/instances/d15112.tsp",
+   "instance_sha256": "45db9c1bd76685076c5a88f2e0cb3d86da35c2ac6ac027e000ed6cf5d9aca431",
+   "comment": "Deutschland-Problem (A.Rohe)",
+   "type_meta": "TSP",
+   "size_class": "large",
+   "optimum": 1573084,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d",
+    "geographic"
+   ],
+   "stats": {
+    "nn_ratio": 0.856,
+    "nn_ratio_estimator": "sampled",
+    "documented_classes": [
+     "geographic"
+    ]
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "d1655",
+   "n": 1655,
+   "dimension": 1655,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 1655,
+   "instance_file": "data/raw/tsplib/instances/d1655.tsp",
+   "instance_sha256": "d0467ac6193c1fcc09038c40691f7cc8bd061004a6ebfaf443e2675e9211f384",
+   "comment": "Drilling problem (Reinelt)",
+   "type_meta": "TSP",
+   "size_class": "medium",
+   "optimum": 62128,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d",
+    "drilling",
+    "clustered"
+   ],
+   "stats": {
+    "nn_ratio": 0.611,
+    "nn_ratio_estimator": "full",
+    "structure_note": "empirical clustered (nn_ratio=0.611)",
+    "documented_classes": [
+     "drilling"
+    ]
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "d18512",
+   "n": 18512,
+   "dimension": 18512,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 18512,
+   "instance_file": "data/raw/tsplib/instances/d18512.tsp",
+   "instance_sha256": "a3c9c7cce1821929052cf48a63a08a84cdbea718f5a219ac88d72b68c4357651",
+   "comment": "Bundesrepublik Deutschland (mit Ex-DDR) (Bachem/Wottawa)",
+   "type_meta": "TSP",
+   "size_class": "large",
+   "optimum": 645238,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d",
+    "geographic"
+   ],
+   "stats": {
+    "nn_ratio": 1.042,
+    "nn_ratio_estimator": "sampled",
+    "documented_classes": [
+     "geographic"
+    ]
+   },
+   "tour_file": "data/raw/tsplib/tours/d18512.tour",
+   "tour_length": 645244,
+   "tour_length_own": 645244,
+   "tour_length_lkh_claim": null,
+   "tour_permutation_ok": true,
+   "verifier_agreement": true,
+   "verified": true,
+   "tour_note": "own: ok; harness: ok",
+   "tour_source": "tour published by the Waterloo TSP site (https://www.math.uwaterloo.ca/tsp/d18512/d18512.tour), header says 'Found by tmerging 40 LKH tours, length 645244'; 6 above the published optimum 645238 -> NOT optimal",
+   "tour_optimal": false,
+   "generation_attempts": [
+    {
+     "tag": "published",
+     "seed": null,
+     "time_limit": null,
+     "max_trials": null,
+     "wall_s": null,
+     "recomputed_length": 645244,
+     "lkh_claimed_length": null,
+     "ok": null,
+     "verified": null
+    }
+   ]
+  },
+  {
+   "name": "d198",
+   "n": 198,
+   "dimension": 198,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 198,
+   "instance_file": "data/raw/tsplib/instances/d198.tsp",
+   "instance_sha256": "d4383f7a91eabb83f8b1be9b4b7bf98bf15f8c87851ad99e6aa6719046d414df",
+   "comment": "Drilling problem (Reinelt)",
+   "type_meta": "TSP",
+   "size_class": "small_exact",
+   "optimum": 15780,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d",
+    "drilling",
+    "clustered"
+   ],
+   "stats": {
+    "nn_ratio": 0.253,
+    "nn_ratio_estimator": "full",
+    "structure_note": "empirical clustered (nn_ratio=0.253)",
+    "documented_classes": [
+     "drilling"
+    ]
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "d2103",
+   "n": 2103,
+   "dimension": 2103,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 2103,
+   "instance_file": "data/raw/tsplib/instances/d2103.tsp",
+   "instance_sha256": "df39e98c45bdb377085491f5d273abde1634991a71c5b0b43f1cf65d755964b0",
+   "comment": "Drilling problem (Reinelt)",
+   "type_meta": "TSP",
+   "size_class": "medium",
+   "optimum": 80450,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d",
+    "drilling"
+   ],
+   "stats": {
+    "nn_ratio": 0.964,
+    "nn_ratio_estimator": "full",
+    "documented_classes": [
+     "drilling"
+    ]
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "d493",
+   "n": 493,
+   "dimension": 493,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 493,
+   "instance_file": "data/raw/tsplib/instances/d493.tsp",
+   "instance_sha256": "a017d8773a1bb279356929a3dd196df11d3fae7b9d45cc5e92d3385616252820",
+   "comment": "Drilling problem (Reinelt)",
+   "type_meta": "TSP",
+   "size_class": "medium",
+   "optimum": 35002,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d",
+    "drilling",
+    "clustered"
+   ],
+   "stats": {
+    "nn_ratio": 0.372,
+    "nn_ratio_estimator": "full",
+    "structure_note": "empirical clustered (nn_ratio=0.372)",
+    "documented_classes": [
+     "drilling"
+    ]
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "d657",
+   "n": 657,
+   "dimension": 657,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 657,
+   "instance_file": "data/raw/tsplib/instances/d657.tsp",
+   "instance_sha256": "5941905966fea245352cecbf32476508e5da1a4177972ca7e18ea6e4564c4f18",
+   "comment": "Drilling problem (Reinelt)",
+   "type_meta": "TSP",
+   "size_class": "medium",
+   "optimum": 48912,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d",
+    "drilling",
+    "clustered"
+   ],
+   "stats": {
+    "nn_ratio": 0.62,
+    "nn_ratio_estimator": "full",
+    "structure_note": "empirical clustered (nn_ratio=0.62)",
+    "documented_classes": [
+     "drilling"
+    ]
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "dantzig42",
+   "n": 42,
+   "dimension": 42,
+   "edge_weight_type": "EXPLICIT",
+   "edge_weight_format": "LOWER_DIAG_ROW",
+   "has_coords": false,
+   "coord_count": 0,
+   "instance_file": "data/raw/tsplib/instances/dantzig42.tsp",
+   "instance_sha256": "44e695b2084b13fe3efe790c783a4db1745df8947a482b1c8edcda63cb15b29d",
+   "comment": "42 cities (Dantzig)",
+   "type_meta": "TSP",
+   "size_class": "small_exact",
+   "optimum": 699,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EXPLICIT",
+   "tags": [
+    "explicit",
+    "geographic"
+   ],
+   "stats": {
+    "documented_classes": [
+     "geographic"
+    ]
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "dsj1000",
+   "n": 1000,
+   "dimension": 1000,
+   "edge_weight_type": "CEIL_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 1000,
+   "instance_file": "data/raw/tsplib/instances/dsj1000.tsp",
+   "instance_sha256": "6fdad6e74c25ed4a4756a561ba941c1c8e7fd77c4a3d0903ed788ec2d4095f61",
+   "comment": "Clustered random problem (Johnson)",
+   "type_meta": "TSP",
+   "size_class": "medium",
+   "optimum": 18660188,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": "CEIL_2D",
+   "notes": "published table carries two variants: EUC_2D=18659688, CEIL_2D=18660188; this file is CEIL_2D so 18660188 applies",
+   "harness_parse_ok": true,
+   "harness_dist_type": "CEIL_2D",
+   "tags": [
+    "ceil_2d",
+    "clustered",
+    "uniform"
+   ],
+   "stats": {
+    "nn_ratio": 0.553,
+    "nn_ratio_estimator": "full",
+    "documented_classes": [
+     "uniform",
+     "clustered"
+    ]
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "eil101",
+   "n": 101,
+   "dimension": 101,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 101,
+   "instance_file": "data/raw/tsplib/instances/eil101.tsp",
+   "instance_sha256": "537eb4836839ec6e4ff02fb9ca6833fa083a398b5fbb076b05954f0cbb7053c4",
+   "comment": "101-city problem (Christofides/Eilon)",
+   "type_meta": "TSP",
+   "size_class": "small_exact",
+   "optimum": 629,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d"
+   ],
+   "stats": {
+    "nn_ratio": 1.449,
+    "nn_ratio_estimator": "full",
+    "documented_classes": []
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "eil51",
+   "n": 51,
+   "dimension": 51,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 51,
+   "instance_file": "data/raw/tsplib/instances/eil51.tsp",
+   "instance_sha256": "66c05ad077ffd64d5778e358bbd16be049f8c8ae880cbd24f034487331d1ccce",
+   "comment": "51-city problem (Christofides/Eilon)",
+   "type_meta": "TSP",
+   "size_class": "small_exact",
+   "optimum": 426,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d"
+   ],
+   "stats": {
+    "nn_ratio": 1.513,
+    "nn_ratio_estimator": "full",
+    "documented_classes": []
+   },
+   "tour_file": "data/raw/tsplib/tours/eil51.tour",
+   "tour_length": 426,
+   "tour_length_own": 426,
+   "tour_length_lkh_claim": 426,
+   "tour_permutation_ok": true,
+   "verifier_agreement": true,
+   "verified": true,
+   "tour_note": "own: ok; harness: ok",
+   "tour_source": "LKH-3.0.6 generated, not published; recomputed length equals the published optimum 426 -> certified optimal by length equality (seed=1, TIME_LIMIT=4s, MAX_TRIALS=None, OPTIMUM=426)",
+   "tour_optimal": true,
+   "generation_attempts": [
+    {
+     "tag": "A",
+     "seed": 1,
+     "time_limit": 4,
+     "max_trials": null,
+     "wall_s": 0.01,
+     "recomputed_length": 426,
+     "lkh_claimed_length": 426,
+     "ok": true,
+     "verified": true
+    }
+   ]
+  },
+  {
+   "name": "eil76",
+   "n": 76,
+   "dimension": 76,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 76,
+   "instance_file": "data/raw/tsplib/instances/eil76.tsp",
+   "instance_sha256": "74a81d109969e0e46ecc62ff9bd051bfce36b508326bfcd22168e58d03af2447",
+   "comment": "76-city problem (Christofides/Eilon)",
+   "type_meta": "TSP",
+   "size_class": "small_exact",
+   "optimum": 538,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d"
+   ],
+   "stats": {
+    "nn_ratio": 1.418,
+    "nn_ratio_estimator": "full",
+    "documented_classes": []
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "fl1400",
+   "n": 1400,
+   "dimension": 1400,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 1400,
+   "instance_file": "data/raw/tsplib/instances/fl1400.tsp",
+   "instance_sha256": "7afc62a19f3c691f13193fbc55865938097071370882174c926aff722db42a7c",
+   "comment": "Drilling problem (Reinelt)",
+   "type_meta": "TSP",
+   "size_class": "medium",
+   "optimum": 20127,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d",
+    "drilling",
+    "clustered"
+   ],
+   "stats": {
+    "nn_ratio": 0.15,
+    "nn_ratio_estimator": "full",
+    "structure_note": "empirical clustered (nn_ratio=0.15)",
+    "documented_classes": [
+     "drilling"
+    ]
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "fl1577",
+   "n": 1577,
+   "dimension": 1577,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 1577,
+   "instance_file": "data/raw/tsplib/instances/fl1577.tsp",
+   "instance_sha256": "cb473802e29b1f4190980683bd4dd16a12e7fdcf3a80d0448c52fdda27d2e5a5",
+   "comment": "Drilling problem (Reinelt)",
+   "type_meta": "TSP",
+   "size_class": "medium",
+   "optimum": 22249,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d",
+    "drilling",
+    "clustered"
+   ],
+   "stats": {
+    "nn_ratio": 0.514,
+    "nn_ratio_estimator": "full",
+    "structure_note": "empirical clustered (nn_ratio=0.514)",
+    "documented_classes": [
+     "drilling"
+    ]
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "fl3795",
+   "n": 3795,
+   "dimension": 3795,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 3795,
+   "instance_file": "data/raw/tsplib/instances/fl3795.tsp",
+   "instance_sha256": "cd71aa52a4528e5425f639ade7183addc90b7a97d3809fe3d783449111ce06aa",
+   "comment": "Drilling problem (Reinelt)",
+   "type_meta": "TSP",
+   "size_class": "large",
+   "optimum": 28772,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d",
+    "drilling",
+    "clustered"
+   ],
+   "stats": {
+    "nn_ratio": 0.35,
+    "nn_ratio_estimator": "full",
+    "structure_note": "empirical clustered (nn_ratio=0.35)",
+    "documented_classes": [
+     "drilling"
+    ]
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "fl417",
+   "n": 417,
+   "dimension": 417,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 417,
+   "instance_file": "data/raw/tsplib/instances/fl417.tsp",
+   "instance_sha256": "9aa83df5f95d14156a1adabcfde6556148f51f6d9cf5938f11e220c0d616e146",
+   "comment": "Drilling problem (Reinelt)",
+   "type_meta": "TSP",
+   "size_class": "medium",
+   "optimum": 11861,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d",
+    "drilling",
+    "clustered"
+   ],
+   "stats": {
+    "nn_ratio": 0.211,
+    "nn_ratio_estimator": "full",
+    "structure_note": "empirical clustered (nn_ratio=0.211)",
+    "documented_classes": [
+     "drilling"
+    ]
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "fnl4461",
+   "n": 4461,
+   "dimension": 4461,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 4461,
+   "instance_file": "data/raw/tsplib/instances/fnl4461.tsp",
+   "instance_sha256": "bf07fbb812efbb179e573ee419b40979cd7dc56daafce0d4ee4eebcd55804241",
+   "comment": "Die 5 neuen Laender Deutschlands (Ex-DDR) (Bachem/Wottawa)",
+   "type_meta": "TSP",
+   "size_class": "large",
+   "optimum": 182566,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d",
+    "geographic"
+   ],
+   "stats": {
+    "nn_ratio": 1.012,
+    "nn_ratio_estimator": "sampled",
+    "documented_classes": [
+     "geographic"
+    ]
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "fri26",
+   "n": 26,
+   "dimension": 26,
+   "edge_weight_type": "EXPLICIT",
+   "edge_weight_format": "LOWER_DIAG_ROW",
+   "has_coords": false,
+   "coord_count": 0,
+   "instance_file": "data/raw/tsplib/instances/fri26.tsp",
+   "instance_sha256": "80d6b51cf41459ba33ca883324f50b2f0694a4b787f2ae153c9cd97c8d8948c0",
+   "comment": "26 Staedte (Fricker)",
+   "type_meta": "TSP",
+   "size_class": "small_exact",
+   "optimum": 937,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EXPLICIT",
+   "tags": [
+    "explicit",
+    "geographic"
+   ],
+   "stats": {
+    "documented_classes": [
+     "geographic"
+    ]
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "gil262",
+   "n": 262,
+   "dimension": 262,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 262,
+   "instance_file": "data/raw/tsplib/instances/gil262.tsp",
+   "instance_sha256": "662dac76952a676c709d250b124e689ce6b85782c7c595e8b9666217aaae9b65",
+   "comment": "262-city problem (Gillet/Johnson)",
+   "type_meta": "TSP",
+   "size_class": "small_exact",
+   "optimum": 2378,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d",
+    "uniform"
+   ],
+   "stats": {
+    "nn_ratio": 0.885,
+    "nn_ratio_estimator": "full",
+    "structure_note": "empirical uniform (nn_ratio=0.885)",
+    "documented_classes": []
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "gr120",
+   "n": 120,
+   "dimension": 120,
+   "edge_weight_type": "EXPLICIT",
+   "edge_weight_format": "LOWER_DIAG_ROW",
+   "has_coords": false,
+   "coord_count": 0,
+   "instance_file": "data/raw/tsplib/instances/gr120.tsp",
+   "instance_sha256": "de903724360c2ec745b1ec9119a1bd5679c49abff8ad39ef2e4e75e59e9b5d54",
+   "comment": "120 cities in Germany (Groetschel)",
+   "type_meta": "TSP",
+   "size_class": "small_exact",
+   "optimum": 6942,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EXPLICIT",
+   "tags": [
+    "explicit",
+    "geographic"
+   ],
+   "stats": {
+    "documented_classes": [
+     "geographic"
+    ]
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "gr137",
+   "n": 137,
+   "dimension": 137,
+   "edge_weight_type": "GEO",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 137,
+   "instance_file": "data/raw/tsplib/instances/gr137.tsp",
+   "instance_sha256": "71bbef1e0f21ef9f130ef4ec0cfec86b9cbbdf7f202cbaaf526ea1bf9370c090",
+   "comment": "America-Subproblem of 666-city TSP (Groetschel)",
+   "type_meta": "TSP",
+   "size_class": "small_exact",
+   "optimum": 69853,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "GEO",
+   "tags": [
+    "geographic",
+    "geo",
+    "clustered"
+   ],
+   "stats": {
+    "nn_ratio": 0.571,
+    "nn_ratio_estimator": "full",
+    "structure_note": "empirical clustered (nn_ratio=0.571)",
+    "documented_classes": [
+     "geographic"
+    ]
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "gr17",
+   "n": 17,
+   "dimension": 17,
+   "edge_weight_type": "EXPLICIT",
+   "edge_weight_format": "LOWER_DIAG_ROW",
+   "has_coords": false,
+   "coord_count": 0,
+   "instance_file": "data/raw/tsplib/instances/gr17.tsp",
+   "instance_sha256": "b18d6060189534ec7c6ea3b50b6ba793d1a3bd22b38e99bf9f422338ffa203fa",
+   "comment": "17-city problem (Groetschel)",
+   "type_meta": "TSP",
+   "size_class": "small_exact",
+   "optimum": 2085,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EXPLICIT",
+   "tags": [
+    "explicit"
+   ],
+   "stats": {
+    "documented_classes": []
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "gr202",
+   "n": 202,
+   "dimension": 202,
+   "edge_weight_type": "GEO",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 202,
+   "instance_file": "data/raw/tsplib/instances/gr202.tsp",
+   "instance_sha256": "3b40933cfe56c6337a30f67782024d1499ee861d99b2f338017147867f251bae",
+   "comment": "Europe-Subproblem of 666-city TSP (Groetschel)",
+   "type_meta": "TSP",
+   "size_class": "small_exact",
+   "optimum": 40160,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "GEO",
+   "tags": [
+    "geographic",
+    "geo",
+    "clustered"
+   ],
+   "stats": {
+    "nn_ratio": 0.498,
+    "nn_ratio_estimator": "full",
+    "structure_note": "empirical clustered (nn_ratio=0.498)",
+    "documented_classes": [
+     "geographic"
+    ]
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "gr21",
+   "n": 21,
+   "dimension": 21,
+   "edge_weight_type": "EXPLICIT",
+   "edge_weight_format": "LOWER_DIAG_ROW",
+   "has_coords": false,
+   "coord_count": 0,
+   "instance_file": "data/raw/tsplib/instances/gr21.tsp",
+   "instance_sha256": "3ff0ab452689b2e9ffb7aa206a7dcee4e6053dbb915afa99e66005f84e8b54b4",
+   "comment": "21-city problem (Groetschel)",
+   "type_meta": "TSP",
+   "size_class": "small_exact",
+   "optimum": 2707,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EXPLICIT",
+   "tags": [
+    "explicit"
+   ],
+   "stats": {
+    "documented_classes": []
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "gr229",
+   "n": 229,
+   "dimension": 229,
+   "edge_weight_type": "GEO",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 229,
+   "instance_file": "data/raw/tsplib/instances/gr229.tsp",
+   "instance_sha256": "f1c6e77a14a9464fa937831e98284df2304c95e2091bd90cb724304c6bdebddb",
+   "comment": "Asia/Australia-Subproblem of 666-city TSP (Groetschel)",
+   "type_meta": "TSP",
+   "size_class": "small_exact",
+   "optimum": 134602,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "GEO",
+   "tags": [
+    "geographic",
+    "geo",
+    "clustered"
+   ],
+   "stats": {
+    "nn_ratio": 0.45,
+    "nn_ratio_estimator": "full",
+    "structure_note": "empirical clustered (nn_ratio=0.45)",
+    "documented_classes": [
+     "geographic"
+    ]
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "gr24",
+   "n": 24,
+   "dimension": 24,
+   "edge_weight_type": "EXPLICIT",
+   "edge_weight_format": "LOWER_DIAG_ROW",
+   "has_coords": false,
+   "coord_count": 0,
+   "instance_file": "data/raw/tsplib/instances/gr24.tsp",
+   "instance_sha256": "7fcf61204842785f06c58e7098a3e1eb2786831179e115645083ce500c065779",
+   "comment": "24-city problem (Groetschel)",
+   "type_meta": "TSP",
+   "size_class": "small_exact",
+   "optimum": 1272,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EXPLICIT",
+   "tags": [
+    "explicit"
+   ],
+   "stats": {
+    "documented_classes": []
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "gr431",
+   "n": 431,
+   "dimension": 431,
+   "edge_weight_type": "GEO",
+   "edge_weight_format": "FUNCTION",
+   "has_coords": true,
+   "coord_count": 431,
+   "instance_file": "data/raw/tsplib/instances/gr431.tsp",
+   "instance_sha256": "06d2096f926ee8523b1a8139189a9888c711cde3459a1dea886ec450d0223a62",
+   "comment": "Europe/Asia/Australia-Subproblem of 666-city TSP (Groetschel)",
+   "type_meta": "TSP",
+   "size_class": "medium",
+   "optimum": 171414,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "GEO",
+   "tags": [
+    "geographic",
+    "geo",
+    "clustered"
+   ],
+   "stats": {
+    "nn_ratio": 0.362,
+    "nn_ratio_estimator": "full",
+    "structure_note": "empirical clustered (nn_ratio=0.362)",
+    "documented_classes": [
+     "geographic"
+    ]
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "gr48",
+   "n": 48,
+   "dimension": 48,
+   "edge_weight_type": "EXPLICIT",
+   "edge_weight_format": "LOWER_DIAG_ROW",
+   "has_coords": false,
+   "coord_count": 0,
+   "instance_file": "data/raw/tsplib/instances/gr48.tsp",
+   "instance_sha256": "34270ecc31771f784582a9e0facc0b59fa7b231fb69c203ff9f0a76bf211dbfe",
+   "comment": "48-city problem (Groetschel)",
+   "type_meta": "TSP",
+   "size_class": "small_exact",
+   "optimum": 5046,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EXPLICIT",
+   "tags": [
+    "explicit"
+   ],
+   "stats": {
+    "documented_classes": []
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "gr666",
+   "n": 666,
+   "dimension": 666,
+   "edge_weight_type": "GEO",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 666,
+   "instance_file": "data/raw/tsplib/instances/gr666.tsp",
+   "instance_sha256": "9d34da64cbbf6de6e3488b8cd9aa8cc05672fcf78d97a23ac31ee2cec531e6cb",
+   "comment": "666 cities around the world (Groetschel)",
+   "type_meta": "TSP",
+   "size_class": "medium",
+   "optimum": 294358,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "GEO",
+   "tags": [
+    "geographic",
+    "geo",
+    "clustered"
+   ],
+   "stats": {
+    "nn_ratio": 0.461,
+    "nn_ratio_estimator": "full",
+    "structure_note": "empirical clustered (nn_ratio=0.461)",
+    "documented_classes": [
+     "geographic"
+    ]
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "gr96",
+   "n": 96,
+   "dimension": 96,
+   "edge_weight_type": "GEO",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 96,
+   "instance_file": "data/raw/tsplib/instances/gr96.tsp",
+   "instance_sha256": "d03f1f2a5dbddfff39fdfa2fa8982fa01708065dc638446633dd6ca1c5c56979",
+   "comment": "Africa-Subproblem of 666-city TSP (Groetschel)",
+   "type_meta": "TSP",
+   "size_class": "small_exact",
+   "optimum": 55209,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "GEO",
+   "tags": [
+    "geographic",
+    "geo"
+   ],
+   "stats": {
+    "nn_ratio": 0.763,
+    "nn_ratio_estimator": "full",
+    "documented_classes": [
+     "geographic"
+    ]
+   },
+   "tour_file": "data/raw/tsplib/tours/gr96.tour",
+   "tour_length": 55209,
+   "tour_length_own": 55209,
+   "tour_length_lkh_claim": 55209,
+   "tour_permutation_ok": true,
+   "verifier_agreement": true,
+   "verified": true,
+   "tour_note": "own: ok; harness: ok",
+   "tour_source": "LKH-3.0.6 generated, not published; recomputed length equals the published optimum 55209 -> certified optimal by length equality (seed=1, TIME_LIMIT=4s, MAX_TRIALS=None, OPTIMUM=55209)",
+   "tour_optimal": true,
+   "generation_attempts": [
+    {
+     "tag": "A",
+     "seed": 1,
+     "time_limit": 4,
+     "max_trials": null,
+     "wall_s": 0.02,
+     "recomputed_length": 55209,
+     "lkh_claimed_length": 55209,
+     "ok": true,
+     "verified": true
+    }
+   ]
+  },
+  {
+   "name": "hk48",
+   "n": 48,
+   "dimension": 48,
+   "edge_weight_type": "EXPLICIT",
+   "edge_weight_format": "LOWER_DIAG_ROW",
+   "has_coords": false,
+   "coord_count": 0,
+   "instance_file": "data/raw/tsplib/instances/hk48.tsp",
+   "instance_sha256": "f62c053a704daacc56ff4d6156e8e6c180263c2767c80637f901deeb08a6b596",
+   "comment": "48-city problem (Held/Karp)",
+   "type_meta": "TSP",
+   "size_class": "small_exact",
+   "optimum": 11461,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EXPLICIT",
+   "tags": [
+    "explicit"
+   ],
+   "stats": {
+    "documented_classes": []
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "kroA100",
+   "n": 100,
+   "dimension": 100,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 100,
+   "instance_file": "data/raw/tsplib/instances/kroA100.tsp",
+   "instance_sha256": "e103100c1cf31dfc06be95a9d04011b5a8753bb65a3339594ca34404e574bdf5",
+   "comment": "100-city problem A (Krolak/Felts/Nelson)",
+   "type_meta": "TSP",
+   "size_class": "small_exact",
+   "optimum": 21282,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d",
+    "uniform"
+   ],
+   "stats": {
+    "nn_ratio": 1.012,
+    "nn_ratio_estimator": "full",
+    "structure_note": "empirical uniform (nn_ratio=1.012)",
+    "documented_classes": []
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "kroA150",
+   "n": 150,
+   "dimension": 150,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 150,
+   "instance_file": "data/raw/tsplib/instances/kroA150.tsp",
+   "instance_sha256": "acfeddc0cf4dd78ae69dd0c379b52b4031a4a8daa61a0cab3f46c1e3e2a616ba",
+   "comment": "150-city problem A (Krolak/Felts/Nelson)",
+   "type_meta": "TSP",
+   "size_class": "small_exact",
+   "optimum": 26524,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d",
+    "uniform"
+   ],
+   "stats": {
+    "nn_ratio": 0.987,
+    "nn_ratio_estimator": "full",
+    "structure_note": "empirical uniform (nn_ratio=0.987)",
+    "documented_classes": []
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "kroA200",
+   "n": 200,
+   "dimension": 200,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 200,
+   "instance_file": "data/raw/tsplib/instances/kroA200.tsp",
+   "instance_sha256": "fd1f7640e823286826796bfccd103787c25f0b52e7275fae7eabf286303c0cbe",
+   "comment": "200-city problem A (Krolak/Felts/Nelson)",
+   "type_meta": "TSP",
+   "size_class": "small_exact",
+   "optimum": 29368,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d",
+    "uniform"
+   ],
+   "stats": {
+    "nn_ratio": 0.926,
+    "nn_ratio_estimator": "full",
+    "structure_note": "empirical uniform (nn_ratio=0.926)",
+    "documented_classes": []
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "kroB100",
+   "n": 100,
+   "dimension": 100,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 100,
+   "instance_file": "data/raw/tsplib/instances/kroB100.tsp",
+   "instance_sha256": "283d8c912e3334deea76cc9fe95e915d09111979e7753d0affaf14d9aa21cdbe",
+   "comment": "100-city problem B (Krolak/Felts/Nelson)",
+   "type_meta": "TSP",
+   "size_class": "small_exact",
+   "optimum": 22141,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d",
+    "uniform"
+   ],
+   "stats": {
+    "nn_ratio": 0.959,
+    "nn_ratio_estimator": "full",
+    "structure_note": "empirical uniform (nn_ratio=0.959)",
+    "documented_classes": []
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "kroB150",
+   "n": 150,
+   "dimension": 150,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 150,
+   "instance_file": "data/raw/tsplib/instances/kroB150.tsp",
+   "instance_sha256": "f6c573fc55f60d90573f09cee01c0c6e09eef87f1315ac8fb6cd2719a1cfd468",
+   "comment": "150-city problem B (Krolak/Felts/Nelson)",
+   "type_meta": "TSP",
+   "size_class": "small_exact",
+   "optimum": 26130,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d",
+    "uniform"
+   ],
+   "stats": {
+    "nn_ratio": 0.919,
+    "nn_ratio_estimator": "full",
+    "structure_note": "empirical uniform (nn_ratio=0.919)",
+    "documented_classes": []
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "kroB200",
+   "n": 200,
+   "dimension": 200,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 200,
+   "instance_file": "data/raw/tsplib/instances/kroB200.tsp",
+   "instance_sha256": "baa5fbfda220b226623cad864e30feb180889d4fff430332667eae0e726799d2",
+   "comment": "200-city problem B (Krolak/Felts/Nelson)",
+   "type_meta": "TSP",
+   "size_class": "small_exact",
+   "optimum": 29437,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d",
+    "uniform"
+   ],
+   "stats": {
+    "nn_ratio": 0.894,
+    "nn_ratio_estimator": "full",
+    "structure_note": "empirical uniform (nn_ratio=0.894)",
+    "documented_classes": []
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "kroC100",
+   "n": 100,
+   "dimension": 100,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 100,
+   "instance_file": "data/raw/tsplib/instances/kroC100.tsp",
+   "instance_sha256": "aef750b8051e011df3b0fae21f4d71273cf129bcf7f2a9b697c2406bcaec68d2",
+   "comment": "100-city problem C (Krolak/Felts/Nelson)",
+   "type_meta": "TSP",
+   "size_class": "small_exact",
+   "optimum": 20749,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d",
+    "uniform"
+   ],
+   "stats": {
+    "nn_ratio": 0.881,
+    "nn_ratio_estimator": "full",
+    "structure_note": "empirical uniform (nn_ratio=0.881)",
+    "documented_classes": []
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "kroD100",
+   "n": 100,
+   "dimension": 100,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 100,
+   "instance_file": "data/raw/tsplib/instances/kroD100.tsp",
+   "instance_sha256": "e2297d9c40abc8341792e7b785e7a9c04ed21dfda0c667d9388888b4ba8cb52d",
+   "comment": "100-city problem D (Krolak/Felts/Nelson)",
+   "type_meta": "TSP",
+   "size_class": "small_exact",
+   "optimum": 21294,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d",
+    "uniform"
+   ],
+   "stats": {
+    "nn_ratio": 0.982,
+    "nn_ratio_estimator": "full",
+    "structure_note": "empirical uniform (nn_ratio=0.982)",
+    "documented_classes": []
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "kroE100",
+   "n": 100,
+   "dimension": 100,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 100,
+   "instance_file": "data/raw/tsplib/instances/kroE100.tsp",
+   "instance_sha256": "de5a20663b3903407150d1798c9be517d2df2030d7a910ddc9fc3c024a5c3bb4",
+   "comment": "100-city problem E (Krolak/Felts/Nelson)",
+   "type_meta": "TSP",
+   "size_class": "small_exact",
+   "optimum": 22068,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d",
+    "uniform"
+   ],
+   "stats": {
+    "nn_ratio": 0.923,
+    "nn_ratio_estimator": "full",
+    "structure_note": "empirical uniform (nn_ratio=0.923)",
+    "documented_classes": []
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "lin105",
+   "n": 105,
+   "dimension": 105,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 105,
+   "instance_file": "data/raw/tsplib/instances/lin105.tsp",
+   "instance_sha256": "8d34cafef4279bf6ab077a5c5c75bc4757a509f9cbbfd42f7e3170a5e280e1cb",
+   "comment": "105-city problem (Subproblem of lin318)",
+   "type_meta": "TSP",
+   "size_class": "small_exact",
+   "optimum": 14379,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d",
+    "clustered"
+   ],
+   "stats": {
+    "nn_ratio": 0.676,
+    "nn_ratio_estimator": "full",
+    "structure_note": "empirical clustered (nn_ratio=0.676)",
+    "documented_classes": []
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "lin318",
+   "n": 318,
+   "dimension": 318,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 318,
+   "instance_file": "data/raw/tsplib/instances/lin318.tsp",
+   "instance_sha256": "0de63cddb2a3ae9b10f3eaee4390ece107e2355445cdb5240db65a90eb1fe5fc",
+   "comment": "318-city problem (Lin/Kernighan)",
+   "type_meta": "TSP",
+   "size_class": "medium",
+   "optimum": 42029,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d",
+    "clustered"
+   ],
+   "stats": {
+    "nn_ratio": 0.635,
+    "nn_ratio_estimator": "full",
+    "structure_note": "empirical clustered (nn_ratio=0.635)",
+    "documented_classes": []
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "linhp318",
+   "n": 318,
+   "dimension": 318,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 318,
+   "instance_file": "data/raw/tsplib/instances/linhp318.tsp",
+   "instance_sha256": "4647db4ff4245670896b038fdbf05e5f605fa37ec3155d14881096255c81d5d8",
+   "comment": "Original 318-city problem (Lin/Kernighan)",
+   "type_meta": "TSP",
+   "size_class": "medium",
+   "optimum": 41345,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d",
+    "clustered"
+   ],
+   "stats": {
+    "nn_ratio": 0.635,
+    "nn_ratio_estimator": "full",
+    "structure_note": "empirical clustered (nn_ratio=0.635)",
+    "documented_classes": []
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "nrw1379",
+   "n": 1379,
+   "dimension": 1379,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 1379,
+   "instance_file": "data/raw/tsplib/instances/nrw1379.tsp",
+   "instance_sha256": "3795847d716a49f196bdb17000eef8982a375c66f9f1b27e905e8bf98aa1c9e8",
+   "comment": "1379 Orte in Nordrhein-Westfalen (Bachem/Wottawa)",
+   "type_meta": "TSP",
+   "size_class": "medium",
+   "optimum": 56638,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d",
+    "geographic"
+   ],
+   "stats": {
+    "nn_ratio": 0.991,
+    "nn_ratio_estimator": "full",
+    "documented_classes": [
+     "geographic"
+    ]
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "p654",
+   "n": 654,
+   "dimension": 654,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 654,
+   "instance_file": "data/raw/tsplib/instances/p654.tsp",
+   "instance_sha256": "6473052770dff7ccf9422545218f180cee38848391df77df54b2f0fd8928294e",
+   "comment": "Drilling problem (Reinelt)",
+   "type_meta": "TSP",
+   "size_class": "medium",
+   "optimum": 34643,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d",
+    "drilling",
+    "clustered"
+   ],
+   "stats": {
+    "nn_ratio": 0.163,
+    "nn_ratio_estimator": "full",
+    "structure_note": "empirical clustered (nn_ratio=0.163)",
+    "documented_classes": [
+     "drilling"
+    ]
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "pa561",
+   "n": 561,
+   "dimension": 561,
+   "edge_weight_type": "EXPLICIT",
+   "edge_weight_format": "LOWER_DIAG_ROW",
+   "has_coords": false,
+   "coord_count": 0,
+   "instance_file": "data/raw/tsplib/instances/pa561.tsp",
+   "instance_sha256": "3ed6148a08881d2b70a9d7de2f57212a4e96043f0ded750fd094a62dbbd79d9d",
+   "comment": "561-city problem (Kleinschmidt)",
+   "type_meta": "TSP",
+   "size_class": "medium",
+   "optimum": 2763,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EXPLICIT",
+   "tags": [
+    "explicit"
+   ],
+   "stats": {
+    "documented_classes": []
+   },
+   "tour_file": "data/raw/tsplib/tours/pa561.tour",
+   "tour_length": 2763,
+   "tour_length_own": 2763,
+   "tour_length_lkh_claim": 2763,
+   "tour_permutation_ok": true,
+   "verifier_agreement": true,
+   "verified": true,
+   "tour_note": "own: ok; harness: ok",
+   "tour_source": "LKH-3.0.6 generated, not published; recomputed length equals the published optimum 2763 -> certified optimal by length equality (seed=1, TIME_LIMIT=6s, MAX_TRIALS=None, OPTIMUM=2763)",
+   "tour_optimal": true,
+   "generation_attempts": [
+    {
+     "tag": "A",
+     "seed": 1,
+     "time_limit": 6,
+     "max_trials": null,
+     "wall_s": 0.31,
+     "recomputed_length": 2763,
+     "lkh_claimed_length": 2763,
+     "ok": true,
+     "verified": true
+    }
+   ]
+  },
+  {
+   "name": "pcb1173",
+   "n": 1173,
+   "dimension": 1173,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 1173,
+   "instance_file": "data/raw/tsplib/instances/pcb1173.tsp",
+   "instance_sha256": "14f0665de450385aa6a59a6f002e8e99103d4550550d38525fa6deb5169d5920",
+   "comment": "Drilling problem (Juenger/Reinelt)",
+   "type_meta": "TSP",
+   "size_class": "medium",
+   "optimum": 56892,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d",
+    "drilling"
+   ],
+   "stats": {
+    "nn_ratio": 1.114,
+    "nn_ratio_estimator": "full",
+    "documented_classes": [
+     "drilling"
+    ]
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "pcb3038",
+   "n": 3038,
+   "dimension": 3038,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 3038,
+   "instance_file": "data/raw/tsplib/instances/pcb3038.tsp",
+   "instance_sha256": "25081ac540357ec34935a4b366f32e58b0d605565b888f876211769ec972b87a",
+   "comment": "Drilling problem (Junger/Reinelt)",
+   "type_meta": "TSP",
+   "size_class": "large",
+   "optimum": 137694,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d",
+    "drilling"
+   ],
+   "stats": {
+    "nn_ratio": 1.202,
+    "nn_ratio_estimator": "full",
+    "documented_classes": [
+     "drilling"
+    ]
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "pcb442",
+   "n": 442,
+   "dimension": 442,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 442,
+   "instance_file": "data/raw/tsplib/instances/pcb442.tsp",
+   "instance_sha256": "0f58bc2f1aa0023764ebc14b3b0dcb6e765ffe173963fdc1cb8443d969842b51",
+   "comment": "Drilling problem (Groetschel/Juenger/Reinelt)",
+   "type_meta": "TSP",
+   "size_class": "medium",
+   "optimum": 50778,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d",
+    "drilling"
+   ],
+   "stats": {
+    "nn_ratio": 1.245,
+    "nn_ratio_estimator": "full",
+    "documented_classes": [
+     "drilling"
+    ]
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "pla33810",
+   "n": 33810,
+   "dimension": 33810,
+   "edge_weight_type": "CEIL_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 33810,
+   "instance_file": "data/raw/tsplib/instances/pla33810.tsp",
+   "instance_sha256": "4f9f6755fb1bec037acde65387d04c512f6a3aa99288c4dc375dd135d90d1691",
+   "comment": "Programmed logic array (Johnson)",
+   "type_meta": "TSP",
+   "size_class": "xl",
+   "optimum": 66048945,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "CEIL_2D",
+   "tags": [
+    "ceil_2d",
+    "vlsi"
+   ],
+   "stats": {
+    "nn_ratio": 1.132,
+    "nn_ratio_estimator": "sampled",
+    "documented_classes": [
+     "vlsi"
+    ]
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "pla7397",
+   "n": 7397,
+   "dimension": 7397,
+   "edge_weight_type": "CEIL_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 7397,
+   "instance_file": "data/raw/tsplib/instances/pla7397.tsp",
+   "instance_sha256": "0c79283fb194355c531fcb6227d4ce377504023b039c53e51d5a44d58cf29998",
+   "comment": "Programmed logic array (Johnson)",
+   "type_meta": "TSP",
+   "size_class": "large",
+   "optimum": 23260728,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "CEIL_2D",
+   "tags": [
+    "ceil_2d",
+    "vlsi",
+    "clustered"
+   ],
+   "stats": {
+    "nn_ratio": 0.59,
+    "nn_ratio_estimator": "sampled",
+    "structure_note": "empirical clustered (nn_ratio=0.59)",
+    "documented_classes": [
+     "vlsi"
+    ]
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "pla85900",
+   "n": 85900,
+   "dimension": 85900,
+   "edge_weight_type": "CEIL_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 85900,
+   "instance_file": "data/raw/tsplib/instances/pla85900.tsp",
+   "instance_sha256": "a26144f6a9bc949c388334d954167f02da862f6134d5c3ab18bf14ce9f79ac20",
+   "comment": "Programmed logic array (Johnson)",
+   "type_meta": "TSP",
+   "size_class": "xl",
+   "optimum": 142382641,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "CEIL_2D",
+   "tags": [
+    "ceil_2d",
+    "vlsi"
+   ],
+   "stats": {
+    "nn_ratio": 1.166,
+    "nn_ratio_estimator": "sampled",
+    "documented_classes": [
+     "vlsi"
+    ]
+   },
+   "tour_file": "data/raw/tsplib/tours/pla85900.tour",
+   "tour_length": 142382641,
+   "tour_length_own": 142382641,
+   "tour_length_lkh_claim": null,
+   "tour_permutation_ok": true,
+   "verifier_agreement": true,
+   "verified": true,
+   "tour_note": "own: ok; harness: ok",
+   "tour_source": "official optimal tour published by the Waterloo TSP site (https://www.math.uwaterloo.ca/tsp/pla85900/data/pla85900_opt.tour), found by Concorde branch-and-cut; length 142382641 (published optimum)",
+   "tour_optimal": true,
+   "generation_attempts": [
+    {
+     "tag": "published",
+     "seed": null,
+     "time_limit": null,
+     "max_trials": null,
+     "wall_s": null,
+     "recomputed_length": 142382641,
+     "lkh_claimed_length": null,
+     "ok": null,
+     "verified": null
+    }
+   ]
+  },
+  {
+   "name": "pr1002",
+   "n": 1002,
+   "dimension": 1002,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 1002,
+   "instance_file": "data/raw/tsplib/instances/pr1002.tsp",
+   "instance_sha256": "2211b491e3b8c6ad087d58ead2a8480f9b1bb006fc4b9a245fc594cedd2ee8a7",
+   "comment": "1002-city problem (Padberg/Rinaldi)",
+   "type_meta": "TSP",
+   "size_class": "medium",
+   "optimum": 259045,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d"
+   ],
+   "stats": {
+    "nn_ratio": 0.789,
+    "nn_ratio_estimator": "full",
+    "documented_classes": []
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "pr107",
+   "n": 107,
+   "dimension": 107,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 107,
+   "instance_file": "data/raw/tsplib/instances/pr107.tsp",
+   "instance_sha256": "e0d774d2e853fbb1a507f06e8aa83e625690edc29866268e970471ea6febf65b",
+   "comment": "107-city problem (Padberg/Rinaldi)",
+   "type_meta": "TSP",
+   "size_class": "small_exact",
+   "optimum": 44303,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d",
+    "clustered"
+   ],
+   "stats": {
+    "nn_ratio": 0.552,
+    "nn_ratio_estimator": "full",
+    "structure_note": "empirical clustered (nn_ratio=0.552)",
+    "documented_classes": []
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "pr124",
+   "n": 124,
+   "dimension": 124,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 124,
+   "instance_file": "data/raw/tsplib/instances/pr124.tsp",
+   "instance_sha256": "88d68985ef106d22d1f71ed596dbb19d044b4ef6c848015ed42be5f36bb95f45",
+   "comment": "124-city problem (Padberg/Rinaldi)",
+   "type_meta": "TSP",
+   "size_class": "small_exact",
+   "optimum": 59030,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d",
+    "clustered"
+   ],
+   "stats": {
+    "nn_ratio": 0.601,
+    "nn_ratio_estimator": "full",
+    "structure_note": "empirical clustered (nn_ratio=0.601)",
+    "documented_classes": []
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "pr136",
+   "n": 136,
+   "dimension": 136,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 136,
+   "instance_file": "data/raw/tsplib/instances/pr136.tsp",
+   "instance_sha256": "15b7b21610bcc291167d380367f9e2f220a9ba1ad8216567c899e9382f9952c4",
+   "comment": "136-city problem (Padberg/Rinaldi)",
+   "type_meta": "TSP",
+   "size_class": "small_exact",
+   "optimum": 96772,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d"
+   ],
+   "stats": {
+    "nn_ratio": 1.438,
+    "nn_ratio_estimator": "full",
+    "documented_classes": []
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "pr144",
+   "n": 144,
+   "dimension": 144,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 144,
+   "instance_file": "data/raw/tsplib/instances/pr144.tsp",
+   "instance_sha256": "b392bffad739740403404e3c7d4d2d8918fb6bd39f585ed18c5c42b62d96c0ad",
+   "comment": "144-city problem (Padberg/Rinaldi)",
+   "type_meta": "TSP",
+   "size_class": "small_exact",
+   "optimum": 58537,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d",
+    "clustered"
+   ],
+   "stats": {
+    "nn_ratio": 0.252,
+    "nn_ratio_estimator": "full",
+    "structure_note": "empirical clustered (nn_ratio=0.252)",
+    "documented_classes": []
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "pr152",
+   "n": 152,
+   "dimension": 152,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 152,
+   "instance_file": "data/raw/tsplib/instances/pr152.tsp",
+   "instance_sha256": "3448615f2e08f5f1d5a0f6114893c0c0a3e6faae426bb245b8c64a89ff4d032b",
+   "comment": "152-city problem (Padberg/Rinaldi)",
+   "type_meta": "TSP",
+   "size_class": "small_exact",
+   "optimum": 73682,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d",
+    "clustered"
+   ],
+   "stats": {
+    "nn_ratio": 0.325,
+    "nn_ratio_estimator": "full",
+    "structure_note": "empirical clustered (nn_ratio=0.325)",
+    "documented_classes": []
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "pr226",
+   "n": 226,
+   "dimension": 226,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 226,
+   "instance_file": "data/raw/tsplib/instances/pr226.tsp",
+   "instance_sha256": "06e9aa41740da7db7f5058ba4cfd0302e9fe95ebc7d769c6610407f162ba16b9",
+   "comment": "226-city problem (Padberg/Rinaldi)",
+   "type_meta": "TSP",
+   "size_class": "small_exact",
+   "optimum": 80369,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d",
+    "clustered"
+   ],
+   "stats": {
+    "nn_ratio": 0.241,
+    "nn_ratio_estimator": "full",
+    "structure_note": "empirical clustered (nn_ratio=0.241)",
+    "documented_classes": []
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "pr2392",
+   "n": 2392,
+   "dimension": 2392,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 2392,
+   "instance_file": "data/raw/tsplib/instances/pr2392.tsp",
+   "instance_sha256": "f08186bb906df499bcd6e86455afca29da0d83375e10ed6001872ad6e06334f1",
+   "comment": "2392-city problem (Padberg/Rinaldi)",
+   "type_meta": "TSP",
+   "size_class": "medium",
+   "optimum": 378032,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d",
+    "uniform"
+   ],
+   "stats": {
+    "nn_ratio": 0.935,
+    "nn_ratio_estimator": "full",
+    "structure_note": "empirical uniform (nn_ratio=0.935)",
+    "documented_classes": []
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "pr264",
+   "n": 264,
+   "dimension": 264,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 264,
+   "instance_file": "data/raw/tsplib/instances/pr264.tsp",
+   "instance_sha256": "af8238a6cc962d77d50d4d8b3f0c9099fe972f7858994ef8cf4ccb2d31b2e6c0",
+   "comment": "264-city problem (Padberg/Rinaldi)",
+   "type_meta": "TSP",
+   "size_class": "small_exact",
+   "optimum": 49135,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d",
+    "clustered"
+   ],
+   "stats": {
+    "nn_ratio": 0.493,
+    "nn_ratio_estimator": "full",
+    "structure_note": "empirical clustered (nn_ratio=0.493)",
+    "documented_classes": []
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "pr299",
+   "n": 299,
+   "dimension": 299,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 299,
+   "instance_file": "data/raw/tsplib/instances/pr299.tsp",
+   "instance_sha256": "5d6f56b38a570e6cb30742b5ef112026f18600828a80993c3f047d20760d976f",
+   "comment": "299-city problem (Padberg/Rinaldi)",
+   "type_meta": "TSP",
+   "size_class": "small_exact",
+   "optimum": 48191,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d",
+    "uniform"
+   ],
+   "stats": {
+    "nn_ratio": 1.001,
+    "nn_ratio_estimator": "full",
+    "structure_note": "empirical uniform (nn_ratio=1.001)",
+    "documented_classes": []
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "pr439",
+   "n": 439,
+   "dimension": 439,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 439,
+   "instance_file": "data/raw/tsplib/instances/pr439.tsp",
+   "instance_sha256": "45118258cc9f42372f3eed76bcbc9a99902052b508ccdf65e5c5469398f1b2fa",
+   "comment": "439-city problem (Padberg/Rinaldi)",
+   "type_meta": "TSP",
+   "size_class": "medium",
+   "optimum": 107217,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d",
+    "clustered"
+   ],
+   "stats": {
+    "nn_ratio": 0.493,
+    "nn_ratio_estimator": "full",
+    "structure_note": "empirical clustered (nn_ratio=0.493)",
+    "documented_classes": []
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "pr76",
+   "n": 76,
+   "dimension": 76,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 76,
+   "instance_file": "data/raw/tsplib/instances/pr76.tsp",
+   "instance_sha256": "5746518c9358041835e887663ad6c8b65432ff4b21eabf69e46417b4324ddcec",
+   "comment": "76-city problem (Padberg/Rinaldi)",
+   "type_meta": "TSP",
+   "size_class": "small_exact",
+   "optimum": 108159,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d"
+   ],
+   "stats": {
+    "nn_ratio": 0.816,
+    "nn_ratio_estimator": "full",
+    "documented_classes": []
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "rat195",
+   "n": 195,
+   "dimension": 195,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 195,
+   "instance_file": "data/raw/tsplib/instances/rat195.tsp",
+   "instance_sha256": "8218a9ebc7b7af2044cf8a27929513eb6975e75af2a87ddae8510c6f275796a5",
+   "comment": "Rattled grid (Pulleyblank)",
+   "type_meta": "TSP",
+   "size_class": "small_exact",
+   "optimum": 2323,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d",
+    "grid"
+   ],
+   "stats": {
+    "nn_ratio": 1.475,
+    "nn_ratio_estimator": "full",
+    "documented_classes": [
+     "grid"
+    ]
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "rat575",
+   "n": 575,
+   "dimension": 575,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 575,
+   "instance_file": "data/raw/tsplib/instances/rat575.tsp",
+   "instance_sha256": "7790177e38dba62ddd3823e4ac94aa677fb8b518a8e1e8a70bbe604529fd8619",
+   "comment": "Rattled grid (Pulleyblank)",
+   "type_meta": "TSP",
+   "size_class": "medium",
+   "optimum": 6773,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d",
+    "grid"
+   ],
+   "stats": {
+    "nn_ratio": 1.341,
+    "nn_ratio_estimator": "full",
+    "documented_classes": [
+     "grid"
+    ]
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "rat783",
+   "n": 783,
+   "dimension": 783,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 783,
+   "instance_file": "data/raw/tsplib/instances/rat783.tsp",
+   "instance_sha256": "b9535dc5e44549f613bf6e34ee8667eed6f7a13e6b74c0b0451de95a480cabde",
+   "comment": "Rattled grid (Pulleyblank)",
+   "type_meta": "TSP",
+   "size_class": "medium",
+   "optimum": 8806,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d",
+    "grid"
+   ],
+   "stats": {
+    "nn_ratio": 1.206,
+    "nn_ratio_estimator": "full",
+    "documented_classes": [
+     "grid"
+    ]
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "rat99",
+   "n": 99,
+   "dimension": 99,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 99,
+   "instance_file": "data/raw/tsplib/instances/rat99.tsp",
+   "instance_sha256": "f880e9afe0b655b5b0deae0b8835a5b48622172e28a1c1fc9bf70100cb97b46a",
+   "comment": "Rattled grid (Pulleyblank)",
+   "type_meta": "TSP",
+   "size_class": "small_exact",
+   "optimum": 1211,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d",
+    "grid"
+   ],
+   "stats": {
+    "nn_ratio": 1.448,
+    "nn_ratio_estimator": "full",
+    "documented_classes": [
+     "grid"
+    ]
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "rd100",
+   "n": 100,
+   "dimension": 100,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 100,
+   "instance_file": "data/raw/tsplib/instances/rd100.tsp",
+   "instance_sha256": "6f62863c4f5d9fe1d7226077923716b8d0ba76d58bae7eb65fdaff127c5cdf5c",
+   "comment": "100-city random TSP (Reinelt)",
+   "type_meta": "TSP",
+   "size_class": "small_exact",
+   "optimum": 7910,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d",
+    "uniform"
+   ],
+   "stats": {
+    "nn_ratio": 1.003,
+    "nn_ratio_estimator": "full",
+    "documented_classes": [
+     "uniform"
+    ]
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "rd400",
+   "n": 400,
+   "dimension": 400,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 400,
+   "instance_file": "data/raw/tsplib/instances/rd400.tsp",
+   "instance_sha256": "1f2543164d67d93eaea4537f3033a94fa8f14d105f3caf8a817abaddcd346693",
+   "comment": "400-city random TSP (Reinelt)",
+   "type_meta": "TSP",
+   "size_class": "medium",
+   "optimum": 15281,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d",
+    "uniform"
+   ],
+   "stats": {
+    "nn_ratio": 0.949,
+    "nn_ratio_estimator": "full",
+    "documented_classes": [
+     "uniform"
+    ]
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "rl11849",
+   "n": 11849,
+   "dimension": 11849,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 11849,
+   "instance_file": "data/raw/tsplib/instances/rl11849.tsp",
+   "instance_sha256": "abbfe2a3b9a039e7b86c8b01fcc4644ed2e7dc7a2b20f111392e07c20803386c",
+   "comment": "11849-city TSP (Reinelt)",
+   "type_meta": "TSP",
+   "size_class": "large",
+   "optimum": 923288,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d"
+   ],
+   "stats": {
+    "nn_ratio": 0.743,
+    "nn_ratio_estimator": "sampled",
+    "documented_classes": []
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "rl1304",
+   "n": 1304,
+   "dimension": 1304,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 1304,
+   "instance_file": "data/raw/tsplib/instances/rl1304.tsp",
+   "instance_sha256": "5ff734892f9500f46491340b0cd58e844a322a373ec6a07e026687a253e568be",
+   "comment": "1304-city TSP (Reinelt)",
+   "type_meta": "TSP",
+   "size_class": "medium",
+   "optimum": 252948,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d",
+    "clustered"
+   ],
+   "stats": {
+    "nn_ratio": 0.495,
+    "nn_ratio_estimator": "full",
+    "structure_note": "empirical clustered (nn_ratio=0.495)",
+    "documented_classes": []
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "rl1323",
+   "n": 1323,
+   "dimension": 1323,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 1323,
+   "instance_file": "data/raw/tsplib/instances/rl1323.tsp",
+   "instance_sha256": "53bb2e53c7846fb6244bfbb3d7d8a92062d05fd9e1031cecd4060affe56d9521",
+   "comment": "1323-city TSP (Reinelt)",
+   "type_meta": "TSP",
+   "size_class": "medium",
+   "optimum": 270199,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d",
+    "clustered"
+   ],
+   "stats": {
+    "nn_ratio": 0.556,
+    "nn_ratio_estimator": "full",
+    "structure_note": "empirical clustered (nn_ratio=0.556)",
+    "documented_classes": []
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "rl1889",
+   "n": 1889,
+   "dimension": 1889,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 1889,
+   "instance_file": "data/raw/tsplib/instances/rl1889.tsp",
+   "instance_sha256": "6be6b4e2d3e3a2c4119bd2248ee209d1c6856741291ffa6523e4d7feea94d2f8",
+   "comment": "1889-city TSP (Reinelt)",
+   "type_meta": "TSP",
+   "size_class": "medium",
+   "optimum": 316536,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d",
+    "clustered"
+   ],
+   "stats": {
+    "nn_ratio": 0.591,
+    "nn_ratio_estimator": "full",
+    "structure_note": "empirical clustered (nn_ratio=0.591)",
+    "documented_classes": []
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "rl5915",
+   "n": 5915,
+   "dimension": 5915,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 5915,
+   "instance_file": "data/raw/tsplib/instances/rl5915.tsp",
+   "instance_sha256": "f0a3d2f8ea18e53b1428bab2ad5dd976b887101063371aae092a2ead20eaa899",
+   "comment": "5915-city TSP (Reinelt)",
+   "type_meta": "TSP",
+   "size_class": "large",
+   "optimum": 565530,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d",
+    "clustered"
+   ],
+   "stats": {
+    "nn_ratio": 0.67,
+    "nn_ratio_estimator": "sampled",
+    "structure_note": "empirical clustered (nn_ratio=0.67)",
+    "documented_classes": []
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "rl5934",
+   "n": 5934,
+   "dimension": 5934,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 5934,
+   "instance_file": "data/raw/tsplib/instances/rl5934.tsp",
+   "instance_sha256": "9b16ad6a492201fd83dfc739fc37f3948057ccd99707408be350b411e62a9da8",
+   "comment": "5934-city TSP (Reinelt)",
+   "type_meta": "TSP",
+   "size_class": "large",
+   "optimum": 556045,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d",
+    "clustered"
+   ],
+   "stats": {
+    "nn_ratio": 0.598,
+    "nn_ratio_estimator": "sampled",
+    "structure_note": "empirical clustered (nn_ratio=0.598)",
+    "documented_classes": []
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "si1032",
+   "n": 1032,
+   "dimension": 1032,
+   "edge_weight_type": "EXPLICIT",
+   "edge_weight_format": "UPPER_DIAG_ROW",
+   "has_coords": false,
+   "coord_count": 0,
+   "instance_file": "data/raw/tsplib/instances/si1032.tsp",
+   "instance_sha256": "54ba7b531cfc87720a2ffc4124283cfa70bde4774fe8394f824622fbd8a5a9a1",
+   "comment": "",
+   "type_meta": "TSP (M.~Hofmeister)",
+   "size_class": "medium",
+   "optimum": 92650,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EXPLICIT",
+   "tags": [
+    "explicit"
+   ],
+   "stats": {
+    "documented_classes": []
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "si175",
+   "n": 175,
+   "dimension": 175,
+   "edge_weight_type": "EXPLICIT",
+   "edge_weight_format": "UPPER_DIAG_ROW",
+   "has_coords": false,
+   "coord_count": 0,
+   "instance_file": "data/raw/tsplib/instances/si175.tsp",
+   "instance_sha256": "f1c43203b7afa7cac97c67dce9f73b543cc622dbb36b91d0edfa6e5393c4e565",
+   "comment": "",
+   "type_meta": "TSP (M.~Hofmeister)",
+   "size_class": "small_exact",
+   "optimum": 21407,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EXPLICIT",
+   "tags": [
+    "explicit"
+   ],
+   "stats": {
+    "documented_classes": []
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "si535",
+   "n": 535,
+   "dimension": 535,
+   "edge_weight_type": "EXPLICIT",
+   "edge_weight_format": "UPPER_DIAG_ROW",
+   "has_coords": false,
+   "coord_count": 0,
+   "instance_file": "data/raw/tsplib/instances/si535.tsp",
+   "instance_sha256": "2b6b2062a2e6e7a203830b0a88418a3955d7ec51a106eb455a75c4621dc1fadc",
+   "comment": "",
+   "type_meta": "TSP (M.~Hofmeister)",
+   "size_class": "medium",
+   "optimum": 48450,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EXPLICIT",
+   "tags": [
+    "explicit"
+   ],
+   "stats": {
+    "documented_classes": []
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "st70",
+   "n": 70,
+   "dimension": 70,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 70,
+   "instance_file": "data/raw/tsplib/instances/st70.tsp",
+   "instance_sha256": "60c09e8886609bf22d6dc699fe7d7aa1924207d084578aad1a377ec65cf15b1b",
+   "comment": "70-city problem (Smith/Thompson)",
+   "type_meta": "TSP",
+   "size_class": "small_exact",
+   "optimum": 675,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d",
+    "uniform"
+   ],
+   "stats": {
+    "nn_ratio": 1.061,
+    "nn_ratio_estimator": "full",
+    "structure_note": "empirical uniform (nn_ratio=1.061)",
+    "documented_classes": []
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "swiss42",
+   "n": 42,
+   "dimension": 42,
+   "edge_weight_type": "EXPLICIT",
+   "edge_weight_format": "FULL_MATRIX",
+   "has_coords": false,
+   "coord_count": 0,
+   "instance_file": "data/raw/tsplib/instances/swiss42.tsp",
+   "instance_sha256": "0dbcd4742ec894c70135c5873cbb06f49a643bdd6efbb755f8e02aa9faad8da4",
+   "comment": "42 Staedte Schweiz (Fricker)",
+   "type_meta": "TSP",
+   "size_class": "small_exact",
+   "optimum": 1273,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EXPLICIT",
+   "tags": [
+    "explicit",
+    "geographic"
+   ],
+   "stats": {
+    "documented_classes": [
+     "geographic"
+    ]
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "ts225",
+   "n": 225,
+   "dimension": 225,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 225,
+   "instance_file": "data/raw/tsplib/instances/ts225.tsp",
+   "instance_sha256": "efbb94f391a03df97fc46492e02d8756dc8a8c9fb6a98b4b74fbb6dedbc25913",
+   "comment": "225-city problem (Juenger,Raecke,Tschoecke)",
+   "type_meta": "TSP",
+   "size_class": "small_exact",
+   "optimum": 126643,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d"
+   ],
+   "stats": {
+    "nn_ratio": 1.25,
+    "nn_ratio_estimator": "full",
+    "documented_classes": []
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "tsp225",
+   "n": 225,
+   "dimension": 225,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 225,
+   "instance_file": "data/raw/tsplib/instances/tsp225.tsp",
+   "instance_sha256": "3d356ab7c1a724cd1e05e0809cf2db11932c3bc8f54f6124e02c2b6c7f5fd901",
+   "comment": "A TSP problem (Reinelt)",
+   "type_meta": "TSP",
+   "size_class": "small_exact",
+   "optimum": 3916,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d"
+   ],
+   "stats": {
+    "nn_ratio": 1.305,
+    "nn_ratio_estimator": "full",
+    "documented_classes": []
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "u1060",
+   "n": 1060,
+   "dimension": 1060,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 1060,
+   "instance_file": "data/raw/tsplib/instances/u1060.tsp",
+   "instance_sha256": "b650149d3662588d39be22024c04b68df2957c0c7ab2a351ef84b30e780505c0",
+   "comment": "Drilling problem problem (Reinelt)",
+   "type_meta": "TSP",
+   "size_class": "medium",
+   "optimum": 224094,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d",
+    "drilling"
+   ],
+   "stats": {
+    "nn_ratio": 0.768,
+    "nn_ratio_estimator": "full",
+    "documented_classes": [
+     "drilling"
+    ]
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "u1432",
+   "n": 1432,
+   "dimension": 1432,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 1432,
+   "instance_file": "data/raw/tsplib/instances/u1432.tsp",
+   "instance_sha256": "3762b5ec208d8ba303863f6a1a0d2edbb4930edd9e4742b2046df07699199c2f",
+   "comment": "Drilling problem (Reinelt)",
+   "type_meta": "TSP",
+   "size_class": "medium",
+   "optimum": 152970,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d",
+    "drilling"
+   ],
+   "stats": {
+    "nn_ratio": 1.485,
+    "nn_ratio_estimator": "full",
+    "documented_classes": [
+     "drilling"
+    ]
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "u159",
+   "n": 159,
+   "dimension": 159,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 159,
+   "instance_file": "data/raw/tsplib/instances/u159.tsp",
+   "instance_sha256": "1659117da1c9b76e2d63a2a622a3991660a1df655c03f31bb9b2e95f5c7e0365",
+   "comment": "Drilling problem (Reinelt)",
+   "type_meta": "TSP",
+   "size_class": "small_exact",
+   "optimum": 42080,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d",
+    "drilling"
+   ],
+   "stats": {
+    "nn_ratio": 1.043,
+    "nn_ratio_estimator": "full",
+    "documented_classes": [
+     "drilling"
+    ]
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "u1817",
+   "n": 1817,
+   "dimension": 1817,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 1817,
+   "instance_file": "data/raw/tsplib/instances/u1817.tsp",
+   "instance_sha256": "a91126f8908ae999bd9358ad43bf4b88c7298cdef19c67acbfe9b6819d1d56b0",
+   "comment": "Drilling problem (Reinelt)",
+   "type_meta": "TSP",
+   "size_class": "medium",
+   "optimum": 57201,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d",
+    "drilling"
+   ],
+   "stats": {
+    "nn_ratio": 1.027,
+    "nn_ratio_estimator": "full",
+    "documented_classes": [
+     "drilling"
+    ]
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "u2152",
+   "n": 2152,
+   "dimension": 2152,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 2152,
+   "instance_file": "data/raw/tsplib/instances/u2152.tsp",
+   "instance_sha256": "11674ff5e28ab66ca4cf0a379fc2f45c60041c83e09a76fe22dd1d58f8f9c41a",
+   "comment": "Drilling problem (Reinelt)",
+   "type_meta": "TSP",
+   "size_class": "medium",
+   "optimum": 64253,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d",
+    "drilling"
+   ],
+   "stats": {
+    "nn_ratio": 1.127,
+    "nn_ratio_estimator": "full",
+    "documented_classes": [
+     "drilling"
+    ]
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "u2319",
+   "n": 2319,
+   "dimension": 2319,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 2319,
+   "instance_file": "data/raw/tsplib/instances/u2319.tsp",
+   "instance_sha256": "a7156ff00bb77eade4578d2ea8380de08334983e74c194985981a4bee5f4825f",
+   "comment": "Drilling problem (Reinelt)",
+   "type_meta": "TSP",
+   "size_class": "medium",
+   "optimum": 234256,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d",
+    "drilling"
+   ],
+   "stats": {
+    "nn_ratio": 1.89,
+    "nn_ratio_estimator": "full",
+    "documented_classes": [
+     "drilling"
+    ]
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "u574",
+   "n": 574,
+   "dimension": 574,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 574,
+   "instance_file": "data/raw/tsplib/instances/u574.tsp",
+   "instance_sha256": "f6219abf1edc76e50e89126659257ba6d55d16551dcb25d6c6733b8566782ad3",
+   "comment": "Drilling problem (Reinelt)",
+   "type_meta": "TSP",
+   "size_class": "medium",
+   "optimum": 36905,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d",
+    "drilling"
+   ],
+   "stats": {
+    "nn_ratio": 0.754,
+    "nn_ratio_estimator": "full",
+    "documented_classes": [
+     "drilling"
+    ]
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "u724",
+   "n": 724,
+   "dimension": 724,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 724,
+   "instance_file": "data/raw/tsplib/instances/u724.tsp",
+   "instance_sha256": "d13ca314d1c2cddebf473b4e049665ddd4c2814badf2be4b3ec15077dad6459f",
+   "comment": "Drilling problem (Reinelt)",
+   "type_meta": "TSP",
+   "size_class": "medium",
+   "optimum": 41910,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d",
+    "drilling"
+   ],
+   "stats": {
+    "nn_ratio": 1.166,
+    "nn_ratio_estimator": "full",
+    "documented_classes": [
+     "drilling"
+    ]
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "ulysses16",
+   "n": 16,
+   "dimension": 16,
+   "edge_weight_type": "GEO",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 16,
+   "instance_file": "data/raw/tsplib/instances/ulysses16.tsp",
+   "instance_sha256": "46064545dbb24b7f53b9b26802b422a903d92bc51ab835a73ec15733ab3cac46",
+   "comment": "Odyssey of Ulysses (Groetschel/Padberg)",
+   "type_meta": "TSP",
+   "size_class": "small_exact",
+   "optimum": 6859,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "GEO",
+   "tags": [
+    "geographic",
+    "geo",
+    "clustered"
+   ],
+   "stats": {
+    "nn_ratio": 0.663,
+    "nn_ratio_estimator": "full",
+    "structure_note": "empirical clustered (nn_ratio=0.663)",
+    "documented_classes": [
+     "geographic"
+    ]
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "ulysses22",
+   "n": 22,
+   "dimension": 22,
+   "edge_weight_type": "GEO",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 22,
+   "instance_file": "data/raw/tsplib/instances/ulysses22.tsp",
+   "instance_sha256": "5d78d3131b51d4130c28495ecc558da9208fbb9a8f4f7d38535421371ba79898",
+   "comment": "Odyssey of Ulysses (Groetschel/Padberg)",
+   "type_meta": "TSP",
+   "size_class": "small_exact",
+   "optimum": 7013,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "GEO",
+   "tags": [
+    "geographic",
+    "geo",
+    "clustered"
+   ],
+   "stats": {
+    "nn_ratio": 0.649,
+    "nn_ratio_estimator": "full",
+    "structure_note": "empirical clustered (nn_ratio=0.649)",
+    "documented_classes": [
+     "geographic"
+    ]
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "usa13509",
+   "n": 13509,
+   "dimension": 13509,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 13509,
+   "instance_file": "data/raw/tsplib/instances/usa13509.tsp",
+   "instance_sha256": "f2d7c9f97b9b343b868c72388241e803f099af551e563a10e183778b7e38ada1",
+   "comment": "The file US.lat-long.Z can be found in the directory /doc/geography.",
+   "type_meta": "TSP",
+   "size_class": "large",
+   "optimum": 19982859,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d",
+    "clustered"
+   ],
+   "stats": {
+    "nn_ratio": 0.536,
+    "nn_ratio_estimator": "sampled",
+    "structure_note": "empirical clustered (nn_ratio=0.536)",
+    "documented_classes": []
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "vm1084",
+   "n": 1084,
+   "dimension": 1084,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 1084,
+   "instance_file": "data/raw/tsplib/instances/vm1084.tsp",
+   "instance_sha256": "37bdb51ff01b47f7f76189ff366f9ee11ae56799860ca9cf53dbb2175376a34d",
+   "comment": "1084-city problem (Reinelt)",
+   "type_meta": "TSP",
+   "size_class": "medium",
+   "optimum": 239297,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d",
+    "clustered"
+   ],
+   "stats": {
+    "nn_ratio": 0.615,
+    "nn_ratio_estimator": "full",
+    "structure_note": "empirical clustered (nn_ratio=0.615)",
+    "documented_classes": []
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  },
+  {
+   "name": "vm1748",
+   "n": 1748,
+   "dimension": 1748,
+   "edge_weight_type": "EUC_2D",
+   "edge_weight_format": null,
+   "has_coords": true,
+   "coord_count": 1748,
+   "instance_file": "data/raw/tsplib/instances/vm1748.tsp",
+   "instance_sha256": "7f7ee48f6af398c0a95cfa985f638a185268789bb191d6d31161ebcd465c7ca0",
+   "comment": "1784-city problem (Reinelt)",
+   "type_meta": "TSP",
+   "size_class": "medium",
+   "optimum": 336556,
+   "optimum_source": "Reinelt TSPLIB95 STSP optimal-solutions table, https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html (Heidelberg host dead; Wayback snapshot of Reinelt's own page), corroborated by https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+   "optimum_variant": null,
+   "harness_parse_ok": true,
+   "harness_dist_type": "EUC_2D",
+   "tags": [
+    "euc_2d",
+    "clustered"
+   ],
+   "stats": {
+    "nn_ratio": 0.622,
+    "nn_ratio_estimator": "full",
+    "structure_note": "empirical clustered (nn_ratio=0.622)",
+    "documented_classes": []
+   },
+   "tour_file": null,
+   "tour_length": null,
+   "tour_source": null,
+   "verified": false,
+   "tour_optimal": false
+  }
+ ]
+}

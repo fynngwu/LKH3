@@ -1,0 +1,44 @@
+{
+  "csv": "tsp/routes/r1_sched/results/phase2_candset.csv",
+  "cells": [
+    {"tag": "p2_delau", "instance": "u5k", "budget": 1, "seed": 1, "grace": 600, "params": {"CANDIDATE_SET_TYPE": "DELAUNAY"}},
+    {"tag": "p2_delau_ip100", "instance": "u5k", "budget": 1, "seed": 1, "grace": 600, "params": {"CANDIDATE_SET_TYPE": "DELAUNAY", "INITIAL_PERIOD": 100}},
+    {"tag": "p2_delau_ip0", "instance": "u5k", "budget": 1, "seed": 1, "grace": 600, "params": {"CANDIDATE_SET_TYPE": "DELAUNAY", "INITIAL_PERIOD": 0}},
+    {"tag": "p2_pop_ip0", "instance": "u5k", "budget": 1, "seed": 1, "grace": 600, "params": {"CANDIDATE_SET_TYPE": "POPMUSIC", "INITIAL_PERIOD": 0}},
+    {"tag": "p2_pop_default", "instance": "u5k", "budget": 1, "seed": 1, "grace": 600, "params": {"CANDIDATE_SET_TYPE": "POPMUSIC"}},
+    {"tag": "p2_alpha_ip0_mc10", "instance": "u5k", "budget": 1, "seed": 1, "grace": 600, "params": {"INITIAL_PERIOD": 0, "MAX_CANDIDATES": 10}},
+    {"tag": "p2_alpha_default_mc10", "instance": "u5k", "budget": 1, "seed": 1, "grace": 600, "params": {"MAX_CANDIDATES": 10}},
+
+    {"tag": "p2_delau", "instance": "fnl4461", "budget": 1, "seed": 1, "grace": 600, "params": {"CANDIDATE_SET_TYPE": "DELAUNAY"}},
+    {"tag": "p2_delau_ip100", "instance": "fnl4461", "budget": 1, "seed": 1, "grace": 600, "params": {"CANDIDATE_SET_TYPE": "DELAUNAY", "INITIAL_PERIOD": 100}},
+    {"tag": "p2_delau_ip0", "instance": "fnl4461", "budget": 1, "seed": 1, "grace": 600, "params": {"CANDIDATE_SET_TYPE": "DELAUNAY", "INITIAL_PERIOD": 0}},
+    {"tag": "p2_pop_ip0", "instance": "fnl4461", "budget": 1, "seed": 1, "grace": 600, "params": {"CANDIDATE_SET_TYPE": "POPMUSIC", "INITIAL_PERIOD": 0}},
+    {"tag": "p2_pop_default", "instance": "fnl4461", "budget": 1, "seed": 1, "grace": 600, "params": {"CANDIDATE_SET_TYPE": "POPMUSIC"}},
+    {"tag": "p2_alpha_ip0_mc10", "instance": "fnl4461", "budget": 1, "seed": 1, "grace": 600, "params": {"INITIAL_PERIOD": 0, "MAX_CANDIDATES": 10}},
+    {"tag": "p2_alpha_default_mc10", "instance": "fnl4461", "budget": 1, "seed": 1, "grace": 600, "params": {"MAX_CANDIDATES": 10}},
+
+    {"tag": "p2_delau", "instance": "pcb3038", "budget": 1, "seed": 1, "grace": 600, "params": {"CANDIDATE_SET_TYPE": "DELAUNAY"}},
+    {"tag": "p2_delau_ip100", "instance": "pcb3038", "budget": 1, "seed": 1, "grace": 600, "params": {"CANDIDATE_SET_TYPE": "DELAUNAY", "INITIAL_PERIOD": 100}},
+    {"tag": "p2_delau_ip0", "instance": "pcb3038", "budget": 1, "seed": 1, "grace": 600, "params": {"CANDIDATE_SET_TYPE": "DELAUNAY", "INITIAL_PERIOD": 0}},
+    {"tag": "p2_pop_ip0", "instance": "pcb3038", "budget": 1, "seed": 1, "grace": 600, "params": {"CANDIDATE_SET_TYPE": "POPMUSIC", "INITIAL_PERIOD": 0}},
+    {"tag": "p2_pop_default", "instance": "pcb3038", "budget": 1, "seed": 1, "grace": 600, "params": {"CANDIDATE_SET_TYPE": "POPMUSIC"}},
+    {"tag": "p2_alpha_ip0_mc10", "instance": "pcb3038", "budget": 1, "seed": 1, "grace": 600, "params": {"INITIAL_PERIOD": 0, "MAX_CANDIDATES": 10}},
+    {"tag": "p2_alpha_default_mc10", "instance": "pcb3038", "budget": 1, "seed": 1, "grace": 600, "params": {"MAX_CANDIDATES": 10}},
+
+    {"tag": "p2_delau", "instance": "pr2392", "budget": 1, "seed": 1, "grace": 600, "params": {"CANDIDATE_SET_TYPE": "DELAUNAY"}},
+    {"tag": "p2_delau_ip100", "instance": "pr2392", "budget": 1, "seed": 1, "grace": 600, "params": {"CANDIDATE_SET_TYPE": "DELAUNAY", "INITIAL_PERIOD": 100}},
+    {"tag": "p2_delau_ip0", "instance": "pr2392", "budget": 1, "seed": 1, "grace": 600, "params": {"CANDIDATE_SET_TYPE": "DELAUNAY", "INITIAL_PERIOD": 0}},
+    {"tag": "p2_pop_ip0", "instance": "pr2392", "budget": 1, "seed": 1, "grace": 600, "params": {"CANDIDATE_SET_TYPE": "POPMUSIC", "INITIAL_PERIOD": 0}},
+    {"tag": "p2_pop_default", "instance": "pr2392", "budget": 1, "seed": 1, "grace": 600, "params": {"CANDIDATE_SET_TYPE": "POPMUSIC"}},
+    {"tag": "p2_alpha_ip0_mc10", "instance": "pr2392", "budget": 1, "seed": 1, "grace": 600, "params": {"INITIAL_PERIOD": 0, "MAX_CANDIDATES": 10}},
+    {"tag": "p2_alpha_default_mc10", "instance": "pr2392", "budget": 1, "seed": 1, "grace": 600, "params": {"MAX_CANDIDATES": 10}},
+
+    {"tag": "p2_delau", "instance": "pr1002", "budget": 1, "seed": 1, "grace": 600, "params": {"CANDIDATE_SET_TYPE": "DELAUNAY"}},
+    {"tag": "p2_delau_ip100", "instance": "pr1002", "budget": 1, "seed": 1, "grace": 600, "params": {"CANDIDATE_SET_TYPE": "DELAUNAY", "INITIAL_PERIOD": 100}},
+    {"tag": "p2_delau_ip0", "instance": "pr1002", "budget": 1, "seed": 1, "grace": 600, "params": {"CANDIDATE_SET_TYPE": "DELAUNAY", "INITIAL_PERIOD": 0}},
+    {"tag": "p2_pop_ip0", "instance": "pr1002", "budget": 1, "seed": 1, "grace": 600, "params": {"CANDIDATE_SET_TYPE": "POPMUSIC", "INITIAL_PERIOD": 0}},
+    {"tag": "p2_pop_default", "instance": "pr1002", "budget": 1, "seed": 1, "grace": 600, "params": {"CANDIDATE_SET_TYPE": "POPMUSIC"}},
+    {"tag": "p2_alpha_ip0_mc10", "instance": "pr1002", "budget": 1, "seed": 1, "grace": 600, "params": {"INITIAL_PERIOD": 0, "MAX_CANDIDATES": 10}},
+    {"tag": "p2_alpha_default_mc10", "instance": "pr1002", "budget": 1, "seed": 1, "grace": 600, "params": {"MAX_CANDIDATES": 10}}
+  ]
+}

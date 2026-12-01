@@ -1,0 +1,15 @@
+{
+  "csv": "tsp/routes/r1_sched/results/phase3_u5k_B60.csv",
+  "cells": [
+    {"tag": "p3_default", "instance": "u5k", "budget": 60, "seed": 1},
+    {"tag": "p3_delau_ip0", "instance": "u5k", "budget": 60, "seed": 1, "params": {"CANDIDATE_SET_TYPE": "DELAUNAY", "INITIAL_PERIOD": 0}},
+    {"tag": "p3_delau_ip100", "instance": "u5k", "budget": 60, "seed": 1, "params": {"CANDIDATE_SET_TYPE": "DELAUNAY", "INITIAL_PERIOD": 100}},
+    {"tag": "p3_delau_ip250", "instance": "u5k", "budget": 60, "seed": 1, "params": {"CANDIDATE_SET_TYPE": "DELAUNAY", "INITIAL_PERIOD": 250}},
+    {"tag": "p3_delau_ip500", "instance": "u5k", "budget": 60, "seed": 1, "params": {"CANDIDATE_SET_TYPE": "DELAUNAY", "INITIAL_PERIOD": 500}},
+    {"tag": "p3_delau_ip100_mc8", "instance": "u5k", "budget": 60, "seed": 1, "params": {"CANDIDATE_SET_TYPE": "DELAUNAY", "INITIAL_PERIOD": 100, "MAX_CANDIDATES": 8}},
+    {"tag": "p3_pop_ip100", "instance": "u5k", "budget": 60, "seed": 1, "params": {"CANDIDATE_SET_TYPE": "POPMUSIC", "INITIAL_PERIOD": 100}},
+    {"tag": "p3_alpha_ip100", "instance": "u5k", "budget": 60, "seed": 1, "params": {"INITIAL_PERIOD": 100}},
+    {"tag": "p3_nn", "instance": "u5k", "budget": 60, "seed": 1, "params": {"CANDIDATE_SET_TYPE": "NEAREST"}},
+    {"tag": "p3_quadrant", "instance": "u5k", "budget": 60, "seed": 1, "params": {"CANDIDATE_SET_TYPE": "QUADRANT"}}
+  ]
+}

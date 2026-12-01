@@ -1,0 +1,12 @@
+[
+ {"path": "data/raw/instances/TSP-eil101/eil101.tsp", "budget": 5, "seed": 1},
+ {"path": "tsp/instances/generated/u5k.tsp", "budget": 10, "seed": 1},
+ {"path": "tsp/instances/generated/c5k.tsp", "budget": 1, "seed": 1, "grace": 600},
+ {"path": "tsp/instances/generated/u5k.tsp", "budget": 1, "seed": 1, "grace": 600},
+ {"path": "data/raw/instances/TSP-pr2392/pr2392.tsp", "budget": 5, "seed": 1},
+ {"path": "data/raw/instances/TSP-pr1002/pr1002.tsp", "budget": 20, "seed": 1},
+ {"path": "tsp/instances/generated/u1k.tsp", "budget": 10, "seed": 1},
+ {"path": "data/raw/instances/TSP-pcb3038/pcb3038.tsp", "budget": 10, "seed": 1},
+ {"path": "data/raw/instances/TSP-att532/att532.tsp", "budget": 5, "seed": 1},
+ {"path": "tsp/instances/generated/u5k.tsp", "budget": 60, "seed": 1}
+]
