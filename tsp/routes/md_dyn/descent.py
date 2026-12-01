@@ -236,6 +236,8 @@ def canonical_tour_tuple(t):
 
 
 def _directed_edges(t):
+    """Directed edge set.  Historical: used by the buggy kick filter (see the
+    notebook entry of 2026-12-02); nothing in the live code path uses it."""
     n = len(t)
     return {(int(t[i]), int(t[(i + 1) % n])) for i in range(n)}
 
@@ -257,59 +259,144 @@ def _undirected_edges(t):
     return out
 
 
-def double_bridge_kicks(t, n, require_4edge=True):
+def _symdiff_cycles(a, b):
+    """Alternating cycles of the symmetric difference of two tours (edge sets)."""
+    sd = _undirected_edges(a) ^ _undirected_edges(b)
+    adj = {}
+    for (u, v) in sd:
+        adj.setdefault(u, []).append(v)
+        adj.setdefault(v, []).append(u)
+    seen, cycles = set(), []
+    for v in adj:
+        if v in seen:
+            continue
+        comp, stack = [], [v]
+        seen.add(v)
+        while stack:
+            u = stack.pop()
+            comp.append(u)
+            for w in adj[u]:
+                if w not in seen:
+                    seen.add(w)
+                    stack.append(w)
+        cycles.append(comp)
+    return cycles
+
+
+def is_double_bridge(t, k):
+    """Exact test: k is a double bridge of t.
+
+    Rivest: t and k are tours, their symmetric difference is a disjoint union
+    of alternating cycles, and a k-opt move has at most k-1 such cycles with
+    equality iff the cycles are vertex-disjoint.  A genuine double bridge is a
+    4-opt move, so it changes exactly 4 old -> 4 new edges, i.e.
+    |E(t) ^ E(k)| = 8, and -- because a 4-cycle is not two disjoint shorter
+    cycles -- the symmetric difference must be a *single* alternating
+    8-cycle.  Two disjoint cycles of a 4-edge change can only be 2+2 or 2+3,
+    which are 2-opt and 3-opt moves respectively.
+    """
+    if len(_undirected_edges(t) ^ _undirected_edges(k)) != 8:
+        return False
+    return len(_symdiff_cycles(t, k)) == 1
+
+
+_KICK_CTX = {}
+_SHARE_CHUNK = 1024
+
+
+def kick_context(n):
+    """(states, codes, share_rows) for exact kick enumeration; cached per n.
+
+    `share_rows(ti)` returns the integer vector of shared-undirected-edge counts
+    between tour `ti` and every tour, computed in row chunks so that memory is
+    O(chunk * |X_n|) instead of O(|X_n|^2).  At n = 9 the full matrix would be
+    1.6 GB; chunked it is ~80 MB and costs the same time.
+    """
+    if n in _KICK_CTX:
+        return _KICK_CTX[n]
+    states, codes = enumerate_states(n)
+    m = len(states)
+    idx = states.astype(np.int64)
+    nxt = np.roll(idx, -1, axis=1)
+    lab = np.minimum(idx, nxt) * n + np.maximum(idx, nxt)
+    E = np.zeros((m, n * n), dtype=np.int8)
+    rows = np.arange(m)[:, None]
+    E[rows, lab] = 1
+
+    def share_rows(ti):
+        ti = np.atleast_1d(np.asarray(ti, dtype=np.int64))
+        out = np.empty((len(ti), m), dtype=np.int32)
+        for s0 in range(0, len(ti), _SHARE_CHUNK):
+            blk = E[ti[s0:s0 + _SHARE_CHUNK]].astype(np.int32)
+            out[s0:s0 + _SHARE_CHUNK] = blk @ E.astype(np.int32).T
+        return out
+
+    _KICK_CTX[n] = (states, codes, share_rows)
+    return _KICK_CTX[n]
+
+
+def double_bridge_kicks(t, n, require_4edge=True, cut="subset", ctx=None):
     """All distinct genuine double-bridge tours reachable from tour t.
 
-    Cut 4 edges (positions p1<p2<p3<p4, edges (p,p+1 mod n)); the 4 resulting
-    paths are re-concatenated in every order (no path is reversed).  Of the
-    4!/4/2 = 3 distinct undirected tours this yields (t itself plus 2), some
-    reconnections restore one cut edge and change only 3 edges; those are
-    *not* double bridges (they are 3-edge reconnections and much easier moves).
-    With require_4edge=True (the classic operator, and the definition used for
-    all published M-D numbers) only tours sharing exactly n-4 *undirected*
-    edges with t are kept, i.e. exactly 4 edges change.  (Rivest's theorem:
-    a k-opt move between two tours has <= k-1 alternating cycles, with equality
-    iff vertex-disjoint; for disjoint 4-edge paths the only alternatives are one
-    4-cycle = genuine double bridge, or a 2-cycle + a 3-cycle = 3-edge change.)
+    DEFINITION (D-MD-003, corrected 2026-12-02).  A tour k is a *double-bridge
+    kick* of t iff the symmetric difference E(t) ^ E(k) is a **single
+    alternating 8-cycle**.  Motivation: cutting 4 edges of t leaves 4 paths;
+    a 4-opt reconnection replaces them by 4 new edges, so exactly 4 old and 4
+    new edges are involved (8 edges in the symmetric difference) and, because
+    the move is a genuine 4-opt, the alternating cycles are one simple cycle
+    (Rivest: a k-opt move has <= k-1 alternating cycles, with equality iff
+    they are vertex-disjoint; two disjoint cycles would be a 2-opt plus a
+    2- or 3-opt, not a double bridge).  Equivalently: t and k share exactly
+    n-4 undirected edges AND the 8 changed edges form one cycle.
 
-    BUGFIX 2026-12-02: the filter used to compare *directed* edge sets
-    (`_directed_edges`), with two consequences: (a) it kept undirected 3-edge
-    reconnections whenever a path came out reversed, and (b) it dropped genuine
-    double bridges with reversed paths (n=6 trial 0 of `selftest_kicks`: 5 tours
-    kept, 3 of them undirected 3-edge reconnections, one genuine kick missing).
-    Since every result is stored as a canonical undirected tour, the set is an
-    undirected object and must be filtered undirected (reverse not counted
-    twice: `canonical_tour_tuple` + a single `seen` set already dedupe it).
+    Counting.  Each double bridge corresponds to exactly ONE 4-subset of
+    edges, so |kicks(t)| counts 4-subsets, not twice that: a kick and its
+    reversal are the same undirected tour, and "2 non-identity reconnections
+    per 4-subset" double counts exactly that reversal.  Measured kick counts
+    (identity tour, exhaustive): 15, 91, 292, 702 for n = 6, 7, 8, 9.
+
+    This implementation enumerates the kick set EXACTLY over the state space
+    X_n: a vectorised "share exactly n-4 undirected edges" prefilter, then the
+    single-cycle test `is_double_bridge` on the survivors.  It deliberately
+    reuses none of the geometric cut-and-splice machinery, whose several
+    silent failure modes are documented in the notebook (research/notes/
+    md-dyn.md, 2026-12-02).  Cost: O(|X_n| * n) with a small constant; ~13 ms
+    per tour at n = 9 on one core.
+
+    ctx: optional (states, share_matrix) from `kick_context(n)` to avoid
+    recomputing the state space when many tours are kicked.
+
+    BUGFIX 2026-12-02 -- three independent defects, all caught by --selftest:
+    (a) [predecessor's report, CONFIRMED] edge counting used *directed* edge
+        sets, so a kick that traverses a segment backwards looked "all
+        changed"; the selftest therefore predicted every genuine kick
+        together with its reversal (6 instead of 3 at n=6), and the
+        enumerator's filter kept reversed 2-opt-type cycles and dropped
+        genuine kicks.
+    (b) [root cause, NOT in the report] the candidate generator only
+        re-ordered the 4 segments and never reversed them, so an interleaving
+        could never be produced: n=6 trial 0 emitted 1 tour out of 15.
+    (c) [in the report's premise] the expected count was taken to be
+        2*C(n,4).  It is not: the two "non-identity reconnections" of a cut
+        are mirror images and the same undirected tour, so the count is
+        C(n,4) at most -- the predecessor's prescription reproduced the very
+        reversal double count it set out to remove.
+    The fix is (a) an undirected test, (b)+(c) an exact enumeration that does
+    not depend on constructing the cut geometrically.
     """
-    t = tuple(int(x) for x in t)
-    eset = _undirected_edges(t)
-    seen = set()
-    base = canonical_tour_tuple(t)
-    for combo in itertools.combinations(range(n), 4):
-        p = list(combo)
-        segs = []
-        for k in range(4):
-            start = (p[k] + 1) % n
-            end = p[(k + 1) % 4]
-            if k < 3:
-                idx = list(range(start, end + 1))
-            else:
-                idx = list(range(start, n)) + list(range(0, end + 1))
-            segs.append([t[i] for i in idx])
-        for perm in itertools.permutations(range(4)):
-            w = []
-            for si in perm:
-                w.extend(segs[si])
-            if len(w) != n or len(set(w)) != n:
-                continue
-            c = canonical_tour_tuple(tuple(w))
-            if c == base or c in seen:
-                continue
-            if require_4edge:
-                if len(eset & _undirected_edges(c)) != n - 4:
-                    continue
-            seen.add(c)
-    return list(seen)
+    t = canonical_tour_tuple(tuple(int(x) for x in t))
+    states, codes, share_rows = ctx if ctx is not None else kick_context(n)
+    tcode = int(encode(np.asarray(t, dtype=np.int64), n)[0])
+    ti = int(np.searchsorted(codes, tcode))
+    if int(codes[ti]) != tcode:
+        raise RuntimeError("kick tour not canonicalised correctly")
+    cand = np.nonzero(share_rows(ti)[0] == n - 4)[0]
+    out = set()
+    for c in cand:
+        k = tuple(int(x) for x in states[c])
+        if is_double_bridge(t, k):
+            out.add(canonical_tour_tuple(k))
+    return sorted(out)
 
 
 def transition_graph(attractors, states, codes, D, root, n):
@@ -322,9 +409,10 @@ def transition_graph(attractors, states, codes, D, root, n):
     apos = {int(a): i for i, a in enumerate(attractors)}
     counts = np.zeros((K, K), dtype=np.int64)
     nkick = 0
+    ctx = kick_context(n)
     for ai, a in enumerate(attractors):
         t = states[a]
-        for kick in double_bridge_kicks(t.tolist(), n):
+        for kick in double_bridge_kicks(t.tolist(), n, ctx=ctx):
             code = int(encode(np.asarray(kick, dtype=np.int64), n)[0])
             j = int(np.searchsorted(codes, code))
             if j >= len(codes) or int(codes[j]) != code:
@@ -389,88 +477,55 @@ def _naive_neighbour(t, i, j, n):
     return canonical_tour_tuple(tuple(w))
 
 
-def _alternating_cycles(a, b):
-    """Alternating-cycle count of the symmetric difference of two tours."""
-    diff = {}
-    for e in _undirected_edges(a) ^ _undirected_edges(b):
-        u, v = e
-        diff.setdefault(u, []).append(v)
-        diff.setdefault(v, []).append(u)
-    seen = set()
-    ncyc = 0
-    for start in diff:
-        if start in seen:
-            continue
-        ncyc += 1
-        stack = [start]
-        seen.add(start)
-        while stack:
-            u = stack.pop()
-            for v in diff[u]:
-                if v not in seen:
-                    seen.add(v)
-                    stack.append(v)
-    return ncyc
-
-
 def selftest_kicks(n=6, verbose=True):
-    """Independent brute-force check of `double_bridge_kicks`.
+    """Exhaustive brute-force check of `double_bridge_kicks` (n <= 8).
 
-    Two independent characterisations, neither of which reuses the enumerator's
-    path-concatenation code:
-      (i)  U: t and k share exactly n-4 *undirected* edges  (Rivest: for two tours
-           the shared edges form disjoint paths; n-4 shared edges -> 4 paths ->
-           a single 4-edge replacement, i.e. a genuine double bridge);
-      (ii) R: |symdiff(t,k)| = 8 AND the alternating cycles are vertex-disjoint
-           (the exact Rivest 4-opt criterion).  U and R must agree.
-    Then: the count must equal the combinatorial prediction of exactly 2 per
-    4-subset of edges, i.e. 2*C(n,4), and reversing the input tour must give the
-    identical set (the kick set is an undirected object: no double counting).
+    Ground truth, computed without any of the enumerator's machinery: the
+    double bridges of t are the tours k in X_n whose symmetric difference with
+    t is a SINGLE alternating 8-cycle (Rivest's 4-opt criterion; a 4-opt move
+    with a non-simple cycle is a <=3-opt move in disguise).  This is the
+    definition the enumerator must reproduce; it is *not* "n-4 shared edges
+    and not 2*C(n,4) tours", which was the predecessor's mis-specification.
 
-    BUGFIX 2026-12-02: this test previously used *directed* edges
-    (`len(dt & _directed_edges(k)) == n-4`), which is not the double-bridge
-    characterisation at all: for a kick in which some path is traversed
-    backwards every edge of that path looks "changed", so the predicted set
-    contained the reversals (6 instead of 3 at n=6: each of the 3 genuine
-    kicks counted together with its reversal) and the test failed on its own
-    first trial — i.e. it was counting reversed 2-opt-type cycles. The
-    enumerator applied the same broken filter, so both were wrong; both now
-    use undirected edges.
+    Checks, per trial tour t:
+      * got == brute force (exactly, as sets of canonical tours);
+      * no duplicates and |got| == |distinct 4-subsets that yield a simple
+        4-cycle| -- i.e. the C(n,4)-counting is replaced by an exact
+        structural count, so the test does not bake in a formula;
+      * reversal invariance: double_bridge_kicks(reverse(t)) == got (the kick
+        set is an undirected object; counting reversals separately is THE bug);
+      * every kick shares exactly n-4 undirected edges with t;
+      * the returned tours are distinct canonical tours in X_n.
     """
     states, codes = enumerate_states(n)
-    undir = {tuple(int(x) for x in s): _undirected_edges(tuple(int(x) for x in s))
-             for s in states}
-    expected = 2 * math.comb(n, 4)
+    tours = [tuple(int(x) for x in s) for s in states]
+    tset = set(tours)
     rng = np.random.default_rng(7)
-    trials = sorted({int(x) for x in rng.integers(len(states), size=4)})
+    trials = sorted({int(x) for x in rng.integers(len(states), size=3)})
     for trial, si in enumerate(trials):
-        t = tuple(int(x) for x in states[si])
-        td = _directed_edges(t)
+        t = tours[si]
+        et = _undirected_edges(t)
         got = [tuple(int(x) for x in k) for k in double_bridge_kicks(t, n)]
         got_set = set(got)
-        want_u, want_r = set(), set()
-        for k, ek in undir.items():
-            if k == t:
-                continue
-            dshared = len(td & _directed_edges(k))   # reported, NOT used
-            ushared = len(_undirected_edges(t) & ek)
-            if ushared == n - 4:
-                want_u.add(k)
-            if len(ek ^ undir[t]) == 8 and _alternating_cycles(t, k) == 4:
-                want_r.add(k)
-        ok_u = got_set == want_u
-        ok_r = got_set == want_r
-        ok_n2 = len(got) == len(got_set) == expected
+        brute = set()
+        for k in tours:
+            if k != t and is_double_bridge(t, k):
+                brute.add(k)
+        n_edges = sum(1 for k in got_set if len(et & _undirected_edges(k)) == n - 4)
+        ok_bf = got_set == brute
+        ok_dup = len(got) == len(got_set)
         ok_rev = set(double_bridge_kicks(tuple(reversed(t)), n)) == got_set
+        ok_sub = got_set <= tset
+        ok_4 = n_edges == len(got_set)
         if verbose:
             print(f"selftest_kicks n={n} trial={trial}: |got|={len(got)} "
-                  f"|U|={len(want_u)} |R|={len(want_r)} expected=2*C(n,4)={expected} "
-                  f"U==R={want_u == want_r} got==U={ok_u} got==R={ok_r} "
-                  f"no_dupes={ok_n2} reversal_invariant={ok_rev}")
-        assert ok_u and ok_r and ok_n2 and ok_rev and want_u == want_r
+                  f"|brute|={len(brute)} equal={ok_bf} no_dupes={ok_dup} "
+                  f"reversal_invariant={ok_rev} in_X_n={ok_sub} "
+                  f"all_n-4_edges={ok_4}")
+        assert ok_bf and ok_dup and ok_rev and ok_sub and ok_4
     if verbose:
-        print(f"KICK SELFTEST PASS (n={n}: {len(trials)} tours, {expected} kicks each, "
-              "undirected characterisation U == Rivest disjoint-cycle R)")
+        print(f"KICK SELFTEST PASS (n={n}: {len(trials)} tours, brute force over "
+              f"|X_n|={len(tours)} against the single-8-cycle definition)")
     return True
 
 

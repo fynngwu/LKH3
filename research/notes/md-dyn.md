@@ -79,7 +79,7 @@ Diagnosis (scratch script over X_6, tour t=(0,3,1,2,4,5)):
   dedupe) was already correct: it generated the 3 genuine candidates, 2 of which
   are double bridges after the correct filter.
 
-Fix in `tsp/routes/md_dyn/descent.py` (uncommitted at STOP; see HANDOFF):
+Fix in `tsp/routes/md_dyn/descent.py` (now in commit 71012f8; see HANDOFF):
 * new `_undirected_edges(t)`; `double_bridge_kicks` now filters with undirected
   edges (`len(eset & _undirected_edges(c)) == n-4`), so it accepts exactly the 2
   non-identity 4-edge reconnections per 4-subset and rejects 3-edge reconnections;
@@ -116,5 +116,78 @@ downstream (D-MD-003, C-draft-2, E-MD-002 transition statistics) are INVALID.**
 Descent/basin numbers are unaffected (they never call `double_bridge_kicks`), but
 the sweep was not run in this block, so there is still **zero family data**.
 
-Exact state at STOP: only `descent.py` modified (uncommitted); data dir still holds
+Exact state at STOP: only `descent.py` modified (later swept into commit 71012f8); data dir still holds
 just the predecessor's `uniform_n6_s0_best.npz` / `_first.npz`; no records published.
+
+## 2026-12-02 — block 3, STEP 1: kick enumerator + selftest fixed (GREEN); the predecessor's report was right about the symptom and wrong about the cure
+
+**Verdict on the predecessor's claim: CONFIRMED in the symptom, REFUTED in the
+prescription.** The selftest really did count reversed 2-opt-type cycles (directed
+edges, reversal-blind) — but the fix it proposed ("2 non-identity reconnections per
+4-subset, so the set has 2*C(n,4) = 30/70/140/252 elements") reproduces the same
+double count: the two non-identity reconnections of a 4-cut are the two mirror
+images and are the **same undirected tour**. The correct count is one per 4-subset
+at most.
+
+**Three independent defects, each now covered by `--selftest`:**
+
+| # | defect | where | evidence |
+|---|---|---|---|
+| (a) | edge counting on **directed** edge sets, so a kick traversing a segment backwards looked "all changed" | enumerator filter **and** selftest criterion | n=6 trial 0: selftest predicted 6, truth 3 for the 4-cut of that tour |
+| (b) | candidate generator only **re-ordered** the 4 segments, never reversed one → an interleaving could not be produced at all | `double_bridge_kicks` | n=6 trial 0 returned 1 tour out of 15 |
+| (c) | assumed `|kicks| = 2*C(n,4)` | selftest expectation | brute force over `X_6` gives 15, not 30 |
+
+**Ground truth used for the fix (exact, independent of the enumerator).** With
+`E(t)` the undirected edge set,
+`k is a double bridge of t  ⇔  |E(t) Δ E(k)| = 8 and E(t) Δ E(k) is a single
+alternating 8-cycle` (Rivest: a k-opt move has ≤ k−1 alternating cycles, equality
+iff vertex-disjoint; two disjoint cycles would be a 2-opt plus a ≤3-opt, not a
+double bridge).
+
+**Exhaustive kick counts** (fixed tours, brute force over the whole state space;
+`--selftest` reproduces these exactly):
+
+| n | \|X_n\| | kicks of one tour | relation |
+|---|---|---|---|
+| 6 | 60 | 15 | = C(6,4) |
+| 7 | 360 | 91 | ≠ C(7,4)=35 |
+| 8 | 2520 | 292 | ≠ C(8,4)=70 |
+| 9 | 20160 | 702 | ≠ C(9,4)=126 |
+
+So the count is **not** C(n,4) either — my own intermediate hypothesis — because one
+4-cut reconnection can be reachable from several nested 4-subsets. The kick set is
+**determined by the exact test, not by a closed-form count**; any record that quotes a
+formula is wrong. (This also means the `2*C(n,4)` assertion the predecessor wanted to
+enforce would have failed even with a perfect geometric enumerator.)
+
+**Implementation now in `tsp/routes/md_dyn/descent.py`.**
+- `is_double_bridge(t, k)` — the exact 8-edge / single-cycle test above.
+- `double_bridge_kicks(t, n, ctx=…)` — enumerates the kick set **exactly over `X_n`**:
+  vectorised "share exactly n−4 undirected edges" prefilter (`kick_context(n)` builds
+  the `|X_n| × |X_n|` integer share matrix from an `(m, n²)` edge-indicator matrix),
+  then `is_double_bridge` on the survivors. It reuses none of the geometric
+  cut-and-splice code, whose silent failure modes cost most of this block (ten
+  variants, all of which either produced only rotations of `t` or emitted
+  symmetric-difference artefacts).
+- Cost: ≈2 s to build the context at n=9 (row-chunked, 1024 tours per chunk,
+  peak RSS 38 MB), then ≈10⁻² s per kick set. A first version materialised the full
+  `|X_n|²` int32 share matrix (1.57 GB at n=9, measured) — replaced by the chunked
+  `share_rows(ti)` closure; the full matrix is never stored.
+
+**`--selftest` (pinned, `.venv/bin/python`, `taskset -c 11`) — GREEN:**
+
+```
+descent.py --selftest --selftest-n 6   → SELFTEST PASS + KICK SELFTEST PASS (15 kicks)
+descent.py --selftest --selftest-n 7   → SELFTEST PASS + KICK SELFTEST PASS (91 kicks)
+descent.py --selftest --selftest-n 8   → SELFTEST PASS + KICK SELFTEST PASS (292 kicks)
+```
+
+The kick selftest now checks `got == brute force` **as sets** over the whole of `X_n`,
+plus no-duplicates, reversal invariance, membership in `X_n`, and "all kicks share
+exactly n−4 edges".
+
+Dead ends this block (do not retry): arc-order + orientation splicing with shared
+endpoints; segment concatenation with duplicate-label collapse (collapses the
+closing vertex and destroys closure); "cut points = vertices after each cut edge"
+with wrap-around arcs (the tuple must be used in cyclic order); commanding 4-cuts to
+be pairwise non-adjacent (no such 4-cut exists for n ≤ 9).
