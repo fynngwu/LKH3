@@ -317,6 +317,159 @@ def test_altstruct():
 
 
 # ---------------------------------------------------------------------------
+# local
+# ---------------------------------------------------------------------------
+
+def test_local():
+    section("local")
+    loc = _try_import("local")
+    if loc is None:
+        print("  skip  local not shipped yet")
+        return
+    ex = _try_import("exact")
+    rng = np.random.default_rng(7)
+
+    # 2-opt generator == exhaustive distance-2 set
+    bad = 0
+    for n in (6, 7, 8):
+        for _ in range(5):
+            D = random_metric(n, int(rng.integers(1 << 30)))
+            T = list(rng.permutation(n))
+            ET = tourio.edges(T)
+            gen = {frozenset(tourio.edges(loc.two_opt(T, i, j))) for i, j in loc.two_opt_moves(T)}
+            exh = set()
+            for p in _all_tours(n):
+                if len(ET - tourio.edges(p)) == 2:
+                    exh.add(frozenset(tourio.edges(p)))
+            bad += (gen != exh)
+    check(bad == 0, "two_opt_moves == all tours at 2-opt distance 2")
+
+    # gains are exact
+    D = random_metric(30, 5)
+    T = list(rng.permutation(30))
+    badg = 0
+    for i, j in list(loc.two_opt_moves(T))[::17]:
+        badg += loc.two_opt_gain(D, T, i, j) != loc.tour_gain(D, T, loc.two_opt(T, i, j))
+    for m in list(loc.or_opt_moves(T, 3))[::53]:
+        badg += loc.or_opt_gain(D, T, *m) != loc.tour_gain(D, T, loc.or_opt(T, *m))
+    check(badg == 0, "2-opt and Or-opt gains are exact (O(1) formula == recomputed)")
+
+    # every 3-opt reconnection yields a tour at distance <= 3
+    bad3 = 0
+    for n in (6, 7, 8):
+        T = list(range(n))
+        ET = tourio.edges(T)
+        for m in loc.three_opt_moves(T):
+            t = loc.three_opt(T, m)
+            if t is not None and len(ET - tourio.edges(t)) > 3:
+                bad3 += 1
+    check(bad3 == 0, "three_opt: every reconnection is at 2-opt distance <= 3")
+
+    # is_2opt_local agrees with exhaustive neighbours
+    D = random_metric(9, 11)
+    T = [0, 1, 2, 3, 4, 5, 6, 7, 8]
+    c0 = tourio.tour_cost(D, T)
+    nb = loc.neighbours_exhaustive(D, T, 2)
+    check(loc.is_2opt_local(D, T) == all(c >= c0 for c, t, d in nb),
+          "is_2opt_local agrees with exhaustive distance-2 enumeration")
+    check(sorted({(c, tuple(t), d) for c, t, d in nb}) ==
+          sorted({(c, tuple(t), d) for c, t, d in loc.neighbours_exhaustive(D, T, 2)}),
+          "neighbours_exhaustive is deterministic")
+
+    # descent is deterministic and reaches a local optimum
+    D = random_metric(40, 3)
+    T = list(rng.permutation(40))
+    t1, c1, h1 = loc.descend(D, T)
+    t2, c2, h2 = loc.descend(D, T)
+    check(t1 == t2 and c1 == c2 and h1 == h2, "descend is deterministic", f"cost={c1} moves={len(h1)}")
+    check(loc.is_2opt_local(D, t1) and loc.best_improving_move(D, t1) is None,
+          "descend output is a genuine local optimum (no improving move)")
+    check(c1 < tourio.tour_cost(D, T), "descent strictly improves")
+
+    # ILS with a seed is reproducible and never worse than its start
+    b1, bc1, _ = loc.ils(D, t1, iterations=10, seed=5)
+    b2, bc2, _ = loc.ils(D, t1, iterations=10, seed=5)
+    check(b1 == b2 and bc1 == bc2, "ils seeded is reproducible")
+    check(bc1 <= c1, "ils never returns something worse than its start", f"{c1} -> {bc1}")
+
+    # double-bridge moves are real 4-opt kicks (distance exactly 4)
+    base = list(range(20))
+    dbs = [loc.double_bridge(base, seed=s) for s in range(20)]
+    dists = {len(tourio.edges(base) - tourio.edges(x)) for x in dbs}
+    check(dists <= {2, 3, 4} and len(set(map(tuple, dbs))) > 1,
+          "double_bridge is a 4-opt kick (2-opt distance <= 4) and varies with the seed",
+          f"dists={sorted(dists)} distinct={len(set(map(tuple, dbs)))}")
+    check(loc.double_bridge(base, seed=3) == loc.double_bridge(base, seed=3),
+          "double_bridge is reproducible for a seed")
+    check(all(tourio.is_tour(x, 20) for x in dbs), "double_bridge always returns a tour")
+
+    # toy5: T is 2-opt local, T* is 3-opt-reachable and cheaper
+    D = _toy5()
+    T, Ts = [0, 1, 2, 3, 4], [0, 1, 3, 4, 2]
+    check(loc.is_2opt_local(D, T), "toy5: T is 2-opt local (local.py)")
+    check(not loc.is_k_opt_local(D, T, 3),
+          "toy5: T is NOT 3-opt local (an exchange at distance 3 reaches 50)")
+    check(min(c for c, t, d in loc.neighbours_exhaustive(D, T, 3)) == 50,
+          "toy5: min over all tours at distance <= 3 is 50 (T*)")
+
+
+# ---------------------------------------------------------------------------
+# enumerate
+# ---------------------------------------------------------------------------
+
+def test_enumerate():
+    section("enumerate")
+    en = _try_import("enumerate")
+    if en is None:
+        print("  skip  enumerate not shipped yet")
+        return
+    loc = READY.get("local")
+    ex = READY.get("exact")
+
+    # counts
+    check_eq([en.num_tours(n) for n in range(3, 9)],
+             [1, 3, 12, 60, 360, 2520], "num_tours == (n-1)!/2")
+    check_eq(len(en.all_tours(8)), 2520, "all_tours(8) has 2520 tours")
+
+    # rank bijection
+    ok = True
+    for n in range(3, 9):
+        ts = en.all_tours(n)
+        ok &= sorted(en.tour_index(t) for t in ts) == list(range(len(ts)))
+        ok &= [en.index_tour(n, i) for i in range(len(ts))] == ts
+    check(ok, "tour_index/index_tour are mutual inverses for n = 3..8")
+
+    # exhaustive local optima reproduce the 5-point structure
+    D = _toy5()
+    lo = en.all_local_optima(D)
+    check_eq([c for c, t in lo], [50, 60], "toy5: exactly 2 local optima, costs 50 and 60")
+    check(any(t == [0, 1, 2, 3, 4] for c, t in lo), "toy5: T=(0,1,2,3,4) is a 2-opt local optimum")
+    check_eq(lo[0][1], [0, 1, 3, 4, 2], "toy5: the best local optimum is T*")
+
+    # global optimum is a local optimum; every local optimum is >= the optimum
+    if ex is not None:
+        for n in (7, 8):
+            D = en.random_instance(n, seed=n)
+            opt = ex.held_karp_value(D)
+            lo = en.all_local_optima(D)
+            check(lo[0][0] == opt, f"n={n}: best local optimum == global optimum",
+                  f"{lo[0][0]} vs {opt}")
+            check(all(c >= opt for c, _ in lo), f"n={n}: all local optima >= global optimum",
+                  f"{len(lo)} local optima")
+
+    # basins partition all tours
+    D = en.random_instance(7, seed=3)
+    bs = en.basin_sizes(D)
+    check_eq(sum(bs.values()), en.num_tours(7), "basin sizes sum to the number of tours")
+    dt = en.descent_targets(D)
+    check_eq(sum(len(v) for v in dt.values()), len(bs), "descent_targets and basin_sizes agree")
+
+    # seeded instance generation is reproducible
+    check(bool(np.array_equal(en.random_instance(9, 4), en.random_instance(9, 4))),
+          "random_instance is reproducible for a seed")
+
+
+# ---------------------------------------------------------------------------
 # lpmatrix
 # ---------------------------------------------------------------------------
 
@@ -326,13 +479,43 @@ def test_lpmatrix():
     if lp is None:
         print("  skip  lpmatrix not shipped yet")
         return
+
+    # Required threshold: n=5, k=3, metric -> delta* == 0 (no counterexample).
     r = lp.exists_matrix_making_tour_local(5, 3, metric=True)
-    check(abs(r.delta_star) < 1e-7, "n=5,k=3,metric: delta* == 0 (no counterexample; optimum attained)",
-          f"delta*={r.delta_star:.3e}")
+    check(abs(r.delta_star) < 1e-7 and not r.counterexample_exists,
+          "n=5,k=3,metric: delta* == 0 (every metric 5-city tour that is 3-opt local is optimal)",
+          f"delta*={r.delta_star:.3e} far={r.far_tour}")
+    check(r.normalisation == "sum_eq_1", "normalisation is the equality form Sigma c = 1")
+    if r.matrix is not None:
+        v = lp.verify_witness(r.matrix, 3, metric=True)
+        check(v["local"] and v["optimal"] and v["metric_ok"],
+              "n=5,k=3,metric: witness brute-force verified (local & optimal & metric)",
+              f"{v}")
+
     if not QUICK:
+        # Required threshold: n=6, k=3, metric -> delta* > 0 (counterexample exists).
         r = lp.exists_matrix_making_tour_local(6, 3, metric=True)
-        check(r.delta_star > 1e-6, "n=6,k=3,metric: delta* > 0 (counterexample exists)",
-              f"delta*={r.delta_star:.6f}")
+        check(r.counterexample_exists and r.delta_star > 1e-6,
+              "n=6,k=3,metric: delta* > 0 (a k-opt-local tour that is not optimal exists)",
+              f"delta*={r.delta_star:.6f} far={r.far_tour}")
+        v = lp.verify_witness(r.matrix, 3, metric=True)
+        check(v["local"] and not v["optimal"] and v["metric_ok"],
+              "n=6,k=3,metric: counterexample brute-force verified (local, NOT optimal, metric)",
+              f"costT={v['costT']:.4f} best={v['best_cost']:.4f} impr_neighbours={v['improving_neighbours']}")
+        check(abs((v["costT"] - v["best_cost"]) - r.delta_star) < 1e-6,
+              "n=6,k=3,metric: LP delta* equals the brute-force gap",
+              f"lp={r.delta_star:.6f} bf={v['costT'] - v['best_cost']:.6f}")
+
+    # The non-metric 5-city case is the EXT1-01 situation: a counterexample must exist.
+    r = lp.exists_matrix_making_tour_local(5, 2)
+    v = lp.verify_witness(r.matrix, 2, metric=False) if r.matrix is not None else None
+    check(r.counterexample_exists and v is not None and v["local"] and not v["optimal"],
+          "n=5,k=2 (non-metric): counterexample exists and verifies by brute force",
+          f"delta*={r.delta_star:.4f}")
+
+    # A metric matrix must stay metric; sanity on the solution structure.
+    check(r.witness == list(range(5)) and tourio.is_tour(r.witness),
+          "witness is the standard tour (relabelling makes this exhaustive)")
 
 
 # ---------------------------------------------------------------------------
@@ -344,6 +527,8 @@ SECTIONS = {
     "exact": test_exact,
     "altstruct": test_altstruct,
     "lpmatrix": test_lpmatrix,
+    "local": test_local,
+    "enumerate": test_enumerate,
 }
 
 

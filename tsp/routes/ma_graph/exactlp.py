@@ -548,9 +548,14 @@ def selftest():
     r = analyse(5, "cycle", False, verbose=True)
     chk("(5,cycle) delta 1/3", r.get("delta_star_rational") == "1/3")
     r = analyse(7, "trail", False, verbose=True)
-    chk("(7,trail) result recorded", ("delta_star" in r) or ("delta_star_rational" in r))
-    r = analyse(6, "good3", False, verbose=True)
-    chk("(6,good3) = (6,dist3) value", r.get("delta_star_rational") == analyse(6, "dist3", False, verbose=False).get("delta_star_rational"))
+    chk("(7,trail) is vacuous: every tour is a single-trail neighbour",
+        r.get("verdict", "").startswith("vacuous"))
+    # N^3 (genuine 3-opt, a single simple 6-cycle) is a STRICT sub-neighbourhood of N_3,
+    # so its delta* is LARGER (2/5 vs 1/6): the genuine-3-opt local search is weaker.
+    r3 = analyse(6, "good3", False, verbose=True)
+    rd3 = analyse(6, "dist3", False, verbose=True)
+    chk("(6,good3) delta 2/5", r3.get("delta_star_rational") == "2/5")
+    chk("(6,dist3) delta 1/6", rd3.get("delta_star_rational") == "1/6")
     r = analyse(6, "trail3", False, verbose=True)
     chk("(6,trail3) result recorded", ("delta_star" in r) or ("delta_star_rational" in r))
     r = analyse(5, "dist2", True, verbose=True)

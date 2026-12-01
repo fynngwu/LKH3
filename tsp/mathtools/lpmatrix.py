@@ -171,18 +171,22 @@ def _split(ts, V, k: int, min_dist: int | None = None):
 
 
 def _metric_rows(n: int, idx: dict, m: int) -> np.ndarray:
-    """Rows ``c_ab − c_ac − c_bc ≤ 0`` for every ordered triple of distinct vertices."""
+    """Rows of ``c_ab − c_ac − c_bc ≤ 0`` for every unordered triple ``{a,b,c}``.
+
+    Three rows per triple (one per choice of the "long" side), which is the
+    complete set of triangle inequalities for that triple.  O(n³) rows.
+    """
     rows = []
     for a in range(n):
-        for b in range(n):
-            for c in range(a + 1, n):
-                if len({a, b, c}) < 3:
-                    continue
-                r = np.zeros(m)
-                r[idx[(min(a, b), max(a, b))]] += 1.0
-                r[idx[(min(a, c), max(a, c))]] -= 1.0
-                r[idx[(min(b, c), max(b, c))]] -= 1.0
-                rows.append(r)
+        for b in range(a + 1, n):
+            for c in range(b + 1, n):
+                pairs = [(a, b, c), (a, c, b), (b, c, a)]   # (long, short, short)
+                for long_, s1, s2 in pairs:
+                    r = np.zeros(m)
+                    r[idx[(min(long_, s1), max(long_, s1))]] += 1.0
+                    r[idx[(min(long_, s2), max(long_, s2))]] -= 1.0
+                    r[idx[(min(s1, s2), max(s1, s2))]] -= 1.0
+                    rows.append(r)
     return np.array(rows) if rows else np.zeros((0, m))
 
 
@@ -190,7 +194,7 @@ def _metric_rows(n: int, idx: dict, m: int) -> np.ndarray:
 # the LP
 # ---------------------------------------------------------------------------
 
-def build_lp(n: int, k: int, far_row: int, metric: bool = False, extra_rows=None):
+def build_lp(n: int, k: int, far_row_index: int, metric: bool = False, extra_rows=None):
     """Assemble the constraint system for one far tour.  Returns ``(A_ub, b_ub, A_eq, b_eq, c)``.
 
     Variables are ``[c_e for e in E] + [δ]`` (the last column is the gap).
@@ -221,14 +225,17 @@ def build_lp(n: int, k: int, far_row: int, metric: bool = False, extra_rows=None
         b_ub.append(np.asarray(xb, dtype=np.float64))
     A_eq = np.concatenate([np.ones(m), [0.0]])[None, :]    # Σ c_e = 1
     b_eq = np.array([1.0])
-    # δ is bounded implicitly (δ <= c(T) <= n * max_e c_e <= n * Σ c = n), but
-    # HiGHS cannot see that chain, so the LP is declared unbounded.  Add the
-    # valid, non-binding bound δ <= n; it never cuts off an optimum because
-    # c(T) - c(T*) <= c(T) <= n·max c_e <= n·Σ c_e = n.
+    # c(T) - c(T*) >= δ   <=>   -(vT - vT*)·c + δ <= 0
+    far_row = np.zeros((1, m + 1))
+    far_row[0, :m] = -(vT - V[far_row_index])
+    far_row[0, m] = 1.0
+    # δ is bounded above by c(T) <= n·max_e c_e <= n·Σ c_e = n; HiGHS cannot
+    # see that chain (it is fine to state it explicitly, the bound is never
+    # attained by an optimum because δ* <= n - min cost edge).
     bound_row = np.zeros((1, m + 1))
-    bound_row[0, m] = -1.0                                 # -δ ≤ -n  ⇔  δ ≤ n
-    A_ub = np.vstack(list(A_ub) + [bound_row])
-    b_ub = np.concatenate(list(b_ub) + [-float(n) * np.ones(1)])
+    bound_row[0, m] = 1.0                                  # δ ≤ n
+    A_ub = np.vstack(list(A_ub) + [far_row, bound_row])
+    b_ub = np.concatenate(list(b_ub) + [np.zeros(1), float(n) * np.ones(1)])
     obj = np.concatenate([np.zeros(m), [-1.0]])            # maximise δ
     return (A_ub, b_ub, A_eq, b_eq, obj)
 
@@ -351,14 +358,14 @@ def verify_witness(matrix, k: int, metric: bool = False, tol: float = 1e-7) -> d
                     if len({a, b, c}) == 3 and D[a][b] > D[a][c] + D[c][b] + 1e-9:
                         metric_ok = False
     return {
-        "local": worst_delta > -tol,
-        "optimal": costT <= best + tol,
+        "local": bool(worst_delta > -tol),
+        "optimal": bool(costT <= best + tol),
         "gap": float(best == costT and 0.0 or (costT - best)),
         "costT": float(costT),
         "best_cost": float(best),
         "worst_neighbour_delta": float(worst_delta),
-        "n_tours": len(allt),
-        "metric_ok": metric_ok,
+        "n_tours": int(len(allt)),
+        "metric_ok": bool(metric_ok),
         "improving_neighbours": n_imp,
     }
 
@@ -386,7 +393,7 @@ def _main(argv: list[str]) -> int:
             if a.verify and r.matrix is not None:
                 row["verification"] = verify_witness(r.matrix, k, a.metric)
             out.append(row)
-            print(json.dumps(row))
+            print(json.dumps(row, default=float))
     return 0
 
 

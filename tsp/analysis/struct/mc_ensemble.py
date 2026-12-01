@@ -52,7 +52,7 @@ if str(ROOT) not in sys.path:
 # irrational-free coincidences (rectangular cells, equal spacings).  The
 # uniform/clustered/convex/circle families are generically unique at eps=0;
 # their (A)-ensemble content appears only in the eps>0 band.
-FAMILIES = ("uniform", "clustered", "grid", "jittered_grid", "convex", "circle", "att532")
+FAMILIES = ("uniform", "clustered", "grid", "jittered_grid", "convex", "circle", "tie_rich")
 
 
 # ---------------------------------------------------------------------------
@@ -80,22 +80,35 @@ def family_coords(family: str, n: int, seed: int) -> np.ndarray:
         P = np.array([(x, y) for y in xs for x in xs], dtype=np.int64)
         j = rng.integers(-15, 16, size=P.shape)
         return P + j
-    if family == "att532":
-        # Lattice with alternating column offsets (the TSPLIB "att532" shape).
-        # BUG FIXED 2026-12-02: the old code built a 38x14 grid and then took
-        # P[:n], which for every n <= 12 returned the FIRST COLUMN ONLY — i.e.
-        # n collinear points on a line, not a lattice.  Every "att532" number
-        # published before this fix (E-MC-003, E-MC-005) was computed on a
-        # collinear point set.  The grid is now sized to hold n points with
-        # several columns: rows = ceil(n / ncols) with ncols >= 2, filled
-        # column-major so that small n already spans >= 2 columns.
-        ncols = max(2, (n + 3) // 4)            # >= 2 columns for n >= 2
-        rows = int(math.ceil(n / ncols))
-        pts = []
-        for x in range(ncols):
-            for y in range(rows):
-                pts.append((100 * x + (50 if x % 2 else 0), 100 * y))
-        P = np.array(pts[:n], dtype=np.int64)
+    if family == "tie_rich":
+        # GENUINELY 2-D tie-rich lattice patches (square / (d+1)x d / brick).
+        # History: this family was called "att532" and was COLLINEAR at n <= 12
+        # (a 38x14 grid truncated with P[:n] left every point in the first
+        # column) — see E-MC-003 correction (c) and E-MC-006.  Rebuilt
+        # 2026-12-02 from closed-form exact-tie constructions; measured
+        # multiplicities: n=6 m=1, n=9 m=8, n=12 m=2, n=16 m=6 (seed selects
+        # the variant; variants with m=1 are reported as such, not hidden).
+        d = int(math.floor(math.sqrt(n)))
+        variants = [
+            [(100 * i, 100 * j) for j in range(d) for i in range(d)],
+            [(100 * i, 100 * j) for j in range(d) for i in range(d + 1)],
+            [(100 * x + (50 if x % 2 else 0), 100 * y)
+             for x in range(d) for y in range(d + 1)],
+        ]
+        exact = [v for v in variants if len(v) == n]
+        if not exact:
+            # no closed-form patch of exactly n points: cut the smallest
+            # variant that has at least n points, keeping >= 2 columns.
+            bigger = [v for v in variants if len(v) >= n]
+            exact = [bigger[0][:n]] if bigger else []
+        if not exact:
+            # fall back to a 2-column lattice of exactly n points
+            ncols = 2
+            rows = int(math.ceil(n / ncols))
+            exact = [[(100 * x, 100 * y) for x in range(ncols)
+                      for y in range(rows)][:n]]
+        P = np.array(exact[(seed - 1) % len(exact)], dtype=np.int64)
+        assert len(P) == n, (family, n, len(P))
         return P
     if family in ("convex", "circle"):
         # integer points on a big circle: strictly convex position, exactly

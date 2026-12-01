@@ -328,6 +328,11 @@ def main(argv):
 
 
 def selftest():
+    """SUPERSEDED 2026-12-02.  The values asserted here use a slack-based normalisation
+    (c >= 0, sum_e c_e <= 1 with the neighbour rows set up as slacks) which is NOT the
+    Sigma_e c_e = 1 normalisation of L-MA-003, so the fractions differ by a constant factor
+    from the exact table.  The qualitative verdicts agree with L-MA-003 row by row.  Use
+    `exactlp.py --selftest` for the exact values."""
     ok = True
 
     def chk(name, cond):

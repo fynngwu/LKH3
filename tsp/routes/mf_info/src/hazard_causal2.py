@@ -90,21 +90,40 @@ def load_runs(tag: str, inst: str) -> list[dict]:
         T = r["T"]
         imp = np.asarray(r["impr"], dtype=int)
         t = np.arange(1, T + 1)
-        w = np.empty(T, dtype=int)
-        last = 0
-        for i in range(T):
-            w[i] = (i + 1) - last
-            if imp[i]:
-                last = i + 1
+        w = causal_age(imp)
         runs.append({"seed": int(log.parent.name[4:]), "T": T, "t": t, "w": w,
                      "y": imp, "cost": np.asarray(r["cost"], dtype=float),
                      "time": np.asarray(r["time"], dtype=float), "path": str(log)})
     return runs
 
 
+def causal_age(imp: np.ndarray) -> np.ndarray:
+    """w_t = number of completed consecutive non-improving trials immediately
+    BEFORE trial t; w_t = 0 when trial t improves (the event happens at age 0).
+
+    Discrete-time hazard convention: h(w) = P(I_t = 1 | w_t = w), so the
+    at-risk set of age w is {t : w_t = w} and the event at w is I_t = 1 with
+    w_t = w.  A 1-based age (w = t - tau_last) counts the age of an event as
+    one MORE than the age at which it became due, and is not the hazard clock.
+    """
+    imp = np.asarray(imp, dtype=int)
+    T = len(imp)
+    w = np.empty(T, dtype=int)
+    age = 0
+    for i in range(T):
+        w[i] = age
+        age = 0 if imp[i] else age + 1
+    return w
+
+
 def exp2_bin(x, K: int = K_BIN) -> np.ndarray:
     x = np.asarray(x, dtype=float)
     return np.minimum(np.floor(np.log2(np.maximum(x, 1.0))), K - 1).astype(int)
+
+
+def age_bin(w, K: int = K_BIN) -> np.ndarray:
+    """Dyadic age bin: ages 0 and 1 -> 0, [2,4) -> 1, [4,8) -> 2, ..."""
+    return exp2_bin(np.asarray(w, dtype=float) + 1.0, K)
 
 
 def stack(runs: list[dict]) -> dict:
@@ -121,59 +140,89 @@ def _cat_rates(bt: np.ndarray, y: np.ndarray, K: int) -> np.ndarray:
     return np.clip(p, *CLIP)
 
 
+def _profile_nll(t, u, yv, base, sign, slope):
+    """Min over b0 of the binomial NLL at a fixed slope (1-D Newton on b0)."""
+    b = math.log(max(yv.sum(), 0.5) / len(yv))
+    for _ in range(80):
+        e = b + sign * slope * base
+        P = 0.5 * (1.0 + np.tanh(0.5 * e))
+        g = (yv - P).sum()
+        h = max((P * (1 - P)).sum(), 1e-12)
+        st = max(min(g / h, 5.0), -5.0)
+        b += st
+        if abs(st) < 1e-11:
+            break
+    e = b + sign * slope * base
+    return -(yv * e - np.logaddexp(0.0, e)).sum(), b
+
+
 def _mle_poisson(x: np.ndarray, y: np.ndarray, model: str) -> dict:
-    """Binomial (= Poisson) likelihood MLE for a smooth hazard law, with the
-    classical-logit influence covariance for the SEs.
+    """Binomial (= Poisson) MLE of a smooth hazard law on a clock x >= 0.
 
-        plaw : log p = b0 + alpha * (-log u),  u = t / T   => p = A t^-alpha
-        exp  : log p = b0 - (t / tau) = b0 - kappa * u,     kappa = T / tau
+        plaw : p(u) = A0 * (u / (T/2))^-alpha,        u = x / T
+        exp  : p(u) = A0 * exp(-x / tau),            tau = T / kappa
 
-    Newton on (b0, slope) with a line search on the log-likelihood; y is the
-    per-trial improvement indicator (iid Bernoulli given the covariates).
+    Profile likelihood: a global grid over the slope (11 points over
+    [0, 2] for a power law; a log grid for 1/tau), then golden refinement,
+    with b0 profiled out by 1-D Newton at each slope.  A one-start Newton is
+    NOT used: on real traces the likelihood is multimodal and 1-start Newton
+    converges to a boundary (slope -> 2) optimum.
     """
     t = np.asarray(x, dtype=float)
-    N = float(len(t))
-    T = max(2.0, float(t.max()))
-    u = t / T
     yv = np.asarray(y, dtype=float)
-    base = -np.log(u + 1e-12) if model == "plaw" else u
-    sign = 1.0 if model == "plaw" else -1.0
-    th = np.array([math.log(max(yv.sum(), 0.5) / N), 0.1])
+    # clock is shifted so that the FIRST trial carries u = 1 (log u = 0):
+    # a power law in u is the same law in u - c for any c, and P(iid event at
+    # the first trial) ~ 1 must stay inside the curve's range (it is ~ 0.26-1
+    # in real cells), while u -> 0 would put it below p(u_min) by an unbounded
+    # amount.  T is the count of clock values.
+    t = t - float(t.min()) + 1.0
+    T = float(len(t))
+    u = t / T
+    if model == "plaw":
+        base = -np.log(np.maximum(u, 1e-12))
+        sign = 1.0
+        grid = np.linspace(0.0, 2.0, 11)
+    else:
+        # exp: p = A0 exp(-x / tau).  A grid in x/tau (0.1 .. 50) is equivalent
+        # and keeps the fit scale-free (a grid in 1/tau at T ~ 1e3 cannot
+        # resolve tau above ~ T/10).
+        base = u
+        sign = -1.0
+        grid = np.logspace(math.log10(0.1), math.log10(50.0), 21)
 
-    def eta(thv):
-        return thv[0] + sign * thv[1] * base
-
-    def nll(thv):
-        e = eta(thv)
-        return -(yv * e - np.logaddexp(0.0, e)).sum()
-
-    cur = nll(th)
-    for _ in range(100):
-        P = 1.0 / (1.0 + np.exp(-eta(th)))
-        wts = np.maximum(P * (1 - P), 1e-12)
-        grad = np.array([(yv - P).sum(), sign * ((yv - P) * base).sum()])
-        Hb = np.array([[wts.sum(), sign * (wts * base).sum()],
-                       [sign * (wts * base).sum(), (wts * base * base).sum()]])
-        try:
-            step = np.linalg.solve(Hb + 1e-12 * np.eye(2), grad)
-        except np.linalg.LinAlgError:
-            break
-        lam, moved = 1.0, False
-        for _ in range(40):
-            cand = th + lam * step
-            v = nll(cand)
-            if np.isfinite(v) and v <= cur + 1e-12:
-                th, cur, moved = cand, v, True
-                break
-            lam *= 0.5
-        if not moved or np.max(np.abs(lam * step)) < 1e-10:
-            break
-    b0, sl = float(th[0]), float(max(th[1], 0.0))
-    out = {"b0": b0, "slope": sl, "eta": "plaw" if model == "plaw" else "exp"}
+    vals = [(_profile_nll(t, u, yv, base, sign, g)[0], g) for g in grid]
+    k = int(np.argmin([v[0] for v in vals]))
+    lo = grid[max(k - 1, 0)]
+    hi = grid[min(k + 1, len(grid) - 1)]
+    phi = (math.sqrt(5.0) - 1.0) / 2.0
+    a, b_ = lo, hi
+    c, d = b_ - phi * (b_ - a), a + phi * (b_ - a)
+    fc, fd = _profile_nll(t, u, yv, base, sign, c)[0], _profile_nll(t, u, yv, base, sign, d)[0]
+    for _ in range(60):
+        if fc < fd:
+            b_, d, fd = d, c, fc
+            c = b_ - phi * (b_ - a)
+            fc = _profile_nll(t, u, yv, base, sign, c)[0]
+        else:
+            a, c, fc = c, d, fd
+            d = a + phi * (b_ - a)
+            fd = _profile_nll(t, u, yv, base, sign, d)[0]
+    sl = 0.5 * (a + b_)
+    nll, b0 = _profile_nll(t, u, yv, base, sign, sl)
+    sl = float(max(sl, 0.0))
+    out = {"slope": sl, "nll": float(nll), "eta": model, "X": float(T),
+           "x_span": float(t.max())}
     if model == "plaw":
         out["alpha"] = sl
+        out["A0"] = float(math.exp(b0 - sl * math.log(2.0)))
     else:
-        out["tau"] = float(T / max(sl, 1e-6))
+        # slope was refined on the u = x/T scale (grid 0.1..50), so
+        # tau = T / slope;  the grid's upper end means "no decay resolved".
+        out["A0"] = float(math.exp(b0))
+        out["kappac"] = float(sl)
+        out["tau"] = float(t.max() / max(sl, 1e-9))
+        out["tau_at_grid_end"] = bool(sl > 45.0)
+    out["b0"] = float(b0)
     return out
 
 
@@ -205,24 +254,25 @@ def fit_model(model: str, tr: dict) -> dict:
     if model == "t":
         return {"pt": _cat_rates(exp2_bin(t), y, K_BIN)}
     if model == "w":
-        return {"pw": _cat_rates(exp2_bin(w), y, K_BIN)}
+        return {"pw": _cat_rates(age_bin(w), y, K_BIN)}
     if model == "t,w":
         return {"pt": _cat_rates(exp2_bin(t), y, K_BIN),
-                "pw": _cat_rates(exp2_bin(w), y, K_BIN),
+                "pw": _cat_rates(age_bin(w), y, K_BIN),
                 "const": float(np.clip((y.sum() + 0.5) / (len(y) + 1.0), *CLIP))}
     if model == "plaw-P":
         f = _mle_poisson(t, y, "plaw")
-        return {"A0": f["b0"], "alpha": f["alpha"]}
+        return {"A0": f["A0"], "alpha": f["alpha"], "Tref": float(t.max()) + 1.0}
     if model == "plaw-W":
         f = _mle_poisson(w, y, "plaw")
-        return {"A0": f["b0"], "alpha": f["alpha"]}
+        return {"A0": f["A0"], "alpha": f["alpha"], "Tref": float(w.max()) + 1.0}
     if model == "exp-P":
         f = _mle_poisson(t, y, "exp")
-        return {"A0": f["b0"], "tau": f["tau"]}
+        return {"A0": f["A0"], "tau": f["tau"], "kappac": f["kappac"]}
     if model == "plaw-P,W":
         ft = _mle_poisson(t, y, "plaw")
         fw = _mle_poisson(w, y, "plaw")
-        return {"A0": ft["b0"], "alpha": ft["alpha"], "G0": fw["b0"], "gamma": fw["alpha"]}
+        return {"A0": ft["A0"], "alpha": ft["alpha"], "G0": fw["A0"], "gamma": fw["alpha"],
+                "TrefT": float(t.max()) + 1.0, "TrefW": float(w.max()) + 1.0}
     raise ValueError(model)
 
 
@@ -237,7 +287,7 @@ def _powx(x: np.ndarray, alpha) -> np.ndarray:
 
 
 def predict(par: dict, t: np.ndarray, w: np.ndarray, model: str) -> np.ndarray:
-    bt, bw = exp2_bin(t), exp2_bin(w)
+    bt, bw = exp2_bin(t), age_bin(w)
     if model == "const":
         p = np.full(len(t), par["const"])
     elif model == "t":
@@ -247,14 +297,17 @@ def predict(par: dict, t: np.ndarray, w: np.ndarray, model: str) -> np.ndarray:
     elif model == "t,w":
         p = np.clip(par["pt"][bt] * par["pw"][bw] / par["const"], *CLIP)
     elif model == "plaw-P":
-        p = np.exp(par["A0"]) * _powx(np.maximum(t, 1.0), par["alpha"])
+        p = par["A0"] * _powx(np.maximum(t, 1e-9) * 2.0 / par["Tref"], par["alpha"])
     elif model == "plaw-W":
-        p = np.exp(par["A0"]) * _powx(np.maximum(w, 1.0), par["alpha"])
+        p = par["A0"] * _powx((np.maximum(w, 0.0) + 1.0) * 2.0 / par["Tref"], par["alpha"])
     elif model == "exp-P":
-        p = np.exp(par["A0"]) * np.exp(-np.asarray(t, dtype=float) / par["tau"])
+        # fit was p = A0 exp(-kappa u), u = (x - min x + 1)/len, so on the raw
+        # clock p(x) = A0 exp(-kappa (x - min x) / (tau * kappa)) = A0 exp(-dx/tau)
+        tt = np.asarray(t, dtype=float)
+        p = par["A0"] * np.exp(-(tt - tt.min()) / par["tau"])
     elif model == "plaw-P,W":
-        p = np.exp(par["A0"] - par["G0"]) * _powx(np.maximum(t, 1.0), par["alpha"]) \
-            * _powx(np.maximum(w, 1.0), par["gamma"]) / np.exp(par["G0"])
+        p = par["A0"] * _powx(np.maximum(t, 1e-9) * 2.0 / par["TrefT"], par["alpha"]) \
+            * _powx((np.maximum(w, 0.0) + 1.0) * 2.0 / par["TrefW"], par["gamma"])
     else:
         raise ValueError(model)
     return np.clip(p, *CLIP)
@@ -319,7 +372,7 @@ def compare(train: list[dict], test: list[dict], B: int = 4000, seed: int = 7) -
 
 def hazard_table(runs: list[dict], var: str, K: int = K_BIN) -> dict:
     st = stack(runs)
-    b = exp2_bin(st[var], K)
+    b = age_bin(st[var], K) if var == "w" else exp2_bin(st[var], K)
     m = np.bincount(b, minlength=K).astype(int)
     s = np.bincount(b, weights=st["y"], minlength=K).astype(int)
     rate = np.where(m > 0, s / np.maximum(m, 1), np.nan)
@@ -328,7 +381,7 @@ def hazard_table(runs: list[dict], var: str, K: int = K_BIN) -> dict:
     n = len(runs)
     for i in range(2000):
         sub = stack([runs[j] for j in rng.integers(0, n, n)])
-        bb = exp2_bin(sub[var], K)
+        bb = age_bin(sub[var], K) if var == "w" else exp2_bin(sub[var], K)
         mm = np.bincount(bb, minlength=K).astype(float)
         ss = np.bincount(bb, weights=sub["y"], minlength=K)
         boot[i] = np.where(mm > 0, ss / np.maximum(mm, 1), np.nan)
@@ -370,12 +423,7 @@ def _sim(kind: str, n_runs: int, T: int, rng: np.random.Generator) -> list[dict]
                 imp[nxt - 1] = 1
             t = nxt
         tt = np.arange(1, T + 1)
-        w = np.empty(T, dtype=int)
-        last = 0
-        for i in range(T):
-            w[i] = (i + 1) - last
-            if imp[i]:
-                last = i + 1
+        w = causal_age(imp)
         runs.append({"seed": s, "T": T, "t": tt, "w": w, "y": imp,
                      "cost": -np.cumsum(imp).astype(float), "time": tt.astype(float)})
     return runs
@@ -441,10 +489,10 @@ def main(argv=None) -> int:
         print(f"\n=== {inst} [{used}]  runs={len(runs)} T={c['T']} "
               f"train seeds {c['train_seeds']} -> held-out {c['test_seeds']} "
               f"({c['n_test_trials']} trials, {c['n_test_events']} events)")
-        print(f"  {'model':9s} {'logloss':>9s} {'Δ vs const':>11s} {'CI95':>22s}")
+        print(f"  {'model':9s} {'logloss':>10s} {'d vs const':>11s} {'CI95':>22s}")
         for m in MODELS:
             e = c["models"][m]
-            print(f"  {m:9s} {e['logloss']:9.5f} {e['delta']:+11.5f} "
+            print(f"  {m:9s} {e['logloss']:10.6f} {e['delta']:+11.6f} "
                   f"[{e['ci'][0]:+.5f},{e['ci'][1]:+.5f}]")
         for k, e in c["contrasts"].items():
             print(f"    {k:16s} {e['delta']:+.5f} [{e['ci'][0]:+.5f},{e['ci'][1]:+.5f}]")

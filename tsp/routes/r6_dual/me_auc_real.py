@@ -91,6 +91,10 @@ def one(name: str):
                  zip(tour, tour[1:] + tour[:1])}
     R = D1 + pi[:, None] + pi[None, :]
     allp = [(a, b) for a in range(1, n + 1) for b in range(a + 1, n + 1)]
+    # Delta must use its OWN rooted dual: LKH's pi is a 1-tree (unrooted)
+    # dual and the rooted formulas of me_experiments do not apply to it.
+    pi_r, _, _, _, _ = ME.subgradient_ascent(D0, float(opt), max_iter=3000)
+    pi0 = pi_r
     d0, _ = ME.forcing_gain_rooted(D0, pi0, 0,
                                    [(a - 1, b - 1) for a, b in allp])
     deltas = {(a + 1, b + 1): v for (a, b), v in d0.items()}
@@ -105,7 +109,10 @@ def one(name: str):
 
     S = {
         "alpha_LKH": build(lambda p: -alpha[p] if p in alpha else None),
-        "gamma_MST": build(lambda p: -gamma[p] if p in gamma else None),
+        # gamma is undefined on the O(n) leaf star; there LKH's own value is
+        # used (flagged separately) so every score covers the same edge set
+        "gamma_MST": build(lambda p: -gamma[p] if p in gamma else
+                           (-alpha[p] if p in alpha else None)),
         "delta_1tree": build(lambda p: -float(deltas[p])),
         "redcost": build(lambda p: -float(R[p])),
         "length": build(lambda p: -float(D1[p])),

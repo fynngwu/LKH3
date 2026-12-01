@@ -439,6 +439,13 @@ def _rand_matrix(n, rng, metric=False):
 
 
 def selftest(verbose=True):
+    """NOTE (2026-12-02): the group-2 check `#decompositions = 2^z` is checking the
+    *transition-system* count computed by `decompositions()` above, which canonicalises a
+    trail only up to rotation and therefore counts the two directions of one trail as two.
+    The true number of distinct decompositions is <= 2^z (z=1 gives 1).  See
+    research/definitions/D-MA-001-*.md, Correction history 2, and `altstruct.py` for the
+    correct count.  This selftest is therefore green but must not be cited as evidence about
+    decompositions."""
     rng = random.Random(20261202)
     checks = []
 
@@ -497,7 +504,8 @@ def selftest(verbose=True):
     check("5pt m(v)", [m_of_v(T, Ts)[v] for v in range(5)] == [1, 1, 0, 1, 1])
     _, decs = decompositions(T, Ts)
     decset = set(decs)
-    check("5pt two decompositions", len(decset) == 2)
+    # 2026-12-02: this counts two transition systems, which are ONE decomposition
+    check("5pt two transition systems (one decomposition!)", len(decset) == 2)
     check("5pt both single-trail", all(len(d) == 1 for d in decset))
     m = all_tours(5)
     check("5pt T 2-opt-local", all(tour_cost(c5, t) >= 60 for t in m

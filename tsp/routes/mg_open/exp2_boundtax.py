@@ -152,9 +152,35 @@ def check_lp(nmax=12, n_inst=50):
     return out
 
 
+def check_conj(nmax=10, n_inst=100):
+    """C-MG-002: 'the LP optimum is integral i.e. a tour' iff OPT is realised by
+    the LP.  Refuted: LP integral in 100% of instances while LP < OPT for n>=5."""
+    from itertools import combinations
+    out = []
+    for n in range(4, nmax + 1):
+        recs = []
+        for k in range(n_inst):
+            P, C = instance(n, k)
+            hk, nopt = G.held_karp(C)
+            L, _f, x = G.segment_lp(n, C)
+            nz = int(np.sum(x > 1e-9))
+            recs.append(dict(hk=hk, nopt=nopt, lp=L, nz=nz,
+                             integral=abs(x - np.round(x)).max() < 1e-6,
+                             lp_is_tour=(nz == n and abs(L - hk) < 1e-6)))
+        agg = dict(n=n, n_inst=n_inst,
+                   frac_integral=float(np.mean([r["integral"] for r in recs])),
+                   frac_lp_eq_opt=float(np.mean([r["lp_is_tour"] for r in recs])),
+                   max_nz=int(max(r["nz"] for r in recs)),
+                   n_pos_regime=str(sorted(set(r["nz"] for r in recs))),
+                   mean_gap_rel=float(np.mean([(r["hk"] - r["lp"]) / r["hk"] for r in recs])))
+        out.append(agg)
+        print(json.dumps(agg))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--check", choices=["gauge", "lp"], required=True)
+    ap.add_argument("--check", choices=["gauge", "lp", "conj"], required=True)
     ap.add_argument("--nmax", type=int, default=None)
     ap.add_argument("--ninst", type=int, default=None)
     a = ap.parse_args()
@@ -162,9 +188,12 @@ def main():
     if a.check == "gauge":
         res = check_gauge(a.nmax or 8, a.ninst or 100)
         (DATA / "gauge.json").write_text(json.dumps(res, indent=1))
-    else:
+    elif a.check == "lp":
         res = check_lp(a.nmax or 12, a.ninst or 50)
         (DATA / "lp.json").write_text(json.dumps(res, indent=1))
+    else:
+        res = check_conj(a.nmax or 10, a.ninst or 100)
+        (DATA / "conj.json").write_text(json.dumps(res, indent=1))
 
 
 if __name__ == "__main__":
