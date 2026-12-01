@@ -84,6 +84,23 @@ exclusion at realistic gaps to prune search.
 - Complements: M-A (combinatorial exclusion), M-B (geometric necessary
   conditions) — fusion candidate: 1-tree/α exclusion × geometric filters.
 
+## 2026-12-02 status — second block STOPPED by Lead (nothing finished)
+
+Read `research/notes/me-dual.md` §"second block" first: it is the full state.
+Summary: (i) the predecessor's `lkhdump/` was unfinished (no alpha dump, never
+built); (ii) it is now finished as **auditable tooling** —
+`lkhdump/patch_alpha.py` (idempotent patch on a copy), `lkhdump/build.sh`
+(out-of-tree build to `/tmp/lkhdump_me`, `vendor/` untouched), env vars
+`LKH_TREE_DUMP` / `LKH_ALPHA_DUMP` / `LKH_CAND_DUMP` (the last one carries the
+*final* candidate rows with true alpha and cost, because LKH's own
+`CANDIDATE_FILE` stores alpha = 100·log2(1+a) and drops a=INT_MIN edges);
+(iii) `me_lkhalpha.py` (β/α reimplementation + comparison driver) exists but is
+**untested**; (iv) the α formula read out of the source is *not* the plain
+`r_e − max_{path∈MST} r` formula assumed by L-ME-001 — it subtracts the 1-tree
+extra-edge cost for the special leaf and uses LKH's ancestor-"Beta" values
+elsewhere. **No record was modified**, so all records still carry the round-2
+defects listed in EXT1-03.
+
 ## Running experiments / resume
 
 None left intentionally running. To reproduce first block:
@@ -93,3 +110,12 @@ taskset -c 14 .venv/bin/python tsp/routes/r6_dual/me_experiments.py   # ~2 min
 Then inspect `tsp/runs/r6dual/me/small_random.json`; the analysis snippets are
 in `research/notes/me-dual.md`. Note: `exp_budget.py` was corrected (equal-CPU
 mode removed after verifier FAIL) — do not resurrect the old rule.
+
+## Resume order (EXT1-03, unchanged from the stop point)
+
+1. `bash tsp/routes/r6_dual/lkhdump/build.sh` (≈60 s) → `/tmp/lkhdump_me/LKH`.
+2. Fix + run `me_lkhalpha.py --selftest` (berlin52, eil51) until the tree
+   recomputation (W, Dad, V) and the β/α dump reproduce LKH exactly; then
+   `--all` on berlin52/eil51/eil101/pr1002/fnl4461 + the 32 exact n=9–12.
+3. Only then: T-ME-001 rewrite (+ Correction history), T-ME-002 preprocessing
+   costs, E-ME-001/L-ME-001 restatement vs the real α, C-ME-001, TASK 3.

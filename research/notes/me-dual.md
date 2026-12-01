@@ -60,3 +60,106 @@ taskset -c 14 .venv/bin/python tsp/routes/r6_dual/me_experiments.py   # 2 min, r
 Next block plan (in `research/routes/ME/HANDOFF.md`): forced dual per edge
 (max_π L_{v,e}), subtour-LP reduced-cost exclusion with linprog+networkx
 min-cut for n≤80, TSPLIB published-optima realistic-gap study.
+
+## 2026-12-02 second block — STOPPED MID-BLOCK by Lead (state saved, nothing finished)
+
+The block was stopped after ~30 min of context-gathering + tooling; **no new
+experiment was run and no record was edited**. State on disk:
+
+1. **Read**: EXT1-03 (all three reviewer items), T-ME-001/002, L-ME-001,
+   E-ME-001, HANDOFF, and LKH source
+   (`Minimum1TreeCost.c`, `MinimumSpanningTree.c`, `Connect.c`, `Ascent.c`,
+   `CreateCandidateSet.c`, `GenerateCandidates.c`, `OrderCandidateSet.c`,
+   `AddTourCandidates.c`, `SymmetrizeCandidateSet.c`, `ReadProblem.c`,
+   `ReadPenalties.c`).
+
+2. **Predecessor's partial dump**: `tsp/routes/r6_dual/lkhdump/SRC/` is a full
+   copy of `vendor/lkh3-official/SRC` whose only change is a `LKH_TREE_DUMP`
+   hook in `Minimum1TreeCost.c` (dumps per-node Dad/Cost/Pi/V + extra edge).
+   It had NOT been built and had no alpha dump. `vendor/` untouched (verified).
+
+3. **Finished the dump (tooling only, verified working)**:
+   - `lkhdump/patch_alpha.py` — idempotent text patch applied to a *copy*;
+     adds (a) the tree dump (kept predecessor's format), (b) per-edge raw
+     `To->Beta, d, a` dump inside `GenerateCandidates`, (c) `GenerateCandidates`
+     renamed to `GenerateCandidates_MEcore` + wrapper that dumps the FINAL
+     (post-clamp, post-sort, post-Symmetrize/AddTourCandidates) rows, and
+     writes `LKH_CAND_DUMP` in the full 3-value form `M id to cost alpha`
+     (needed because LKH's own `CANDIDATE_FILE` carries alpha = 100*log2(1+a)
+     and drops a=INT_MIN edges).
+   - `lkhdump/build.sh` — out-of-tree build to `/tmp/lkhdump_me` (default
+     `$TMPDIR`), **never** touches `vendor/`. Builds clean.
+   - Smoke test on berlin52 (MAX_TRIALS=1): 241 tree calls, 2 generator calls
+     (ascent pass `AscentCandidates=50`; final pass `MaxCandidates=5`,
+     `MaxAlpha=14503` = clamp `(Optimum*Precision - Cost)` since EXCESS is not
+     applied for TSP), 5304 raw E lines, 2905 final C lines, CAND_DUMP written.
+     **Interpretation confirmed**: `MaxAlpha` clamps the final pass only, i.e.
+     the alpha the search actually uses is exactly the UNSORTED-clamped LKH
+     alpha; the `(Optimum*Precision - Cost)` cap is a *pruning* device, not a
+     rounding of alpha.
+   - `me_lkhalpha.py` — driver: from-scratch dense Prim 1-tree (same node-list
+     tie-breaking, same W formula `sum(c)+sum(pi)+NextCost-2*sum(Pi)`),
+     from-scratch beta/alpha generator check against the E dump, own-vs-LKH
+     candidate row check. **UNTESTED beyond import — assume it has bugs.** It
+     also has a leftover no-op helper (`ij_same_edge`) and a dead `pathindex`
+     stub to delete.
+
+4. **Source facts established by reading (ready to write down verbatim, this is
+   the EXT1-03 §2 raw material)**
+   - `CreateCandidateSet`: default TSP path = `ReadPenalties()` fail → π=0 →
+     `Ascent()` → `Cost = Ascent()` return (= `BestW`), then
+     `LowerBound = Cost/Precision`, then `MaxAlpha = |Excess*Cost|` (= Cost/n,
+     EXCESS defaults to 1/n) tightened to `Optimum*Precision - Cost` if smaller,
+     then `GenerateCandidates(MaxCandidates=5, MaxAlpha, Symmetric=0)`.
+   - `Ascent`: first `W = Minimum1TreeCost(Sparse)` (Sparse=(TYPE==DELAUNAY ||
+     POPMUSIC || MaxCandidates==0) → **0 for TSPLIB TSP with default
+     MAX_CANDIDATES=5**, i.e. dense all-pairs Prim); then, because
+     `MaxCandidates > 0`, `GenerateCandidates(AscentCandidates=50, MaxAlpha, 1)`
+     builds a *sparse candidate graph*; all subsequent ascent iterations use
+     `Minimum1TreeCost(1)` = Prim restricted to that sparse graph; at the end
+     `W = Minimum1TreeCost(Sparse)` is recomputed on the DENSE graph with
+     `BestPi`. **So the 1-tree that defines alpha is NOT necessarily the 1-tree
+     whose cost is the LB** — alpha uses the dad/cost of the *last* dense tree
+     (recomputed after the ascent) with the final π.
+   - `Minimum1TreeCost`: MST (Prim) → V = deg−2 → for each degree-1 node
+     (`V==-1`) `Connect` = cheapest edge to a node that is not its tree-adjacent
+     neighbour or tree neighbour → take the leaf with the LARGEST such
+     second-nearest cost → add it. `FirstNode` is moved to that leaf (`Precede`)
+     unless it already is it. **This is not a standard v-rooted Held-Karp
+     1-tree family** (it is the LKH "dense 1-tree" of Helsgaun 1998) — the
+     predecessor's "max_v classic 1-tree" reading needs re-checking, not
+     assumed.
+   - `GenerateCandidates` alpha (from the comments): for From != FirstNode
+     `From->Beta` = max tree Cost on the First→From path (marks), then for each
+     To: `To->Beta` = max(`To->Dad->Beta`, `To->Cost`) (or `To->Dad->Beta` if
+     the path did not cover To), `a = D(From,To) - To->Beta`. For
+     `From == FirstNode`: `a = D - FirstNode->NextCost` (NextCost = the extra
+     edge's cost; `a=0` if To is FirstNode->Dad). For `To == FirstNode`:
+     `a = D - FirstNode->NextCost` (or 0). **This is NOT the plain `r_e −
+     max_{path in MST} r` formula of L-ME-001**: the comparison value includes
+     the *extra* 1-tree edge's cost for pairs involving the special leaf, and
+     for other pairs is the max over the tree path of the *transformable*
+     costs with LKH's cheap "Beta" propagation (which equals max path cost only
+     when the ancestor marks are consistent with To's ancestor chain — the
+     `if (To->Mark != From)` fallback means it can differ from the true path
+     max). Verification by dump is therefore mandatory; this is exactly what
+     `me_lkhalpha.py` still has to settle.
+   - Tie conventions: MST ties broken by node-list order; candidate insertion
+     keeps MaxCandidates rows sorted by `(Alpha asc, Cost asc)` but the
+     condition is `a > alpha or (a == alpha and cost >= c)` → **on ties the
+     FIRST-seen edge is kept**, so which edge survives is order-dependent;
+     `Alpha` compared as int; all costs ints in Precision=100 units.
+   - `SymmetrizeCandidateSet` + `AddTourCandidates` are applied AFTER the sort
+     and may exceed MaxCandidates → the dump taken at `GenerateCandidates`
+     exit under-reports the search's set for LKH >= 3.0.12; report both variants.
+
+5. **Not done** (all of TASK 1, TASK 2.3–2.4, TASK 3): T-ME-001 rewrite +
+   correction history, T-ME-002 preprocessing/query-cost measurement
+   (binary lifting vs O(n)-per-root vs the Euler/HLD O(1) scheme and the
+   O(n²)-vs-O(n log n) per-edge sweep statement), α-vs-γ statistics, revised
+   AUC table, E-ME-001/L-ME-001 restatement, C-ME-001, subtour-LP, joint
+   constraints, exclusions-vs-gap table, F1 viability verdict.
+
+**Resume point**: `bash tsp/routes/r6_dual/lkhdump/build.sh` then fix and run
+`taskset -c 9 .venv/bin/python tsp/routes/r6_dual/me_lkhalpha.py --selftest`
+(berlin52, eil51) before touching TSPLIB scale.
