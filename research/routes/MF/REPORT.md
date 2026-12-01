@@ -1,60 +1,66 @@
 # M-F route report — Information theory & statistical physics of TSP search
-STATUS: **2nd gen (math-inf2) STOPPED by Lead mid-block 2026-12-01 ~21:30 after ~15 min.**
-This block produced instrument diagnostics + a (not yet trustworthy) causal estimator
-skeleton + one new 8-seed cell. **No new KB record was published**; nothing here
-meets §2 evidence standards yet. Previous block report is superseded in the points
-marked CORRECTED.
-Owner: math-inf2 (this block) / math-inf (block 1). Notebook: research/notes/mf-inf.md. Code/data: tsp/routes/mf_info/.
 
-## CORRECTED from block 1 (verified this block against raw logs)
-1. **Trial length is `MAX_TRIALS = n` (LKH default), not the TIME_LIMIT.** u1k and
-   c1k seeds all end at exactly T=1000; pcb3038 runs end at T ∈ {83…1023} because
-   they hit the 30 s wall limit (random censoring). ⇒ E-MF-001's "≈3 orders of
-   magnitude decline over 500 trials" mixes runs of different length and is **not
-   a valid measured decay**; the claim must be re-derived on fixed-T cells.
-2. **pr1002 "anomaly" explained**: T=1002 is MAX_TRIALS (n=1002), not an early stop;
-   the "all seeds at the optimum" part was real (easy instance), the "stops at
-   exactly n trials" part is the default trial limit. The traces are *not* corrupt,
-   but 1002 trials × 20 s budget means the budget is inert — regenerate with
-   MAX_TRIALS ≫ n before use.
-3. The block-1 "gap hazard" binning bug is confirmed and the replacement estimator
-   (`src/hazard_causal.py`) is written; its `--selftest` is **still red** (see below),
-   and no full run was performed.
+STATUS: **round 2 (EXT1-06) answered in this block by `route-mf` (permanent M-F owner,
+session 2026-12-01).** Six records written; two block-1 records corrected; one
+instrument defect found that voids numbers in three other routes.
+Owner: route-mf. Notebook: `research/notes/mf-inf.md`. Code/data: `tsp/routes/mf_info/`.
 
-## Established objects (unchanged)
-- D-MF-001 improvement process + hazards; D-MF-002 edge-occupation H, N_eff=exp(H/n),
-  overlap q, random-tour null q_null≈2/n.
-- C-MF-001 (a),(b) supported (status must be re-checked after correction 1);
-  C-MF-001(c) untested; C-MF-002 supported on pcb3038, degenerate on u1k/c1k/pr1002.
+## 0. Headline
 
-## New this block
-- `src/hazard_causal.py`: causal age w_t = t − τ_last (*before* trial t), event at w,
-  right-censoring, run-resampling **paired** bootstrap, pre-specified harmonics
-  (exp2 bins + Beta-Binomial shrinkage), models const / t / w / t,w / decay
-  (plain logit h = a0 + a1 log t, the mandatory control) / logist / t,decay, with
-  contrasts w−decay and w−t. `--selftest` partially green (causal array, MLE,
-  leakage check) and partially **red because the simulated generators are
-  mis-specified** — do not use its numbers.
-- New cell `haz_c1k` (clustered n=1000, TSPLIB-style layout), 8 seeds × 1000 trials,
-  TRACE_LEVEL=2, core 12: 37 improvements total, all seeds reach cost 1123516.
-- **Mechanism hypotheses (not tested, priority for next block):**
-  (H1) the per-trial decay is forced by LKH's trial structure: trials are render-time
-  units of a random walk, so per-trial hazard = (render-time hazard) × (trials per
-  render unit); with ArrivalTime_X(y) ~ y^{1+δ, δ≳½} the deterministic prediction is
-  h ∝ y^{-(1+δ)} ≪ 1/t, i.e. a plain 1/t decay does NOT look like the observed data —
-  untested; (H2) age w is a state variable that proxies for accumulated render time
-  (simulation control shows w predicting *harder* than t in the opposite direction
-  to a memoryless wait).
+1. **Instrument defect (E-MF-002):** LKH's trial traces were parsed wrongly in blocks
+   1–2 (only ordinal-carrying lines survived), so **E-MF-001 items 1–2 and C-MF-001 (a),(b)
+   are void**. A certified decoder (`src/decode_lkh_trace.py`, accepted against
+   `Trials.min`) replaces them. The same defect reaches R1 (publishes trial counts),
+   the harness anytime parser and R6's event lists — see `research/routes/MF/PARSER-AUDIT.md`.
+2. **EXT1-06(i)+(ii) (E-MF-003, C-MF-003):** causal wait-time hazard on fixed-T cells,
+   three families (uniform 1k, clustered 1k, TSPLIB pr2392), with the mandatory plain
+   time-decay controls. **"Age is a state variable" is NOT supported**: the age model
+   loses 0.0038–0.0158 nats/trial against a plain power law (`w − plaw-P` CIs exclude 0
+   in all three cells, 0/8 held-out runs favour age). The hazard is a smooth function of
+   the **trial index** (p ∝ t^−1.46 on pr2392) and the exponential control is worse than
+   constant (+0.0098).
+3. **EXT1-06(iii) (E-MF-004):** on M-C's exact ensembles N_eff ≤ m always (proved by
+   subadditivity) and measures **0.25–0.74 × m**; H_marg ≤ 0.57 n log m; the gap is
+   linear in the number of *uncertain* edges (0.34–0.58 nats/edge). D-MF-002 and
+   C-MF-002(c) corrected.
+4. **EXT1-06(iv) (E-MF-005, E-MF-006):** record/extreme-value scaling **survives**
+   (gain scale ∝ 1/t: slope −0.91 [−1.24, −0.61]); defect saturation is **refuted as a
+   smooth mechanism** — every run's last improvement is in the first 3–17 % of the budget
+   (16/16 pr2392, 16/16 c1k runs have nothing after T/2); perturbation-information
+   constancy is refuted (α ≈ 1.5). The elite set is an *information* cluster that is
+   **collapsed to one tour** at these budgets (d_inf = 0 for all 9 u1k and 24 c1k tours).
 
-## Support/refute summary
-- Non-stationarity of the hazard: **under re-examination (block-1 evidence invalid
-  in its "3 orders" form; direction likely robust, magnitude unknown).**
-- Memorylessness in causal waiting time: **still untested** (estimator not yet validated).
-- Overlap concentration: supported (pcb3038), degenerate elsewhere.
-- Mechanism of decay / joint-entropy correction: **not started** (EXT1-06 iii, iv).
+## 1. Records
 
-## Next block (see HANDOFF for exact steps)
-1. Fix the `--selftest` generators (per-trial Bernoulli aging model; scaled trial
-   lengths; render model with the *predicted* sign). 2. Emit E-MF-002 on
-   u1k + c1k + a regenerated fixed-T pcb3038 cell (MAX_TRIALS=1000, TIME_LIMIT=600).
-3. Then the joint-entropy correction (exact n≤10) and the mechanism tests.
+| ID | type | statement (one line) | status |
+|---|---|---|---|
+| E-MF-002 | finding (instrument) | what LKH `TRACE_LEVEL` emits; decoder accepted against `Trials.min`; block-1 traces invalid | numerically-supported |
+| E-MF-003 | finding | causal hazard with time-decay controls on 3 families, T = 1000–2392 | numerically-supported |
+| C-MF-003 | conjecture | "age is a state variable" | **refuted** |
+| D-MF-004 | definition | state variable / extensible limit model / defect distance | defined |
+| E-MF-004 | finding | marginal vs joint entropy on exact ensembles (N_eff ≤ m, ratio 0.25–0.74) | numerically-supported + proved bound |
+| E-MF-005 | finding | three pre-registered mechanisms; record scaling survives, defect saturation & perturbation info refuted | numerically-supported |
+| E-MF-006 | finding | information distance vs cost distance; elites are information-singular | numerically-supported |
+
+Corrections written into existing records: **D-MF-002** (N_eff is a bounded proxy),
+**C-MF-002** (part (c) unsupported as a diversity statement; (a),(b) unaffected),
+**E-MF-002** (trace-level dependence of the ordinal), **D-MF-001** (via D-MF-004(a): the
+1-based gap is not the hazard clock).
+
+## 2. What is NOT established (honest limits)
+
+* Scope is **three cells, one LKH configuration, T = 1000–2392 trials**, seeds 1–16.
+  Nothing is claimed for kicks/backbone/POPMUSIC/IPT-enabled LKH, n > 3000, T ≫ 2400,
+  or non-Euclidean metrics.
+* The hazard **selftest cannot calibrate** the ratio Δ(w)/Δ(plaw-W) on real traces (its
+  aging generator is itself a power law in age) — the age refutation rests on the real
+  cells, not on the simulation.
+* The n ≥ 16 exact ensembles timed out (tie-rich generator); E-MF-004 stops at m = 9.
+* Wall-clock is never used as a clock (LKH's printed per-trial time is an entry stamp
+  with a preprocessing offset).
+
+## 3. Next (see HANDOFF)
+
+Mechanism follow-ups that need a new instrument (per-trial tour dump / patched LKH
+printing the tour hash), the between-instance α law (n from 1k to 10k), and the
+"cost-state" state variable (relative gap to best known) as the successor of age.

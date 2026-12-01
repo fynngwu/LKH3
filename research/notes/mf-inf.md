@@ -192,3 +192,23 @@ H_marg <= 0.571 n log m everywhere; the gap is linear in the number of uncertain
 C-MF-002(c). Script: src/entropy_gap_mc.py (reads M-C artifacts; no re-enumeration).
 n>=16 exact enumeration with the tie-rich generator was too slow (killed after 10 min) —
 left as an open question.
+
+### F6: mechanism tests (E-MF-005), pre-registered then run
+M-a (gain scale ∝1/t): slope of log r on log t = **-0.91 [-1.24,-0.61]** on pr2392
+(185 events, 16 runs) -> record/extreme-value scaling SUPPORTED there; c1k/u1k
+inconclusive. M-b (defect saturation): premise refuted — **every run's last
+improvement is in the first 12-17 % of the budget** (mean 0.07/0.03/0.10 of T), so
+there is no late-event variation and the defect statistic is empty; the decay is a
+threshold/exhaustion, not a slope. M-c (perturbation information const in t predicts
+flat hazard): REFUTED (alpha 1.46-1.55, CI excludes 0.2). Premise check: gap_k ~ k^0.18
+[0.13,0.23] vs record prediction 0.68 -> count process slower than Pareto.
+Deviation from pre-registration: M-b statistic replaced by the last-event quantile
+(recorded in E-MF-005).
+
+### F7: information distance vs cost distance (E-MF-006)
+Optimal sets are information clusters at 34-46 % of the random-tour null (3x3 patch
+m=8: 2.71 vs 7.22). LKH elites: u1k 9/9 and c1k 24/24 deleted tours are EDGE-IDENTICAL
+(d_inf=0); pr2392 17 tours cluster at d_inf<=40 (mean 27.5, 1.2 % of null). Cost vs
+information distance over best local optima of exhaustive n<=9 landscapes: Spearman
+median +0.50, 5/7 positive, range -0.14..+1.0 -> weak coupling, cost distance blind
+inside a tie class. Script: src/info_distance.py.
