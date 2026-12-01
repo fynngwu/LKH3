@@ -482,3 +482,50 @@ in the same table.** Two of the toolkit's LP bugs (a missing far-tour row that
 let δ grow to the cap; one of three triangle rows per triple, which certified
 non-metric solutions as "metric") were caught only that way, and both produce
 tables that look *better* than reality.
+
+## 2026-12-02 — M-F block 3: EXT1-06 closed, and a mechanism survives
+
+All four external-review items for M-F now have records.
+
+**1. Entropy proxy resolved with a proof, not just numbers.** H_marg ≥ log m by
+subadditivity, hence **N_eff = exp(H/n) ≤ m always**, with N_eff/m ∈ [0.247,
+0.743] measured on 111 exact ensembles. So the marginal proxy can never
+overstate diversity the way the earlier text implied; the correction to D-MF-002
+and C-MF-002(c) is a proved inequality, not a fitted warning. Also: m = 1 rows
+(90 of 111) are vacuous (H_marg = 0, N_eff = 1) — in generic small Euclidean
+instances the whole question is trivial, consistent with M-C's m-distribution.
+
+**2. Mechanism, pre-registered then tested.** Of three candidate mechanisms for
+the decay, one survives and two are refuted:
+- M-a (record process / extreme value, gain ∝ 1/t): **SURVIVES** on pr2392,
+  slope −0.91 [−1.24, −0.61] over 185 events.
+- M-b (defect saturation): **premise refuted** — 16/16 pr2392 and 16/16 c1k runs
+  have ZERO improvements after T/2; the last improvement lands at 3–17 % of the
+  budget. The "t^(−1.5) decay" is a transient fit, not a tail law.
+- M-c (constant perturbation information ⇒ flat hazard): **REFUTED**, α 1.46–1.55.
+
+**3. Information geometry of ensembles (E-MF-006).** Optimal sets are information
+clusters at 34–46 % of the random-tour null. **LKH elites are information-SINGULAR**:
+all 9 u1k and all 24 c1k delivered tours are edge-identical, d_inf = 0; pr2392
+within d_inf ≤ 40. This is the cleanest statement yet of why single-solver
+ensembles cannot substitute for the optimum set, and it strengthens M-C's
+four-distribution warning with a distance measure rather than a frequency
+argument.
+
+**4. Scope discipline.** Both records now open with a binding scope paragraph
+(config, families, T, seeds, held-out split) and effect sizes with paired 95 %
+CIs; everything is labelled numerically-supported, never "law".
+
+**Implication for fusion F3 (landscape-driven control).** M-D found the n≤10
+landscape is shallow and funnelled; M-F now finds that at n=1000–2392 the search
+stops improving by T/2 in every run. Together: the decay is not a rugged-landscape
+metastability effect, it is a record-process effect with a hard floor. A control
+mechanism keyed on "remaining improvement potential" has nothing left to act on
+after the halfway point at these budgets — which is consistent with R1's refuted
+"scheduling buys quality" result, now with a mechanism.
+
+**Blocked for the successor:** (a) hazard selftest cannot calibrate Δ(age) on
+real traces because its aging generator is itself a power law — the age
+refutation rests on the real cells only, which is stated; (b) M-b's defect
+measure needs a per-trial tour hash, i.e. a patched LKH — outside M-F's write
+scope and worth assigning explicitly; (c) exact ensembles at n ≥ 16 time out.
