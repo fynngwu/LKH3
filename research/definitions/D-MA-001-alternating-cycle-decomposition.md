@@ -32,8 +32,15 @@ degree-4 vertex, together with the forced pairing at every degree-2 vertex (the 
 alternate `T`/`T'`, equivalently `|C_i ∩ T| = |C_i ∩ T'|`. Each `C_i` matches its `T`-edges
 (they are a matching in `T`) into `T'`-edges; every closed trail has even length `≥ 4`.
 
-**(C) Non-uniqueness.** The number of distinct decompositions into alternating closed trails is
-exactly `2^{z(D)}` (different transition systems give different decompositions). `D` is a single
+**(C) Non-uniqueness — CORRECTED 2026-12-02, second pass (see Correction history 2).**
+The number of **transition systems** (pairings at the degree-4 vertices) is exactly
+`2^{z(D)}`. The number of **distinct decompositions** (multisets of edge-sets of alternating
+closed trails) is `≤ 2^{z(D)}` and in general **strictly smaller**; it is not a function of
+`z(D)` alone. Exactly: `z(D) = 0` gives 1; `z(D) = 1` gives 1 (the two pairings at the single
+degree-4 vertex yield the same trail read in the two directions); for `z ≥ 2` the count depends
+on the position of the degree-4 vertices along the trails. Observed at `n ≤ 7`
+(`#TS, #decompositions`): `z=1: (2,1),(2,2)`; `z=2: (4,2),(4,3)`; `z=3: (8,2),(8,3)`;
+`z=4: (16,4)`; `z=5: (32,6),(32,7),(32,8),(32,10)`; `z=7: (128,20),(128,22)`. (different transition systems give different decompositions). `D` is a single
 simple alternating cycle iff `z(D) = 0` and `D` is connected. Consequences:
 `t = 1` is possible with `z(D) > 0` (a single *trail* through a degree-4 vertex); components of
 `D` (connected components of the graph `(V, D)`) are *not* vertex-disjoint in the "each vertex
@@ -85,12 +92,18 @@ successive edges is by construction of the pairings. A closed trail alternating 
 disjoint matchings (`C_i∩T` is a subset of `T`, itself a matching; likewise for `T'`) has equal
 numbers of either colour and even length; length 2 would be a doubled edge, impossible. ∎
 
-(C) Transition systems at different vertices are independent, and a decomposition determines its
-transition system (the pairings are read off the trail structure). `2` choices per degree-4
-vertex, `1` per degree-2 or isolated vertex, giving `2^{z(D)}` transition systems, hence
-`2^{z(D)}` decompositions (they are distinct as trail multisets — verified exhaustively in
-`tsp/routes/ma_graph/altcycle.py --selftest`, which enumerates all transition systems and
-compares the resulting decompositions). ∎
+(C) Transition systems at different vertices are independent (a degree-4 vertex has exactly two
+opposite-colour pairings), and `1` choice at each degree-2 vertex, giving `2^{z(D)}` transition
+systems. Walking a transition system out gives a decomposition; the map is surjective. It is
+**not injective**: reversing the traversal of a closed trail gives the same trail, so when
+the two pairings at a single degree-4 vertex are exchanged, the resulting trails are the *same*
+closed trail(s) read in the opposite direction. This is what makes `z(D)=1` produce one
+decomposition rather than two, and it is why the count for `z(D) ≥ 2` depends on the geometry.
+**The `2^{z(D)}` figure is the number of transition systems, not of decompositions** — the
+original record (and `altcycle.py`'s dedupe, which canonicalises only by rotation about the
+minimum vertex and therefore fails to identify the direction-reversed pair) conflated the two. ∎
+*(Verified by direct transition-system enumeration for all tour pairs at `n ≤ 7`: see
+`## Evidence`.)*
 
 (D) `|D| = |T| + |T'| − 2|T∩T'| = 2n − 2|T∩T'|`, and `|T \ T'| = n − |T∩T'|`; likewise for
 `T' \ T` (`= k`). In a decomposition, `Σ_i |C_i ∩ T| = |D ∩ T| = |T \ T'|` because the trails

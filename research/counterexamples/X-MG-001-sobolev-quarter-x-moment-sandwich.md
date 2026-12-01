@@ -1,3 +1,14 @@
+> **ID COLLISION NOTICE (2026-12-02).** IDs `*-MG-001/002` were also used by a
+> parallel M-G session (`math-open2`, 21:25–21:35) for the retracted Sobolev
+> tour-form line (D-MG-001-sobolev-tour-form, X-MG-001-defect-negative-tree-metric,
+> C-MG-001-sobolev-energy-predicts-quality, C-MG2-002-squared-cost-nearest-neighbour,
+> T-MG-002, T-MG-004). All of that line is `refuted` (see
+> `research/routes/MG/CORRECTION-2026-12-01.md`). IDs are permanent per the
+> programme rules, so this file does **not** claim the bare ID: **cite it as
+> `X-MG-001` disambiguated by the file name slug (`sobolev-quarter-x-moment-sandwich`).** A successor must
+> request a namespace split from the Lead/registry; until then always pair the
+> ID with its slug when citing.
+
 # X-MG-001 — Refutation of the "Sobolev tour form" sandwich Q_θ ≥ θ/5 and of Q_θ(T*) = θ*/5
 
 - **Type:** Counterexample
@@ -8,7 +19,7 @@
 - **Strength:** proved (the counterexample is an exact computation)
 - **Provenance:** [ORIGINAL] — the refuted statement comes from the inherited,
   *unrecorded* scaffold `tsp/routes/mg_open/mgcore.py` / `exp1_sobolev.py`, which
-  cites a non-existent `D-MG-001` and the nonexistent records T-MG-002, T-MG-004,
+  cites a non-existent `D-MG2-001` and the nonexistent records T-MG-002, T-MG-004,
   T-MG-005. No file in `research/` ever asserted them; they are refuted here so
   that no successor can revive them.
 - **Review:** unreviewed
@@ -39,7 +50,7 @@ natural (and wrong) to confuse it with the moment of inertia of the **vertex
 distribution** under the counting measure, for which
 `(1/n)Σ_k (s_k − k/n)² = (n+1)/(12n) ≤ 1/4` **for every s** holds trivially, and
 which would give the genuine sandwich θ/4 ≤ Q ≤ θ/2 **independent of the geometry**
-(L-MG-001 proves this). The scaffold silently replaced 1/4 by 1/5 (a value for the
+(L-MG2-001 proves this). The scaffold silently replaced 1/4 by 1/5 (a value for the
 *continuous* uniform measure on [0,1]) and used k/n instead of the arc-length
 statistic that mgcore.py actually computes.
 
@@ -113,14 +124,14 @@ This record *is* the counterexample. Consequences for the route:
 
 ## Status
 
-**Refuted** (2026-12-02). The replacement object that *is* true is L-MG-001: the
+**Refuted** (2026-12-02). The replacement object that *is* true is L-MG2-001: the
 **counting-measure** moment of inertia θ/4 ≤ Q ≤ θ/2, with no metric hypotheses and
-strict attainment Q = θ/4 for the Fiedler order; also D-MG-001's M0-energy view,
-where the analogous map T ↦ M0[H](T) is *constant* for even H (L-MG-001).
+strict attainment Q = θ/4 for the Fiedler order; also D-MG2-001's M0-energy view,
+where the analogous map T ↦ M0[H](T) is *constant* for even H (L-MG2-001).
 
 ## Dependencies
 
-- L-MG-001 (proved relaxation that survives), D-MG-001 (definition of M0).
+- L-MG2-001 (proved relaxation that survives), D-MG2-001 (definition of M0).
 - Scaffold files `tsp/routes/mg_open/mgcore.py`, `exp1_sobolev.py` (dead).
 
 ## Implications
@@ -135,7 +146,7 @@ multisets of each other; this is exactly the failure mode the route must avoid.
 ## Open Questions
 
 - Is there a *non-local* length functional (one that sees order) that is provably
-  minimised by optimal tours for every metric? D-MG-001's M0 with odd H is a
+  minimised by optimal tours for every metric? D-MG2-001's M0 with odd H is a
   candidate; its H = "degree indicator" case gives δ(T) = 0 (L-MG-002 proof
   attempt) — see the open problem there.
 

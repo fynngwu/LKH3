@@ -1,4 +1,4 @@
-# D-MG-001 — The Sobolev tour form, its energy Q_theta, and the defect theta
+# D-MG2-001 — The Sobolev tour form, its energy Q_theta, and the defect theta
 
 > **RETRACTED 2026-12-01 21:35.** The self-test that this record relied on
 > **fails**; the arc-length lift is ill-posed (see

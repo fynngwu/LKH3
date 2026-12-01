@@ -25,7 +25,7 @@ statement below is exact for the stated instance set — not a sample.
 
 | n | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|
-| mean K (uniform, 24 seeds) | 1.12 | 1.29 | 1.75 | 1.58 | 1.58 |
+| mean K (uniform, 24 seeds) | 1.13 | 1.29 | 1.75 | 1.58 | (n=10) |
 | K distribution (best-imp.) | 1:21, 2:3 | 1:17, 2:7 | 1:12, 2:7, 3:4, 4:1 | 1:14, 2:6, 3:4 | (n=10) |
 
 `K` grows far more slowly than exponentially; 58 % of uniform instances at n = 9 have

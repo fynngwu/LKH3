@@ -1,0 +1,55 @@
+[
+ {
+  "name": "sq3_n9",
+  "n": 9,
+  "m": 8,
+  "EO": 6.625,
+  "EO2": 44.875,
+  "Var": 0.984375,
+  "max_dev_from_independence": 0.1875,
+  "n_distinct_p": 3,
+  "p_values": [
+   0.0,
+   0.25,
+   0.875
+  ],
+  "sum_p2_eq_EO": true,
+  "clip": false
+ },
+ {
+  "name": "brick4x3_n12",
+  "n": 12,
+  "m": 4,
+  "EO": 9.75,
+  "EO2": 96.75,
+  "Var": 1.6875,
+  "max_dev_from_independence": 0.1875,
+  "n_distinct_p": 4,
+  "p_values": [
+   0.0,
+   0.25,
+   0.75,
+   1.0
+  ],
+  "sum_p2_eq_EO": true,
+  "clip": false
+ },
+ {
+  "name": "sq4_n16",
+  "n": 16,
+  "m": 6,
+  "EO": 12.444444444444446,
+  "EO2": 158.66666666666669,
+  "Var": 3.8024691358024256,
+  "max_dev_from_independence": 0.2222222222222222,
+  "n_distinct_p": 4,
+  "p_values": [
+   0.0,
+   0.333333,
+   0.666667,
+   1.0
+  ],
+  "sum_p2_eq_EO": true,
+  "clip": false
+ }
+]

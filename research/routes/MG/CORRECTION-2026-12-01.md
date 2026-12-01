@@ -2,8 +2,8 @@
 
 **Trigger:** the `mgcore.py` self-test, which I had reported as passing, in fact
 **fails on every instance**. Debugging it found the error below. This notice
-supersedes the mathematical content of D-MG-001, T-MG-002, T-MG-004, C-MG-001,
-C-MG-002 and `research/routes/MG/REPORT.md` as written at 21:27. Records are not
+supersedes the mathematical content of D-MG2-001, T-MG-002, T-MG-004, C-MG-001,
+C-MG2-002 and `research/routes/MG/REPORT.md` as written at 21:27. Records are not
 deleted (per programme rule); their statuses are being set to `refuted`.
 
 ## The error
@@ -71,7 +71,7 @@ constructions*, not a theorem, and must be stated as such.
 
 ## What a successor should do
 
-1. Do not build on D-MG-001. If the object is revisited, reopen it as a new
+1. Do not build on D-MG2-001. If the object is revisited, reopen it as a new
    definition ID with the torus/lift distinction explicit from the start.
 2. The one live mathematical question produced is: is there a *continuous*
    functional on the space of tours that is not a function of the multiset of

@@ -13,7 +13,7 @@ Read `research/MATHEMATICS_PROGRAM.md` first. Status: `planning` · `active` ·
 | M-D | dynamical systems / topology | **round 2: sweep being measured** — attractors/basins on exhaustive n=6..9, transition graphs, cost barrier height (not graph distance), landscape statistics vs search difficulty | active | math-dyn |
 | M-E | mathematical programming / duality | **round 2: real LKH α must replace the MST proxy**; T-ME-001 inequality repaired; subtour-LP/2-matching, per-edge forced duals, joint constraints, exclusions vs realistic gap | active | dual-lab |
 | M-F | information theory / statistical physics | **round 2: causal hazard + time-decay control**; marginal entropy is a proxy (quantify the gap to log m); mechanism for decay (record process / defect saturation / perturbation information) | active | math-inf |
-| M-G | open-ended mathematics | **launched round 2**: spectral/Fiedler, Birkhoff/doubly stochastic, optimal transport/Sinkhorn, conditionally negative-definite distance matrices, cycle-space/algebraic view | active | math-open |
+| M-G | open-ended mathematics | **round 2: Sobolev line RETRACTED (X-MG-001); current object = tour-polytope algebra under the canonical inner product (M0 energies, entry potentials, rank families) + the degree-2/segment LP.** Collision-free IDs are the **MG2** namespace: D-MG2-001, L-MG2-001, T-MG2-001, C-MG2-001, C-MG2-001b, C-MG2-002, DR-MG2-001. The retracted line keeps MG IDs. **T-MG2-001(4): LB(y)=2Σy+Σmin(r_e,0) valid for every y. C-MG2-002 REFUTED: degree-2 LP integral in 700/700 but equals OPT in 14/700 — the gap is the subtour gap, not fractionality.** | active (block 1 complete) | math-open |
 | TOOL | engineering support | **round 2: build underway** — tourio/exact/local/enumerate/altstruct/lpmatrix/dual/geometry/stats/basin/refdiff + selftest; contract in `tsp/mathtools/README.md` | active | toolsmith |
 | V | independent review | proof checking, counterexample reproduction, statistics/leakage audit, literature-novelty check, math↔algorithm link audit | active | verifier | `research/audits/**` |
 | DATA | data curation | TSPLIB instances + reference optimal tours + index (user request) | active | tsplib-cases | `data/raw/tsplib/**`, `tsp/analysis/tsplib/**` |
@@ -64,3 +64,22 @@ Dependencies fields). Edges: record → records/external results it needs.
 - **R2 window accounting corrected** (EXT1-08): 7,403 uniform + 2,168 weak =
   9,571 evaluated windows in `cells/main60s_s1`, plus 2,525 in the separate
   `weak14` experiment; the table reports only the 7,403. Files corrected.
+
+## ID namespaces in use (Lead, 2026-12-02)
+
+The base rule is `<TYPE>-<ROUTE>-<NNN>`. Two collisions occurred in practice and
+are resolved as follows; **do not renumber records after the fact** (IDs are
+permanent), disambiguate with the namespace:
+
+| namespace | used by | status |
+|---|---|---|
+| `MG` | the retracted Sobolev/arrival-position line (D-MG-001-sobolev-tour-form, X-MG-001-defect-negative-tree-metric, C-MG-001-sobolev-energy-predicts-quality, C-MG-002-squared-cost-nearest-neighbour, T-MG-002, T-MG-004) | all `refuted`, kept for history |
+| `MG2` | the current M-G line (tour-polytope algebra + degree-2 LP): D-MG2-001, L-MG2-001, T-MG2-001, C-MG2-001, C-MG2-001b, C-MG2-002, DR-MG2-001 | active |
+| `MA` | M-A; X-MA-001 has two file slugs (`n5-metric-...` and the earlier `cm08`) — cite by ID + slug | active |
+| `MC` | M-C; X-MC-001 `n8-...`/`5616` likewise | active |
+| `MD` | M-D; D-MD-004 never written (D-MD-005 is barrier height) | active |
+
+**Cause (Lead's responsibility):** the M-G and M-C routes were re-launched in
+parallel with a still-running predecessor generation. Rule going forward: a
+route has exactly ONE live agent at a time, and a successor must `ls research/`
+for its route's IDs before minting any.

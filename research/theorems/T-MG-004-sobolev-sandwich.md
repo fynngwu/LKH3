@@ -16,12 +16,12 @@
   spacings of `n` points in `[0,L]`) are classical; the combination is new to
   this route. Literature check NOT done.
 - **Review:** unreviewed
-- **Dependencies:** D-MG-001; X-MG-001 (scope: `theta > 0`).
+- **Dependencies:** D-MG2-001; X-MG-001 (scope: `theta > 0`).
 
 ## Statement
 
 Let `c` be a metric, `n >= 3`, `T` a tour with `L = c(T) > 0` and arrival
-coordinates `x_T` (D-MG-001(D1)). Then:
+coordinates `x_T` (D-MG2-001(D1)). Then:
 
 (i) **(Identity)**  `Q_theta(T) = (S - N_2)/L` for every `theta`, where
      `S = sum_v x_T(v)`, `N_2 = sum_v x_T(v)^2`. In particular `Q_theta(T) >= 0`
@@ -52,7 +52,7 @@ outperform itself, and the range of `Q/(theta/5)` is `[1, 2.5]`.
 
 ## Derivation
 
-(i) is D-MG-001(a) (telescoping). Then `S - N_2 = sum p_v(1 - p_v)`-type
+(i) is D-MG2-001(a) (telescoping). Then `S - N_2 = sum p_v(1 - p_v)`-type
 identity: put `p_v = x_T(v)/L`. Since `p` is an injection into `[0,1]` with
 `p_{u0} = 0` and `p_{u0^+} = c_{u0 u0^+}/L`, and the two largest values
 (`p` near 1) come from the two vertices at the end of the tour order:
@@ -74,7 +74,7 @@ n/2 - (2n-1)/(6(n-1)) = (3n(n-1) - 2n + 1)/(6(n-1)) -> n/2` — which *exceeds*
 elementary extremum (`max of sum p(1-p)` subject to `sum p = S` and `p in
 [0,1]` is at the two-point measure, `S(1 - S/(n-1))`, i.e. `S - S^2/(n-1)`), so
 **`(S - N_2) <= S - S^2/(n-1)`, not `S^2/(n-1)`.** With `S = theta` (the
-identity `S = theta` holds at `theta(T)`, D-MG-001(c)):
+identity `S = theta` holds at `theta(T)`, D-MG2-001(c)):
 `(S - N_2)/L <= (theta - theta^2/(n-1))/L = theta (L(n-1) - theta)/(L(n-1)) = theta * L^2/(L(n-1)) = theta * L/(n-1)`.
 **This is not `theta/2`** — the sandwich as stated is *wrong*: the correct upper
 bound it gives is `(theta L)/(n-1)`, and with `L <= n-1` (the Euclidean regime
@@ -120,7 +120,7 @@ to the numerically-supported form.
 
 ## Dependencies
 
-D-MG-001. X-MG-001 (scope).
+D-MG2-001. X-MG-001 (scope).
 
 ## Implications
 

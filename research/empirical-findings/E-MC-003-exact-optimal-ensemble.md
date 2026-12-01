@@ -27,12 +27,16 @@ No LKH run, no reference tour, no sampling enters any number here.
    **att532-like lattice** (m = 8, 16, 32, 64, 128, 256, 512 at n = 6..12, i.e.
    **m = 2^(n−3)**), and **clustered** (m > 1 in 10/21 rows, m ≤ 4, from
    near-coincident points inside clusters).
-2. **Exactness of m for the lattice family.** m(n) = 2^(n−3) on the
-   att532-like lattice (n = 6..12). This is a *measured* law for this family
-   only; the closed form is left to M-A (it should follow from counting
-   direction choices at each column). It is the smallest reproducible
-   many-optimum benchmark we have, and it gives exact non-trivial p_e for
-   n up to 12 with m up to 512.
+2. ~~**Exactness of m for the lattice family.** m(n) = 2^(n−3) on the
+   att532-like lattice.~~ **RETRACTED 2026-12-02 (c): the "lattice" family was
+   COLLINEAR.** The generator built a 38×14 lattice and truncated with `P[:n]`,
+   which for every n ≤ 12 returned only the first column — n points on a line.
+   m = 2^(n−3) is therefore a statement about collinear degeneracy (a 1-D
+   optimum set), not about a lattice, and all 21 att532 rows of this record are
+   **VOID** (`research/routes/MC/artifacts/void/`). The corrected 2-D generator
+   gives m ∈ {1, 3} for n = 6..12; the multiply-optimum testbeds used from now
+   on are the 3×3 grid (m = 8), brick 4×3 (m = 4) and 4×4 grid (m = 6), see
+   E-MC-006.
 3. **The i.i.d. overlap identity E|T1∩T2| = Σ_e p_e² does NOT hold as an
    identity — it is an equality only when T1, T2 are i.i.d. uniform on OPT(I);
    for the *single-optimum* (C) statistic it trivially fails (m = 1: Σp_e² = n,
@@ -87,7 +91,7 @@ ensemble misrank an edge" quantity):
 | grid | 8 | 8 | 0.00 | 0.00 |
 | convex | 1 | 1 | 0.00 (band = {OPT} at 1 %, 2 %) | 0.00 |
 | circle | 1 | 1 | 0.00 | 0.00 |
-| att532 lattice | 64 | 64 | 0.00 (band = OPT exactly) | 0.00 |
+| ~~att532 lattice~~ **VOID (collinear)** | — | — | — | — |
 
 Reading (details and the (A)/ε/(B) comparison in E-MC-004): on **clustered**
 instances a 1 % band already has ~30 % of its edge-occurrences on edges no
@@ -182,6 +186,16 @@ the record.**
 
 ## Correction history
 
+- **2026-12-02 (c) — RETRACTION of statement 2 and voiding of 21 rows.**
+  The `att532` family was **collinear**: `family_coords` built a 38×14 lattice
+  and truncated with `P[:n]`, so for all n ≤ 12 every point fell in the first
+  column. The reported m = 2^(n−3) (8..512) is the multiplicity of n collinear
+  points, not of a lattice. All att532 rows are void and moved to
+  `artifacts/void/E3-att532.COLLINEAR-BUG.json`; the generator is fixed and the
+  replacement rows (m ∈ {1,3}) are in `artifacts/E3-att532.json`. Affected
+  derived claims: statement 2 ("m = 2^(n−3)"), the att532 rows of the ε-table,
+  and the "cheapest many-optimum benchmark" implication. Unaffected: every
+  statement about uniform, clustered, grid, jittered, convex, circle.
 - **2026-12-02 (b) — RETRACTION of statement 4.** The m = 2 "overlap law
   E|T1∩T2| = Σp_e² − |D|/4" (published in the first version of this record) is
   void: E|T1∩T2| = Σ_e p_e² is a theorem for independent uniform draws at every

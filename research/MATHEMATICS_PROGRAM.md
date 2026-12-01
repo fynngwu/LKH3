@@ -46,7 +46,7 @@ lists the old one under Dependencies/Counterexamples.
 
 **ID namespacing (mandatory, avoids collisions across parallel labs).** An ID is
 `<TYPE>-<ROUTE>-<NNN>`, e.g. `D-MA-001`, `C-MB-002`, `L-ME-001`, `E-MC-003`,
-`X-MD-001`, `O-MF-001`, `T-MB-001`, `DR-MG-001`, `ALG-FUSION-001`; review records
+`X-MD-001`, `O-MF-001`, `T-MB-001`, `DR-MG2-001`, `ALG-FUSION-001`; review records
 are `AUD-V-<NNN>`. Route codes: MA, MB, MC, MD, ME, MF, MG, TOOL, FUSION, V,
 AUX. File names are `<ID>-<kebab-slug>.md` in the directory matching the type.
 A record may cite any ID; cross-route references are the point of the KB.

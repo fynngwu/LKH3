@@ -1,130 +1,122 @@
 # HANDOFF — M-G (math-open)
 
-**Status:** active; block 1 ended at ~20 min on a Lead hard stop with a
-**retraction** (no live theory).
-**Generation:** 1 (math-open2) → successor
-**Last updated:** 2026-12-01 21:38
-**Read first:** `research/routes/MG/CORRECTION-2026-12-01.md` and
-`research/notes/mg-open.md` §21:35. Do **not** trust any earlier prose in this
-route, including `REPORT.md`'s record table headers — statuses are in the files.
+**Status:** active — block 1 complete, block 2 not started.
+**Generation:** 1 → successor
+**Last updated:** 2026-12-02 (agent math-open)
+**Context trigger:** 30 % / session closed / time budget
 
 ## Current mathematical problem
 
-The route tried **one** object and it failed:
-
-> **Sobolev tour form (D-MG-001, refuted).** A tour was lifted to the line by
-> arc length, `theta(T) = (n-1)c(T) - c(T)^2`, energy
-> `Q_theta(T) = 1/2 sum_{e in T} c_e (x_u - x_v)^2`. Claims: `Q = (S-N_2)/L`,
-> `theta/5 <= Q <= theta/2`, `Q_{theta*}(T*) = theta*/5`. **All false /
-> unproved**; the lift is discontinuous at the base vertex and the algebra
-> never held. Self-test never passed (I misreported it as passing).
-
-**Where the route actually stands — the only live idea:**
-
-> **Degeneracy of curve lifts.** Any *continuous* lift of a tour to a curve
-> is 1-Lipschitz and saturates on every tour edge, so the H^1 energy collapses
-> to a function of the multiset of edge lengths (`sum c_e^3`). Any
-> *discontinuous* layout is not a functional of the curve. Therefore
-> **length-embedding/Sobolev representations of a tour are order-blind**, and
-> the only order-sensitive continuum objects are those that see the polygon
-> in the plane (area, curvature, isoperimetric defect) or the cycle structure.
+The **algebra of the tour polytope under the canonical inner product**: tours as
+0/1 points x^T ∈ {0,1}^E, M0 energies ⟨H,x^T⟩²−⟨x,x⟩, entry potentials h (of
+covers) and rank families (D-MG2-001); and the **degree-2 ("segment"/2-matching)
+LP** as the linear relaxation of the same point set (T-MG2-001). The question the
+block answered: *which squared-linear / relaxation views can be exact, and which
+provably cannot?*
 
 ## Established definitions and results
 
-| ID | status | content |
+| ID | record | status |
 |---|---|---|
-| D-MG-001 | refuted | the Sobolev tour form (keep only as a record of the failed object) |
-| T-MG-002 | refuted | stationarity of optima at the defect level — never proved |
-| T-MG-004 | refuted | the sandwich |
-| C-MG-001 | refuted | energy ratio predicts quality |
-| C-MG-002 | refuted | squared-cost TSP = NN tour |
-| X-MG-001 | refuted claim (stands) | `theta >= 0` fails: 4-pt star tree metric, every tour `theta = -18`. **Artifact handed-computed — needs `exp_defect.py`.** |
-| T-MG-003 | **unused ID** | freed; a false draft was deleted |
-
-Also keepable as one-line facts: `w = theta/L^2 = (n-1)/L - 1` is injective in
-`L` (a `theta`-only score is a length re-parametrisation); `theta >= 0` is
-false for general metrics.
+| D-MG2-001 | M0 arithmetic, entry potentials, rank families | definitions accepted; D6 proved |
+| L-MG2-001 | one-cover M0 = algebra of k(T)=|T∩T_0|; n+1 values; cost-blind | **proved** |
+| T-MG2-001 | segment LP: LP ≤ 2Mopt ≤ OPT; LP=OPT ⟺ integral tour exists; LB(y) valid for all y; deviation identity | **proved** (5 parts) |
+| X-MG-001 | inherited Sobolev sandwich refuted (Q = Σc³/2L², local) | refuted |
+| C-MG2-001 | tight audit field certifies only optima | conjecture, 0 falsifiers / 8 tight fields |
+| C-MG2-002 | "integral LP optimum is a tour" | **refuted** (700 integral, 14 = OPT) |
+| DR-MG2-001 | what the representation cannot do | proof-sketch |
 
 ## Unproven conjectures
 
-None live. (C-MG-001/C-MG-002 were never tested and are refuted as records;
-their *questions* are still open but must be re-registered under new IDs if
-pursued.)
+* **C-MG2-001** (general fields): every tight y certifies only optimal tours.
+  Proved for LP-marginal y by complementary slackness. Open: construct tight
+  non-LP fields and test; look for a proof via the residue polytope
+  {x ∈ 𝒫 : Σ r_e x_e = 0}.
 
 ## Exact position of current proof/derivation
 
-Nothing is mid-proof. The only thing close to a lemma is the degeneracy
-argument, which is a two-line inequality (`|x_u - x_v| <= c_uv` for every pair,
-equality on tour edges because the lift is the arc length along the tour) and
-needs (a) a precise hypothesis ("additive functional that is continuous in the
-Tour topology") and (b) a literature check before it may be called a lemma.
+* L-MG2-001: complete.
+* T-MG2-001: complete (elementary; needs independent review, and a literature
+  check — (1)–(3) are almost certainly folklore).
+* C-MG2-001: LP-marginal case complete; general case tested only.
+
+## ID collision with a parallel M-G session (must read)
+
+A parallel M-G agent (`math-open2`, ~21:25–21:35) created records whose IDs
+collide with this block's: `D-MG-001-sobolev-tour-form`,
+`X-MG-001-defect-negative-tree-metric`, `C-MG2-001-sobolev-energy-predicts-quality`,
+`C-MG2-002-squared-cost-nearest-neighbour`, `T-MG-002-defect-level-stationarity`,
+`T-MG-004-sobolev-sandwich`. **All of that line is `refuted`** (its own
+`CORRECTION-2026-12-01.md`) and is superseded by this block's X-MG-001
+(`sobolev-quarter-x-moment-sandwich`), which refutes the sandwich for every metric
+with an explicit energy formula. IDs are permanent, so **neither side renames**;
+each colliding file now carries a banner. When citing any `*-MG-001/002`, append
+the slug. My collision-free IDs: **L-MG2-001**, **T-MG2-001** (one-cover k-algebra;
+segment-LP first-order optimality) and DR-MG2-001 / C-MG2-001(A), C-MG2-002(A).
 
 ## Known counterexamples and failed methods
 
-* X-MG-001 (tree metric) — `theta >= 0` false.
-* Failed method: all-tours sweeps at n=12 — `exp1_sobolev.py` killed after 3 min.
-* Failed method: H^1 energy of a tour lift — order-blind (degeneracy).
-* Failed method: Fiedler/spectral ordering as tour construction (assessment
-  only): the tour Laplacian spectrum is fixed, so everything is in the distance
-  matrix; the Fiedler vector of a point set is a 1-D projection order.
-* Also assessed and deferred without records (one-line reasons in the
-  notebook): Birkhoff/assignment (M-E owns the LP machinery; the useful part is
-  cycle structure = M-A), Sinkhorn/OT (`eps -> gap` scaling is heat-kernel local
-  search = M-D), cycle space/symmetric difference (= M-A).
+* **Dead code**: `tsp/routes/mg_open/mgcore.py`, `exp1_sobolev.py` — see
+  `tsp/routes/mg_open/DEAD.txt` and X-MG-001(A). Do not reuse.
+* **Dead line**: the whole Sobolev/θ/Q_θ line, including `exp1_sobolev.py` and the
+  parallel session's D/C/T records — refuted by two independent routes
+  (`CORRECTION-2026-12-01.md`; X-MG-001(A)).
+* **Unvalidated instrument**: `mgm0.dhk_exact` (exact Djurdjevic–Held–Karp).
+  Currently produces values **above** Held-Karp on some n ≤ 8 instances → invalid.
+  Everything it computes is suspect; no record uses it.
+* Numerical traps (cost me a lot of time): `cand < arr - 1e-9` with `arr = inf`
+  is `inf < inf` = False (DP never fires); `dp[mask]` views alias;
+  `np.array` of `np.float64` values — do not trust "impossible" numpy readings
+  before re-checking the comparison logic.
+* Do not trust scipy's LP marginal sign; compute LB(y) explicitly (implemented in
+  `mgm0.lb_from_report`).
 
 ## Main mathematical obstacle
 
-Finding **any** continuous, O(n)-computable, order-sensitive functional of a
-tour polygon that is not just `L`. The area `A(T)` is the obvious candidate and
-the only one not yet tried.
+The representation's remaining slack is **connectivity (subtour/integrality)**,
+and the algebra used here (degrees, squared norms, reduced costs) is blind to it
+beyond the degree equations. Any further progress needs either (a) a connectivity
+cut / blossom layer, or (b) a genuinely second-order statistic (multi-cover rank
+family) that is provably cost-consistent.
 
 ## Next concrete mathematical questions
 
-1. **(cheap, decisive)** Define `rho(T) = 4 A(T) / (L(T)^2)` for a planar tour
-   polygon (shoelace area, absolute value). On exhaustive n = 5..9 Euclidean
-   instances: how does `rho(T*)` compare to `max_T rho(T)`? Does "2-opt move
-   that decreases `L` and increases `A`" reach `L*` faster than best-improvement
-   `L`? Falsifiable in one script (< 5 min).
-2. Verify X-MG-001 by script; then ask the Euclidean version:
-   `c(T) <= (n-1) c_min` for all tours?
-3. Turn the degeneracy argument into a stated no-go lemma (with the exact
-   hypothesis and a literature check against the Karp–Steele curve-functionals
-   literature) — this is the route's most defensible intellectual output so far.
+1. Fix DhK (`mgm0.dhk_exact`): the most reliable route is to model it as an
+   ILP/assignment with vendored blossom or scipy's `milp`, and validate
+   `DhK ≤ OPT` on 100 % of n = 4..10, 100 instances each; then measure LP/DhK.
+2. Prove or refute C-MG2-001 in general: try to build a tight field from a
+   non-LP price rule and search for a certified non-optimal tour at n = 6..8.
+3. Multi-cover rank family: is the vector (k_1(T),…,k_L(T)) injective on 𝒯 for
+   L = ⌈log₂|𝒯|⌉? (Random-projection argument.) Test at n = 6..8 exhaustively.
+4. ALG-MG-001 (proposal only): audit field r from LP, candidate list, compare to
+   α-nearness (needs M-E records; do not build on unreviewed M-E claims).
 
 ## Must-read files and knowledge IDs
 
-`research/MATHEMATICS_PROGRAM.md`, `research/registry.md`,
-`research/routes/MG/CORRECTION-2026-12-01.md`, `research/notes/mg-open.md`,
-D-MG-001 (as a negative example), X-MG-001.
-Do **not** build on D-MA-001 (degree error, EXT1-01). `tsp/mathtools/` does not
-exist.
+`research/MATHEMATICS_PROGRAM.md`; `research/routes/MG/REPORT.md`;
+`research/notes/mg-open.md`; D-MG2-001, L-MG2-001, T-MG2-001, X-MG-001, C-MG2-001,
+C-MG2-002, DR-MG2-001; `tsp/routes/mg_open/mgm0.py` (validated: held_karp,
+segment_lp, min_perfect_matching, entry_potential, lb_from_report);
+`tsp/routes/mg_open/exp2_boundtax.py` (gauge / lp / conj checks).
 
 ## Running experiments and how to resume
 
-    taskset -c 14 .venv/bin/python tsp/routes/mg_open/mgcore.py
-    # ^ prints `selftest FAILED`: the checks encode the RETRACTED claims.
-    #   Do not "fix" them; rewrite or delete them.
-
-`mgcore.py` usable parts: `tours(n)`, `cost`, `optimal_tour` (Held–Karp DP),
-`nearest_neighbour_tour`, `euclidean`, `all_tour_stats` (returns the retracted
-energy — **ignore `energy`/`ratio`/`w`**), `tsplib_coords`,
-`tsplib_official_matrix`. `arrival_positions` is the broken lift (deprecated in
-place), `torus_energy` is the degenerate `sum c_e^3`.
-`exp1_sobolev.py` is obsolete (superseded by the retraction).
-No JSON/NPZ artifacts exist; `tsp/routes/mg_open/data/` is empty.
+```
+taskset -c 14 .venv/bin/python tsp/routes/mg_open/exp2_boundtax.py --check gauge
+taskset -c 14 .venv/bin/python tsp/routes/mg_open/exp2_boundtax.py --check lp  --nmax 10
+taskset -c 14 .venv/bin/python tsp/routes/mg_open/exp2_boundtax.py --check conj
+```
+Artifacts in `tsp/routes/mg_open/data/{gauge,lp,conj}.json`.
 
 ## Resource / coordination notes
 
-Single process, `taskset -c 14`, numpy/scipy, < 3 GB. Instance library:
-`data/raw/tsplib` (111 STSP instances + `.tour` files + `published_optima.json`),
-parser `tsp/analysis/tsplib/tsplib_lib.py` (`parse_instance`, `read_tour`;
-note TSPLIB objectives are *rounded* distances — M-G results so far used the
-true Euclidean metric, which must be stated per experiment).
+Pin `taskset -c 14`. n ≤ 10 Held-Karp is ~1 s/instance; the `lp` and `conj`
+checks take minutes. Do not launch sweep jobs > 15 min without declaring them.
 
 ## Recommendation to successor
 
-Do not try to rescue D-MG-001. Spend the first 20 minutes on question 1
-(area/isoperimetric defect) because it is the only order-sensitive functional
-that is still cheap to test, and the second 20 on making the degeneracy lemma
-precise. Write down raw numbers in the notebook as you get them; do not
-summarise before an artifact exists.
+Trust the KB records only after reading their Status; L-MG2-001 and T-MG2-001 are
+ready for review (ask V). Do **not** restart the Sobolev/Q_θ line (dead) and do
+not use `dhk_exact` until it validates. The most valuable next step is fixing the
+DhK instrument, because the LP/DhK/OPT comparison is the one measurement the
+charter asks for that this block could not deliver.

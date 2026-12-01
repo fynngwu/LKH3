@@ -47,3 +47,30 @@ Setup: D = D1 ⊔ D2, each a 4-gon component; z(D) = 2; 2^{z(D)} = 4 transition 
 transitions {01;23} and {03;21} cut D into two 4-gons (T△D1 must be a TOUR), transitions
 {03;01} and {21;23} leave it a single 8-trail (the strict k-opt move). Question: exist two
 4-gons both connected-type with g<0 while the 8-trail has g>=0? Code: superpose.py.
+
+## CRITICAL FINDING (2026-12-02, 22:05) — X-MA-001's "two decompositions" is a counting artefact
+Exhaustive enumeration of closed alternating walks covering D (permitting revisits at
+degree-4 vertices):
+  - **16** distinct closed walks (2 start vertices x 2 directions x 2 orientations x 2 start
+    edges), but **exactly 1 distinct EDGE SET**.
+Rigorous re-derivation by enumerating TRANSITION SYSTEMS (pairings at degree-4 vertices,
+each D-edge paired once, opposite colours): the degree-4 vertex 2 admits exactly 2 pairings,
+{02,24}&{12,23} and {02,12}&{24,23}; walking each out gives a single closed trail over all of
+D, and the two walks differ only in orientation/rotation. **# transition systems = 1, hence
+# decompositions = 1.**
+
+So D = T△T* at n=5 admits ONE decomposition into alternating closed trails, not two.
+(The earlier "16 closed walks" count was orientation x rotation x start-edge multiplicity,
+not distinct decompositions. My first claim of this finding said "1 distinct edge set" with a
+buggy key — corrected: the correct statement is "1 transition system".)
+The Lead's artifact `ext1-five-point.py` line 124 *hardcodes* the strings
+`["0-4-2-1-3-2-0", "0-4-2-3-1-2-0"]`; both are valid closed alternating walks over D but they
+are relabel-complements of each other (the same edge set traversed differently) and use the
+edge (2,3) vs the walk-step (3,2) -- a multigraph artefact.
+`altcycle.decompositions` reports 2 because `canonical_trail` rotates over positions of the
+*minimum* vertex only, and both trails are rotations, so they dedupe as different tuples.
+CONSEQUENCE: "non-uniqueness of the trail decomposition is witnessed at n=5" is FALSE.
+Non-uniqueness needs z(D) >= 2 (two degree-4 vertices), which needs n >= 6.
+Note z(D)=1 does NOT give 2^{z(D)}=2 decompositions: the single degree-4 vertex's two pairings
+give two walks of the SAME edge sequence in reverse, i.e. one decomposition.
+D-MA-001(C) must be restated; X-MA-001 item 5 and C-MA-001/older text are affected.

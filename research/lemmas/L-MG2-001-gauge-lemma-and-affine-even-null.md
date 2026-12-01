@@ -1,4 +1,15 @@
-# L-MG-001 — One-cover M0 algebra is the algebra of the 2-opt overlap count k
+> **ID COLLISION NOTICE (2026-12-02).** IDs `*-MG-001/002` were also used by a
+> parallel M-G session (`math-open2`, 21:25–21:35) for the retracted Sobolev
+> tour-form line (D-MG-001-sobolev-tour-form, X-MG-001-defect-negative-tree-metric,
+> C-MG-001-sobolev-energy-predicts-quality, C-MG2-002-squared-cost-nearest-neighbour,
+> T-MG-002, T-MG-004). All of that line is `refuted` (see
+> `research/routes/MG/CORRECTION-2026-12-01.md`). IDs are permanent per the
+> programme rules, so this file does **not** claim the bare ID: **cite it as
+> `L-MG2-001` disambiguated by the file name slug (`one-cover-k-algebra`).** A successor must
+> request a namespace split from the Lead/registry; until then always pair the
+> ID with its slug when citing.
+
+# L-MG2-001 — One-cover M0 algebra is the algebra of the 2-opt overlap count k
 
 - **Type:** Lemma
 - **Route:** M-G
@@ -11,11 +22,11 @@
   prior use of this exact counting form, but the argument is folklore-level and
   should be treated as such)
 - **Review:** unreviewed (complete proof written out; review requested of V)
-- **Dependencies:** D-MG-001 (definitions D1–D6)
+- **Dependencies:** D-MG2-001 (definitions D1–D6)
 
 ## Statement
 
-Let n ≥ 4, S := |E| = n(n−1)/2, and let h be the entry potential (D-MG-001 D4,
+Let n ≥ 4, S := |E| = n(n−1)/2, and let h be the entry potential (D-MG2-001 D4,
 one cover) of an arbitrary Hamiltonian cycle T_0:
   h_e = 1 − n/S for e ∈ T_0,  h_e = −n/S for e ∉ T_0.
 Write τ(T) := ⟨h, x^T⟩ = |T ∩ T_0| − n²/S for a Hamiltonian cycle T.
@@ -34,7 +45,7 @@ because the two diagonals are forced and |𝒯| = 3 < 5.) A tour with k = n must
 T_0 itself (a size-n 2-factor contained in T_0 equals T_0).
 
 **(b) (gauge/null)** Let H = α𝟙 + β h with α, β ∈ R ("tour-affine-even template",
-D-MG-001 D6). Then for every T,
+D-MG2-001 D6). Then for every T,
   M0[H](T) = (αn + β τ(T))² − n = (αn + β(k(T) − n²/S))² − n,
 so M0[H] is **constant on 𝒯 if and only if** β = 0 (i.e. H = α𝟙); for β ≠ 0 it
 takes exactly as many distinct values on 𝒯 as k does (n + 1 for 5 ≤ n ≤ 10,
@@ -55,7 +66,7 @@ The route wants a representation whose *energy* can be a lower bound for OPT
 (C-MG-001). The first-order candidate — a single cover's entry potential — turns
 out to carry no tour information beyond the cut "is T = T_0". That is the
 negative half of the analysis: it says the M0 algebra needs *second-order*
-statistics (rank families, D-MG-001 D5) before it can say anything about tours.
+statistics (rank families, D-MG2-001 D5) before it can say anything about tours.
 
 ## Derivation
 
@@ -130,7 +141,7 @@ Two consequences measured in the same run:
 - "τ takes at most two values on 𝒯" is **false for every n ≥ 5** (exactly n + 1
   values). Explicit small witness: n = 5, T_0 = (0,1,2,3,4); the tours
   (0,1,2,3,4), (0,1,3,2,4), (0,2,1,3,4), (0,2,4,1,3) have k = 5,4,3,0.
-- Consequence recorded: an earlier version of D-MG-001 D6 (identical claim) was
+- Consequence recorded: an earlier version of D-MG2-001 D6 (identical claim) was
   corrected in place on 2026-12-02, before review.
 
 ## Status
@@ -142,7 +153,7 @@ a function of the single 2-opt-overlap count k.
 
 ## Dependencies
 
-D-MG-001 (D1–D6).
+D-MG2-001 (D1–D6).
 
 ## Implications
 
@@ -153,7 +164,7 @@ D-MG-001 (D1–D6).
   single-cover template can separate tours that share k, in particular cannot
   certify optimality.
 - The surviving mechanism idea is the *rank family* over L covers with an
-  independently designed direction w (D-MG-001 D5). Its contribution is
+  independently designed direction w (D-MG2-001 D5). Its contribution is
   (Σ_j w_j k_j)², an L-dimensional overlap statistic — the object C-MG-001
   tests.
 

@@ -15,9 +15,9 @@
   classic integrality-gap relation `1 <= HK/LP <= 2` of 2-matching / subtour-
   elimination LPs (Wolsey 1980, Shmoys–Williamson 1990; classical, sources to
   be re-located precisely). The *form* given here (a level-set characterisation
-  in the Sobolev coordinates of D-MG-001) is [ORIGINAL] packaging.
+  in the Sobolev coordinates of D-MG2-001) is [ORIGINAL] packaging.
 - **Review:** unreviewed
-- **Dependencies:** D-MG-001.
+- **Dependencies:** D-MG2-001.
 
 ## Statement
 
@@ -35,7 +35,7 @@ coordinates with `x*(u0) = 0`. Then:
 
 (ii) Consequently
         **`Q_{theta*}(T) = theta*/5`  for every optimal tour `T`**
-    where `Q_theta` is D-MG-001(D3) evaluated at the *fixed* level
+    where `Q_theta` is D-MG2-001(D3) evaluated at the *fixed* level
     `theta*`, not at `theta(T)`.
 
 (iii) Conversely, if `T` has `Q_{theta*}(T) = theta*/5` **and** `c_uv >=
@@ -47,7 +47,7 @@ Symmetric costs `c`, `n >= 3`, `c > 0`. `T*` is *some* optimal tour; the
 arrival coordinates depend on `T*` and on the base vertex `u0`, but the
 statement is invariant under the choice of `u0` (shifting all abscissae by a
 constant changes `S - N_2` by `-2 const * S + n const^2`; see the derivation
-of D-MG-001(a) — the claim must be re-checked explicitly for the (ii) identity,
+of D-MG2-001(a) — the claim must be re-checked explicitly for the (ii) identity,
 see Open Questions 1).
 
 ## Motivation
@@ -104,7 +104,7 @@ over the `n` edges of `T`:
 
     L* = c(T) = sum_{uv in T} (x*(u) + x*(v)) = 2 sum_{v in V} x*(v).       (†)
 
-Now D-MG-001(a): `Q_{theta*}(T) = (S - N_2)/L*` where `S = sum_v x*(v)` and
+Now D-MG2-001(a): `Q_{theta*}(T) = (S - N_2)/L*` where `S = sum_v x*(v)` and
 `N_2 = sum_v x*(v)^2`. Since `x*` is a bijection `V -> {0} u (0, L*)` and
 `sum_v x*(v)` is *maximised* subject to `0 = a_0 < a_1 < ... < a_{n-1} = L*`
 exactly when `a_i = i L*/(n-1)`: by the rearrangement / equalisation argument
@@ -154,7 +154,7 @@ by cases. **Do not cite (ii) as proved.**
 
 ## Dependencies
 
-D-MG-001 (a).
+D-MG2-001 (a).
 
 ## Implications
 

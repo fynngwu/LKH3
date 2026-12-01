@@ -8,14 +8,14 @@
 - **Strength:** proof-sketch
 - **Provenance:** [ORIGINAL]
 - **Review:** unreviewed
-- **Dependencies:** T-MG-001 (facts (1)–(5)), L-MG-001 (what the one-cover M0
-  algebra cannot do), D-MG-001 (definitions)
+- **Dependencies:** T-MG2-001 (facts (1)–(5)), L-MG2-001 (what the one-cover M0
+  algebra cannot do), D-MG2-001 (definitions)
 
 ## Statement
 
 Fix n and a symmetric cost matrix C (integer metric in the experiments). Let
 y ∈ R^V (audit potentials), r_e := C_e − y_i − y_j, and
-  LB(y) := 2Σ_v y_v + Σ_e min(r_e,0)         (T-MG-001 (4)).
+  LB(y) := 2Σ_v y_v + Σ_e min(r_e,0)         (T-MG2-001 (4)).
 Call the field **tight** if LB(y) = OPT, and **full** if r_e ≥ 0 for all e
 (no negative reduced costs).
 
@@ -32,7 +32,7 @@ reduced cost ρ(T) := Σ_{e∈T} r_e equals min_T ρ(T) is *exactly* optimal; he
 (a) "maximal-compatible dip" decoding of the audit field returns an optimal tour
 and (b) the count of achieving tours equals the number of optimal tours.
 
-**Motivating reduction.** In (5) of T-MG-001 the deviation
+**Motivating reduction.** In (5) of T-MG2-001 the deviation
 c(T) − LB(y) = Σ_{e∈T, r≥0} r_e − Σ_{e∉T, r<0} r_e is a sum of non-negative
 terms of a single "atom" field, so the object is precisely a *profit-by-
 consuming-occurrences* structure: each atom (tour) has a cost equal to the sum
@@ -67,7 +67,7 @@ content:
    optimal y we get r_e ≥ 0 only on edges of the tours which are optimal
    support, and the deviation of any tour T is exactly
    Σ_{e∈T, r>0} r_e ≥ 0, which vanishes iff T ⊆ {r = 0}, i.e. iff T is optimal
-   (by (3)+(5) of T-MG-001). So (T) ⇒ (C) and (T) ⇒ (F) hold up to the standard
+   (by (3)+(5) of T-MG2-001). So (T) ⇒ (C) and (T) ⇒ (F) hold up to the standard
    complementary-slackness argument [LITERATURE: LP duality, classical].
 2. *(C) without (T)*: possible in principle — a non-optimal y may still separate
    optima from sub-optima. **Falsifier found**: see Evidence; C-MG-001's (C)
@@ -118,7 +118,7 @@ that one; the set statement survives, the uniqueness statement does not.
 
 ## Dependencies
 
-T-MG-001 (1)–(5); L-MG-001; D-MG-001.
+T-MG2-001 (1)–(5); L-MG2-001; D-MG2-001.
 
 ## Implications
 

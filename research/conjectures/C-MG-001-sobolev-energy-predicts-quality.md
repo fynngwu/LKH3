@@ -1,3 +1,6 @@
+> **ID COLLISION (2026-12-02).** `C-MG-001` is also used by the *current* M-G block
+> ("A": certification / integrality). This file is the *old* Sobolev line ("B").
+
 # C-MG-001 — The Sobolev energy ratio predicts tour quality
 
 > **RETRACTED 2026-12-01 21:35.** The self-test that this record relied on
@@ -13,12 +16,12 @@
 - **Strength:** speculative
 - **Provenance:** [ORIGINAL]
 - **Review:** unreviewed
-- **Dependencies:** D-MG-001, T-MG-004 (normalisation), C-MG-002
+- **Dependencies:** D-MG2-001, T-MG-004 (normalisation), C-MG2-002
 
 ## Statement
 
 For Euclidean point sets with `n` in `5..12`, define over the full tour space
-`X_n` the *energy ratio* `q(T) = Q(T)/theta(T)` (D-MG-001) and the *quality*
+`X_n` the *energy ratio* `q(T) = Q(T)/theta(T)` (D-MG2-001) and the *quality*
 `g(T) = L*/c(T)`. Conjecture:
 
 > **(C1)** `q` is an improving function on `X_n`: for every instance and every
@@ -27,7 +30,7 @@ For Euclidean point sets with `n` in `5..12`, define over the full tour space
 >
 > **(C2, weaker, the one to test first)** Across all tours,
 > `Spearman(q, g) > Spearman(1/L, g)`… — vacuous: `q` and `1/L` are
-> **algebraically related** by `q = Q/theta` and (D-MG-001(c)) `w = theta/L^2`,
+> **algebraically related** by `q = Q/theta` and (D-MG2-001(c)) `w = theta/L^2`,
 > so `q = Q L^2 / theta^2`... **CONFUSION TO RESOLVE**: `w = theta/L^2` and
 > `q = Q/theta`, hence `q = Q/(w L^2)`, i.e. `q` and `Q/L^2` are proportional
 > with the tour-dependent factor `1/w`. The conjecture must be stated on `w`
@@ -61,7 +64,7 @@ question about the polar moment `S - N_2` of the arrival map.
 
 Algebra above: `w = theta/L^2 = (n-1)/L - 1` is injective in `L`, so any
 functional of the form `f(w)` is a monotone function of `L`. This is why (C1')
-is a theorem, not a conjecture (it is D-MG-001(c) restated) — it is recorded
+is a theorem, not a conjecture (it is D-MG2-001(c) restated) — it is recorded
 here because it **kills** the natural hope "an energy restricted to the
 optimal level distinguishes good tours" for the `theta`-part.
 
@@ -85,7 +88,7 @@ does not exist yet. 2026-12-01.
 
 ## Dependencies
 
-D-MG-001, T-MG-004.
+D-MG2-001, T-MG-004.
 
 ## Implications
 

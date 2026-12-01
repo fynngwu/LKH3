@@ -1,18 +1,29 @@
-# D-MG-001 — M0 arithmetic on tour incidence vectors, entry potentials, and rank families
+> **ID COLLISION NOTICE (2026-12-02).** IDs `*-MG-001/002` were also used by a
+> parallel M-G session (`math-open2`, 21:25–21:35) for the retracted Sobolev
+> tour-form line (D-MG-001-sobolev-tour-form, X-MG-001-defect-negative-tree-metric,
+> C-MG-001-sobolev-energy-predicts-quality, C-MG-002-squared-cost-nearest-neighbour,
+> T-MG-002, T-MG-004). All of that line is `refuted` (see
+> `research/routes/MG/CORRECTION-2026-12-01.md`). IDs are permanent per the
+> programme rules, so this file does **not** claim the bare ID: **cite it as
+> `D-MG2-001` disambiguated by the file name slug (`entry-potential-m0-arith`).** A successor must
+> request a namespace split from the Lead/registry; until then always pair the
+> ID with its slug when citing.
+
+# D-MG2-001 — M0 arithmetic on tour incidence vectors, entry potentials, and rank families
 
 - **Type:** Definition
 - **Route:** M-G
 - **Owner:** math-open
 - **Date:** 2026-12-02
 - **Status:** proved (definitions are well-posed; the one non-trivial assertion,
-  D6, is proved in L-MG-001)
+  D6, is proved in L-MG2-001)
 - **Strength:** proved
 - **Provenance:** def. 1–3 [REDISCOVERED] (the M0 form attached to tour incidence
   vectors; special cases are classical — see "Relation to literature"), def. 4
   (entry potential) [ORIGINAL], def. 5 (rank family) [ORIGINAL], def. 6
   [REDISCOVERED, classical mean/moment algebra].
 - **Review:** unreviewed
-- **Dependencies:** L-MG-001 (statement D6), X-MG-001 (what is *not* true)
+- **Dependencies:** L-MG2-001 (statement D6), X-MG-001 (what is *not* true)
 
 ## Statement
 
@@ -55,7 +66,7 @@ in H_w while any single h_j is even in the sense of D6.
 entry potential of *some fixed* tour (D4, m = 1). For such H, ⟨H,x^T⟩ is
 independent of T: ⟨𝟙,x^T⟩ = n for every tour, hence
   M0[H](T) = ⟨H,x^T⟩² − n = (αn + s)² − n,  s := |h∩T| − (n/|E|)·n,
-and s takes at most 2 distinct values over 𝒯 (proved in L-MG-001). **No
+and s takes at most 2 distinct values over 𝒯 (proved in L-MG2-001). **No
 tour-affine-even template can rank tours.** Consequently: a template separates
 tours only through its component orthogonal (in the sense of D2's
 bilinear form) to span{𝟙, h_1, …, h_L}; this is the sense in which the *second*
@@ -90,7 +101,7 @@ candidate for a *lower bound* on OPT. D1–D3 are the algebra of the tour polyto
 seen through the simplest non-affine invariant, the squared norm. D4–D5 give an
 object whose *second-order* energy is a statistic of the tour set that can be a
 bound: this is the premise for the conjecture C-MG-001 and for the negative
-results in L-MG-001 (gauge) and C-MG-001.
+results in L-MG2-001 (gauge) and C-MG-001.
 
 ## Derivation
 
@@ -100,12 +111,12 @@ and −|x^T|² = −n. Hence
 For H = h the entry potential of the tour T itself, h_e = 1 − n/|E| on e ∈ T,
 −n/|E| elsewhere, and the two identities above give M0[h](T) = −|h|² identically
 (verified symbolically and numerically for n = 4..9, 88,650 (tour, instance)
-pairs, error ≤ 1e-12; L-MG-001 proves the general gauge statement).
+pairs, error ≤ 1e-12; L-MG2-001 proves the general gauge statement).
 
 D6: for e ∈ T, h_e = 1 − n/S; for e ∉ T, h_e = −n/S. Hence |h∩T| = n(1 − n/S)
 and h·x^T = n(1 − n/S), giving the two values (one per connectedness class) as
 stated; the identity M0[h](T) = −|h|² follows from |h|² = |h∩T|·(1−n/S)² +
-(S−n)(n/S)² (elementary, L-MG-001).
+(S−n)(n/S)² (elementary, L-MG2-001).
 D7: the map H ↦ (⟨H,x^T⟩)_{T∈𝒯} is linear, so the set of H with a constant image
 is a linear subspace containing 𝟙 and the entry potentials of covers that meet
 𝒯 uniformly; its dimension is small but is **not computed here**. Only the
@@ -127,13 +138,13 @@ one-cover case (D6) is proved.
 
 ## Status
 
-Definitions accepted (2026-12-02); D6 proved (L-MG-001). A withdrawn
+Definitions accepted (2026-12-02); D6 proved (L-MG2-001). A withdrawn
 polynomial-count version of D7 is recorded above; the current D7 is
 **proof-attempt** (only its one-cover case is proved).
 
 ## Dependencies
 
-— L-MG-001 (D6), X-MG-001 (what the naive energy view fails at), C-MG-001.
+— L-MG2-001 (D6), X-MG-001 (what the naive energy view fails at), C-MG-001.
 
 ## Implications
 

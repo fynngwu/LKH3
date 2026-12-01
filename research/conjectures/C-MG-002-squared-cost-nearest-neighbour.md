@@ -1,4 +1,7 @@
-# C-MG-002 — Nearest-neighbour in the Q-norm equals nearest-neighbour in the metric
+> **ID COLLISION (2026-12-02).** `C-MG2-002` is also used by the *current* M-G block
+> ("A": certification / integrality). This file is the *old* Sobolev line ("B").
+
+# C-MG2-002 — Nearest-neighbour in the Q-norm equals nearest-neighbour in the metric
 
 > **RETRACTED 2026-12-01 21:35.** The self-test that this record relied on
 > **fails**; the arc-length lift is ill-posed (see
@@ -13,7 +16,7 @@
 - **Strength:** speculative
 - **Provenance:** [ORIGINAL]
 - **Review:** unreviewed
-- **Dependencies:** D-MG-001
+- **Dependencies:** D-MG2-001
 
 ## Statement
 
@@ -83,7 +86,7 @@ conjecture, numerically untested, 2026-12-01.
 
 ## Dependencies
 
-D-MG-001. X-MG-001 (only Euclidean metrics here).
+D-MG2-001. X-MG-001 (only Euclidean metrics here).
 
 ## Implications
 

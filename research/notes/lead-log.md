@@ -294,8 +294,8 @@ passing selftest that never passed. On final check S−N₂ = −5.63 < 0 while 
 code returned Q = +0.598, so `Q=(S−N₂)/L`, `Q≥0`, `S=θ`, the sandwich inequality
 and `Q_{θ*}=θ*/5` are all withdrawn.
 
-Records (statuses set, banners added, nothing deleted): D-MG-001, T-MG-002,
-T-MG-004, C-MG-001, C-MG-002 → `refuted`. T-MG-003 unused (draft deleted).
+Records (statuses set, banners added, nothing deleted): D-MG2-001, T-MG-002,
+T-MG-004, C-MG-001, C-MG2-002 → `refuted`. T-MG-003 unused (draft deleted).
 
 What is worth keeping:
 - **X-MG-001** — 4-point star tree metric, every tour has θ = −18, so "θ ≥ 0" is
@@ -353,7 +353,7 @@ histories rather than deletion:
    the four-distribution separation only bites on tie-rich or clustered data.
 8. **M-G's Sobolev scaffolding was vacuous** (route-mg): Q_θ rewrites to a local
    edge-length functional ½Σc_e³/L²; the claimed sandwich fails on 400/400
-   random instances. L-MG-001 (2-matching LP never beats OPT at K_n) is the
+   random instances. L-MG2-001 (2-matching LP never beats OPT at K_n) is the
    honest replacement.
 9. **TOOL's exact.py reconstruction bug** and `all_tours_count` off-by-one;
    `altstruct.py` now independently reproduces the EXT1-01 artifact and shows

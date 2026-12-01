@@ -1,4 +1,15 @@
-# T-MG-001 — First-order optimality of the segment LP at K_n itself
+> **ID COLLISION NOTICE (2026-12-02).** IDs `*-MG-001/002` were also used by a
+> parallel M-G session (`math-open2`, 21:25–21:35) for the retracted Sobolev
+> tour-form line (D-MG-001-sobolev-tour-form, X-MG-001-defect-negative-tree-metric,
+> C-MG-001-sobolev-energy-predicts-quality, C-MG2-002-squared-cost-nearest-neighbour,
+> T-MG-002, T-MG-004). All of that line is `refuted` (see
+> `research/routes/MG/CORRECTION-2026-12-01.md`). IDs are permanent per the
+> programme rules, so this file does **not** claim the bare ID: **cite it as
+> `T-MG2-001` disambiguated by the file name slug (`segment-lp-first-order`).** A successor must
+> request a namespace split from the Lead/registry; until then always pair the
+> ID with its slug when citing.
+
+# T-MG2-001 — First-order optimality of the segment LP at K_n itself
 
 - **Type:** Theorem
 - **Route:** M-G
@@ -15,7 +26,7 @@
   below* (the optimal constraints of the degree-2 LP are the Hamiltonian-cycle
   ones because the LP is solved on K_n itself) is what I record.
 - **Review:** unreviewed
-- **Dependencies:** D-MG-001 (LP notation), T-ME-001 (Held–Karp bound, only as a
+- **Dependencies:** D-MG2-001 (LP notation), T-ME-001 (Held–Karp bound, only as a
   comparison; not needed for the proof)
 
 ## Statement
@@ -167,7 +178,7 @@ five parts (artifacts above).
 
 ## Dependencies
 
-D-MG-001 (notation); T-ME-001/Held–Karp only as an external comparison.
+D-MG2-001 (notation); T-ME-001/Held–Karp only as an external comparison.
 
 ## Implications
 

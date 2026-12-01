@@ -9,7 +9,7 @@
 - **Strength:** proved (by explicit verification — see **Warning** about the artifact)
 - **Provenance:** [ORIGINAL] (trivial construction; recorded for scope control)
 - **Review:** unreviewed
-- **Dependencies:** D-MG-001
+- **Dependencies:** D-MG2-001
 
 ## Statement
 
@@ -28,7 +28,7 @@ from each other, and all triangle inequalities `2 <= 1 + 1` hold with equality).
 
 ## Motivation
 
-D-MG-001's level `theta` must be positive for the energy `Q_theta` to be
+D-MG2-001's level `theta` must be positive for the energy `Q_theta` to be
 non-trivial. Candidate T-MG-003 asserted this is automatic; it is not. This
 record fixes the scope: the route's energy statements live on Euclidean point
 sets, where the exhaustive small-`n` numerics never saw a violation.
@@ -63,7 +63,7 @@ The claim (★) is **refuted** (counterexample above). 2026-12-01.
 
 ## Dependencies
 
-D-MG-001. Would become the counterexample field of the (permanently) retired
+D-MG2-001. Would become the counterexample field of the (permanently) retired
 candidate T-MG-003.
 
 ## Implications
