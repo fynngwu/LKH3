@@ -214,3 +214,25 @@ entropy proxy, mechanism), M-B math-geom (launched), M-G math-open (launched),
 TOOL toolsmith (mathtools incl. altstruct/lpmatrix/refdiff). Route V (audit)
 starts as soon as a slot frees; its first targets are the corrected M-A records
 and the first-round records with no AUD link.
+
+## 2026-12-02 — round 2, second launch (model switch by user)
+
+First launch (9 agents) was stopped by the user for a model switch. Before
+stopping, three labs had written usable groundwork, now committed (68bcea2):
+- M-A: `tsp/routes/ma_graph/altcycle.py`, `lpthresh.py` — the LP reduction plus a
+  **Farkas certificate** (exact `Fraction` arithmetic) for the δ*=0 exact cases,
+  and a correct observation that the LP maximum is ATTAINED (the Lead's
+  "(sup, not attained)" wording was wrong).
+- M-D: `descent.py` (+66/−7) and `data/raw/uniform_n6_s0_{best,first}.npz` — the
+  sweep had started at n=6.
+- M-E: `tsp/routes/r6_dual/lkhdump/` — the LKH source copy for the α dump.
+- M-C: `tsp/analysis/struct/enumtours.c` — new exact enumerator with ε-support.
+Relaunched with new agent names (old names remain reserved):
+math-graph2, dual-lab2, struct-stats2, math-dyn2, math-inf2, math-geom2,
+math-open2, toolsmith2. Each successor is told explicitly to read its
+predecessor's committed files before writing, and to verify the predecessor's
+claims rather than trusting them. The Farkas certificate is passed to M-A as the
+required instrument for turning "LP says δ*=0" into a proof. toolsmith is told
+to ship tourio/exact/altstruct/lpmatrix within ~25 min and announce the API.
+Next slot to open: route V (independent review), priority targets the corrected
+M-A records and the round-1 records with no AUD link.
