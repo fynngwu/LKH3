@@ -345,3 +345,52 @@ a plain power law p ∝ t^(−α), α ≈ 1.46, is the right model; `age` w is W
 than plain time-decay in 0/8 held-out runs; non-parametric 10-bin hazards
 overfit by +0.016 nats. **"Age is a state variable" is NOT supported.** Any
 aging/restart argument for LKH at these budgets must be withdrawn.
+
+---
+
+## Addendum 4 — Lead's "two decompositions" was a hardcoded artifact (caught by route-ma)
+
+My EXT1-01 claim that the 5-point example exhibits "two distinct alternating-trail
+decompositions" is **wrong as stated**, and route-ma found why:
+`research/audits/artifacts-v2/ext1-five-point.py` line 124 **hardcoded**
+`["0-4-2-1-3-2-0", "0-4-2-3-1-2-0"]` instead of computing decompositions, and
+`altcycle.canonical_trail` canonicalised only up to rotation, not reversal.
+Those two strings are **one trail traversed in two directions**.
+
+**Correct object.** A decomposition of an Eulerian max-degree-4 graph into
+alternating closed trails is a **transition system**: at each degree-4 vertex,
+a pairing of the 4 incident edges (degree-2 vertices go straight). Closed walks
+are equivalent up to rotation AND reversal. For the 5-point D, z = 1 so there
+are 2 transition systems, but they give **3 distinct cycle-sets**:
+
+| transition system | cycles |
+|---|---|
+| pairing A | [0,2,1,3,2,4] (a single closed trail re-entering vertex 2) |
+| pairing B | [0,2,3,1,2,4] (likewise) |
+| (one of the two indexings) | {0,2,4} ∪ {1,2,3} — **two 3-edge alternating trails** |
+
+So the decomposition genuinely is NOT unique, but not for the reason I gave, and
+the elementary statement is subtler than "vertex-disjoint cycles": the two-edge
+"cycle" {0-2-4-0} is a triangle that alternates T/T' in the edge sequence
+(pattern O-B-O). Lead reproduced this with an independent transition-system
+enumerator (3 distinct cycle-sets from 2 transition systems).
+
+**Consequences.**
+1. `ext1-five-point.py` is patched: it now computes `decompositions_of(D)` from
+   the transition systems and reports `n_transition_systems = 2^z` separately.
+   The rest of the artifact (costs, 2-opt-locality, deg_D, CE-locality) is
+   unaffected and re-ran.
+2. route-ma's correction of `2^z(D)`: **2^z counts transition systems, not
+   decompositions**; the number of decompositions is ≤ 2^z and varies. Verified
+   law over all tour pairs n≤7: z=0→1, z=1→1 or 2, z=2→2 or 3, z=4→4,
+   z=5→6/7/8/10, z=7→20/22.
+3. The smallest TRUE non-uniqueness: n=6, T=(0,1,2,3,4,5), T*=(0,1,3,5,4,2) —
+   4 transition systems, 2 decompositions (one 8-trail, or two 4-gons).
+4. General lesson, now applied: **a selftest that asserts `len(set(decompositions)) == 2**z`
+   passes while being wrong** — it encodes the mistaken identity. `altcycle.py`
+   is annotated so nobody cites it as evidence.
+
+This is the second load-bearing claim of mine that a route lab corrected by
+recomputation (the first: the m=2 overlap formula, Addendum 2). Both survived
+as *conclusions* but not as *arguments*, which is exactly what an independent
+route is for.
