@@ -236,3 +236,52 @@ required instrument for turning "LP says δ*=0" into a proof. toolsmith is told
 to ship tourio/exact/altstruct/lpmatrix within ~25 min and announce the API.
 Next slot to open: route V (independent review), priority targets the corrected
 M-A records and the round-1 records with no AUD link.
+
+## 2026-12-02 — consolidation: 8 permanent route owners
+
+User instruction: keep exactly 8 agents, no more respawning with new names.
+Governance rule adopted: **one permanent agent per route** —
+route-ma, route-mb, route-mc, route-md, route-me, route-mf, route-mg, route-tool.
+Inactive predecessor agents are never reused; names are permanent.
+
+Verified defects found by the killed generations (passed to the permanent owners
+as facts to confirm, not rediscover):
+1. **M-D kick enumerator is wrong** (md-sweep): both the selftest and the
+   enumerator compared *directed* edge sets, so the selftest's expected set held
+   each kick plus its reversal (6 vs 3 real at n=6) and `require_4edge` kept 3
+   undirected 3-edge artefacts while dropping a genuine double bridge. Fixed to
+   |got|=1 but still RED: U≠R≠got, `_alternating_cycles` suspect at n=6.
+   **No transition/kick number from M-D is trustworthy yet.**
+2. **LKH's α is not L-ME-001's MST formula** (dual-lab2): α is computed on the
+   *dense* 1-tree recomputed after the ascent with `BestPi`, the tree is the
+   Helsgaun dense 1-tree (MST + largest-leaf second-nearest edge), and the α
+   formula subtracts the extra-edge cost for the special leaf and uses ancestor
+   "Beta" values. If confirmed, L-ME-001 is at best conditional and E-ME-001's
+   "AUC 0.980 > 0.964" comparison is not against the real LKH α.
+3. **lpthresh's Farkas certificate is wrong** (ma-correction): the certificate
+   system is stated homogeneously and ignores the normalisation c ≥ 0, Σc ≤ 1;
+   the valid bound is c(T) − c(T*) ≤ Σ_e c_e, trivially from normalisation, not
+   a neighbour-weighted combination. Also: the n=5 matrix is metric but NOT
+   Euclidean (Schoenberg: B = −½JMJ has negative eigenvalues −42.7, −3.74), and
+   "CE fails at n=5" holds only under the strict simple-cycle reading — under
+   the single-trail reading every tour is a neighbour at n=5.
+4. **E-MF-001's decay is not a valid measurement** (math-inf2): trial length is
+   LKH's MAX_TRIALS = n, not TIME_LIMIT. u1k/c1k runs end at exactly T=1000;
+   pcb3038 ends anywhere in 83..1023 by hitting the 30 s wall, so it is randomly
+   censored. E-MF-001 pooled cells with different T. The pr1002 "anomaly" is
+   simply T=1002=MAX_TRIALS=n. Regenerate with MAX_TRIALS ≫ n before any decay
+   claim. Hypothesis H1: LKH trial hurdle is render-time based, so per-trial
+   hazard ∝ y^{-(1+δ)}, not 1/t — a clue worth testing.
+5. **MB sharp-β is a proof attempt with a stated gap** (math-geom2): uncrossing
+   and convex-position proofs look complete; "non-crossing ⇒ 2-opt" is FALSE;
+   the lens bound |ac|+|cb| ≤ √2|ab| gives β=√2 SC against a half-lens, but the
+   global splice step is the gap. X-MC-001's blocking point satisfies
+   268+519 < √2·619, which would put β=√2 in doubt — that must be re-checked
+   exactly. mbgeom.beta_skeleton is buggy (returns ~0 edges) and rounds β down
+   (unsound for a necessary condition).
+6. **enumtours.c** compiles after a printf/fflush fix but is NOT validated; its
+   header is printed LAST, and the header must be printed after rec() or
+   snapshotted via volatile.
+
+Toolkit state: `tourio.py` usable; `exact.py` untested; altstruct/lpmatrix/
+selftest/README missing.
