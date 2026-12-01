@@ -1,0 +1,20 @@
+# Dead code notice (M-G / math-open, 2026-12-02)
+#
+# The following files were inherited from the predecessor session and are NOT
+# sound; do not import, cite, or extend them:
+#
+#   mgcore.py            sobelov_energy / q_theta_any / _selftest / h1_embedding_residual
+#   exp1_sobolev.py      its analysis pipeline
+#
+# Reasons (all recorded):
+#   * The "sandwich" theta/5 <= Q <= theta/2 is FALSE.  Q = (1/2) sum c^3 / L^2 is a
+#     purely LOCAL functional of edge lengths; the true bracket is
+#     min c_e^2/(2L) <= Q <= max c_e^2/(2L).  See research/counterexamples/X-MG-001-*.
+#   * The optimal-tour identity Q(T*) = theta*/5 is false (theta* < 0 is generic).
+#   * "algNN" in exp1 is simply the 2-opt optimum (it minimises L), so the
+#     "algebraic nearest neighbour" comparison is vacuous / circular.
+#   * h1_embedding_residual is not an embedding test: for ANY metric and ANY triple
+#     max_ik(c_ij^2 + c_jk^2 - c_ik^2) >= 0 by swapping i,k, so the check cannot fail.
+#
+# Live M-G code is in tsp/routes/mg_open/mgm0.py (M0 / entry-potential arithmetic)
+# and tsp/routes/mg_open/exp2_boundtax.py (exact lower-bound experiments).

@@ -56,7 +56,12 @@ Every M-B record refers to these objects. The programme's audit rule (MATHEMATIC
 Definition only. The algebraic equivalences are one-line identities, stated so that later proofs can cite them:
 * $|ax|^2+|xb|^2-|ab|^2 = |(x-a)-(x-b)|^2 - 2\,(x-a)\cdot(x-b)$ expanded gives $2(x-a)\cdot(b-x)$; and $\cos\angle axb=\frac{(a-x)\cdot(b-x)}{|ax||xb|}$, so $x\in L(a,b)\iff \angle axb\ge90^\circ$ (Thales).
 * $\beta=2$: $A_2=b$, $B_2=a$, so $L_2(a,b)=B(b,2|ab|)\cap B(a,2|ab|)$, a convex region of width $2\sqrt3\,|ab|$ at its waist — *not* the segment. ($L_\beta$ is **not** monotone in $\beta$; in particular $L_1\subsetneq L_{1.5}$ can fail: the disks' centres move. Consequence recorded in T-MB-002: the skeletons $\mathcal{G}_\beta$ are not nested.)
-* Radial bound (used by every filter implementation, proved in T-MB-002 Lemma A): $x\in L_\beta(a,b)\Rightarrow |ax|\le\beta\sqrt2\,|ab|$ and $|bx|\le\beta\sqrt2\,|ab|$ (trivially $|ax|\le\beta|ab|+\frac{\beta}{2}|ab|$). So a lune search never needs points farther than $2.83\,|ab|$.
+* **Radial bound (exact, used by every filter implementation).** For $\beta\in(0,2]$ and $x\in L_\beta(a,b)$:
+  $|x-A_\beta|\le\beta|ab|$ and $|A_\beta-a|=\tfrac{\beta}{2}|ab|$, hence $|ax|\le\tfrac{3\beta}{2}|ab|$; symmetrically
+  $|bx|\le\tfrac{3\beta}{2}|ab|$. So **every lune member is within $\tfrac{3\beta}{2}|ab|$ ($\le3|ab|$) of each endpoint**,
+  and for $\beta\le\sqrt2$ within $2.13\,|ab|$. A lune search therefore never needs points farther than
+  $\tfrac{3\beta}{2}|ab|$ from $a$ or $b$. (A tighter bound may hold — not claimed here; this one is proved in one line
+  and is what implementations use.)
 
 ## Evidence
 

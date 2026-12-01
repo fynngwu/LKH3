@@ -1,0 +1,294 @@
+{
+ "runs": [
+  {
+   "tag": "haz3_pr2392",
+   "instance": "pr2392",
+   "budget": 120,
+   "seed": 1,
+   "n": 2392,
+   "max_trials": 2392,
+   "core": 12
+  },
+  {
+   "tag": "haz3_pr2392",
+   "instance": "pr2392",
+   "budget": 120,
+   "seed": 2,
+   "n": 2392,
+   "max_trials": 2392,
+   "core": 12
+  },
+  {
+   "tag": "haz3_pr2392",
+   "instance": "pr2392",
+   "budget": 120,
+   "seed": 3,
+   "n": 2392,
+   "max_trials": 2392,
+   "core": 12
+  },
+  {
+   "tag": "haz3_pr2392",
+   "instance": "pr2392",
+   "budget": 120,
+   "seed": 4,
+   "n": 2392,
+   "max_trials": 2392,
+   "core": 12
+  },
+  {
+   "tag": "haz3_pr2392",
+   "instance": "pr2392",
+   "budget": 120,
+   "seed": 5,
+   "n": 2392,
+   "max_trials": 2392,
+   "core": 12
+  },
+  {
+   "tag": "haz3_pr2392",
+   "instance": "pr2392",
+   "budget": 120,
+   "seed": 6,
+   "n": 2392,
+   "max_trials": 2392,
+   "core": 12
+  },
+  {
+   "tag": "haz3_pr2392",
+   "instance": "pr2392",
+   "budget": 120,
+   "seed": 7,
+   "n": 2392,
+   "max_trials": 2392,
+   "core": 12
+  },
+  {
+   "tag": "haz3_pr2392",
+   "instance": "pr2392",
+   "budget": 120,
+   "seed": 8,
+   "n": 2392,
+   "max_trials": 2392,
+   "core": 12
+  },
+  {
+   "tag": "haz3_pr2392",
+   "instance": "pr2392",
+   "budget": 120,
+   "seed": 9,
+   "n": 2392,
+   "max_trials": 2392,
+   "core": 12
+  },
+  {
+   "tag": "haz3_pr2392",
+   "instance": "pr2392",
+   "budget": 120,
+   "seed": 10,
+   "n": 2392,
+   "max_trials": 2392,
+   "core": 12
+  },
+  {
+   "tag": "haz3_pr2392",
+   "instance": "pr2392",
+   "budget": 120,
+   "seed": 11,
+   "n": 2392,
+   "max_trials": 2392,
+   "core": 12
+  },
+  {
+   "tag": "haz3_pr2392",
+   "instance": "pr2392",
+   "budget": 120,
+   "seed": 12,
+   "n": 2392,
+   "max_trials": 2392,
+   "core": 12
+  },
+  {
+   "tag": "haz3_pr2392",
+   "instance": "pr2392",
+   "budget": 120,
+   "seed": 13,
+   "n": 2392,
+   "max_trials": 2392,
+   "core": 12
+  },
+  {
+   "tag": "haz3_pr2392",
+   "instance": "pr2392",
+   "budget": 120,
+   "seed": 14,
+   "n": 2392,
+   "max_trials": 2392,
+   "core": 12
+  },
+  {
+   "tag": "haz3_pr2392",
+   "instance": "pr2392",
+   "budget": 120,
+   "seed": 15,
+   "n": 2392,
+   "max_trials": 2392,
+   "core": 12
+  },
+  {
+   "tag": "haz3_pr2392",
+   "instance": "pr2392",
+   "budget": 120,
+   "seed": 16,
+   "n": 2392,
+   "max_trials": 2392,
+   "core": 12
+  },
+  {
+   "tag": "haz3_c1k",
+   "instance": "c1k",
+   "budget": 60,
+   "seed": 1,
+   "n": 1000,
+   "max_trials": 2000,
+   "core": 12
+  },
+  {
+   "tag": "haz3_c1k",
+   "instance": "c1k",
+   "budget": 60,
+   "seed": 2,
+   "n": 1000,
+   "max_trials": 2000,
+   "core": 12
+  },
+  {
+   "tag": "haz3_c1k",
+   "instance": "c1k",
+   "budget": 60,
+   "seed": 3,
+   "n": 1000,
+   "max_trials": 2000,
+   "core": 12
+  },
+  {
+   "tag": "haz3_c1k",
+   "instance": "c1k",
+   "budget": 60,
+   "seed": 4,
+   "n": 1000,
+   "max_trials": 2000,
+   "core": 12
+  },
+  {
+   "tag": "haz3_c1k",
+   "instance": "c1k",
+   "budget": 60,
+   "seed": 5,
+   "n": 1000,
+   "max_trials": 2000,
+   "core": 12
+  },
+  {
+   "tag": "haz3_c1k",
+   "instance": "c1k",
+   "budget": 60,
+   "seed": 6,
+   "n": 1000,
+   "max_trials": 2000,
+   "core": 12
+  },
+  {
+   "tag": "haz3_c1k",
+   "instance": "c1k",
+   "budget": 60,
+   "seed": 7,
+   "n": 1000,
+   "max_trials": 2000,
+   "core": 12
+  },
+  {
+   "tag": "haz3_c1k",
+   "instance": "c1k",
+   "budget": 60,
+   "seed": 8,
+   "n": 1000,
+   "max_trials": 2000,
+   "core": 12
+  },
+  {
+   "tag": "haz3_c1k",
+   "instance": "c1k",
+   "budget": 60,
+   "seed": 9,
+   "n": 1000,
+   "max_trials": 2000,
+   "core": 12
+  },
+  {
+   "tag": "haz3_c1k",
+   "instance": "c1k",
+   "budget": 60,
+   "seed": 10,
+   "n": 1000,
+   "max_trials": 2000,
+   "core": 12
+  },
+  {
+   "tag": "haz3_c1k",
+   "instance": "c1k",
+   "budget": 60,
+   "seed": 11,
+   "n": 1000,
+   "max_trials": 2000,
+   "core": 12
+  },
+  {
+   "tag": "haz3_c1k",
+   "instance": "c1k",
+   "budget": 60,
+   "seed": 12,
+   "n": 1000,
+   "max_trials": 2000,
+   "core": 12
+  },
+  {
+   "tag": "haz3_c1k",
+   "instance": "c1k",
+   "budget": 60,
+   "seed": 13,
+   "n": 1000,
+   "max_trials": 2000,
+   "core": 12
+  },
+  {
+   "tag": "haz3_c1k",
+   "instance": "c1k",
+   "budget": 60,
+   "seed": 14,
+   "n": 1000,
+   "max_trials": 2000,
+   "core": 12
+  },
+  {
+   "tag": "haz3_c1k",
+   "instance": "c1k",
+   "budget": 60,
+   "seed": 15,
+   "n": 1000,
+   "max_trials": 2000,
+   "core": 12
+  },
+  {
+   "tag": "haz3_c1k",
+   "instance": "c1k",
+   "budget": 60,
+   "seed": 16,
+   "n": 1000,
+   "max_trials": 2000,
+   "core": 12
+  }
+ ],
+ "out_runs": "tsp/routes/mf_info/data/haz3_runs.csv",
+ "out_traces": "tsp/routes/mf_info/data/haz3_traces.csv"
+}

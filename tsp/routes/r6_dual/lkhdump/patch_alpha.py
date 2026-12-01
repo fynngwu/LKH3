@@ -35,8 +35,8 @@ from pathlib import Path
 
 HDR = '''
 /* ---------- M-E dual-lab alpha instrumentation (env-triggered) ---------- */
-static struct { int on; long call; long pass; FILE *fd; char *path; } MEal =
-    { -1, -1, -1, 0, 0 };
+static struct { int on; long call; long pass; FILE *fd; char *path;
+                long tree; } MEal = { -1, -1, -1, 0, 0, -1 };
 
 static void MEalp_init(void)
 {
@@ -59,10 +59,12 @@ TREE_HOOK = '''
         if (dp && *dp) {
             static FILE *fd = 0;
             static long call = 0;
+            extern void MEset_tree(long);
             if (!fd)
                 fd = fopen(dp, "a");
             if (fd) {
                 Node *M;
+                MEset_tree(call);
                 fprintf(fd, "T1 %ld %d %d %lld %d %d %d %d %d\\n",
                         call++, Sparse, Dimension, (long long) Sum, Norm,
                         Precision, FirstNode->Id,
@@ -82,9 +84,27 @@ TREE_HOOK = '''
 '''
 
 
-def patch_tree(src: Path) -> None:
+SET_TREE = '''
+/* --- M-E: the generator pass inherits Dad/Cost from the last dense tree --- */
+#define MElast_tree MElast_tree_def
+extern long MElast_tree_def;  /* defined in Minimum1TreeCost.c */
+static inline void MEset_tree(long k) { MElast_tree = k; }
+/* --- end M-E --- */
+'''
+
+
+def patch_tree(src: Path, defs: Path) -> None:
     p = src / "Minimum1TreeCost.c"
     t = p.read_text()
+    # the assignment lives in Minimum1TreeCost.c; the shared variable/prototype
+    # go into LKH.h so GenerateCandidates.c can read it.
+    hdr = defs / "INCLUDE" / "LKH.h"
+    if "MElast_tree" not in hdr.read_text():
+        h = hdr.read_text()
+        assert "#include <string.h>" in h
+        h = h.replace("#include <string.h>",
+                      "#include <string.h>\n" + SET_TREE, 1)
+        hdr.write_text(h)
     if "M-E instrumentation" in t:
         return
     t2 = t.replace("    return Sum;\n}", TREE_HOOK.lstrip("\n"), 1)
@@ -126,9 +146,10 @@ def patch_alpha(src: Path) -> None:
            "    if (MEal.on) {\n"
            "        MEal.call++;\n"
            "        MEal.pass = MEal.call;\n"
-           "        fprintf(MEal.fd, \"A %ld %d %d %d %lld\\n\", MEal.call,\n"
+           "        fprintf(MEal.fd, \"A %ld %d %d %d %lld %ld\\n\", MEal.call,\n"
            "                MaxCandidates, DimensionSaved > 0 ? Dimension : 0,\n"
-           "                0, (long long) MaxAlpha);\n"
+           "                0, (long long) MaxAlpha,\n"
+           "                MElast_tree);\n"
            "        fflush(MEal.fd);\n"
            "    }\n"
            "    /* Loop for each node, From */\n    do {\n"
@@ -186,8 +207,16 @@ void GenerateCandidates(int MaxCandidates, GainType MaxAlpha, int Symmetric)
 
 def main() -> int:
     src = Path(sys.argv[1])
-    patch_tree(src)
+    patch_tree(src, src)
     patch_alpha(src)
+    # one definition of the tag variable, in Minimum1TreeCost.c
+    p = src / "Minimum1TreeCost.c"
+    t = p.read_text()
+    t = t.replace('#include "LKH.h"',
+                  '/* M-E: definition of the 1-tree tag shared with GenerateCandidates */\n'
+                  'long MElast_tree_def = -1;\n#include "LKH.h"', 1)
+    assert "long MElast_tree_def = -1;" in t
+    p.write_text(t)
     print("patched", src)
     return 0
 

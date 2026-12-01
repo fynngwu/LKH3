@@ -3,30 +3,57 @@
 - **Type:** Empirical Finding
 - **Route:** M-C
 - **Owner:** struct-stats
-- **Date:** 2026-12-01
-- **Status:** numerically-supported (partial: 6 of 10 dev instances fully analysed)
+- **Date:** 2026-12-01 (edited 2026-12-02: (B)/(D) demotion, see *Correction history*)
+- **Status:** numerically-supported as a (B)/(D) statement only (partial: 6 of 10
+  dev instances fully analysed). Levels (A)/(B)/(C)/(D) per D-MC-001; nothing
+  here is evidence about the uniform law on OPT(I).
 - **Strength:** numerical
-- **Provenance:** [ORIGINAL]
+- **Provenance:** [ORIGINAL]; level tags after D-MC-001 (2026-12-02)
 - **Review:** unreviewed
 - **Dependencies:** D-MC-001; LKH-3.0.6 default config as instrument.
 
-## Statement
+## Statement (all claims are (B)/(D) level — NOT (A))
+
+> **Level discipline (EXT1-04, 2026-12-02).** Every number below is an
+> **empirical multi-run (D)** statistic estimating a **solver-induced (B)**
+> quantity: the law of one LKH-3 run at a fixed wall budget θ with a fixed
+> configuration and an i.i.d. seed. Nothing below is a statement about the
+> uniform distribution **(A)** on OPT(I), nor about a single reference optimum
+> **(C)** in general. "10/10 identical tours" is equivalent to "the empirical
+> measure D_k is a point mass at the observed tour after k = 10 runs"; it says
+> nothing at all about (A) and does not even prove that (B) is a point mass
+> (it shows only that B was not sampled elsewhere in 10 draws). The earlier
+> wording (see *Correction history*) presented this as if identical tours were
+> the *answer* about the optimal set — they are not.
 
 Independent LKH-3 runs (same instance, same wall budget θ, different seed,
 default configuration) fall into two sharply different regimes:
 
-1. **Consensus regime (n ≤ ~1000, uniform/clustered):** all 10 runs return the
-   *identical* tour: u1k (n=1000, θ=20 s): 10/10 tours identical, symmetric
-   difference 0, Jaccard 1.000; c1k likewise. pr1002 (θ=20 s): 9/10 optimal
+1. **Consensus regime (n ≤ ~1000, uniform/clustered) [(D), level of D: 10
+   draws]:** all 10 runs return the *identical* tour: u1k (n=1000, θ=20 s):
+   10/10 tours identical, symmetric difference 0, Jaccard 1.000; c1k likewise.
+   **Reading (2026-12-02):** D_10 is a point mass on one tour T_obs; if T_obs is
+   optimal then B is either δ_{T_obs} or concentrated on a subset of OPT(I) that
+   10 seeds did not distinguish. This is the strongest possible *solver*
+   consensus and the weakest possible *information about (A)*: a point-mass (B)
+   carries no p_e information beyond 1[e ∈ T_obs] (i.e. it collapses to (C)).
+   Whether (A) is itself unifocal at these sizes is a separate, open question
+   that small-n exact work (E-MC-003/005) must answer — at n ≤ 12 exact (A)
+   shows m > 1 whenever the instance has coordinate coincidence or symmetric
+   families, and m = 1 generically. pr1002 (θ=20 s): 9/10 optimal
    (259045) and mean pairwise symmetric difference 3.6/1002.
 2. **Non-consensus regime (n = 5000, θ=90 s):** 8 seeds on u5k: costs
    5 077 931–5 079 791 (spread 0.037%), mean pairwise symmetric difference
    **273/5000 = 5.5%** of edges (max 640). g1k (θ=20 s, jittered grid):
    mean symdiff 35.3/1000, 8/10 tours identical, 2 slightly worse.
-3. **Degenerate multi-optimum case:** eil101 (n=101): all 10 runs find the
-   optimum 629, but the *optimal tours differ*: mean symdiff 12.9/101, Jaccard
-   0.881 (min 0.756). Multiplicity of OPT, not search failure, is the source of
-   disagreement.
+3. **Multi-optimum case [(B) supported on OPT(I), still not (A)]:** eil101
+   (n=101): all 10 runs find the optimum 629, but the *optimal tours differ*:
+   mean symdiff 12.9/101, Jaccard 0.881 (min 0.756). Here (B) ⊆ OPT(I) with
+   m ≥ 2. That the tours differ proves B is not a point mass; it does **not**
+   show B is uniform on OPT(I) (we do not know m, and B's selection rule among
+   the optima is unobserved). The correct statement is: *multiplicity of OPT(I)
+   plus the solver's selection rule*, jointly, produce the observed spread;
+   the share of each factor is unidentified at n = 101.
 
 ## Assumptions
 
@@ -68,8 +95,35 @@ tours → zero recombination potential).
 
 ## Status
 
-numerically-supported, 2026-12-01; partial instance coverage (6/10 analysed),
-full scaling fit (disagreement ~ c·n^α with bootstrap CI) pending.
+numerically-supported as (B)/(D), 2026-12-01, re-scoped 2026-12-02; partial
+instance coverage (6/10 analysed), full scaling fit (disagreement ~ c·n^α with
+bootstrap CI) pending. Any scale-free law Δ(n) = c·n^α estimated from these runs
+is a law of the **solver**, not of the optimal set.
+
+## Correction history
+
+- **2026-12-02 — EXT1-04 demotion (this edit).**
+  *Retracted reading:* "u1k/c1k 10/10 identical tours" was listed under
+  Statement/Implications as if it characterised the optimal-tour ensemble — the
+  implication bullet "elite recombination has *zero* diversity on
+  uniform/clustered instances" then followed from a (D) observation.
+  *Retained as fact:* the 10 runs did return identical tours (a (D) statistic,
+  k = 10, θ = 20 s).
+  *Corrected claim:* that is a statement about the LKH-induced law (B) at this
+  budget, and an observation of empirical consensus (D) — it is **not** evidence
+  that OPT(I) is a singleton or that uniform (A) has zero diversity. The
+  recombination conclusion is therefore weakened to: *at these settings this
+  solver gives the recombiner nothing to work with* — a statement about the
+  seed population, not about the solution set.
+  *Also corrected:* the eil101 bullet's "multiplicity of OPT … is the source of
+  disagreement" — multiplicity is necessary, and the unobserved selection rule
+  among optima is the other factor; neither share is identified.
+- Everything else (costs, symmetric differences, instance list) is unchanged.
+  Level tags were added per D-MC-001 §5.
+
+## Review Notes
+
+(vacant — for V)
 
 ## Dependencies
 

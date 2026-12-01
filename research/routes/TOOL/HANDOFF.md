@@ -73,3 +73,28 @@ Claim shared task-13 ("T: mathematical experiment toolkit"), confirm it is
 still the right instrument spec, and deliver `tourio.py`+`exact.py`+`selftest.py`
 first (MVP), message the Lead with API, then extend. Do not redo R2
 experiments; `research/routes/TOOL/REPORT.md` is final for this session.
+
+## State note 2026-12-01 21:35 (mathtools-drop1, stopped on Lead's instruction)
+
+Shipped **syntactically valid, importable** files (all pass `py_compile`):
+
+| file | status |
+|---|---|
+| `tsp/mathtools/__init__.py` | complete |
+| `tsp/mathtools/tourio.py` | complete, smoke-tested: `python -m tsp.mathtools.tourio eil51` → `ok=True length=426`, matrix cost agrees with `Instance.tour_length` on all TSPLIB instances ≤3000 vertices (0 mismatches) |
+| `tsp/mathtools/exact.py` | written, **NOT yet tested** — held_karp / brute_force / count / enumerate implemented; C backend (embedded source, gcc -O2 to `$TMPDIR/mathtools_hk`) untested. Known issue: C path for n>15 in `held_karp` reruns a Python DP for reconstruction (slow at n>15); pin to C or lower `C_THRESHOLD` before use. |
+
+NOT written: `altstruct.py`, `lpmatrix.py`, `selftest.py`, `README.md`, `refdiff.py`.
+No other lab should import `exact` until `selftest` exists; `tourio` is usable now.
+
+## State note 2026-12-01 22:15 (mathtools drop2, route TOOL permanent owner)
+
+**Green:** `taskset -c 15 .venv/bin/python -m tsp.mathtools.selftest` → `27 checks passed, 0 failed`.
+
+| file | status |
+|---|---|
+| `tsp/mathtools/tourio.py` | unchanged, tested (in selftest) |
+| `tsp/mathtools/exact.py` | **fixed + tested**. drop1 was broken: parent reconstruction crashed for symmetric cases (Singleton mask `rest==0` overwrote the DP base case; parent stored as vertex instead of predecessor *state*; `bp>0` guard). C backend now returns the tour itself (`lib_hk_tour`) — the "rerun Python DP for n>15" issue is gone. C == Python bit-identical (value + canonical tour) for n=5,8,11,13,16; HK == brute force n=3..8 incl. heavy ties; `all_tours_count` off-by-one fixed (`(n-1)!/2`). |
+| `tsp/mathtools/selftest.py` | **new**, green, `--quick` / `--only tourio,exact` / `--list` |
+
+Usable now: `tourio`, `exact`. Not yet: `altstruct`, `lpmatrix`, `local`, `enumerate`, `dual`, `refdiff`, `geometry`, `stats`, `basin`, `README.md`.

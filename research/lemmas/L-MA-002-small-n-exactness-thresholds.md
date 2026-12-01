@@ -1,97 +1,114 @@
-# L-MA-002 — Exactness thresholds: 2-opt for n<=5, 3-opt and cycle-exchange for n<=7
+# L-MA-002 — Exactness thresholds of 2-opt / 3-opt / cycle exchange (REFUTED; superseded by L-MA-003)
 
 - **Type:** Lemma
 - **Route:** M-A
-- **Owner:** math-graph
-- **Date:** 2026-12-01
-- **Status:** proved
-- **Strength:** proved
-- **Provenance:** [ORIGINAL] (elementary counting consequence of D-MA-001/D-MA-002; literature check pending — the underlying "k-opt local optima can fail" facts are classical/folklore)
-- **Review:** unreviewed
-- **Dependencies:** D-MA-001, D-MA-002, L-MA-001
+- **Owner:** math-graph (original); route-ma (refutation + supersession, 2026-12-02)
+- **Date:** 2026-12-02 (original 2026-12-01)
+- **Status:** **refuted** — clauses (i) and (iii) are false as stated (and (ii) only "true by
+  accident at too small a scale": it is true for `n ≤ 5`, false for `n ≥ 6`, so the claimed
+  bound `n ≤ 7` is also false). Superseded by **L-MA-003** (correct thresholds, proved).
+- **Strength:** proved false (the refutation is proved)
+- **Provenance:** [ORIGINAL]
+- **Review:** refutation internally checked 2026-12-02 (exact rational LP witnesses, brute-force
+  re-verified); formal `AUD-V-*` owed
+- **Dependencies:** D-MA-001 (the error was here), D-MA-002 (refuted inclusion), X-MA-001
 
-## Statement
+## Statement (original, now refuted)
 
-For **any** symmetric cost matrix c on K_n:
-(i) n <= 5: every 2-opt-local tour is optimal;
-(ii) n <= 7: every 3-opt-local tour is optimal;
-(iii) n <= 7: every CE-local tour (D-MA-002) is optimal.
-Here "2-opt-local" = no cheaper 2-opt neighbour; "3-opt-local" = no tour T' with
-|T\T'| <= 3 and c(T') < c(T); "CE-local" = no cheaper tour T' with T△T' a single
-alternating cycle. Ties: if the cheapest tour has the same cost as T then T is optimal;
-the statements concern existence of a strictly cheaper tour.
+> (i) `n ≤ 5`: every 2-opt-local tour is optimal;
+> (ii) `n ≤ 7`: every 3-opt-local tour is optimal;
+> (iii) `n ≤ 7`: every CE-local tour (D-MA-002) is optimal.
+
+**Status of each clause (2026-12-02):**
+
+| clause | as stated | true range | decisive witness |
+|---|---|---|---|
+| (i) 2-opt-local ⇒ optimal, `n ≤ 5` | **false at `n = 5`** | `n ≤ 4` (vacuous: there is no tour at distance `> 2` from T, L-MA-003 §1) | X-MA-001: `c(T)=60`, every 2-opt neighbour `≥ 60`, `c(T*)=50`, **metric** |
+| (ii) 3-opt-local ⇒ optimal, `n ≤ 7` | **false at `n = 6, 7`** | `n ≤ 5` | L-MA-003 §3: `(6,3)` exact-rational witness, `c(T) = 130 > c(T*) = 110`, metric version `δ* = 1/17` also exists; `(7,3)` fails too |
+| (iii) CE-local (strict `N_cyc`) ⇒ optimal, `n ≤ 7` | **false at `n = 5`** | only `n = 4` (vacuous) | X-MA-001 at `n=5` because `N_cyc(5) = N_2(5)`; L-MA-003 §2 gives `δ*(5,N_cyc) = 1/9 > 0` |
+
+For the *single-trail* reading `N_trail` (D-MA-002 corrected) the exactness threshold is larger;
+see L-MA-003 §2 for the exact `(n, N_trail)` table.
 
 ## Assumptions
 
-Symmetric costs on K_n. **No** triangle inequality / metric / Euclidean assumption. n >= 3.
-Tours undirected.
+Symmetric costs, no metric assumption (and the refutations hold even for **metric** costs).
 
-## Motivation
+## Derivation (the original proof, with the fatal steps marked)
 
-Makes precise the intuition "small n local search is exact" and localises the first
-possible failure: by the proof, multi-cycle obstructions need n >= 8, a single 6-cycle
-(3-opt) obstruction needs n >= 6, so the thresholds are sharp as *necessary* conditions.
-It converts the vague question "when can local search be trapped?" into exact small-n
-statements and identifies n=8 as the minimal size of a genuine superposition obstruction.
+The original argument was: `D = T△T*` is a disjoint union of alternating **cycles**, which are
+**vertex-disjoint** and of length `≥ 4`; hence "`c ≥ 2` components ⇒ `n ≥ 8`", "so for `n ≤ 7`
+there is one cycle", "for `n ≤ 5` the cycle must be a 4-cycle" (`⇒ N_2`), "for `n ≤ 7` length
+`≤ 6` (`⇒ N_3`)". The two invalid steps are:
 
-## Derivation
+* *vertex-disjointness step*: `D` is an Eulerian graph of **maximum degree 4**, not 2-regular
+  (D-MA-001 corrected). A degree-4 vertex makes `D` a single *trail* that revisits it, and the
+  two "components" `D` is split into by a transition system need not be vertex-disjoint — the
+  correct resource count is the trail length (`2k` half-edges of each colour), not `4` per
+  component.
+* *"one component ⇒ one simple cycle"* step (D-MA-002 corrected): a single component can be a
+  closed trail that revisits a vertex, which is not in the strict `N_cyc`.
 
-Let T be the local tour, T* an optimal tour with c(T*) < c(T). Then T != T* (as edge sets),
-so D := T△T* is nonempty. By D-MA-001, D is a disjoint union of alternating cycles
-C_1,...,C_c, each of length >= 4, and the components are **vertex-disjoint**.
-
-*Counting step.* If c >= 2 then n >= 4+4 = 8 (two vertex-disjoint even cycles of length at
-least 4). Hence for n <= 7, c = 1: D is a single alternating cycle C and, since T* is a
-tour, T* = T△C. Moreover |T\T*| = |C|/2 (L-MA-001(a)).
-
-(i) n <= 5: |C| >= 4 and |C| even; |C| = 6 is impossible because a 6-cycle has 6 distinct
-vertices and n <= 5. So |C| = 4, |T\T*| = 2, i.e. T* is a 2-opt neighbour of T (a 2-opt
-move removes 2 non-adjacent edges and adds 2; its symmetric difference is exactly a
-connected 4-cycle, D-MA-002). Then c(T*) < c(T) contradicts 2-opt locality.
-(ii) n <= 7: |C| in {4,6} (length 8 needs 8 vertices). Then |T\T*| = |C|/2 <= 3, so T* is a
-3-opt neighbour (|T\T*| <= 3), contradicting 3-opt locality.
-(iii) n <= 7: c = 1 means T* ∈ N_cyc(T) (D-MA-002), contradicting CE-locality.
-If no strictly cheaper tour exists, T is optimal. This proves all three statements.
-(The counting step also proves the necessity of n >= 8 for any non-optimal CE-local tour
-and of n >= 6 for any non-optimal 2-opt-local tour: a single 6-cycle needs 6 vertices.)
+At `n = 5` the alternating substructure of X-MA-001 has `z(D) = 1`, exactly one trail, and
+`|D| = 6 > n`: the "`n ≥ 4 + 4`" count is simply the wrong count.
 
 ## Evidence
 
-Pure proof; no computation required. The proof is complete; every step is cited to
-D-MA-001/D-MA-002 except the elementary fact that a cycle of length 2k uses 2k vertices.
+Refutations are exact (integer/rational) and brute-force verified — see L-MA-003 `## Evidence`
+and `tsp/routes/ma_graph/exactlp.py --all` (`exactlp.json`): every claimed failure has
+(a) an integer cost matrix `c`, (b) the explicit tour `T*`, (c) a complete enumeration of every
+neighbour tour `T' ∈ N_X(T)` with `c(T') ≥ c(T)`, and (d) `c(T*) < c(T)`. The `(5,2)`
+refutation additionally satisfies all triangle inequalities, so even the metric reading of (i) is
+false.
 
 ## Counterexamples
 
-None can exist in the stated n-ranges (proved). Sharpness *candidate*: the theorem does not
-assert, and we have not proved, that failures exist at n=6 (2-opt) and n=8 (3-opt, CE);
-those are the open problems O-MA-001 / C-MA-001. No counterexample to L-MA-002 is possible.
+X-MA-001 (§2), and the `(6,3)`, `(7,3)` witnesses of L-MA-003.
 
 ## Status
 
-proved (2026-12-01). Not yet reviewed by V.
+refuted (2026-12-02). Clauses (i),(iii) refuted; clause (ii) refuted as stated (its claimed range
+`n ≤ 7` is wrong — the true range is `n ≤ 5`). Superseded by L-MA-003.
 
 ## Dependencies
 
-D-MA-001 (decomposition, disjointness), D-MA-002 (neighbourhoods/inclusions), L-MA-001(a)
-(length/vertex accounting). Used by DR-MA-001, O-MA-001, C-MA-001.
+D-MA-001, D-MA-002 (both corrected), X-MA-001, L-MA-003 (successor).
 
 ## Implications
 
-- Local search with the cycle-exchange neighbourhood is an exact TSP algorithm for n <= 7
-  (and with 2-opt for n <= 5) — a clean, metric-free exactness statement.
-- Any strictly cheaper tour than a CE-local non-optimal tour must differ in >= 2 alternating
-  cycles, and at n = 8 exactly two 4-cycles: this is the precise minimal obstruction.
-- Suggests a general programme: find the exact threshold function for k-opt and cycle-
-  exchange exactness (n >= 8 already forces superposition obstructions).
+- "Small-n local search is exact" is a *false* belief from `n = 5` (2-opt and strict cycle
+  exchange) and `n = 6` (3-opt); this also kills the n=8 "two vertex-disjoint 4-cycles"
+  obstruction story (DR-MA-001).
+- The exact thresholds are in L-MA-003 and depend on the *reading* of the move family.
+
+## Correction history
+
+**Wrong sentences, quoted verbatim from the 2026-12-01 record:**
+
+> (i) n <= 5: every 2-opt-local tour is optimal;
+> (ii) n <= 7: every 3-opt-local tour is optimal;
+> (iii) n <= 7: every CE-local tour (D-MA-002) is optimal.
+
+> By D-MA-001, D is a disjoint union of alternating cycles C_1,...,C_c, each of length >= 4, and
+> the components are **vertex-disjoint**.
+
+> *Counting step.* If c >= 2 then n >= 4+4 = 8 (two vertex-disjoint even cycles of length at least
+> 4). Hence for n <= 7, c = 1: D is a single alternating cycle C and, since T* is a tour,
+> T* = T△C.
+
+and the "no counterexample possible" claim
+
+> None can exist in the stated n-ranges (proved).
+
+**Verdict.** All three scored clauses are false (see the table above). The record's own
+statement "the components are vertex-disjoint" is the vertex-disjointness step; it fails because
+`D` may have degree-4 vertices (D-MA-001 corrected). The "no counterexample possible" sentence is
+false: X-MA-001 is one, in a metric instance, at `n = 5`.
 
 ## Open Questions
 
-1. Is the 2-opt threshold exactly n=6 (does a 2-opt-local non-optimal tour exist at n=6)?
-   Counting says it can only be a single 6-cycle (a 3-opt move).
-2. Is the 3-opt / CE threshold exactly n=8? (C-MA-001: need the two-4-cycle obstruction
-   realized; see DR-MA-001.)
-3. Does CE-local = optimal hold for all n (then the threshold is "never")?
+See L-MA-003 (successor) and O-MA-001 (rewritten).
 
 ## Review Notes
 
-(empty — not yet reviewed)
+(empty)

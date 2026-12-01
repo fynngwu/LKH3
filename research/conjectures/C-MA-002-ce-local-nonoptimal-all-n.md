@@ -3,9 +3,9 @@
 - **Type:** Conjecture
 - **Route:** M-A
 - **Owner:** math-graph
-- **Date:** 2026-12-01
-- **Status:** conjecture
-- **Strength:** speculative
+- **Date:** 2026-12-02 (original 2026-12-01)
+- **Status:** **superseded** — true, and for a trivial reason: X-MA-001 provides a failing tour at n = 5, and the padding construction (L-MA-003 §5) lifts any failing tour to n+1 while preserving local optimality, so failures exist for **every n ≥ 5** (and hence every n ≥ 8), for 2-opt, strict `N_cyc`, and `N_k` for every fixed k with n ≥ k+3. There is no "extendibility" question left.
+- **Strength:** proved (superseded form) / speculative (original)
 - **Provenance:** [ORIGINAL]
 - **Review:** unreviewed
 - **Dependencies:** D-MA-002, L-MA-002, DR-MA-001, C-MA-001
@@ -53,7 +53,8 @@ None.
 
 ## Status
 
-conjecture (2026-12-01; unattacked).
+superseded (2026-12-02): true for all n >= 5 by X-MA-001 + the padding construction of
+L-MA-003 §5. Original 2026-12-01 status: conjecture, unattacked.
 
 ## Dependencies
 
@@ -71,6 +72,24 @@ If false: there is an exactness regime beyond n=8, a sharper theorem than L-MA-0
 2. Find a clean padding lemma preserving CE-locality while adding vertices.
 3. Same question restricted to Euclidean instances (M-B interaction).
 
+## Correction history
+
+**Wrong sentence, quoted verbatim:**
+
+> For every n >= 8 there exist a symmetric cost matrix on n vertices and a CE-local tour T
+> that is not optimal. (C-MA-001 is the n=8 base case; this asserts extendibility.)
+
+and
+
+> Refutation: prove that no n=9 (or some n) instance admits a CE-local non-optimal tour.
+
+**Verdict (2026-12-02).** The *statement* is true but its scope is wrong: the failure scale is
+`n ≥ 5`, not `n ≥ 8`, and "extendibility" is not an issue because the padding construction
+(L-MA-003 §5) is elementary — add a vertex with huge incident costs; every move family is
+preserved and the locally non-optimal core survives. The conjecture is superseded by L-MA-003 §5
+(proved for all `n` and all the move families of D-MA-002), and no longer an open question.
+
 ## Review Notes
 
-(empty — not yet reviewed)
+(empty — voided by EXT1-01/02; formal `AUD-V-*` owed)
+

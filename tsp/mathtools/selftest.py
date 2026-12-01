@@ -1,0 +1,380 @@
+"""selftest — one command that proves every mathtools module works.
+
+    taskset -c 15 .venv/bin/python -m tsp.mathtools.selftest          # full (~60 s)
+    taskset -c 15 .venv/bin/python -m tsp.mathtools.selftest --quick  # ~10 s
+    taskset -c 15 .venv/bin/python -m tsp.mathtools.selftest --only exact,altstruct
+    taskset -c 15 .venv/bin/python -m tsp.mathtools.selftest --list
+
+Exit code 0 iff every check passed.  Every check prints ``ok`` or ``FAIL`` with
+the numbers it compared, so the output is itself evidence (no hidden asserts).
+Sections whose module is not shipped yet are reported as ``skipped``.
+
+Deterministic: all randomness is seeded; no check reads a reference tour that
+the toolbox itself cannot verify.
+"""
+
+from __future__ import annotations
+
+import sys
+import time
+import traceback
+from pathlib import Path
+
+import numpy as np
+
+_ROOT = Path(__file__).resolve().parents[2]
+if str(_ROOT) not in sys.path:
+    sys.path.insert(0, str(_ROOT))
+
+from tsp.mathtools import tourio  # noqa: E402
+
+QUICK = False
+_FAILS: list[str] = []
+_PASS = 0
+
+
+# ---------------------------------------------------------------------------
+# scaffolding
+# ---------------------------------------------------------------------------
+
+def check(cond, label, detail=""):
+    """Record one assertion; prints a line either way."""
+    global _PASS
+    if cond:
+        _PASS += 1
+        print(f"  ok    {label}" + (f"   [{detail}]" if detail else ""))
+    else:
+        _FAILS.append(label + (f" [{detail}]" if detail else ""))
+        print(f"  FAIL  {label}" + (f"   [{detail}]" if detail else ""))
+    return bool(cond)
+
+
+def check_eq(got, want, label):
+    return check(got == want, label, f"got={got!r} want={want!r}")
+
+
+def section(name):
+    print(f"\n== {name} ==")
+
+
+READY: dict[str, object] = {}
+
+
+def _try_import(mod: str):
+    try:
+        m = __import__(f"tsp.mathtools.{mod}", fromlist=["x"])
+        READY[mod] = m
+        return m
+    except Exception as exc:                        # module not shipped yet
+        if not isinstance(exc, ImportError):
+            print(f"  WARN  import {mod} raised {exc!r}")
+        return None
+
+
+def random_metric(n: int, seed: int, scale: int = 100) -> np.ndarray:
+    """Integer Euclidean-like matrix (rounded, hence a metric on a grid)."""
+    rng = np.random.default_rng(seed)
+    p = rng.integers(0, scale, size=(n, 2)).astype(np.float64)
+    d = np.sqrt(((p[:, None, :] - p[None, :, :]) ** 2).sum(-1))
+    D = np.rint(d).astype(np.int64)
+    np.fill_diagonal(D, 0)
+    return D
+
+
+def random_symmetric(n: int, seed: int, hi: int = 20, diag: int = 0) -> np.ndarray:
+    rng = np.random.default_rng(seed)
+    A = rng.integers(0, hi, size=(n, n))
+    D = (A + A.T).astype(np.int64)
+    np.fill_diagonal(D, diag if diag else 0)
+    return D
+
+
+# ---------------------------------------------------------------------------
+# tourio
+# ---------------------------------------------------------------------------
+
+def test_tourio():
+    section("tourio")
+    for name, want in (("eil51", 426), ("berlin52", 7542)):
+        inst = tourio.load_instance(name)
+        D = tourio.instance_matrix(inst)
+        ok_shape = D.shape == (inst.n, inst.n) and D.dtype == np.int64
+        check(ok_shape, f"{name}: int64 matrix shape", f"{D.shape} {D.dtype}")
+        check(bool(np.all(D == D.T)) and bool(np.all(np.diagonal(D) == 0)),
+              f"{name}: symmetric, zero diagonal")
+        tp = tourio.find_reference_tour(inst)
+        if tp is None:
+            print(f"  skip  {name}: no reference tour on disk")
+            continue
+        tour = tourio.read_tour_file(tp)
+        ok, length, note = tourio.check_tour_0based(inst, tour)
+        check(ok and length == want, f"{name}: reference tour length", f"{length} note={note}")
+        check_eq(tourio.tour_cost(D, tour), want, f"{name}: tour_cost(D, ref) == tour_length")
+    t = [3, 1, 4, 0, 2]
+    check_eq(tourio.canonical_tour(t), [0, 2, 3, 1, 4], "canonical_tour rotate+orient")
+    check_eq(tourio.canonical_tour([0, 3, 4, 1, 2]), [0, 2, 1, 4, 3], "canonical_tour mirror")
+    E = tourio.edges(t)
+    check_eq(tourio.tour_from_edges(E), tourio.canonical_tour(t), "tour_from_edges inverts edges()")
+    check_eq(len(E), 5, "edges() size")
+
+
+# ---------------------------------------------------------------------------
+# exact
+# ---------------------------------------------------------------------------
+
+def _toy5():
+    """The known 5-point metric counterexample (EXT1-01 artifact, hand-checked)."""
+    return np.array([
+        [0, 10, 10, 20, 20],
+        [10, 0, 10, 10, 20],
+        [10, 10, 0, 10, 10],
+        [20, 10, 10, 0, 10],
+        [20, 20, 10, 10, 0],
+    ], dtype=np.int64)
+
+
+def test_exact():
+    section("exact")
+    ex = _try_import("exact")
+    if ex is None:
+        check(False, "exact imports")
+        return
+    print(f"  info  C backend available = {ex.c_backend_available()}")
+
+    # 1. Held-Karp == brute force for every n <= 8, with heavy ties.
+    bad = []
+    for n in range(3, 9):
+        for seed in range(8 if not QUICK else 2):
+            D = random_symmetric(n, 1000 * n + seed, hi=4)      # small range -> ties
+            hv, ht = ex.held_karp(D)
+            bv, bt = ex.brute_force(D)
+            if hv != bv or tourio.tour_cost(D, ht) != hv or list(ht) not in [list(x) for x in bt]:
+                bad.append((n, seed, hv, bv))
+    check(not bad, "held_karp == brute_force (optimum AND optimal tour), n=3..8, 48 matrices",
+          f"{bad[:3]}")
+
+    # 2. Counts and enumeration agree with brute force (ties included).
+    bad = []
+    for n in range(3, 10):
+        for seed in range(4 if not QUICK else 1):
+            D = random_symmetric(n, 77 * n + seed, hi=3)
+            D[0, 1] = D[1, 0] = 0
+            bv, bt = ex.brute_force(D)
+            if ex.count_optimal_tours(D) != len(bt):
+                bad.append((n, seed, "count", ex.count_optimal_tours(D), len(bt)))
+            if [list(x) for x in ex.enumerate_optimal_tours(D)] != [list(x) for x in bt]:
+                bad.append((n, seed, "enum"))
+    check(not bad, "count/enumerate optimal tours == brute force lists", f"{bad[:3]}")
+
+    # 3. C and Python backends give bit-identical value and tour.
+    if ex.c_backend_available():
+        same = True
+        for n in (6, 10, 12, 13, 16 if not QUICK else 12):
+            D = random_symmetric(n, 555 + n, hi=40)
+            v1, t1 = ex.held_karp(D)
+            ex._LIB_TRIED, saved = True, ex._LIB
+            ex._LIB = None
+            try:
+                v2, t2 = ex.held_karp(D)
+            finally:
+                ex._LIB = saved
+            same = same and (v1 == v2) and (list(t1) == list(t2))
+        check(same, "C backend == Python backend (value and canonical tour)")
+
+    # 4. Known 5-point matrix: T=(0,1,2,3,4) costs 60 and is 2-opt local; T*=(0,1,3,4,2) costs 50.
+    D = _toy5()
+    T = [0, 1, 2, 3, 4]
+    Ts = [0, 1, 3, 4, 2]
+    check_eq(tourio.tour_cost(D, T), 60, "toy5: cost(T) == 60")
+    check_eq(tourio.tour_cost(D, Ts), 50, "toy5: cost(T*) == 50")
+    opt, tours = ex.brute_force(D, return_all=True)
+    check_eq(opt, 50, "toy5: brute-force optimum == 50")
+    check_eq(len(tours), 1, "toy5: unique optimal tour")
+    check_eq(list(tours[0]), tourio.canonical_tour(Ts), "toy5: optimal tour is T* (canonical)")
+    ET, ETs = tourio.edges(T), tourio.edges(Ts)
+    n2 = [tourio.tour_cost(D, p) for p in _all_tours(5)
+          if 0 < len(ET - tourio.edges(p)) <= 2]
+    check(len(n2) == 10 and min(n2) >= 60,
+          "toy5: T is 2-opt-local (all 10 neighbours at 2-opt distance 2 cost >= 60)",
+          f"costs={sorted(n2)}")
+    check(all(tourio.tour_cost(D, p) >= 60 for p in _all_tours(5)
+              if len(ET - tourio.edges(p)) <= 3) is False,
+          "toy5: T is NOT 3-opt-local (a 3-edge exchange reaches cost 50)",
+          f"|T \\ T*| = {len(ET - ETs)}")
+
+    # 5. Random tie-free matrices with n = 10..12 against the DP (self-consistency of count).
+    D = random_metric(11, 3)
+    v = ex.held_karp_value(D)
+    c = ex.count_optimal_tours(D)
+    check(c is not None and c >= 1, "count on an 11-city metric matrix", f"opt={v} count={c}")
+
+    # 6. 10..12-city enumeration path (DP tight-arrow walk) returns tours of exactly
+    #    the optimum cost, a consistent count, and is truncation-safe.
+    D = random_symmetric(11, 4242, hi=6)                       # many ties
+    opt, tours, trunc = ex.enumerate_optimal_tours(D, cap=50, with_flag=True)
+    check(all(tourio.tour_cost(D, t) == opt for t in tours) and len(tours) <= 50,
+          "n=11 enumerate: every listed tour has cost == optimum",
+          f"opt={opt} listed={len(tours)} truncated={trunc}")
+    cnt = ex.count_optimal_tours(D)
+    check((trunc and (cnt is None or cnt >= len(tours))) or (not trunc and cnt == len(tours)),
+          "n=11 enumerate/count consistent (truncated flag honest)", f"count={cnt} listed={len(tours)}")
+    allt = random_symmetric(12, 7, hi=1000)
+    check_eq(ex.count_optimal_tours(allt), 1, "n=12 tie-free random matrix has a unique optimum")
+
+    # 7. Real instance: berlin52 is far beyond DP, but the 5-point style hand check
+    #    above plus a 15-city Euclidean DP is the largest exact size we ship.
+    D = random_metric(15 if not QUICK else 12, 9)
+    v, t = ex.held_karp(D)
+    check(len(set(t)) == D.shape[0] and tourio.tour_cost(D, t) == v,
+          "Held-Karp returns a feasible tour of the reported cost", f"n={D.shape[0]} opt={v}")
+
+
+def _all_tours(n):
+    import itertools
+    return [list((0,) + p) for p in itertools.permutations(range(1, n))]
+
+
+# ---------------------------------------------------------------------------
+# altstruct
+# ---------------------------------------------------------------------------
+
+def test_altstruct():
+    section("altstruct")
+    alt = _try_import("altstruct")
+    if alt is None:
+        print("  skip  altstruct not shipped yet")
+        return
+    D = _toy5()
+    T, Ts = [0, 1, 2, 3, 4], [0, 1, 3, 4, 2]
+    ET, Es = tourio.edges(T), tourio.edges(Ts)
+
+    SD = alt.symmetric_difference(T, Ts)
+    check_eq(SD, ET ^ Es, "symmetric_difference == edges(T) ^ edges(T')")
+
+    # THE CORRECTION (EXT1-01): vertex 2 has m=0 -> degree 4, not 2.
+    degs = alt.degrees(SD)
+    check_eq(degs.get(2), 4, "toy5: vertex 2 (m=0) has deg_D = 4, NOT 2")
+    check_eq(sorted(degs.values()), [2, 2, 2, 2, 4], "toy5: degree vector is {0:2,1:2,2:4,3:2,4:2}")
+    check(all(d in (0, 2, 4) for d in degs.values()), "all degrees in {0,2,4}")
+    check_eq(alt.degree_formula(T, Ts), degs, "deg_D(v) == 4-2m(v) on toy5")
+    check_eq(alt.count_decompositions(SD), 2,
+             "toy5: #decompositions == 2^z(D) == 2 (z=1)")
+
+    # Single 4-cycle: D must be connected, so find a pair with a 2-opt move.
+    tour6 = [0, 1, 2, 3, 4, 5]
+    two = [0, 1, 2, 4, 3, 5]                       # one 2-opt move
+    SD2 = alt.symmetric_difference(tour6, two)
+    check_eq(len(SD2), 4, "2-opt move: symmetric difference has exactly 4 edges")
+    check(alt.is_simple_cycle(SD2), "2-opt move: symmetric difference IS a single 4-cycle")
+    check_eq(sorted(alt.degrees(SD2).values()), [2, 2, 2, 2],
+             "2-opt move: all degrees 2 (no degree-4 vertex)")
+    check_eq(alt.count_decompositions(SD2), 1, "2-opt move: exactly one decomposition")
+    tr2 = alt.decompose_alternating_trails(tour6, two)
+    check_eq(len(tr2), 1, "2-opt move: one alternating trail")
+    check(alt.verify_decomposition(tour6, SD2, tr2), "2-opt move: decomposition verifies")
+    check(tr2[0].simple and tr2[0].closed_path is not False,
+          "2-opt move: the trail is a simple closed cycle")
+
+    # |T\T'| = |D|/2
+    check_eq(alt.symdiff_size(T, Ts), (3, 6), "|T \\ T'| = 3, |D| = 6")
+    check_eq(alt.k_opt_distance(T, Ts), len(ET - Es), "k_opt_distance == |T \\ T'|")
+
+    # T △ D == T'
+    ex = alt.exchange(T, SD)
+    check(ex is not None and tourio.edges(ex) == Es, "exchange(T, D) == T*")
+
+    # toy5 decomposition reproduces the artifact structure.
+    trails = alt.decompose_alternating_trails(T, Ts)
+    check_eq(len(trails), 1, "toy5: one alternating trail (the 3-opt move)")
+    check(not trails[0].simple,
+          "toy5: the trail revisits vertex 2 (degree-4 vertex is traversed twice)")
+    check(alt.verify_decomposition(T, SD, trails), "toy5: decomposition verifies")
+
+    # Brute-force structural cross-check over many tour pairs, both transition systems.
+    import itertools
+    bad = []
+    n = 6
+    tours = [list((0,) + p) for p in itertools.permutations(range(1, n))]
+    for a in tours[::7]:
+        for b in tours[::11]:
+            dd = alt.symmetric_difference(a, b)
+            dg = alt.degrees(dd)
+            if any(v not in (0, 2, 4) for v in dg.values()):
+                bad.append((a, b, "degree set"))
+                continue
+            if len(dd) != 2 * len(tourio.edges(a) - tourio.edges(b)):
+                bad.append((a, b, "|D| != 2k"))
+                continue
+            if alt.exchange(a, dd) is None or tourio.edges(alt.exchange(a, dd)) != tourio.edges(b):
+                bad.append((a, b, "exchange"))
+                continue
+            for ch in (0, 1):
+                tr = alt.decompose_alternating_trails(a, b, transition_choice=ch)
+                if not alt.verify_decomposition(a, dd, tr):
+                    bad.append((a, b, f"decomp ch={ch}"))
+    check(not bad, "n=6 tour pairs: degrees {0,2,4}, |D|=2k, exchange recovers T', "
+                   "both decompositions verify", f"{bad[:2]}")
+
+
+# ---------------------------------------------------------------------------
+# lpmatrix
+# ---------------------------------------------------------------------------
+
+def test_lpmatrix():
+    section("lpmatrix")
+    lp = _try_import("lpmatrix")
+    if lp is None:
+        print("  skip  lpmatrix not shipped yet")
+        return
+    r = lp.exists_matrix_making_tour_local(5, 3, metric=True)
+    check(abs(r.delta_star) < 1e-7, "n=5,k=3,metric: delta* == 0 (no counterexample; optimum attained)",
+          f"delta*={r.delta_star:.3e}")
+    if not QUICK:
+        r = lp.exists_matrix_making_tour_local(6, 3, metric=True)
+        check(r.delta_star > 1e-6, "n=6,k=3,metric: delta* > 0 (counterexample exists)",
+              f"delta*={r.delta_star:.6f}")
+
+
+# ---------------------------------------------------------------------------
+# main
+# ---------------------------------------------------------------------------
+
+SECTIONS = {
+    "tourio": test_tourio,
+    "exact": test_exact,
+    "altstruct": test_altstruct,
+    "lpmatrix": test_lpmatrix,
+}
+
+
+def main(argv=None) -> int:
+    global QUICK
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if "--list" in argv:
+        print("\n".join(SECTIONS))
+        return 0
+    if "--quick" in argv:
+        QUICK = True
+    only = None
+    for i, a in enumerate(argv):
+        if a == "--only" and i + 1 < len(argv):
+            only = argv[i + 1].split(",")
+    t0 = time.time()
+    for name, fn in SECTIONS.items():
+        if only and name not in only:
+            continue
+        try:
+            fn()
+        except Exception:
+            check(False, f"{name} raised")
+            traceback.print_exc()
+    dt = time.time() - t0
+    print(f"\n{_PASS} checks passed, {len(_FAILS)} failed, {dt:.1f}s"
+          + ("  ALL GREEN" if not _FAILS else ""))
+    for f in _FAILS:
+        print("  FAIL", f)
+    return 0 if not _FAILS else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

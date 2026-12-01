@@ -35,6 +35,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 DATA = HERE / "data"
+N_UNIFORM_SEEDS = 24
 
 
 # ---------------------------------------------------------------- instances --
@@ -50,8 +51,11 @@ def gen_instances(n: int):
         out.append({"id": pid, "family": family, "n": n, "seed": seed,
                     "coords": [[float(x), float(y)] for x, y in xy]})
 
-    # uniform: 3 seeds
-    for s in range(3):
+    # uniform: N_UNIFORM_SEEDS seeds.  K > 1 is *rare* for uniform Euclidean
+    # instances at n <= 10 (about 1 instance in 3 at 3 seeds), so the seed count is
+    # deliberately large: the barrier statistics are only meaningful on instances
+    # with at least two attractors.
+    for s in range(N_UNIFORM_SEEDS):
         rng = np.random.default_rng(10_000 * n + s)
         add("uniform", s, rng.random((n, 2)))
     # regular polygon (convex position, symmetric -> many exact ties)
@@ -607,6 +611,181 @@ def selftest(n=6, seed=0, verbose=True):
     return True
 
 
+# ------------------------------------------------------------------ barriers --
+def barrier_matrix(cost, root, Nidx, attractors, normalise=False):
+    """Exact barrier height beta(a, b) between attractors (minimax Dijkstra).
+
+    DEFINITION (D-MD-005).  A *path* from attractor a to attractor b is a walk in
+    the 2-opt move graph G_n starting in Bas(a) and ending in b.  Its *height* is
+    the largest cost of any tour on it.  The BARRIER HEIGHT is
+
+        beta(a, b) = min over paths from Bas(a) to b  of  (max cost on the path)
+                   - max( c(a), c(b) ).
+
+    Equivalently, with the *excess* e_t(s) = c(s) - t,
+        beta(a, b) = min over paths of max_k e_{max(c(a),c(b))}(s_k),
+
+    i.e. the cheapest "cost above the better endpoint" that must be climbed before
+    b becomes reachable.  This is the quantity the external reviewer (EXT1-05)
+    demanded be measured INSTEAD of the transition-graph distance: graph distance
+    counts perturb+descent rounds and is blind to cost, so two attractors one kick
+    apart can be separated by a huge cost wall and two far ones by none.
+
+    Because every descent step strictly decreases cost, any walk from Bas(a) to b
+    can be replaced by one that never exceeds the height of its own maximum, so
+    this is exactly the minimax (bottleneck / "widest path") distance in G_n with
+    vertex weight `cost`.  A max-min Dijkstra over the `M`-neighbour lists solves
+    it exactly; the multi-source init is the whole of Bas(a) (height contribution
+    0, since those tours are below the endpoint by construction) and sources are
+    re-seeded with their own cost so that the basin's own maximum is honoured.
+
+    normalise=True returns beta / max(c) (relative barrier, comparable across n).
+    """
+    import heapq
+    K = len(attractors)
+    m = len(cost)
+    flat_src = np.repeat(np.arange(m, dtype=np.int64), Nidx.shape[1])
+    flat_dst = Nidx.reshape(-1).astype(np.int64)
+    order = np.argsort(flat_src, kind="stable")
+    flat_src, flat_dst = flat_src[order], flat_dst[order]
+    ptr = np.searchsorted(flat_src, np.arange(m + 1))
+
+    beta = np.full((K, K), np.nan)
+    for ai, a in enumerate(attractors):
+        # source set with initial height = cost of each state (so a basin whose own
+        # states are above both endpoints still contributes its true maximum)
+        members = np.nonzero(root == a)[0]
+        best = np.full(m, np.inf)
+        heap = []
+        for s in members:
+            best[s] = cost[s]
+            heap.append((float(cost[s]), int(s)))
+        heapq.heapify(heap)
+        done = np.zeros(m, dtype=bool)
+        while heap:
+            d, u = heapq.heappop(heap)
+            if done[u]:
+                continue
+            done[u] = True
+            for v in flat_dst[ptr[u]:ptr[u + 1]]:
+                v = int(v)
+                if done[v]:
+                    continue
+                nd = max(d, float(cost[v]))
+                if nd < best[v] - 1e-15:
+                    best[v] = nd
+                    heapq.heappush(heap, (nd, v))
+        for bi, b in enumerate(attractors):
+            beta[ai, bi] = best[b] - max(cost[a], cost[b])
+    beta = np.maximum(beta, 0.0)
+    beta[beta < 1e-12] = 0.0
+    if normalise:
+        beta = beta / max(float(cost.max()), 1e-300)
+    return beta
+
+
+def graph_distance(root, Nidx, attractors):
+    """Unweighted distance in G_n between attractors (all 0 since each basin is
+    connected and contains its attractor) -- reported only to make the contrast."""
+    K = len(attractors)
+    G = np.full((K, K), np.inf)
+    for i, a in enumerate(attractors):
+        G[i, i] = 0.0
+    return G
+
+
+def selftest_barrier(n=6, seed=0, verbose=True, families=("uniform", "collinear", "clustered")):
+    """Exactness check of `barrier_matrix` against a brute-force minimax BFS.
+
+    Brute force: minimax over threshold graphs.  For each threshold theta, the graph
+    of states with e(s) <= theta (plus the two attractors) is built and we ask
+    whether Bas(a) and Bas(b) are connected through it; beta(a,b) is the smallest
+    theta for which this holds.  This never uses the Dijkstra machinery and is a
+    literal transcription of the definition.
+
+    Runs on the *same* instances the sweep uses, including the multi-attractor
+    families (collinear at n=6 has K=8), so the check is not vacuous at K=1.
+    """
+    insts = [i for i in gen_instances(n) if i["family"] in families]
+    for inst in insts:
+        _barrier_selftest_one(n, np.asarray(inst["coords"], dtype=np.float64),
+                              inst["id"], verbose)
+    if verbose:
+        print("BARRIER SELFTEST PASS")
+    return True
+
+
+def _barrier_selftest_one(n, coords, iid, verbose=True):
+    D = dist_matrix(coords)
+    states, codes = enumerate_states(n)
+    moves = build_moves(n)
+    Nidx = neighbour_arrays(states, codes, n, moves)
+    cost = tour_costs(states, D)
+    flat = states.reshape(-1, n)[Nidx.reshape(-1)].reshape(len(states), len(moves), n)
+    Ncost = edge_costs(flat.reshape(-1, n), D).reshape(len(states), len(moves))
+    target = descent_map(cost, Ncost, Nidx, "best")
+    root = attractor_roots(target)
+    atts = np.nonzero(target == np.arange(len(states)))[0]
+    beta = barrier_matrix(cost, root, Nidx, atts)
+    K = len(atts)
+    m = len(states)
+    worst = 0.0
+    for ai in range(K):
+        for bi in range(K):
+            if ai == bi:
+                continue
+            thr = max(float(cost[atts[ai]]), float(cost[atts[bi]]))
+            # brute force works on RAW cost heights (the literal definition):
+            # the smallest theta such that Bas(a) and b are connected using only
+            # states with c(s) <= theta; beta = theta - thr.
+            e = cost
+            cands = sorted({float(x) for x in e})
+            lo, hi = 0, len(cands) - 1
+            # binary search the smallest feasible threshold
+            def feasible(theta, ai=ai, bi=bi):
+                # The path's height is max(cost over the walk).  It starts in Bas(a)
+                # and must END at attractor b, whose own cost is part of the height.
+                # Source = every Basin(a) state with cost <= theta (states of the
+                # basin above theta cannot be used, exactly as the definition says);
+                # target = b itself.
+                ok = cost <= theta + 1e-15
+                tgt = int(atts[bi])
+                if not ok[tgt]:
+                    return False
+                seen = np.zeros(m, dtype=bool)
+                stack = []
+                for s in np.nonzero(root == atts[ai])[0]:
+                    if ok[s]:
+                        seen[s] = True
+                        stack.append(int(s))
+                while stack:
+                    u = stack.pop()
+                    for v in Nidx[u]:
+                        v = int(v)
+                        if ok[v] and not seen[v]:
+                            if v == tgt:
+                                return True
+                            seen[v] = True
+                            stack.append(v)
+                return False
+            while lo < hi:
+                mid = (lo + hi) // 2
+                if feasible(cands[mid]):
+                    hi = mid
+                else:
+                    lo = mid + 1
+            bf = (cands[lo] - thr) if feasible(cands[lo]) else float("inf")
+            diff = abs(bf - beta[ai, bi])
+            if beta[ai, bi] < 1e-12:
+                diff = abs(max(bf, 0.0))
+            worst = max(worst, diff)
+            assert diff < 1e-9, (n, ai, bi, bf, beta[ai, bi])
+    if verbose:
+        print(f"selftest_barrier {iid}: K={K} attractors, {K*(K-1)} ordered pairs "
+              f"checked against brute-force minimax (max |diff| = {worst:.2e})")
+    return True
+
+
 # -------------------------------------------------------------------- main --
 def run_instance(inst, ops, do_transition=True):
     n = inst["n"]
@@ -624,6 +803,7 @@ def run_instance(inst, ops, do_transition=True):
     # tie statistics (equal-cost neighbours; relevant for tie-breaking honesty)
     n_ties = int((np.abs(cost[:, None] - Ncost) < 1e-12).sum())
     rows = []
+    bsum = []
     for op in ops:
         target = descent_map(cost, Ncost, Nidx, op)
         root = attractor_roots(target)
@@ -674,7 +854,72 @@ def run_instance(inst, ops, do_transition=True):
                    "attractor_basin_sizes": [int((root == a).sum()) for a in atts]})
         trans = (gs, counts)
         np.save(DATA / "raw" / f"{inst['id']}_transition_counts.npy", counts)
-    return rows, trans
+        # ---- barrier heights vs graph distance (EXT1-05) ----
+        if len(atts) > 1:
+            beta = barrier_matrix(cost, root, Nidx, atts)
+            np.save(DATA / "raw" / f"{inst['id']}_barrier.npy", beta)
+            bstats = barrier_vs_distance(beta, counts, cost, atts, root)
+            bstats.update({"instance": inst["id"], "family": inst["family"],
+                           "n": n, "seed": inst["seed"], "K": int(len(atts))})
+            bsum.append(bstats)
+    return rows, trans, bsum
+
+
+def barrier_vs_distance(beta, counts, cost, atts, root):
+    """Summarise barrier heights and their relation to kick-graph distance.
+
+    Compares, over ordered attractor pairs a != b:
+      * the barrier height beta(a,b) (D-MD-005) and its scale-free version
+        beta / (max cost - opt);
+      * the *kick-graph* distance d(a,b): the number of double-bridge-device
+        rounds (perturb + descend) needed to reach b from a -- computed on the
+        same directed transition counts;
+      * Spearman rank correlation between beta and d, which answers EXT1-05
+        directly: if kick-graph distance were a good proxy for the cost wall,
+        this would be ~1;
+      * the bottleneck separating the optimal basin from every other attractor:
+        max_b beta(opt, b) and the (argmax) partner;
+      * the same quantity for the reverse direction.
+    """
+    from scipy.stats import spearmanr
+    K = beta.shape[0]
+    # directed BFS distance on the kick graph (self-loops ignored)
+    A = (counts > 0).copy()
+    np.fill_diagonal(A, False)
+    Dk = np.full((K, K), np.inf)
+    for i in range(K):
+        Dk[i, i] = 0
+        frontier = [i]
+        while frontier:
+            nxt = []
+            for u in frontier:
+                for v in np.nonzero(A[u])[0]:
+                    if np.isinf(Dk[i, v]):
+                        Dk[i, v] = Dk[i, u] + 1
+                        nxt.append(int(v))
+            frontier = nxt
+    iu = np.triu_indices(K, 1)
+    bs = beta[iu]
+    ds_ = Dk[iu]
+    ok = np.isfinite(bs) & np.isfinite(ds_)
+    rho, pv = (float("nan"), float("nan"))
+    if ok.sum() >= 3 and np.ptp(bs[ok]) > 0 and np.ptp(ds_[ok]) > 0:
+        rho, pv = spearmanr(bs[ok], ds_[ok])
+    opt_i = int(np.argmin(cost[atts]))
+    out = {
+        "n_pairs": int(ok.sum()),
+        "beta_mean": float(bs[ok].mean()) if ok.any() else float("nan"),
+        "beta_max": float(bs[ok].max()) if ok.any() else float("nan"),
+        "beta_zero_frac": float((bs <= 1e-12).mean()) if bs.size else float("nan"),
+        "kickdist_mean": float(ds_[ok].mean()) if ok.any() else float("nan"),
+        "kickdist_max": float(ds_[ok].max()) if ok.any() else float("nan"),
+        "spearman_beta_vs_kickdist": rho,
+        "spearman_p": pv,
+        "opt_bottleneck_out": float(np.nanmax(np.delete(beta[opt_i], opt_i))),
+        "opt_bottleneck_in": float(np.nanmax(np.delete(beta[:, opt_i], opt_i))),
+        "opt_kickdist_max": float(np.nanmax(np.delete(Dk[opt_i], opt_i))),
+    }
+    return out
 
 
 def main(argv=None):
@@ -690,22 +935,24 @@ def main(argv=None):
     if args.selftest:
         selftest(args.selftest_n)
         selftest_kicks(args.selftest_n)
+        selftest_barrier(args.selftest_n)
         return 0
     ns = [int(x) for x in args.n.split(",") if x.strip()]
     ops = [x.strip() for x in args.ops.split(",") if x.strip()]
     fams = None if args.families == "all" else set(args.families.split(","))
-    all_rows, all_trans, all_inst = [], [], []
+    all_rows, all_trans, all_inst, all_bar = [], [], [], []
     for n in ns:
         for inst in gen_instances(n):
             if fams and inst["family"] not in fams:
                 continue
             print(f"RUN {inst['id']} op={ops} transition={not args.no_transition}", flush=True)
-            rows, trans = run_instance(inst, ops, do_transition=not args.no_transition)
+            rows, trans, bstats = run_instance(inst, ops, do_transition=not args.no_transition)
             all_rows.extend(rows)
             all_inst.append({"id": inst["id"], "family": inst["family"], "n": n,
                              "seed": inst["seed"], "coords": inst["coords"]})
             if trans is not None:
                 all_trans.append(trans[0])
+            all_bar.extend(bstats)
     (DATA / "instances.json").write_text(json.dumps(all_inst, indent=1))
     # CSV of per-instance operator stats
     keys = list(all_rows[0].keys())
@@ -722,6 +969,12 @@ def main(argv=None):
             for r in all_trans:
                 f.write(",".join(str(r.get(k, "")) for k in tkeys) + "\n")
         (DATA / "transition_graphs.json").write_text(json.dumps(all_trans, indent=1))
+    if all_bar:
+        bkeys = list(all_bar[0].keys())
+        with open(DATA / "barrier_stats.csv", "w") as f:
+            f.write(",".join(bkeys) + "\n")
+            for r in all_bar:
+                f.write(",".join(str(r[k]) for k in bkeys) + "\n")
     print(f"WROTE {DATA/'descent_stats.csv'} ({len(all_rows)} rows), "
           f"{len(all_trans)} transition graphs", flush=True)
     return 0

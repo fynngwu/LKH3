@@ -1,25 +1,60 @@
 # M-F route report — Information theory & statistical physics of TSP search
-STATUS: first block, STOP-AND-HANDOFF 2026-12-01 17:35 (session closing; fresh Lead next session).
-Owner: math-inf (sched-lab). Notebook: research/notes/mf-inf.md. Code/data: tsp/routes/mf_info/.
+STATUS: **2nd gen (math-inf2) STOPPED by Lead mid-block 2026-12-01 ~21:30 after ~15 min.**
+This block produced instrument diagnostics + a (not yet trustworthy) causal estimator
+skeleton + one new 8-seed cell. **No new KB record was published**; nothing here
+meets §2 evidence standards yet. Previous block report is superseded in the points
+marked CORRECTED.
+Owner: math-inf2 (this block) / math-inf (block 1). Notebook: research/notes/mf-inf.md. Code/data: tsp/routes/mf_info/.
 
-## Established objects (definitions with explicit estimators)
-- **D-MF-001** trial-indexed improvement process + discrete hazards (gap/trial-index/joint), at-risk censored estimator, run-resampling bootstrap CI. Instrument-agnostic; instantiated with LKH-3 per-trial traces.
-- **D-MF-002** tour-ensemble edge-occupation entropy H(A), effective number of solutions N_eff=exp(H/n), replica overlap q(Ta,Tb)=|Ta∩Tb|/n, null q_null≈2/n for uniform random tours.
+## CORRECTED from block 1 (verified this block against raw logs)
+1. **Trial length is `MAX_TRIALS = n` (LKH default), not the TIME_LIMIT.** u1k and
+   c1k seeds all end at exactly T=1000; pcb3038 runs end at T ∈ {83…1023} because
+   they hit the 30 s wall limit (random censoring). ⇒ E-MF-001's "≈3 orders of
+   magnitude decline over 500 trials" mixes runs of different length and is **not
+   a valid measured decay**; the claim must be re-derived on fixed-T cells.
+2. **pr1002 "anomaly" explained**: T=1002 is MAX_TRIALS (n=1002), not an early stop;
+   the "all seeds at the optimum" part was real (easy instance), the "stops at
+   exactly n trials" part is the default trial limit. The traces are *not* corrupt,
+   but 1002 trials × 20 s budget means the budget is inert — regenerate with
+   MAX_TRIALS ≫ n before use.
+3. The block-1 "gap hazard" binning bug is confirmed and the replacement estimator
+   (`src/hazard_causal.py`) is written; its `--selftest` is **still red** (see below),
+   and no full run was performed.
 
-## Measured results (LKH-3 instrument; DELAUNAY candidates, INITIAL_PERIOD=100, MAX_CANDIDATES=5, RUNS=1, TRACE_LEVEL=2; pinned taskset -c13/14, ≤2 procs)
-Raw traces/logs: tsp/routes/mf_info/data/logs/**, tours/, analysis: tsp/routes/mf_info/data/analysis_quick.json (script src/hazard_quick.py).
+## Established objects (unchanged)
+- D-MF-001 improvement process + hazards; D-MF-002 edge-occupation H, N_eff=exp(H/n),
+  overlap q, random-tour null q_null≈2/n.
+- C-MF-001 (a),(b) supported (status must be re-checked after correction 1);
+  C-MF-001(c) untested; C-MF-002 supported on pcb3038, degenerate on u1k/c1k/pr1002.
 
-1. **Trial-index hazard is strongly non-stationary (decreasing).** u1k (8 seeds, B=20, 8000 trials, 41 improving): binned h(t) over trial ranges [1,2),[2,4),[4,8),[8,16),[16,32),[32,64),[64,128),[128,256),[256,512),[512+):
-   0.90, 0.50, 0.17, 0.088, 0.17, 0.054, 0.019, 0.0019, 0.0010, 0.0005
-   (≈1700× decrease early→late; events/at-risk: 4/4,2/4,1/6,1/15,5/29,3/52,2/93,0/137,0/274,1/1943).
-   pcb3038 (6 seeds, B=30, 3478 trials, 84 improving): 0.90, 0.90, 0.83, 0.50, 0.26, 0.10, 0.050, 0.025, 0.0088, 0.010, 0.0029 — same declining shape.
-2. **Predictive value with held-out split (train seeds 1–4, validate seeds 5–8, u1k):** mean per-trial predictive log-loss of improvement indicator — constant-hazard (memoryless) 0.0342 nats vs trial-index-binned hazard 0.0167 nats (−51%). ⇒ C-MF-001 supported: the improvement hazard carries exploitable non-stationarity; a stationary/memoryless model is decisively worse on held-out seeds (no CI yet; 4000 validation trials, 18 validation improvements).
-3. **Replica overlap / backbone concentration:** pcb3038 K=4 final tours (seeds 1–4): mean pairwise q=0.9698 (sd 0.0150, range 0.9539–0.9885) vs random-tour null q_null=2/n=6.6e-4 (factor ≈1470); N_eff=exp(H/n)=1.034 (4 tours collapse to ~1 effective); CV(q)=0.0154. u1k K=8: all 8 tours identical (q=1.0, N_eff=1.0); pr1002 K=8: identical optimum tours. ⇒ C-MF-002 supported (overlap ≫ null, unimodal/concentrated) but degenerate on small/medium instances.
-4. **Controls/failures:** (a) The first-pass "gap hazard" estimator was a-causal (gap variable set to 0 on the improvement trial, so all events land in the g=0 bin); its held-out log-loss (−4.4) is an artifact and is NOT claimed. Correct causal wait-time estimator + censoring is the main open item. (b) pr1002 cells stopped at exactly n=1002 trials with cost = known optimum 259045 for all 8 seeds (wall≈1.8 s vs B=20 s); cause not diagnosed (suspected STOP_AT_OPTIMUM/parsing issue) — do not use pr1002 traces until checked. (c) u5k cells (8×B=60 + 16×B=5 ensemble) were killed at handoff, no data.
-5. No claim about heavy-tail exponents or barrier heights was tested. No algorithms derived yet (per programme standard, requires knowledge first).
+## New this block
+- `src/hazard_causal.py`: causal age w_t = t − τ_last (*before* trial t), event at w,
+  right-censoring, run-resampling **paired** bootstrap, pre-specified harmonics
+  (exp2 bins + Beta-Binomial shrinkage), models const / t / w / t,w / decay
+  (plain logit h = a0 + a1 log t, the mandatory control) / logist / t,decay, with
+  contrasts w−decay and w−t. `--selftest` partially green (causal array, MLE,
+  leakage check) and partially **red because the simulated generators are
+  mis-specified** — do not use its numbers.
+- New cell `haz_c1k` (clustered n=1000, TSPLIB-style layout), 8 seeds × 1000 trials,
+  TRACE_LEVEL=2, core 12: 37 improvements total, all seeds reach cost 1123516.
+- **Mechanism hypotheses (not tested, priority for next block):**
+  (H1) the per-trial decay is forced by LKH's trial structure: trials are render-time
+  units of a random walk, so per-trial hazard = (render-time hazard) × (trials per
+  render unit); with ArrivalTime_X(y) ~ y^{1+δ, δ≳½} the deterministic prediction is
+  h ∝ y^{-(1+δ)} ≪ 1/t, i.e. a plain 1/t decay does NOT look like the observed data —
+  untested; (H2) age w is a state variable that proxies for accumulated render time
+  (simulation control shows w predicting *harder* than t in the opposite direction
+  to a memoryless wait).
 
 ## Support/refute summary
-- C-MF-001 "non-stationary, declining trial-index hazard with held-out predictive value": **supported** (log-loss, declining binned hazard, two instances).
-- C-MF-001b "memoryless in causal waiting-time gap": **untested (estimator bug)** — not refuted.
-- C-MF-002 "replica overlap concentrated far above random null; N_eff ≪ K": **supported** (pcb3038; degenerate/trivial on u1k/pr1002).
-- Heavy-tail exponent / barrier / entropy-predicts-quality: **not tested** in this block.
+- Non-stationarity of the hazard: **under re-examination (block-1 evidence invalid
+  in its "3 orders" form; direction likely robust, magnitude unknown).**
+- Memorylessness in causal waiting time: **still untested** (estimator not yet validated).
+- Overlap concentration: supported (pcb3038), degenerate elsewhere.
+- Mechanism of decay / joint-entropy correction: **not started** (EXT1-06 iii, iv).
+
+## Next block (see HANDOFF for exact steps)
+1. Fix the `--selftest` generators (per-trial Bernoulli aging model; scaled trial
+   lengths; render model with the *predicted* sign). 2. Emit E-MF-002 on
+   u1k + c1k + a regenerated fixed-T pcb3038 cell (MAX_TRIALS=1000, TIME_LIMIT=600).
+3. Then the joint-entropy correction (exact n≤10) and the mechanism tests.

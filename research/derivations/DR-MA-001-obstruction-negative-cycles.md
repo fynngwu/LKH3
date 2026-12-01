@@ -1,124 +1,78 @@
-# DR-MA-001 — Obstruction analysis for cycle-exchange local optima (partial theorem, explicit gap)
+# DR-MA-001 — Obstruction analysis for cycle-exchange local optima (**VOID — superseded**)
 
 - **Type:** Derivation
 - **Route:** M-A
-- **Owner:** math-graph
-- **Date:** 2026-12-01
-- **Status:** proof-attempt
-- **Strength:** proof-sketch
+- **Owner:** math-graph (original); route-ma (void-ing, 2026-12-02)
+- **Date:** 2026-12-02 (original 2026-12-01)
+- **Status:** **superseded** — void. Its conclusion P1 ("`c ≥ 2` cycles") and the n=8
+  specialisation depend on the vertex-disjointness step of old D-MA-001 and on L-MA-002 (refuted).
+  The genuine local-search-barrier question it was trying to pose is now X-MA-002 / L-MA-004.
+- **Strength:** (formerly) proof-sketch; now refuted in its premises
 - **Provenance:** [ORIGINAL]
-- **Review:** unreviewed
-- **Dependencies:** D-MA-001, D-MA-002, L-MA-001, L-MA-002
+- **Review:** voided internally 2026-12-02 (EXT1-01/02); formal `AUD-V-*` owed
+- **Dependencies:** D-MA-001 (was wrong), D-MA-002 (was wrong), L-MA-001 (survives), L-MA-002 (refuted), X-MA-001
 
-## Statement
+## Statement (original)
 
-Goal: characterise CE-local tours that are not optimal and decide C-MA-001 at n=8.
-Partial theorem (proved below, P1-P3): Let T be CE-local (D-MA-002), T* an optimal tour
-with c(T*) < c(T), and T△T* = C_1 ⊔ ... ⊔ C_c the alternating-cycle decomposition.
-Then:
-P1. c >= 2 (two or more alternating cycles);
-P2. every cycle with negative gain g(C_i) < 0 is of **disconnected type** (the exchange
-    T△C_i is a 2-factor with >= 2 cycles, not a tour);
-P3. at least one negative-gain cycle exists; consequently every CE-local non-optimal tour
-    has >= 2 cycles whose negative gains are carried only by disconnected-type exchanges.
-In particular, for n = 8: T△T* must be exactly two 4-cycles C_1, C_2, both disconnected
-type, with g(C_1) + g(C_2) = c(T*) - c(T) < 0.
+> P1. `c ≥ 2` (two or more alternating cycles);
+> P2. every cycle with negative gain is of *disconnected type*;
+> P3. at least one negative-gain cycle exists; consequently every CE-local non-optimal tour has
+> `≥ 2` cycles whose negative gains are carried only by disconnected-type exchanges;
+> n = 8: `T△T*` must be exactly two 4-cycles `C_1, C_2`, both disconnected type.
 
-Unproved (the gap): whether this obstruction is realizable (C-MA-001), i.e. whether the
-system "g(C) >= 0 for all connected-type alternating cycles C of T" plus "some tour is
-cheaper" is feasible. No proof either way; no computation yet.
+**Status of each part (2026-12-02):**
 
-## Assumptions
+| part | verdict | reason |
+|---|---|---|
+| P1 | **false** | At `n = 5` (X-MA-001) `D` is a *single* alternating closed trail (one component, `z(D)=1`); "`c ≥ 2`" is not implied by anything. The correct statement is: if a non-optimal CE-local tour exists then `D` has at least … see below; at `n = 5` the proof's own P2 is what holds. |
+| P2 | **true but trivial in the needed direction** | A *strict-simple-cycle* exchange with negative gain is exactly a cheaper member of `N_cyc`, so it is excluded by CE-locality. But "disconnected-type" is not an obstruction: the exchange along a single *trail* may still produce a tour (X-MA-001's `D`) and that is what escapes the strict neighbourhood. |
+| P3 | **false** | In X-MA-001 the single trail has gain `−10 = c(T*) − c(T)`; "at least one negative-gain cycle" plus "`≥ 2` cycles" is vacuous/false. |
+| n = 8 specialisation | **void** | inherits the vertex-disjointness step. |
 
-Symmetric costs on K_n (metric-free). T CE-local; T* optimal; c(T*) < c(T) so T not
-optimal. n arbitrary; the n=8 conclusion uses the counting bound of L-MA-002.
+## Why void (one paragraph naming the vertex-disjointness step)
 
-## Motivation
+The argument begins "by D-MA-001 the cycles `C_i` are vertex-disjoint and have length `≥ 4`, so
+two cycles occupy `≥ 8` vertices" — that is the **vertex-disjointness step**, and it is invalid:
+`D = T△T'` has `deg_D(v) = 4 − 2m(v) ∈ {0,2,4}` (D-MA-001 corrected), so `D` is an Eulerian
+graph of maximum degree 4 whose parts (for any transition system) are *edge-disjoint closed
+trails* that may share vertices and whose total length is only `2k = |D|`, i.e. no vertex count of
+the form "`4` per part" is available. With the step removed, P1 fails at the smallest scale
+(`n = 5`, X-MA-001: one trail, `z(D) = 1`, gain `−10`), and therefore P3 and the n=8
+two-4-cycle conclusion have no warrant. **Consequently there is no "n ≥ 8 superposition of ≥ 2
+vertex-disjoint cycles" barrier at all**; the real question — can several negative-gain pieces
+coexist while every single connected exchange is non-negative — is posed afresh in X-MA-002 /
+L-MA-004 (it is answered there for the two-piece case in the `z(D) = 2` setting, and at `n = 6`
+the strict-neighbourhood failure `(6,3)` of L-MA-003 is exactly such a two-piece superposition).
 
-L-MA-002 proves exactness for n <= 7; the natural next question is what the minimal
-obstruction is. This derivation shows that a cycle-exchange local optimum can be
-suboptimal only through a very specific mechanism: it cannot be improved by any single
-alternating cycle, so the improvement must be a **superposition of >= 2 cycles** in which
-every individually negative cycle is individually *infeasible as a move* (its exchange
-disconnects the tour). This isolates the precise mathematical gap between "single-cycle
-exchange local search" and exact optimisation.
+## What survives
 
-## Derivation
+- The elementary observation that a single strict-simple-cycle exchange with negative gain is a
+  cheaper `N_cyc`-neighbour (P2's content), which is true by definition and is used in the proof
+  of `δ* = 0 ⟺ exactness` (L-MA-003).
+- The general shape "CE-local non-optimality is invisible to single simple cycles" — now stated
+  as: the obstruction lives in `N_trail ∖ N_cyc` (L-MA-003 §2 gives `δ*(5,N_cyc) = 1/9 > 0`).
 
-P1: If c = 1 then T* = T△C_1 is a tour, so T* ∈ N_cyc(T) and c(T*) < c(T) violates
-CE-locality. Hence c >= 2.
-P2: Suppose g(C_i) < 0. If C_i were connected-type, then T' := T△C_i is a tour with
-c(T') = c(T) + g(C_i) < c(T), and T△T' = C_i, so T' ∈ N_cyc(T) — contradiction with
-CE-locality. Hence C_i is disconnected-type.
-P3: By L-MA-001(b), sum_i g(C_i) = c(T*) - c(T) < 0, so at least one summand is negative;
-by P2 it is disconnected-type.
-n=8 specialisation: by D-MA-001 the cycles C_i are vertex-disjoint and have length >= 4,
-so two cycles occupy >= 8 vertices; c >= 2 therefore forces c = 2, |C_1| = |C_2| = 4, and
-n = 8. Both are 4-cycles; P2 applies to the (at least one) negative one. (Note the other
-cycle may be positive; the sum is negative.)
+## Correction history
 
-Structure of a disconnected 4-cycle exchange (recorded for the construction/search): let
-the 4-cycle have T-edges ab, cd and non-T (i.e. T*) edges bc, da, with T-order
-a,b,...,c,d,... . Then removing ab, cd splits T into the paths b...c and d...a, and adding
-bc, da closes both — a 2-factor with two cycles. The alternative pairing ac, bd would give
-the usual 2-opt tour; CE-locality (in particular 2-opt locality) demands
-c_ab + c_cd <= c_ac + c_bd, while the disconnected exchange has gain
-g = c_bc + c_da - c_ab - c_cd. At n=8 the union of the two 4-cycle exchanges must give back
-the tour T*: a concrete 8-vertex wiring is
-T = a-b-e-f-c-d-g-h-a (edges ab, be, ef, fc, cd, dg, gh, ha), with C_1 on {a,b,c,d}
-(T-edges ab, cd; T*-edges bc, da) and C_2 on {e,f,g,h} (T-edges ef, gh; T*-edges fg, he);
-then T* = a-d-g-f-c-b-e-h-a is a tour and T△T* = C_1 ⊔ C_2. (Verified by hand; explicit
-wiring, no computer needed.)
+**Wrong sentences, quoted verbatim:**
 
-**Exact gap.** Two things are missing:
-(G1) Realizability: CE-locality imposes g(C) >= 0 for *every* connected-type alternating
-cycle C of T, including long cycles (at n=8: 6-cycles and random 8-cycles), not just the
-two 4-cycles. Realizing C-MA-001 needs a joint solution of these linear inequalities in
-the 28 distances (plus T* cheaper), or a proof that no solution exists.
-(G2) No termwise contradiction is available: L-MA-001's sum can be negative with positive
-summands, so one cannot conclude that a negative 4-cycle can be "combined" into an
-improving connected exchange; the obstruction is a genuine non-sign argument.
-Why hard: the constraints are over the cycle lattice of T, and gains are signed sums on
-disjointly supported cycles; connectivity of the union exchange is a global condition.
+> P1. c >= 2 (two or more alternating cycles);
 
-## Evidence
+> n=8 specialisation: by D-MA-001 the cycles C_i are vertex-disjoint and have length >= 4,
+> so two cycles occupy >= 8 vertices; c >= 2 therefore forces c = 2, |C_1| = |C_2| = 4, and
+> n = 8.
 
-No numerical evidence: the session was stopped before code was written (see
-research/routes/MA/HANDOFF.md). The wiring example is a hand-checked structural fact.
-Theorems P1-P3 are complete proofs.
+> - Any failure of cycle-exchange local search is necessarily a >= 2-cycle superposition with
+>   all negative cycles individually move-infeasible. This sharply narrows counterexample
+>   search: at n=8 there is exactly one combinatorial wiring type to test.
 
-## Counterexamples
-
-None found (no search run). The obstruction is *not* excluded by any proof we have; the
-decisive experiment is exhaustive n=8 enumeration (20160 tours) over random symmetric
-matrices plus a scan of all connected-type alternating cycles; see HANDOFF.
-
-## Status
-
-proof-attempt (2026-12-01): P1-P3 and the n=8 wiring are proved; realizability (G1) open.
-
-## Dependencies
-
-D-MA-001, D-MA-002, L-MA-001, L-MA-002. Feeds C-MA-001, C-MA-002, O-MA-001.
-
-## Implications
-
-- Any failure of cycle-exchange local search is necessarily a >= 2-cycle superposition with
-  all negative cycles individually move-infeasible. This sharply narrows counterexample
-  search: at n=8 there is exactly one combinatorial wiring type to test.
-- For search mechanisms: to escape such local optima one must perform simultaneous
-  multi-cycle exchanges where each individual cycle would break the tour — a structural
-  argument for why sequential k-opt/Lin-Kernighan moves (which require positive partial
-  gains) can be trapped, and for using non-sequential move evaluation.
+**Verdict.** Void; see "Why void" above. The claimed "sharply narrowed" search space is empty at
+n=8 because the failure already exists at n=5.
 
 ## Open Questions
 
-1. Measurable form of C-MA-001: does there exist a symmetric 8x8 cost matrix with a
-   CE-local non-optimal tour? (exhaustive/random search or LP feasibility)
-2. If yes, is the n=8 wiring essentially unique (two disconnected 4-cycles)?
-3. If no: prove CE-local => optimal for all n (a global exactness theorem for
-   cycle-exchange local search), or find the first failing n by LP-guided search.
+Moved to X-MA-002 / L-MA-004 (superposition), L-MA-003 (thresholds), O-MA-001 (rewritten).
 
 ## Review Notes
 
-(empty — not yet reviewed)
+(empty)

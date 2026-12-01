@@ -163,3 +163,83 @@ experiment was run and no record was edited**. State on disk:
 **Resume point**: `bash tsp/routes/r6_dual/lkhdump/build.sh` then fix and run
 `taskset -c 9 .venv/bin/python tsp/routes/r6_dual/me_lkhalpha.py --selftest`
 (berlin52, eil51) before touching TSPLIB scale.
+
+## 2026-12-02 third block — LKH's real alpha, extracted and characterised
+
+### What now reproduces (and what does not)
+
+`tsp/routes/r6_dual/me_lkhalpha.py` was rewritten (the block-2 version assumed
+the identity Suc order and a successor-only Prim scan; both are wrong).
+
+**Established exactly** (dumped vs recomputed, integer):
+* The MST layer: with `FirstNode` = node 1 and Prim scanning **all** nodes of
+  the Suc list (not just Blue's successors; blue nodes have `Cost = INT_MAX`),
+  `Dad` matches LKH on **52/52** nodes of berlin52 call 0, and
+  `Sum = 100·(Σ tree D) + NextCost` with the dump's `Cost` = 100·D.
+* The list mutation: `Minimum1TreeCost` ends with `Precede(N1, FirstNode)`, so
+  the Suc list *is* mutated between calls — a from-scratch Prim on a fixed
+  order cannot reproduce call k > 0.
+* The extra edge for berlin52 call 0: leaf **33** → 51 at 47500 (both are
+  non-adjacent in the tree), reproduced exactly by the `Connect` port with
+  LKH's `NextCost`-committed-then-`d <= Max`-return ordering.
+
+**Not yet reproduced**: the exact `Connect` leaf choice on calls where several
+leaves tie near `Max`, so the tree port is at 14/241 calls exact and 8927/12532
+node-dad agreements overall on berlin52. This is a tooling gap only — everything
+below is derived from the *dump*, which is ground truth.
+
+### The structural facts that matter (dump-verified, no port needed)
+
+The dump was extended so that every `GenerateCandidates` call records the tree call
+that supplied its `Dad`/`Cost` (6th field of the `A` line). For berlin52:
+
+```
+gen call 0 -> tree call 0   (Sparse=0, W=655300, Norm=22, MaxCand=50, MaxAlpha=INT_MAX)  # ascent
+gen call 1 -> tree call 240 (Sparse=0, W=754200, Norm=0,  MaxCand=5,  MaxAlpha=14503)    # final
+```
+
+* Ascent() ends with `FreeCandidateSets()` + a **dense** `Minimum1TreeCost`
+  (Ascent.c:181-183), and `CreateCandidateSet.c:149` runs the final
+  `GenerateCandidates(MaxCandidates, MaxAlpha, ...)`. Hence **the tree that
+  defines the alpha the search uses is the last DENSE post-ascent 1-tree**, not
+  any sparse 1-tree and (for this instance) not the tree whose cost is the
+  printed bound if they differ.
+* berlin52: that tree has `Norm = 0` — it *is* a tour, and `W = 7542.00` is the
+  optimum. eil51: `Norm = 8`, `W = 422.44`; eil101: `Norm = 24`, `W = 627.31`;
+  pr1002: `Norm = 120`, `W = 256726.91`.
+
+### Alpha is the MST forcing sensitivity — with an O(n) exception
+
+For every dumped generator edge (a, To) with `To != FirstNode`:
+
+    alpha(a, To) = D(a, To) + pi_a + pi_To - Beta(To)
+                 = D(a, To) - max{ transformed cost on the FirstNode..To
+                                   tree path }
+
+which is **exactly** the MST forcing sensitivity of L-ME-001 (`gamma`), not a
+1-tree quantity. Measured agreement (all dumped raw edges, integer equality):
+
+| instance | alpha tree | Norm | leaf-incident pairs | non-leaf pairs | alpha == gamma |
+|---|---|---|---|---|---|
+| berlin52 | call 240 | 0 | 102 / 2652 | 2550 | **2550/2550** |
+| eil51 | call 284 | 8 | 100 / 2550 | 2450 | **2450/2450** |
+| eil101 | call 293 | 24 | 200 / 10100 | 9900 | **9900/9900** |
+| pr1002 | call 1845 | 120 | 2002 / 1003002 | 1001000 | **1001000/1001000** |
+
+The **only** deviation is the O(n) star around the 1-tree's special leaf
+`FirstNode`, where LKH uses `alpha = d - FirstNode->NextCost` (0 for the tree
+neighbour), i.e. the *extra-edge* cost instead of the path max. On eil51 that
+changes 2 of the 100 leaf pairs (node 38 → 0 instead of -126); everywhere else
+`d - NextCost` coincides with the path-max value.
+
+**Consequence for L-ME-001**: it is correct as an *identity for alpha except on
+the O(n) leaf star*, and the "except" set is exactly the pairs LKH treats
+specially *by construction*. So:
+
+* L-ME-001 stands as "alpha is the MST forcing sensitivity for all pairs not
+  incident with the 1-tree's special leaf" — **verified exactly**, 1,006,900
+  pairs across four instances, zero counterexamples.
+* It must be **restated as conditional** on the special-leaf pairs: there the
+  shipped LKH value is the 1-tree extra-edge sensitivity, not the MST one. The
+  headline claim "LKH's alpha == MST forcing sensitivity" is therefore true up
+  to an O(n) set, not unconditionally. Not refuted; bounded.

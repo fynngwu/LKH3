@@ -63,3 +63,100 @@ C-MF-002 (overlap concentration; supported, degenerate regime), E-MF-001
 test with held-out seeds; (3) P(q) vs budget and cost-overlap correlation with
 random-tour/shuffled controls. Then possibly a parametric hazard law h(t)∝t^-α
 and a link to heavy-tail exponents.
+
+## 2026-12-01 21:15–21:30 — 2nd generation (math-inf2), STOPPED by Lead mid-block
+
+### What was done (all commands below were executed on core 12, 1 process)
+1. Re-read programme §2, EXT1-06, block-1 records; re-parsed ALL raw logs
+   (u1k 8×1000, pcb3038 6 runs, pr1002 8×1002) instead of trusting
+   analysis_quick.json.
+2. **Instrument diagnosis (new, verified).**
+   * `MAX_TRIALS` is not set in any run.par; LKH's default is `MAX_TRIALS = n`
+     (log header "MAX_TRIALS = 1000"). u1k: every seed T=1000 exactly (5.09 s
+     total). So the *trial budget* was 1000 trials, and TIME_LIMIT was inert
+     whenever 1000 trials cost < B seconds.
+   * pcb3038: T = 83, 131, 581, 655, 1005, 1023; the short runs end because
+     `Time.total > 30 s` (wall TIME_LIMIT) ⇒ **randomly censored**, unusable as a
+     fixed-T cell. E-MF-001's hazard bins pooled these with different T, so the
+     "3 orders of magnitude over 500 trials" is an artifact of the pooling; must
+     be redone.
+   * pr1002 T=1002 = MAX_TRIALS = n ⇒ the "stops at exactly n trials" is the
+     default trial limit, not an early stop. The pr1002 "anomaly" is closed in the
+     weak sense (no corruption); but a 20 s budget is inert at 1002 trials, so the
+     cell must be regenerated with MAX_TRIALS ≫ n before any claim.
+   * t=1 improves in **every** run (initial WALK tour is always improvable): the
+     first trial bin is degenerate, exclude/handle it explicitly.
+   * u1k ≈ 45 improvements / 1000 trials (16 trials per event) ⇒ 10 free
+     t-bins (the block-1 model) overfits. Fix: harmonic over exp2 bins + shrinkage.
+3. **Mechanism hypothesis H1 (render-time, not tested).** LKH tries a random walk
+   until a render-time limit, so the *observed* number of trials per unit render
+   time varies along the run; with iid trial costs the y-th record of the render-
+   time cost process is at ArrivalTime_X(y). For a hierarchical domain
+   ArrivalTime_X(y) ≈ y^{1+δ}, δ ≳ ½, hence the per-trial hazard should scale like
+   y^{-(1+δ)} — far below 1/t. If true, "1/t decay" is not the decay law and the
+   age variable w is (nearly) a proxy for accumulated render time. I simulated a
+   lognormal-render process (generator in hazard_causal.py `_simulate(kind="render")`):
+   at fixed t, the age variable predicts *harder* (w−t ≈ −5e-3 nats), i.e. a real
+   age→render-time proxy. This is a simulation, not a measurement.
+4. **Code.** Wrote `tsp/routes/mf_info/src/hazard_causal.py`:
+   w_t = t − τ_last before trial t, event at w, censoring = stop at T, paired
+   run bootstrap over held-out seeds, models const/t/w/t,w/decay(logit=h0+a1 log t)/
+   logist/t,decay and contrasts w−decay, w−t. `--selftest`: PASS on the causal age
+   array (hand case [1,1,1,2]), the Beta-Binomial MLE, and seed-disjointness;
+   **RED** on the simulated-process checks because the generators are
+   mis-specified (aging generator put the effect into nxt, i.e. into trial index →
+   indistinguishable from a time decay; the render check asserted the wrong
+   direction). Not used for any number.
+5. **New data.** `haz_c1k` (c1k clustered n=1000 seed 13), 8 seeds, MAX_TRIALS=1000,
+   TRACE_LEVEL=2, DELAUNAY/IP100/MAX_CANDIDATES=5, core 12, 1 proc, 74.7 s total:
+   improvements/seed 7,3,2,3,6,2,5,9; final cost 1123516 on all 8 seeds.
+   Plan: `tsp/routes/mf_info/plan_c1k.json`; command used:
+   ```
+   taskset -c 12 .venv/bin/python tsp/routes/mf_info/src/gen_traces.py tsp/routes/mf_info/plan_c1k.json
+   ```
+   (that script pins cores 13/14; I ran a sed copy pinned to [12] from /tmp and
+   had to fix its `ROOT` (it uses parents[4] and was run from /tmp) — the script
+   itself should get a `--core` flag next block. `data/runs.csv` now contains the
+   c1k rows only; `data/traces.csv` the 8000 c1k rows.)
+
+### Dead ends
+* Block-1 `hazard_quick.py` max-trial logic (`T=max(ev)`) silently treats a
+  wall-censored run as ended-at-T: it cannot be distinguished from a clean stop
+  inside the estimator. Fixed-T cells or explicit censoring flags are needed.
+* Writing a fake "aging" generator from a rate that is a function of the trial
+  INDEX reproduces a time decay by construction — the generator must be defined
+  as a hazard on the AGE at risk.
+
+### Records published
+None (no new KB record met §2 this block). Corrections recorded in REPORT.md and
+HANDOFF.md; they should become an E-MF update/correction note when E-MF-002 is written.
+
+## 2026-12-01 block 3 (owner route-mf, permanent M-F owner) — session start
+
+### F1 (instrument, resolved first — 40 min spent here)
+**The trial traces of blocks 1–2 are not trial traces.** Controlled runs
+`MAX_TRIALS ∈ {1,2,5,12,40}` on u1k, TRACE_LEVEL=2, `/tmp/ctrl/o*.log`:
+number of *ordinal-carrying* lines == `Trials.min` exactly; improvement lines
+== count of `* ` prefixes. LKH prints for a NON-improving trial a line
+WITHOUT the two-space prefix, so the predecessor regexes
+(`^\*\s+(\d+):` / `^\s{2,}(\d+):`) matched *only ordinal lines*:
+`traces.csv` has 4 rows for u1k seed1's 1000 trials, all `impr=1`.
+=> E-MF-001 items 1–2, C-MF-001(a),(b) and handoff "facts" 1–3 are
+**unsupported**; raw logs are intact. New decoder
+`src/decode_lkh_trace.py` (acceptance test `T == Trials.min`), record
+E-MF-002.
+Also: binary (`LKH`, 11-29) is newer than `SRC/*.c` (11-27) and never prints a
+trial-1 line (checked at TRACE_LEVEL=3). `MAX_TRIALS` default = DIMENSION
+(`ReadProblem.c:505`) — explains every "ends at exactly n trials" cell.
+`pcb3038` cell is TRIAL-COUNT censored by TIME_LIMIT (655 vs 656 trials) →
+invalid as a fixed-T cell.
+
+### Instrument decisions for block 3
+* fixed-T cells: `MAX_TRIALS` explicit, `STOP_AT_OPTIMUM=NO`, TIME_LIMIT
+  generous (a 2x overshoot guard kills, flagged `censored`), one process,
+  `taskset -c 12`, `src/haz2_run.py` (streams per-trial CSV, resume-safe).
+* second instance family: **pr2392** (TSPLIB, non-uniform distances) at n=2392
+  with `MAX_TRIALS=2392`. Measurements on the *predecessor* config showed it
+  produces real, spread-out improvement times (9 events up to t=175 out of
+  2383 trials) while u1k/g1k/c1k saturate at their known value within the
+  first trials of the 2000-trial budget.

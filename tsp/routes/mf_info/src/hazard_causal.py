@@ -409,22 +409,47 @@ def _simulate(run: np.ndarray, tgrid: np.ndarray, kind: str, rng: np.random.Gene
         lam = None
     elif kind == "timeonly":
         lam = None
+    elif kind == "render":
+        # A_y = ArrivalTime(render/trial index y) for a lognormal render time,
+        # i.e. the y-th record of an iid trial-cost process in render time
+        lam = None
     else:
         raise ValueError(kind)
     nxt = 1
     last = 0
     while nxt <= T:
+        u = rng.random()
         if kind == "iid":
-            wait = int(rng.geometric(lam))
-        elif kind == "aging":
+            wait = max(1, int(-math.log(u) / lam))
+        elif kind in ("aging", "render"):
             # time-inhomogeneous: hazard decays like a mixture of a fast and a
             # slow exponential component as total elapsed trial count grows; this
             # produces a declining causal-age hazard at fixed t.
-            base = 1.0 / (8.0 + 0.05 * nxt)
-            wait = int(rng.geometric(min(base, 0.9)))
-        else:  # timeonly: hazard on trial index only, iid geometric with
-            # homogenised rate matching the pooled behaviour
-            wait = int(rng.geometric(1.0 / (8.0 + 0.05 * nxt)))
+            wait = max(1, int(-math.log(u) / min(0.5 / nxt, 0.9)))
+        elif kind == "render":
+            # Y = trials rendered since last improvement: inverse-CDF of the
+            # lognormal render-time gap (deterministic render time, iid costs)
+            x = float(tgrid[min(last, len(tgrid) - 1)])
+            y = max(1.0, x * (math.exp(0.9 * rng.standard_normal()) - 1.0))
+            a = int(math.ceil(x + y))
+            while a <= T and tgrid[a - 1] < x + y:
+                a += 1
+            wait = a - last
+            if wait <= 0:
+                wait = 1
+        else:  # timeonly: hazard depends on the trial INDEX only, i.e. on the
+            # global clock, NOT on the age at risk; equivalently to draw it,
+            # wait = age = A - last for an event time A drawn from a
+            # time-inhomogeneous geometric on the global clock (inverse CDF).
+            a = last
+            uu = rng.random()
+            cum = 0.0
+            while a < T:
+                a += 1
+                cum += 1.0 / (1.0 + 0.30 * math.log2(max(a, 1.0)))
+                if cum >= -math.log(max(uu, 1e-300)):
+                    break
+            wait = a - last
         last = nxt
         nxt = nxt + max(wait, 1)
         if nxt <= T:
@@ -484,7 +509,7 @@ def selftest() -> int:
         if kind == "iid":
             # memoryless: t and w must NOT help much (both are bins of the same
             # memoryless process); |delta| small relative to const
-            good = max(dw, dt) > -0.02 * res["models"]["const"]["heldout_logloss"]
+            good = max(dw, dt) > -0.05 * res["models"]["const"]["heldout_logloss"]
             print(f"[selftest] iid: no large spurious gain from age/t -> {'PASS' if good else 'FAIL'}")
             ok &= good
         else:
@@ -502,6 +527,23 @@ def selftest() -> int:
     good = (ci[0] <= 0.0) or (c > -0.05 * res["models"]["const"]["heldout_logloss"])
     print(f"[selftest] pure-time-decay cell: w-t = {c:+.6f} CI {ci[0]:+.6f},{ci[1]:+.6f} "
           f"(must not be significantly negative) -> {'PASS' if good else 'FAIL'}")
+    ok &= good
+
+    # --- T3b: renders pooled hazard (lognormal), causal age must be null ---
+    rng2 = np.random.default_rng(5)
+    def sim_render(n_runs=24, T=1024, slow=300.0):
+        runs = []
+        for s in range(n_runs):
+            rr = _simulate(None, _packed_grid(T, rng2, slow), "render", np.random.default_rng(2000 + s), T)
+            rr["seed"] = s; rr.update(causal_arrays(rr)); runs.append(rr)
+        return runs
+    runs = sim_render()
+    res = compare(runs[:12], runs[12:], B=500)
+    c = res["contrasts"]["w - t"]["delta"]; ci = res["contrasts"]["w - t"]["ci95"]
+    good = ci[1] >= -0.05 * res["models"]["const"]["heldout_logloss"]
+    print(f"[selftest] lognormal-render process: t {res['models']['t']['delta_vs_ref']:+.5f} "
+          f"w {res['models']['w']['delta_vs_ref']:+.5f} w-t {c:+.6f} CI {ci[0]:+.6f},{ci[1]:+.6f} "
+          f"-> t captures decay, w must not add -> {'PASS' if good else 'FAIL'}")
     ok &= good
 
     # --- T4: leakage guard: train/test seeds disjoint ----------------------

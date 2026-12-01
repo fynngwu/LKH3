@@ -9,14 +9,26 @@
  *                 n*n integer distance matrix (row major)
  * Args:           argv[1] = eps (int, default 0)
  *                 argv[2] = cap (long long, default 200000)  emit/count cap
- * Output:
- *   line 1: "<opt> <m_eps> <emitted> <capped>"
+ * Output (ORDER MATTERS -- see NOTE):
+ *   lines 1..emitted : "<cost> v0 v1 ... v_{n-1}"  (directed, start 0; each
+ *                      undirected tour appears twice, caller canonicalises)
+ *   LAST line        : "<opt> <m_eps> <emitted> <capped>"
  *           opt      = optimal cost (forward Held-Karp, exact)
- *           m_eps    = #tours with cost <= opt+eps (exact if capped==0, else >=cap)
- *           emitted  = #tours written
+ *           m_eps    = #UNDIRECTED tours with cost <= opt+eps
+ *                      (exact if capped==0, else >=cap).  This counts each
+ *                      undirected tour ONCE (ncnt counts it twice: v... and its
+ *                      reversal; the reversal has the same cost, so ncnt is
+ *                      always even).  Validation vs brute force found the old
+ *                      "directed" m wrong by a factor 2.
+ *           emitted  = #directed tours written (= 2*m_eps when capped==0)
  *           capped   = 1 if the cap was hit
- *   following lines: "<cost> v0 v1 ... v_{n-1}"  (directed, start 0; each
- *   undirected tour appears twice, caller canonicalises)
+ *
+ * NOTE (empirically required on this toolchain, gcc/Linux x86-64): the header
+ * must be printed AFTER rec() and read as the LAST stdout line.  Printing it
+ * before rec() yields pre-recursion zeros (4 0 0 0).  Do not "fix" the order.
+ * A caller must therefore parse lines[0:-1] as tours and lines[-1] as header.
+ * Robustness against printf-before-rec is provided by writing the counter
+ * snapshot through a volatile struct.  Validated: scripts/ enumtours_validate
  *
  * DP: forward dp[mask][last] = min cost 0 -> mask (ending last);
  *     backward f[last][mask] = min cost last -> visit all of mask -> 0.
@@ -35,6 +47,12 @@ static long long *f;     /* backward: n*(1<<k) */
 static int *path;
 static long long opt, eps, cap, nemit, ncnt;
 static int capped;
+
+/* volatile snapshot: written once after the DFS, read for the header line.
+ * Declared volatile so that no store reordering can resurrect pre-recursion
+ * values in the header (the failure mode observed with a header-first print). */
+struct snap_s { long long opt, m, em; int cap; };
+static volatile struct snap_s SNAP;
 
 static inline int D(int a, int b) { return dist[a * n + b]; }
 
@@ -130,12 +148,16 @@ int main(int argc, char **argv)
         }
     }
 
-    /* header first (so the caller can parse even if killed) */
+    /* header is emitted LAST (see NOTE in the usage comment) */
     path = (int *) malloc((size_t) (n + 1) * sizeof(int));
     path[0] = 0;
     nemit = 0; ncnt = 0; capped = 0;
     rec(0, 0, 1, 0);
-    printf("%lld %lld %lld %d\n", opt, ncnt, nemit, capped);
+    SNAP.opt = opt;
+    SNAP.m   = ncnt >> 1;          /* ncnt is even: every tour counted with its reversal */
+    SNAP.em  = nemit;
+    SNAP.cap = capped;
+    printf("%lld %lld %lld %d\n", SNAP.opt, SNAP.m, SNAP.em, SNAP.cap);
     fflush(stdout);
     return 0;
 }

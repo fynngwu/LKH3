@@ -103,9 +103,13 @@ class Grid:
             self.buckets[(int(keys[i, 0]), int(keys[i, 1]))].append(i)
 
     def ball(self, p: int, r: float) -> list:
-        """Nodes within Euclidean distance r of p (SUPERSET-safe: neighbours of
-        the 3x3 cells for r <= h; larger r expands the cell window)."""
-        k = int(math.ceil(r / self.h)) + 1
+        """Nodes in the axis-aligned box |dx|<=r, |dy|<=r around p, which is a
+        SUPERSET of the Euclidean ball of radius r.  The index window must be
+        *closed*: with cell size h, cells kx-k..kx+k cover coordinates up to
+        kx+k+1 cells, so distance 2r (between two such points) needs
+        k = floor(r/h) + 1.  (Earlier `+1` after ceil made half the pairs empty
+        for r < h and was the cause of the 'beta_skeleton returns 0 edges' bug.)"""
+        k = int(math.floor(r / self.h)) + 1
         kx, ky = int(self.keys[p, 0]), int(self.keys[p, 1])
         out = []
         for dx in range(-k, k + 1):
@@ -171,14 +175,23 @@ def lune_blocked_pairs(C, ii, jj, beta, closed=True):
     Fully vectorised over c: O(#pairs * k) where k = number of nodes in the
     local neighbourhood (<= ~R* density); exact integer comparisons.
 
-    Blockers of (a,b) must satisfy |ac| <= sqrt(beta(2-beta))|ab| <= |ab| (for
-    beta<=2) and likewise for b: we therefore collect for each endpoint the
-    nodes within |ab| (superset-safe grid) and test them exactly.
+    A member c of the beta-lune satisfies |ac| <= beta|ab| and |bc| <= beta|ab|
+    (the lune lies in D(centre near a, radius beta|ab|) cap ...; for beta<=2
+    both conditional sums are < 0.59|ab| so beta=1 would be enough, but beta is
+    the safe, obvious superset radius).  We collect the nodes within
+    beta*|ab| of each endpoint from a grid (superset-safe) and test exactly.
+
+    NOTE the beta-lune (both-disk intersection) is NOT neutral w.r.t. a<->b:
+    it is symmetric in a,b, and so is the exact test below.
     """
     Ci = _I(C)
     n = len(Ci)
     x, y = Ci[:, 0].astype(object), Ci[:, 1].astype(object)
-    b = int(round(beta * MICRO))
+    # Round beta UP: the member test  (2b-1)|ac|^2 + 1|bc|^2 <= 1(2b-1)|ab|^2
+    # is monotone increasing in beta, so an upward-rounded beta tests a slightly
+    # LARGER lune => reported 'not blocked' is a SUPERSET of the true skeleton
+    # (sound for a necessary condition; never claims more than warranted).
+    b = int(math.ceil(beta * MICRO))
     s = 2 * MICRO - b
     bs = b * s
     m = len(ii)
@@ -187,11 +200,13 @@ def lune_blocked_pairs(C, ii, jj, beta, closed=True):
         return blocked
     D = np.sqrt(((Ci[ii] - Ci[jj]) ** 2).sum(axis=1))
     g = Grid(Ci, max(float(D.max()), 1e-9))
+    # A beta-lune member c has |ac|,|bc| <= beta|ab|: the lune is contained in
+    # the union of the two radius-beta*|ab| disks (superset => sound search).
     for e in range(m):
         a, q = int(ii[e]), int(jj[e])
         dab = D[e]
-        cand = set(g.ball(a, dab))
-        cand.update(g.ball(q, dab))
+        cand = set(g.ball(a, beta * dab))
+        cand.update(g.ball(q, beta * dab))
         cand.discard(a)
         cand.discard(q)
         if not cand:

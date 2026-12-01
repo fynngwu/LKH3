@@ -318,3 +318,53 @@ Next M-G questions handed to `route-mg`: the order-sensitive isoperimetric
 defect ρ(T) = 4A(T)/L(T)² of the tour polygon (cheap, decisive, and genuinely
 order-sensitive); script X-MG-001; the Euclidean bound c(T) ≤ (n−1)·c_min; turn
 the degeneracy argument into a no-go lemma.
+
+## 2026-12-02 — round 2 checkpoint: what the correction machinery has caught
+
+Twelve lab-blocks have now run (three generations), each stopped by the user
+within ~5–20 min of a 60–90 min slot. In that time the correction machinery
+caught the following, all now recorded in the KB with retraction/correction
+histories rather than deletion:
+
+1. **D-MA-001 degree error** (external review). deg_D ∈ {0,2,4}, not {0,2};
+   the alternating decomposition is not unique. X-MA-001 gives the n=5 metric
+   witness. All 8 dependent M-A records re-stated.
+2. **L-MA-002 thresholds off by 1 and 2** (route-ma). New exact table with
+   Farkas certificates: 3-opt-local ⇒ optimal for n ≤ 5 (no metric needed),
+   first failure at n=6; 4-opt exact at n=6; strict CE fails at n=5.
+3. **L-ME-001's α formula is not LKH's α** (dual-lab2, from the source):
+   LKH uses the dense 1-tree recomputed after ascent with BestPi, and the α
+   formula has the special-leaf extra edge and ancestor Beta terms. E-ME-001's
+   "AUC 0.980 > 0.964" is therefore not a comparison with the real LKH α.
+4. **E-MF-001's decay is an artefact of MAX_TRIALS = n** (math-inf2): u1k/c1k
+   runs end at exactly T=1000 and pcb3038 is randomly censored; the pooled
+   "3 orders of magnitude" decline is invalid. pr1002's "anomaly" is T=n.
+5. **M-D kick enumerator** (route-md): three defects — directed-edge counting,
+   a generator that never reversed a segment, and the false premise
+   |kicks| = 2·C(n,4). Ground truth n=6/7/8 = 15/91/292. Also a second bug:
+   `gain > 0` with no tolerance vs a 1e-12 assertion, which is why no sweep had
+   ever produced data. All earlier sweeps void.
+6. **M-D draft conjectures refuted by the (now working) sweep**: K(n) does not
+   grow exponentially (uniform K ∈ {1,2,3} for n≤10), optimal-basin mass does
+   not decay. Basin connectivity HOLDS at n≤10. Collinear family K = 2^(n−3).
+7. **enumtours.c counted directed tours** (route-mc): m was 2× too large, so
+   the "unit square m=3" was an artefact; the true value is m=1. After the fix,
+   generic Euclidean instances at n≤12 almost always have a UNIQUE optimum, so
+   the four-distribution separation only bites on tie-rich or clustered data.
+8. **M-G's Sobolev scaffolding was vacuous** (route-mg): Q_θ rewrites to a local
+   edge-length functional ½Σc_e³/L²; the claimed sandwich fails on 400/400
+   random instances. L-MG-001 (2-matching LP never beats OPT at K_n) is the
+   honest replacement.
+9. **TOOL's exact.py reconstruction bug** and `all_tours_count` off-by-one;
+   `altstruct.py` now independently reproduces the EXT1-01 artifact and shows
+   the decomposition is a TRANSITION SYSTEM with 2^z(D) decompositions.
+10. **M-B's false integrity alarm** — investigated by the Lead, rejected, root
+    caused by M-B itself (wrong sign substituted into its own exact lemma, then
+    verified against itself). Result: a binding practice rule and a new exact
+    Fraction-bracketing verifier (`verify_t_mb_001c.py`).
+
+Operational note: the labs consistently produce a high ratio of *retractions of
+predecessor claims* to new theorems, because each generation re-derives instead
+of trusting. That is the intended behaviour of the charter, but it also means
+steady-state requires blocks long enough to finish a record — the 75-minute
+kill window is shorter than the fix-then-produce cycle.

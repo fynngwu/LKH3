@@ -113,3 +113,57 @@ Re-run counterexamples: `.venv/bin/python tsp/analysis/struct/counterexamples.py
   4. Step 4: (A)-vs-(B) comparison at n≤12 + literature citations for
      non-Delaunay optimal edges in `X-MC-001`.
 - **No background jobs running.**
+
+---
+
+## Session 2026-12-02 (EXT1-04 block, resumed, route-mc)
+
+- **Step 0 DONE — enumerator VALIDATED.**
+  `tsp/analysis/struct/enumtours.c` fixed: `m` now reports **undirected** tours
+  (`ncnt>>1`; the old code printed 2·m — this was the real cause of the
+  unfinished validation, not just the header format). Usage comment corrected
+  (header = **LAST** stdout line; keep print after `rec()`). Counter snapshot
+  routed through a `static volatile struct snap_s SNAP`.
+  Harness `tsp/analysis/struct/enumtours_validate.py`:
+  `taskset -c 10 .venv/bin/python tsp/analysis/struct/enumtours_validate.py --nmax 9 --trials 30 --json research/routes/MC/artifacts/enumtours_validate.json`
+  → `bad 0 of 90`, unit square OK, `RESULT: PASS`.
+  **Correction to the predecessor's hand-check:** the unit square has
+  opt=400, **m = 1** (not 3): three undirected tours with costs 400, 482, 482.
+- **Step 1 DONE.** `D-MC-001` rewritten as four objects (A) uniform on OPT(I),
+  (B) LKH-induced law at fixed config+budget, (C) single reference optimum,
+  (D) empirical multi-run law — each with estimator + bias + transfer table +
+  `Correction history`. `E-MC-002` demoted: the "10/10 identical tours" claim is
+  now explicitly (B)/(D) and is retracted as evidence about (A).
+- **Step 2 DONE — `E-MC-003` written** (`research/empirical-findings/E-MC-003-exact-optimal-ensemble.md`).
+  Exact (A) for 7 families × n=6..12 × 3 seeds (132 rows), raw JSON in
+  `research/routes/MC/artifacts/E3-*.json`. m=1 in 21/21 uniform/convex/circle;
+  m>1 only from exact ties: grid m=8, att532 lattice m=2^(n-3) (8..512),
+  clustered m≤4 in 10/21.
+  **Instrument bugs found and fixed this block (all documented in the record's
+  Correction history):** duplicate-orientation emission, invalid `min(t,rev)`
+  canonical key, column-major overlap mean, non-edge-level p0 fraction,
+  and 3 failed closed forms for the m=2 overlap. `mc_ensemble.py --selftest`
+  → `bad 0 of 36`; C cross-check 8/8.
+- **Step 3 data collected** (ε=1%,2% bands) — E-MC-004 still to write.
+- **Step 4 DONE — `E-MC-005` written** (`research/empirical-findings/E-MC-005-avsb-exact-vs-lkh.md`),
+  driver `tsp/analysis/struct/mc_avsb.py`, raw `artifacts/E-MC-005-avsb.json`.
+  Against exact (A) on the same integer matrix, 20 independent LKH seeds
+  (one process per seed — `RUNS=k` keeps only the best trial, NOT k draws):
+  B ⊆ OPT in all 720 runs; att532 lattice hit 8/8, 13/32, 16/128, 19/512 optima
+  at n=6,8,10,12 (i.e. up to 96% of (A)-support never sampled); m=1 rows give
+  q_e = p_e exactly.
+- **Step 4b DONE — `X-MC-001` literature pass**: existence demoted to
+  [LITERATURE] (Eppstein–Paterson–Yao DCG 1997; Helsgaun LKH report §4.1
+  verified in `vendor/lkh3-official/DOC/LKH_REPORT.pdf`; Delaunay 1934);
+  record re-framed as a reproduction + small-n rate measurement;
+  `## Correction history` added.
+
+### Open items / next
+1. **Correction of record:** the att532-law "m = 2^(n-3)" in E-MC-003 is a
+   measurement for that construction only (columns=38, rows=14, odd columns
+   offset by 50); do not generalise without proof (M-A).
+2. `mc_ensemble.py` corr/phi block still contains a dead `if False` branch in
+   `phi_top` — harmless but should be cleaned.
+3. Open math: m=2 overlap law (E|T1∩T2| = Σp_e² − |D|/4) is fitted on 6
+   instances, NOT proved; m≥3 closure unknown.
+4. No background jobs running.

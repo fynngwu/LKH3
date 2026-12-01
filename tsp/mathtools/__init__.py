@@ -13,4 +13,4 @@ where a CLI exists) and document complexity/limits in their docstrings.  See
 ``tsp/mathtools/README.md`` for the API contract.
 """
 
-__all__ = ["tourio", "exact", "altstruct", "lpmatrix"]
+__all__ = ["tourio", "exact", "altstruct", "lpmatrix", "local", "enumerate", "dual", "selftest"]

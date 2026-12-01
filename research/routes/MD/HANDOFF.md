@@ -102,3 +102,57 @@ No scientific obstacle has been encountered.
 
 None running. Resume = just execute step 1 above; no state to restore beyond the code
 (and the empty `data/` directory).
+
+---
+
+# HANDOFF — 2026-12-02 block 2 (STOP order arrived during STEP 1)
+
+## True state at STOP (supersedes "code-ready, unmeasured" above)
+
+- **No KB records published** (D-MD-001..004, E-MD-001/002, C-MD, X-MD all still unwritten).
+- **No family sweep run.** `data/` still holds only the predecessor's
+  `uniform_n6_s0_best.npz` / `_first.npz`. K(n), basin mass, entropy, barrier: **all
+  unmeasured.** Do not cite any K(n) number.
+- **`tsp/routes/md_dyn/descent.py` changes were swept into commit `71012f8`** by the
+  concurrent Lead consolidation (this file too); they are on disk, not lost. The
+  descent/basin engine is green; the kick machinery is **RED**.
+
+## The kick bug: confirmed, root-caused, half-fixed
+
+Confirmed independent of the predecessor's claim: `--selftest --selftest-n 6` failed on
+`selftest_kicks` trial 0 (`|got|=5 |want|=6`). Root cause was in **both** places — the
+test *and* the enumerator compared **directed** edge sets, so a kick whose path comes
+out reversed looks entirely different; the test's `want` set therefore contained every
+genuine kick **together with its reversal** (6 vs 3 real kicks at n=6 — the reported
+"counts reversed 2-opt-type cycles"), and the enumerator's `require_4edge` filter kept 3
+undirected **3-edge** reconnections while dropping 1 genuine double bridge.
+
+Applied (uncommitted): `_undirected_edges()`, undirected `require_4edge` filter, and a
+rewritten `selftest_kicks` using two independent undirected characterisations (U:
+shared-edge count n-4; R: |symdiff|=8 with vertex-disjoint alternating cycles), the
+combinatorial count `2*C(n,4)`, and reversal-invariance. `selftest` (descent) still PASS.
+
+**Still failing:** with the fix, n=6 trial 0 gives `|got|=1`, `|U|=15`, `|R|=0`.
+U != R and got != U != R, so either the path-splicing enumerator still loses candidates
+(code bug) or `_alternating_cycles`/R is mis-specified at n=6 (degenerate single-vertex
+paths). **Do not run the sweep or publish transition statistics until U == R == got**
+(the `--selftest` assertion enforces it).
+
+## Next steps in order
+
+1. Fix `double_bridge_kicks` so it returns exactly the U set (15 at n=6 for the failing
+   t) and make R agree (allow degenerate cycles at small n). Then run
+   `--selftest --selftest-n 6,7` (n=8/9 brute force is O(|X_n|^2), keep it at 6/7 only
+   or sample). Commit.
+2. Run `taskset -c 11 .venv/bin/python tsp/routes/md_dyn/descent.py --n 6,7,8,9`
+   (descent/basin part is trustworthy already: it never calls the kick code).
+3. Aggregate, then publish D-MD-001..004 (drafts in REPORT.md are consistent with the
+   code except D-MD-004, which must be **barrier height**, not kick-graph distance —
+   the external reviewer's EXT1-05 point), E-MD-001, at most C-MD-001..002, X-MD for the
+   basin-connectivity question (test with `n_multi_component_basins`).
+4. Barrier `beta(a,b)` (STEP 4) never implemented: not started.
+
+## Obstacle
+
+Wall-clock: the block was stopped after ~1 h, before any data or record was produced.
+No scientific blocker beyond the open kick-enumerator defect.

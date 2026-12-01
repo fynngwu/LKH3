@@ -3,9 +3,9 @@
 - **Type:** Conjecture
 - **Route:** M-A
 - **Owner:** math-graph
-- **Date:** 2026-12-01
-- **Status:** conjecture
-- **Strength:** speculative
+- **Date:** 2026-12-02 (original 2026-12-01)
+- **Status:** **superseded** — the premise ("n=8 is the first n where a two-cycle superposition can occur") is false: a CE-local non-optimal tour already exists at **n = 5** (X-MA-001). The conjecture's *content* (a failing instance at n=8) is implied by the n=5 witness padded to n=8 (L-MA-003 §5), so the n=8 question is no longer an open threshold question. Replaced by L-MA-003.
+- **Strength:** proved (superseded form) / speculative (original)
 - **Provenance:** [ORIGINAL]
 - **Review:** unreviewed
 - **Dependencies:** D-MA-001, D-MA-002, L-MA-001, L-MA-002, DR-MA-001
@@ -68,7 +68,8 @@ result for this conjecture, plus a new conjecture on exactness.
 
 ## Status
 
-conjecture (2026-12-01; not yet computationally attacked).
+superseded (2026-12-02): implied by X-MA-001 at n=5; the n=8 "first obstruction" claim is
+false. Original 2026-12-01 status: conjecture, unattacked.
 
 ## Dependencies
 
@@ -91,6 +92,33 @@ N_cyc neighbourhood a mathematically clean (if expensive) local-search operator.
 3. If found for general symmetric c: is there a Euclidean 8-point realization? (separate
    geometric claim, M-B territory).
 
+## Correction history
+
+**Wrong sentences, quoted verbatim:**
+
+> Dependencies: D-MA-001, D-MA-002, L-MA-001, L-MA-002, DR-MA-001
+
+> By DR-MA-001 the only possible structure is T△T* = C_1 ⊔ C_2, two 4-cycles, each of
+> disconnected type; the conjecture is that this obstruction is realizable.
+
+> L-MA-002 proves exactness of N_cyc for n <= 7; n=8 is the first size where a two-cycle
+> superposition can occur. C-MA-001 asserts the threshold is exactly n=8 and is the decisive
+> smallest test of whether "single-cycle exchange local search" can be trapped.
+
+> The only support is the structural reduction that leaves exactly one wiring type to test — a
+> strong narrowing, not evidence of existence.
+
+**Verdict (2026-12-02).** All four sentences rest on the **vertex-disjointness step** of old
+D-MA-001 (two vertex-disjoint 4-cycles need 8 vertices). `D = T△T'` is Eulerian of maximum degree
+4, not 2-regular, so no such vertex count exists; the strict `N_cyc` failure appears at `n = 5`
+(X-MA-001, metric, δ*(5, N_cyc) = 1/9 > 0, L-MA-003). The "exactly one wiring type to test" is
+therefore not a narrowing: the true minimal scale is n = 5, and the n=8 question is answered
+affirmatively (by the n=5 witness, padded — L-MA-003 §5) rather than remaining open.
+
+**Conclusion.** The conjecture is superseded: true at n=8 (as a consequence of the n=5
+counterexample), but not a *threshold* statement. The successor question is the threshold table
+L-MA-003.
+
 ## Review Notes
 
-(empty — not yet reviewed)
+(empty — voided by EXT1-01/02; formal `AUD-V-*` owed)

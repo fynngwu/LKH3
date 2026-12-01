@@ -1,0 +1,6269 @@
+{
+"rows": [
+{
+"family": "uniform",
+"n": 6,
+"seed": 1,
+"opt": 2626,
+"eps_abs": [
+26,
+53
+],
+"row_seconds": 0.08,
+"stats": {
+"0": {
+"m": 1,
+"n": 6,
+"p_sum": 6.0,
+"sum_p2": 6.0,
+"pair_mean_overlap": 0.0,
+"co_identity": {
+"m2_holds": null
+},
+"pair_note": "exact over all C(m,2) pairs",
+"n_universal": 6,
+"n_uncertain": 0,
+"n_zero": 9,
+"H_marg": 0.0,
+"ln_m": 0.0,
+"entropy_gap": 0.0,
+"phi_min": null,
+"phi_max": null,
+"phi_mean": null,
+"phi_abs_mean": null,
+"phi_frac_negative": null,
+"phi_top": [],
+"n_edges_used": 6,
+"n_band_edges": 6,
+"n_band_edges_in_no_opt_tour": 0,
+"p_hist": [
+0,
+0,
+0,
+0,
+0,
+6
+],
+"gmean_p": 1.0,
+"tours_digest": [
+[
+0,
+3,
+4,
+2,
+1,
+5
+]
+],
+"opt": 2626,
+"eps": 0,
+"truncated": false,
+"band_edge_p0_fraction": 0.0
+},
+"26": {
+"m": 1,
+"n": 6,
+"p_sum": 6.0,
+"sum_p2": 6.0,
+"pair_mean_overlap": 0.0,
+"co_identity": {
+"m2_holds": null
+},
+"pair_note": "exact over all C(m,2) pairs",
+"n_universal": 6,
+"n_uncertain": 0,
+"n_zero": 9,
+"H_marg": 0.0,
+"ln_m": 0.0,
+"entropy_gap": 0.0,
+"phi_min": null,
+"phi_max": null,
+"phi_mean": null,
+"phi_abs_mean": null,
+"phi_frac_negative": null,
+"phi_top": [],
+"n_edges_used": 6,
+"n_band_edges": 6,
+"n_band_edges_in_no_opt_tour": 0,
+"p_hist": [
+0,
+0,
+0,
+0,
+0,
+6
+],
+"gmean_p": 1.0,
+"tours_digest": [
+[
+0,
+3,
+4,
+2,
+1,
+5
+]
+],
+"opt": 2626,
+"eps": 26,
+"truncated": false,
+"band_edge_p0_fraction": 0.0
+},
+"53": {
+"m": 2,
+"n": 6,
+"p_sum": 6.0,
+"sum_p2": 5.0,
+"pair_mean_overlap": 4.0,
+"co_identity": {
+"m2_n_distinguishing_edges": 4,
+"m2_sum_p2": 5.0,
+"m2_overlap": 4.0,
+"m2_overlap_minus_sump2": -1.0,
+"m2_sum_cov": 0.0,
+"m2_cov_abs_quarter_on_D": true,
+"m2_cov_zero_off_D": true
+},
+"pair_note": "exact over all C(m,2) pairs",
+"n_universal": 4,
+"n_uncertain": 4,
+"n_zero": 7,
+"H_marg": 2.772588722239781,
+"ln_m": 0.6931471805599453,
+"entropy_gap": 2.0794415416798357,
+"phi_min": -2.0,
+"phi_max": 2.0,
+"phi_mean": -0.6666666666666666,
+"phi_abs_mean": 2.0,
+"phi_frac_negative": 0.6666666666666666,
+"phi_top": [
+{
+"kind": "most_negative",
+"e": [
+1,
+2
+],
+"f": [
+1,
+4
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.0,
+"phi": -2.0
+},
+{
+"kind": "most_negative",
+"e": [
+1,
+2
+],
+"f": [
+2,
+3
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.0,
+"phi": -2.0
+},
+{
+"kind": "most_negative",
+"e": [
+2,
+3
+],
+"f": [
+3,
+4
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.0,
+"phi": -2.0
+},
+{
+"kind": "most_positive",
+"e": [
+1,
+2
+],
+"f": [
+3,
+4
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.5,
+"phi": 2.0
+},
+{
+"kind": "most_positive",
+"e": [
+1,
+4
+],
+"f": [
+2,
+3
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.5,
+"phi": 2.0
+},
+{
+"kind": "most_positive",
+"e": [
+1,
+4
+],
+"f": [
+3,
+4
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.0,
+"phi": -2.0
+}
+],
+"n_edges_used": 8,
+"n_band_edges": 12,
+"n_band_edges_in_no_opt_tour": 2,
+"p_hist": [
+0,
+0,
+0,
+4,
+0,
+4
+],
+"gmean_p": 0.7071067811865476,
+"tours_digest": [
+[
+0,
+3,
+2,
+4,
+1,
+5
+],
+[
+0,
+3,
+4,
+2,
+1,
+5
+]
+],
+"opt": 2626,
+"eps": 53,
+"truncated": false,
+"band_edge_p0_fraction": 0.16666666666666666
+}
+},
+"ok_sum_p": true,
+"pair_selfcheck_abs": 6.0
+},
+{
+"family": "uniform",
+"n": 6,
+"seed": 2,
+"opt": 2488,
+"eps_abs": [
+25,
+50
+],
+"row_seconds": 0.03,
+"stats": {
+"0": {
+"m": 1,
+"n": 6,
+"p_sum": 6.0,
+"sum_p2": 6.0,
+"pair_mean_overlap": 0.0,
+"co_identity": {
+"m2_holds": null
+},
+"pair_note": "exact over all C(m,2) pairs",
+"n_universal": 6,
+"n_uncertain": 0,
+"n_zero": 9,
+"H_marg": 0.0,
+"ln_m": 0.0,
+"entropy_gap": 0.0,
+"phi_min": null,
+"phi_max": null,
+"phi_mean": null,
+"phi_abs_mean": null,
+"phi_frac_negative": null,
+"phi_top": [],
+"n_edges_used": 6,
+"n_band_edges": 6,
+"n_band_edges_in_no_opt_tour": 0,
+"p_hist": [
+0,
+0,
+0,
+0,
+0,
+6
+],
+"gmean_p": 1.0,
+"tours_digest": [
+[
+0,
+3,
+5,
+1,
+2,
+4
+]
+],
+"opt": 2488,
+"eps": 0,
+"truncated": false,
+"band_edge_p0_fraction": 0.0
+},
+"25": {
+"m": 1,
+"n": 6,
+"p_sum": 6.0,
+"sum_p2": 6.0,
+"pair_mean_overlap": 0.0,
+"co_identity": {
+"m2_holds": null
+},
+"pair_note": "exact over all C(m,2) pairs",
+"n_universal": 6,
+"n_uncertain": 0,
+"n_zero": 9,
+"H_marg": 0.0,
+"ln_m": 0.0,
+"entropy_gap": 0.0,
+"phi_min": null,
+"phi_max": null,
+"phi_mean": null,
+"phi_abs_mean": null,
+"phi_frac_negative": null,
+"phi_top": [],
+"n_edges_used": 6,
+"n_band_edges": 6,
+"n_band_edges_in_no_opt_tour": 0,
+"p_hist": [
+0,
+0,
+0,
+0,
+0,
+6
+],
+"gmean_p": 1.0,
+"tours_digest": [
+[
+0,
+3,
+5,
+1,
+2,
+4
+]
+],
+"opt": 2488,
+"eps": 25,
+"truncated": false,
+"band_edge_p0_fraction": 0.0
+},
+"50": {
+"m": 1,
+"n": 6,
+"p_sum": 6.0,
+"sum_p2": 6.0,
+"pair_mean_overlap": 0.0,
+"co_identity": {
+"m2_holds": null
+},
+"pair_note": "exact over all C(m,2) pairs",
+"n_universal": 6,
+"n_uncertain": 0,
+"n_zero": 9,
+"H_marg": 0.0,
+"ln_m": 0.0,
+"entropy_gap": 0.0,
+"phi_min": null,
+"phi_max": null,
+"phi_mean": null,
+"phi_abs_mean": null,
+"phi_frac_negative": null,
+"phi_top": [],
+"n_edges_used": 6,
+"n_band_edges": 6,
+"n_band_edges_in_no_opt_tour": 0,
+"p_hist": [
+0,
+0,
+0,
+0,
+0,
+6
+],
+"gmean_p": 1.0,
+"tours_digest": [
+[
+0,
+3,
+5,
+1,
+2,
+4
+]
+],
+"opt": 2488,
+"eps": 50,
+"truncated": false,
+"band_edge_p0_fraction": 0.0
+}
+},
+"ok_sum_p": true,
+"pair_selfcheck_abs": 6.0
+},
+{
+"family": "uniform",
+"n": 6,
+"seed": 3,
+"opt": 2917,
+"eps_abs": [
+29,
+58
+],
+"row_seconds": 0.02,
+"stats": {
+"0": {
+"m": 1,
+"n": 6,
+"p_sum": 6.0,
+"sum_p2": 6.0,
+"pair_mean_overlap": 0.0,
+"co_identity": {
+"m2_holds": null
+},
+"pair_note": "exact over all C(m,2) pairs",
+"n_universal": 6,
+"n_uncertain": 0,
+"n_zero": 9,
+"H_marg": 0.0,
+"ln_m": 0.0,
+"entropy_gap": 0.0,
+"phi_min": null,
+"phi_max": null,
+"phi_mean": null,
+"phi_abs_mean": null,
+"phi_frac_negative": null,
+"phi_top": [],
+"n_edges_used": 6,
+"n_band_edges": 6,
+"n_band_edges_in_no_opt_tour": 0,
+"p_hist": [
+0,
+0,
+0,
+0,
+0,
+6
+],
+"gmean_p": 1.0,
+"tours_digest": [
+[
+0,
+1,
+3,
+5,
+4,
+2
+]
+],
+"opt": 2917,
+"eps": 0,
+"truncated": false,
+"band_edge_p0_fraction": 0.0
+},
+"29": {
+"m": 1,
+"n": 6,
+"p_sum": 6.0,
+"sum_p2": 6.0,
+"pair_mean_overlap": 0.0,
+"co_identity": {
+"m2_holds": null
+},
+"pair_note": "exact over all C(m,2) pairs",
+"n_universal": 6,
+"n_uncertain": 0,
+"n_zero": 9,
+"H_marg": 0.0,
+"ln_m": 0.0,
+"entropy_gap": 0.0,
+"phi_min": null,
+"phi_max": null,
+"phi_mean": null,
+"phi_abs_mean": null,
+"phi_frac_negative": null,
+"phi_top": [],
+"n_edges_used": 6,
+"n_band_edges": 6,
+"n_band_edges_in_no_opt_tour": 0,
+"p_hist": [
+0,
+0,
+0,
+0,
+0,
+6
+],
+"gmean_p": 1.0,
+"tours_digest": [
+[
+0,
+1,
+3,
+5,
+4,
+2
+]
+],
+"opt": 2917,
+"eps": 29,
+"truncated": false,
+"band_edge_p0_fraction": 0.0
+},
+"58": {
+"m": 1,
+"n": 6,
+"p_sum": 6.0,
+"sum_p2": 6.0,
+"pair_mean_overlap": 0.0,
+"co_identity": {
+"m2_holds": null
+},
+"pair_note": "exact over all C(m,2) pairs",
+"n_universal": 6,
+"n_uncertain": 0,
+"n_zero": 9,
+"H_marg": 0.0,
+"ln_m": 0.0,
+"entropy_gap": 0.0,
+"phi_min": null,
+"phi_max": null,
+"phi_mean": null,
+"phi_abs_mean": null,
+"phi_frac_negative": null,
+"phi_top": [],
+"n_edges_used": 6,
+"n_band_edges": 6,
+"n_band_edges_in_no_opt_tour": 0,
+"p_hist": [
+0,
+0,
+0,
+0,
+0,
+6
+],
+"gmean_p": 1.0,
+"tours_digest": [
+[
+0,
+1,
+3,
+5,
+4,
+2
+]
+],
+"opt": 2917,
+"eps": 58,
+"truncated": false,
+"band_edge_p0_fraction": 0.0
+}
+},
+"ok_sum_p": true,
+"pair_selfcheck_abs": 6.0
+},
+{
+"family": "uniform",
+"n": 7,
+"seed": 1,
+"opt": 2395,
+"eps_abs": [
+24,
+48
+],
+"row_seconds": 0.02,
+"stats": {
+"0": {
+"m": 1,
+"n": 7,
+"p_sum": 7.0,
+"sum_p2": 7.0,
+"pair_mean_overlap": 0.0,
+"co_identity": {
+"m2_holds": null
+},
+"pair_note": "exact over all C(m,2) pairs",
+"n_universal": 7,
+"n_uncertain": 0,
+"n_zero": 14,
+"H_marg": 0.0,
+"ln_m": 0.0,
+"entropy_gap": 0.0,
+"phi_min": null,
+"phi_max": null,
+"phi_mean": null,
+"phi_abs_mean": null,
+"phi_frac_negative": null,
+"phi_top": [],
+"n_edges_used": 7,
+"n_band_edges": 7,
+"n_band_edges_in_no_opt_tour": 0,
+"p_hist": [
+0,
+0,
+0,
+0,
+0,
+7
+],
+"gmean_p": 1.0,
+"tours_digest": [
+[
+0,
+5,
+1,
+3,
+2,
+4,
+6
+]
+],
+"opt": 2395,
+"eps": 0,
+"truncated": false,
+"band_edge_p0_fraction": 0.0
+},
+"24": {
+"m": 1,
+"n": 7,
+"p_sum": 7.0,
+"sum_p2": 7.0,
+"pair_mean_overlap": 0.0,
+"co_identity": {
+"m2_holds": null
+},
+"pair_note": "exact over all C(m,2) pairs",
+"n_universal": 7,
+"n_uncertain": 0,
+"n_zero": 14,
+"H_marg": 0.0,
+"ln_m": 0.0,
+"entropy_gap": 0.0,
+"phi_min": null,
+"phi_max": null,
+"phi_mean": null,
+"phi_abs_mean": null,
+"phi_frac_negative": null,
+"phi_top": [],
+"n_edges_used": 7,
+"n_band_edges": 7,
+"n_band_edges_in_no_opt_tour": 0,
+"p_hist": [
+0,
+0,
+0,
+0,
+0,
+7
+],
+"gmean_p": 1.0,
+"tours_digest": [
+[
+0,
+5,
+1,
+3,
+2,
+4,
+6
+]
+],
+"opt": 2395,
+"eps": 24,
+"truncated": false,
+"band_edge_p0_fraction": 0.0
+},
+"48": {
+"m": 1,
+"n": 7,
+"p_sum": 7.0,
+"sum_p2": 7.0,
+"pair_mean_overlap": 0.0,
+"co_identity": {
+"m2_holds": null
+},
+"pair_note": "exact over all C(m,2) pairs",
+"n_universal": 7,
+"n_uncertain": 0,
+"n_zero": 14,
+"H_marg": 0.0,
+"ln_m": 0.0,
+"entropy_gap": 0.0,
+"phi_min": null,
+"phi_max": null,
+"phi_mean": null,
+"phi_abs_mean": null,
+"phi_frac_negative": null,
+"phi_top": [],
+"n_edges_used": 7,
+"n_band_edges": 7,
+"n_band_edges_in_no_opt_tour": 0,
+"p_hist": [
+0,
+0,
+0,
+0,
+0,
+7
+],
+"gmean_p": 1.0,
+"tours_digest": [
+[
+0,
+5,
+1,
+3,
+2,
+4,
+6
+]
+],
+"opt": 2395,
+"eps": 48,
+"truncated": false,
+"band_edge_p0_fraction": 0.0
+}
+},
+"ok_sum_p": true,
+"pair_selfcheck_abs": 7.0
+},
+{
+"family": "uniform",
+"n": 7,
+"seed": 2,
+"opt": 2453,
+"eps_abs": [
+25,
+49
+],
+"row_seconds": 0.06,
+"stats": {
+"0": {
+"m": 1,
+"n": 7,
+"p_sum": 7.0,
+"sum_p2": 7.0,
+"pair_mean_overlap": 0.0,
+"co_identity": {
+"m2_holds": null
+},
+"pair_note": "exact over all C(m,2) pairs",
+"n_universal": 7,
+"n_uncertain": 0,
+"n_zero": 14,
+"H_marg": 0.0,
+"ln_m": 0.0,
+"entropy_gap": 0.0,
+"phi_min": null,
+"phi_max": null,
+"phi_mean": null,
+"phi_abs_mean": null,
+"phi_frac_negative": null,
+"phi_top": [],
+"n_edges_used": 7,
+"n_band_edges": 7,
+"n_band_edges_in_no_opt_tour": 0,
+"p_hist": [
+0,
+0,
+0,
+0,
+0,
+7
+],
+"gmean_p": 1.0,
+"tours_digest": [
+[
+0,
+2,
+3,
+6,
+1,
+5,
+4
+]
+],
+"opt": 2453,
+"eps": 0,
+"truncated": false,
+"band_edge_p0_fraction": 0.0
+},
+"25": {
+"m": 1,
+"n": 7,
+"p_sum": 7.0,
+"sum_p2": 7.0,
+"pair_mean_overlap": 0.0,
+"co_identity": {
+"m2_holds": null
+},
+"pair_note": "exact over all C(m,2) pairs",
+"n_universal": 7,
+"n_uncertain": 0,
+"n_zero": 14,
+"H_marg": 0.0,
+"ln_m": 0.0,
+"entropy_gap": 0.0,
+"phi_min": null,
+"phi_max": null,
+"phi_mean": null,
+"phi_abs_mean": null,
+"phi_frac_negative": null,
+"phi_top": [],
+"n_edges_used": 7,
+"n_band_edges": 7,
+"n_band_edges_in_no_opt_tour": 0,
+"p_hist": [
+0,
+0,
+0,
+0,
+0,
+7
+],
+"gmean_p": 1.0,
+"tours_digest": [
+[
+0,
+2,
+3,
+6,
+1,
+5,
+4
+]
+],
+"opt": 2453,
+"eps": 25,
+"truncated": false,
+"band_edge_p0_fraction": 0.0
+},
+"49": {
+"m": 1,
+"n": 7,
+"p_sum": 7.0,
+"sum_p2": 7.0,
+"pair_mean_overlap": 0.0,
+"co_identity": {
+"m2_holds": null
+},
+"pair_note": "exact over all C(m,2) pairs",
+"n_universal": 7,
+"n_uncertain": 0,
+"n_zero": 14,
+"H_marg": 0.0,
+"ln_m": 0.0,
+"entropy_gap": 0.0,
+"phi_min": null,
+"phi_max": null,
+"phi_mean": null,
+"phi_abs_mean": null,
+"phi_frac_negative": null,
+"phi_top": [],
+"n_edges_used": 7,
+"n_band_edges": 7,
+"n_band_edges_in_no_opt_tour": 0,
+"p_hist": [
+0,
+0,
+0,
+0,
+0,
+7
+],
+"gmean_p": 1.0,
+"tours_digest": [
+[
+0,
+2,
+3,
+6,
+1,
+5,
+4
+]
+],
+"opt": 2453,
+"eps": 49,
+"truncated": false,
+"band_edge_p0_fraction": 0.0
+}
+},
+"ok_sum_p": true,
+"pair_selfcheck_abs": 7.0
+},
+{
+"family": "uniform",
+"n": 7,
+"seed": 3,
+"opt": 2765,
+"eps_abs": [
+28,
+55
+],
+"row_seconds": 0.04,
+"stats": {
+"0": {
+"m": 1,
+"n": 7,
+"p_sum": 7.0,
+"sum_p2": 7.0,
+"pair_mean_overlap": 0.0,
+"co_identity": {
+"m2_holds": null
+},
+"pair_note": "exact over all C(m,2) pairs",
+"n_universal": 7,
+"n_uncertain": 0,
+"n_zero": 14,
+"H_marg": 0.0,
+"ln_m": 0.0,
+"entropy_gap": 0.0,
+"phi_min": null,
+"phi_max": null,
+"phi_mean": null,
+"phi_abs_mean": null,
+"phi_frac_negative": null,
+"phi_top": [],
+"n_edges_used": 7,
+"n_band_edges": 7,
+"n_band_edges_in_no_opt_tour": 0,
+"p_hist": [
+0,
+0,
+0,
+0,
+0,
+7
+],
+"gmean_p": 1.0,
+"tours_digest": [
+[
+0,
+2,
+1,
+6,
+5,
+4,
+3
+]
+],
+"opt": 2765,
+"eps": 0,
+"truncated": false,
+"band_edge_p0_fraction": 0.0
+},
+"28": {
+"m": 2,
+"n": 7,
+"p_sum": 7.0,
+"sum_p2": 6.0,
+"pair_mean_overlap": 5.0,
+"co_identity": {
+"m2_n_distinguishing_edges": 4,
+"m2_sum_p2": 6.0,
+"m2_overlap": 5.0,
+"m2_overlap_minus_sump2": -1.0,
+"m2_sum_cov": 0.0,
+"m2_cov_abs_quarter_on_D": true,
+"m2_cov_zero_off_D": true
+},
+"pair_note": "exact over all C(m,2) pairs",
+"n_universal": 5,
+"n_uncertain": 4,
+"n_zero": 12,
+"H_marg": 2.772588722239781,
+"ln_m": 0.6931471805599453,
+"entropy_gap": 2.0794415416798357,
+"phi_min": -2.0,
+"phi_max": 2.0,
+"phi_mean": -0.6666666666666666,
+"phi_abs_mean": 2.0,
+"phi_frac_negative": 0.6666666666666666,
+"phi_top": [
+{
+"kind": "most_negative",
+"e": [
+0,
+1
+],
+"f": [
+0,
+2
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.0,
+"phi": -2.0
+},
+{
+"kind": "most_negative",
+"e": [
+0,
+1
+],
+"f": [
+1,
+6
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.0,
+"phi": -2.0
+},
+{
+"kind": "most_negative",
+"e": [
+1,
+6
+],
+"f": [
+2,
+6
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.0,
+"phi": -2.0
+},
+{
+"kind": "most_positive",
+"e": [
+0,
+1
+],
+"f": [
+2,
+6
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.5,
+"phi": 2.0
+},
+{
+"kind": "most_positive",
+"e": [
+0,
+2
+],
+"f": [
+1,
+6
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.5,
+"phi": 2.0
+},
+{
+"kind": "most_positive",
+"e": [
+0,
+2
+],
+"f": [
+2,
+6
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.0,
+"phi": -2.0
+}
+],
+"n_edges_used": 9,
+"n_band_edges": 14,
+"n_band_edges_in_no_opt_tour": 2,
+"p_hist": [
+0,
+0,
+0,
+4,
+0,
+5
+],
+"gmean_p": 0.7348672461377994,
+"tours_digest": [
+[
+0,
+1,
+2,
+6,
+5,
+4,
+3
+],
+[
+0,
+2,
+1,
+6,
+5,
+4,
+3
+]
+],
+"opt": 2765,
+"eps": 28,
+"truncated": false,
+"band_edge_p0_fraction": 0.14285714285714285
+},
+"55": {
+"m": 2,
+"n": 7,
+"p_sum": 7.0,
+"sum_p2": 6.0,
+"pair_mean_overlap": 5.0,
+"co_identity": {
+"m2_n_distinguishing_edges": 4,
+"m2_sum_p2": 6.0,
+"m2_overlap": 5.0,
+"m2_overlap_minus_sump2": -1.0,
+"m2_sum_cov": 0.0,
+"m2_cov_abs_quarter_on_D": true,
+"m2_cov_zero_off_D": true
+},
+"pair_note": "exact over all C(m,2) pairs",
+"n_universal": 5,
+"n_uncertain": 4,
+"n_zero": 12,
+"H_marg": 2.772588722239781,
+"ln_m": 0.6931471805599453,
+"entropy_gap": 2.0794415416798357,
+"phi_min": -2.0,
+"phi_max": 2.0,
+"phi_mean": -0.6666666666666666,
+"phi_abs_mean": 2.0,
+"phi_frac_negative": 0.6666666666666666,
+"phi_top": [
+{
+"kind": "most_negative",
+"e": [
+0,
+1
+],
+"f": [
+0,
+2
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.0,
+"phi": -2.0
+},
+{
+"kind": "most_negative",
+"e": [
+0,
+1
+],
+"f": [
+1,
+6
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.0,
+"phi": -2.0
+},
+{
+"kind": "most_negative",
+"e": [
+1,
+6
+],
+"f": [
+2,
+6
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.0,
+"phi": -2.0
+},
+{
+"kind": "most_positive",
+"e": [
+0,
+1
+],
+"f": [
+2,
+6
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.5,
+"phi": 2.0
+},
+{
+"kind": "most_positive",
+"e": [
+0,
+2
+],
+"f": [
+1,
+6
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.5,
+"phi": 2.0
+},
+{
+"kind": "most_positive",
+"e": [
+0,
+2
+],
+"f": [
+2,
+6
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.0,
+"phi": -2.0
+}
+],
+"n_edges_used": 9,
+"n_band_edges": 14,
+"n_band_edges_in_no_opt_tour": 2,
+"p_hist": [
+0,
+0,
+0,
+4,
+0,
+5
+],
+"gmean_p": 0.7348672461377994,
+"tours_digest": [
+[
+0,
+1,
+2,
+6,
+5,
+4,
+3
+],
+[
+0,
+2,
+1,
+6,
+5,
+4,
+3
+]
+],
+"opt": 2765,
+"eps": 55,
+"truncated": false,
+"band_edge_p0_fraction": 0.14285714285714285
+}
+},
+"ok_sum_p": true,
+"pair_selfcheck_abs": 7.0
+},
+{
+"family": "uniform",
+"n": 8,
+"seed": 1,
+"opt": 2513,
+"eps_abs": [
+25,
+50
+],
+"row_seconds": 0.08,
+"stats": {
+"0": {
+"m": 1,
+"n": 8,
+"p_sum": 8.0,
+"sum_p2": 8.0,
+"pair_mean_overlap": 0.0,
+"co_identity": {
+"m2_holds": null
+},
+"pair_note": "exact over all C(m,2) pairs",
+"n_universal": 8,
+"n_uncertain": 0,
+"n_zero": 20,
+"H_marg": 0.0,
+"ln_m": 0.0,
+"entropy_gap": 0.0,
+"phi_min": null,
+"phi_max": null,
+"phi_mean": null,
+"phi_abs_mean": null,
+"phi_frac_negative": null,
+"phi_top": [],
+"n_edges_used": 8,
+"n_band_edges": 8,
+"n_band_edges_in_no_opt_tour": 0,
+"p_hist": [
+0,
+0,
+0,
+0,
+0,
+8
+],
+"gmean_p": 1.0,
+"tours_digest": [
+[
+0,
+2,
+7,
+1,
+5,
+4,
+3,
+6
+]
+],
+"opt": 2513,
+"eps": 0,
+"truncated": false,
+"band_edge_p0_fraction": 0.0
+},
+"25": {
+"m": 1,
+"n": 8,
+"p_sum": 8.0,
+"sum_p2": 8.0,
+"pair_mean_overlap": 0.0,
+"co_identity": {
+"m2_holds": null
+},
+"pair_note": "exact over all C(m,2) pairs",
+"n_universal": 8,
+"n_uncertain": 0,
+"n_zero": 20,
+"H_marg": 0.0,
+"ln_m": 0.0,
+"entropy_gap": 0.0,
+"phi_min": null,
+"phi_max": null,
+"phi_mean": null,
+"phi_abs_mean": null,
+"phi_frac_negative": null,
+"phi_top": [],
+"n_edges_used": 8,
+"n_band_edges": 8,
+"n_band_edges_in_no_opt_tour": 0,
+"p_hist": [
+0,
+0,
+0,
+0,
+0,
+8
+],
+"gmean_p": 1.0,
+"tours_digest": [
+[
+0,
+2,
+7,
+1,
+5,
+4,
+3,
+6
+]
+],
+"opt": 2513,
+"eps": 25,
+"truncated": false,
+"band_edge_p0_fraction": 0.0
+},
+"50": {
+"m": 1,
+"n": 8,
+"p_sum": 8.0,
+"sum_p2": 8.0,
+"pair_mean_overlap": 0.0,
+"co_identity": {
+"m2_holds": null
+},
+"pair_note": "exact over all C(m,2) pairs",
+"n_universal": 8,
+"n_uncertain": 0,
+"n_zero": 20,
+"H_marg": 0.0,
+"ln_m": 0.0,
+"entropy_gap": 0.0,
+"phi_min": null,
+"phi_max": null,
+"phi_mean": null,
+"phi_abs_mean": null,
+"phi_frac_negative": null,
+"phi_top": [],
+"n_edges_used": 8,
+"n_band_edges": 8,
+"n_band_edges_in_no_opt_tour": 0,
+"p_hist": [
+0,
+0,
+0,
+0,
+0,
+8
+],
+"gmean_p": 1.0,
+"tours_digest": [
+[
+0,
+2,
+7,
+1,
+5,
+4,
+3,
+6
+]
+],
+"opt": 2513,
+"eps": 50,
+"truncated": false,
+"band_edge_p0_fraction": 0.0
+}
+},
+"ok_sum_p": true,
+"pair_selfcheck_abs": 8.0
+},
+{
+"family": "uniform",
+"n": 8,
+"seed": 2,
+"opt": 2648,
+"eps_abs": [
+26,
+53
+],
+"row_seconds": 0.09,
+"stats": {
+"0": {
+"m": 1,
+"n": 8,
+"p_sum": 8.0,
+"sum_p2": 8.0,
+"pair_mean_overlap": 0.0,
+"co_identity": {
+"m2_holds": null
+},
+"pair_note": "exact over all C(m,2) pairs",
+"n_universal": 8,
+"n_uncertain": 0,
+"n_zero": 20,
+"H_marg": 0.0,
+"ln_m": 0.0,
+"entropy_gap": 0.0,
+"phi_min": null,
+"phi_max": null,
+"phi_mean": null,
+"phi_abs_mean": null,
+"phi_frac_negative": null,
+"phi_top": [],
+"n_edges_used": 8,
+"n_band_edges": 8,
+"n_band_edges_in_no_opt_tour": 0,
+"p_hist": [
+0,
+0,
+0,
+0,
+0,
+8
+],
+"gmean_p": 1.0,
+"tours_digest": [
+[
+0,
+1,
+5,
+2,
+6,
+7,
+4,
+3
+]
+],
+"opt": 2648,
+"eps": 0,
+"truncated": false,
+"band_edge_p0_fraction": 0.0
+},
+"26": {
+"m": 1,
+"n": 8,
+"p_sum": 8.0,
+"sum_p2": 8.0,
+"pair_mean_overlap": 0.0,
+"co_identity": {
+"m2_holds": null
+},
+"pair_note": "exact over all C(m,2) pairs",
+"n_universal": 8,
+"n_uncertain": 0,
+"n_zero": 20,
+"H_marg": 0.0,
+"ln_m": 0.0,
+"entropy_gap": 0.0,
+"phi_min": null,
+"phi_max": null,
+"phi_mean": null,
+"phi_abs_mean": null,
+"phi_frac_negative": null,
+"phi_top": [],
+"n_edges_used": 8,
+"n_band_edges": 8,
+"n_band_edges_in_no_opt_tour": 0,
+"p_hist": [
+0,
+0,
+0,
+0,
+0,
+8
+],
+"gmean_p": 1.0,
+"tours_digest": [
+[
+0,
+1,
+5,
+2,
+6,
+7,
+4,
+3
+]
+],
+"opt": 2648,
+"eps": 26,
+"truncated": false,
+"band_edge_p0_fraction": 0.0
+},
+"53": {
+"m": 1,
+"n": 8,
+"p_sum": 8.0,
+"sum_p2": 8.0,
+"pair_mean_overlap": 0.0,
+"co_identity": {
+"m2_holds": null
+},
+"pair_note": "exact over all C(m,2) pairs",
+"n_universal": 8,
+"n_uncertain": 0,
+"n_zero": 20,
+"H_marg": 0.0,
+"ln_m": 0.0,
+"entropy_gap": 0.0,
+"phi_min": null,
+"phi_max": null,
+"phi_mean": null,
+"phi_abs_mean": null,
+"phi_frac_negative": null,
+"phi_top": [],
+"n_edges_used": 8,
+"n_band_edges": 8,
+"n_band_edges_in_no_opt_tour": 0,
+"p_hist": [
+0,
+0,
+0,
+0,
+0,
+8
+],
+"gmean_p": 1.0,
+"tours_digest": [
+[
+0,
+1,
+5,
+2,
+6,
+7,
+4,
+3
+]
+],
+"opt": 2648,
+"eps": 53,
+"truncated": false,
+"band_edge_p0_fraction": 0.0
+}
+},
+"ok_sum_p": true,
+"pair_selfcheck_abs": 8.0
+},
+{
+"family": "uniform",
+"n": 8,
+"seed": 3,
+"opt": 3083,
+"eps_abs": [
+31,
+62
+],
+"row_seconds": 0.1,
+"stats": {
+"0": {
+"m": 1,
+"n": 8,
+"p_sum": 8.0,
+"sum_p2": 8.0,
+"pair_mean_overlap": 0.0,
+"co_identity": {
+"m2_holds": null
+},
+"pair_note": "exact over all C(m,2) pairs",
+"n_universal": 8,
+"n_uncertain": 0,
+"n_zero": 20,
+"H_marg": 0.0,
+"ln_m": 0.0,
+"entropy_gap": 0.0,
+"phi_min": null,
+"phi_max": null,
+"phi_mean": null,
+"phi_abs_mean": null,
+"phi_frac_negative": null,
+"phi_top": [],
+"n_edges_used": 8,
+"n_band_edges": 8,
+"n_band_edges_in_no_opt_tour": 0,
+"p_hist": [
+0,
+0,
+0,
+0,
+0,
+8
+],
+"gmean_p": 1.0,
+"tours_digest": [
+[
+0,
+4,
+1,
+7,
+6,
+3,
+2,
+5
+]
+],
+"opt": 3083,
+"eps": 0,
+"truncated": false,
+"band_edge_p0_fraction": 0.0
+},
+"31": {
+"m": 1,
+"n": 8,
+"p_sum": 8.0,
+"sum_p2": 8.0,
+"pair_mean_overlap": 0.0,
+"co_identity": {
+"m2_holds": null
+},
+"pair_note": "exact over all C(m,2) pairs",
+"n_universal": 8,
+"n_uncertain": 0,
+"n_zero": 20,
+"H_marg": 0.0,
+"ln_m": 0.0,
+"entropy_gap": 0.0,
+"phi_min": null,
+"phi_max": null,
+"phi_mean": null,
+"phi_abs_mean": null,
+"phi_frac_negative": null,
+"phi_top": [],
+"n_edges_used": 8,
+"n_band_edges": 8,
+"n_band_edges_in_no_opt_tour": 0,
+"p_hist": [
+0,
+0,
+0,
+0,
+0,
+8
+],
+"gmean_p": 1.0,
+"tours_digest": [
+[
+0,
+4,
+1,
+7,
+6,
+3,
+2,
+5
+]
+],
+"opt": 3083,
+"eps": 31,
+"truncated": false,
+"band_edge_p0_fraction": 0.0
+},
+"62": {
+"m": 1,
+"n": 8,
+"p_sum": 8.0,
+"sum_p2": 8.0,
+"pair_mean_overlap": 0.0,
+"co_identity": {
+"m2_holds": null
+},
+"pair_note": "exact over all C(m,2) pairs",
+"n_universal": 8,
+"n_uncertain": 0,
+"n_zero": 20,
+"H_marg": 0.0,
+"ln_m": 0.0,
+"entropy_gap": 0.0,
+"phi_min": null,
+"phi_max": null,
+"phi_mean": null,
+"phi_abs_mean": null,
+"phi_frac_negative": null,
+"phi_top": [],
+"n_edges_used": 8,
+"n_band_edges": 8,
+"n_band_edges_in_no_opt_tour": 0,
+"p_hist": [
+0,
+0,
+0,
+0,
+0,
+8
+],
+"gmean_p": 1.0,
+"tours_digest": [
+[
+0,
+4,
+1,
+7,
+6,
+3,
+2,
+5
+]
+],
+"opt": 3083,
+"eps": 62,
+"truncated": false,
+"band_edge_p0_fraction": 0.0
+}
+},
+"ok_sum_p": true,
+"pair_selfcheck_abs": 8.0
+},
+{
+"family": "uniform",
+"n": 9,
+"seed": 1,
+"opt": 3148,
+"eps_abs": [
+31,
+63
+],
+"row_seconds": 0.21,
+"stats": {
+"0": {
+"m": 1,
+"n": 9,
+"p_sum": 9.0,
+"sum_p2": 9.0,
+"pair_mean_overlap": 0.0,
+"co_identity": {
+"m2_holds": null
+},
+"pair_note": "exact over all C(m,2) pairs",
+"n_universal": 9,
+"n_uncertain": 0,
+"n_zero": 27,
+"H_marg": 0.0,
+"ln_m": 0.0,
+"entropy_gap": 0.0,
+"phi_min": null,
+"phi_max": null,
+"phi_mean": null,
+"phi_abs_mean": null,
+"phi_frac_negative": null,
+"phi_top": [],
+"n_edges_used": 9,
+"n_band_edges": 9,
+"n_band_edges_in_no_opt_tour": 0,
+"p_hist": [
+0,
+0,
+0,
+0,
+0,
+9
+],
+"gmean_p": 1.0,
+"tours_digest": [
+[
+0,
+1,
+6,
+5,
+2,
+7,
+4,
+8,
+3
+]
+],
+"opt": 3148,
+"eps": 0,
+"truncated": false,
+"band_edge_p0_fraction": 0.0
+},
+"31": {
+"m": 2,
+"n": 9,
+"p_sum": 9.0,
+"sum_p2": 8.0,
+"pair_mean_overlap": 7.0,
+"co_identity": {
+"m2_n_distinguishing_edges": 4,
+"m2_sum_p2": 8.0,
+"m2_overlap": 7.0,
+"m2_overlap_minus_sump2": -1.0,
+"m2_sum_cov": 0.0,
+"m2_cov_abs_quarter_on_D": true,
+"m2_cov_zero_off_D": true
+},
+"pair_note": "exact over all C(m,2) pairs",
+"n_universal": 7,
+"n_uncertain": 4,
+"n_zero": 25,
+"H_marg": 2.772588722239781,
+"ln_m": 0.6931471805599453,
+"entropy_gap": 2.0794415416798357,
+"phi_min": -2.0,
+"phi_max": 2.0,
+"phi_mean": -0.6666666666666666,
+"phi_abs_mean": 2.0,
+"phi_frac_negative": 0.6666666666666666,
+"phi_top": [
+{
+"kind": "most_negative",
+"e": [
+2,
+6
+],
+"f": [
+2,
+7
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.0,
+"phi": -2.0
+},
+{
+"kind": "most_negative",
+"e": [
+2,
+6
+],
+"f": [
+5,
+6
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.0,
+"phi": -2.0
+},
+{
+"kind": "most_negative",
+"e": [
+5,
+6
+],
+"f": [
+5,
+7
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.0,
+"phi": -2.0
+},
+{
+"kind": "most_positive",
+"e": [
+2,
+6
+],
+"f": [
+5,
+7
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.5,
+"phi": 2.0
+},
+{
+"kind": "most_positive",
+"e": [
+2,
+7
+],
+"f": [
+5,
+6
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.5,
+"phi": 2.0
+},
+{
+"kind": "most_positive",
+"e": [
+2,
+7
+],
+"f": [
+5,
+7
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.0,
+"phi": -2.0
+}
+],
+"n_edges_used": 11,
+"n_band_edges": 18,
+"n_band_edges_in_no_opt_tour": 2,
+"p_hist": [
+0,
+0,
+0,
+4,
+0,
+7
+],
+"gmean_p": 0.7772031408854596,
+"tours_digest": [
+[
+0,
+1,
+6,
+2,
+5,
+7,
+4,
+8,
+3
+],
+[
+0,
+1,
+6,
+5,
+2,
+7,
+4,
+8,
+3
+]
+],
+"opt": 3148,
+"eps": 31,
+"truncated": false,
+"band_edge_p0_fraction": 0.1111111111111111
+},
+"63": {
+"m": 2,
+"n": 9,
+"p_sum": 9.0,
+"sum_p2": 8.0,
+"pair_mean_overlap": 7.0,
+"co_identity": {
+"m2_n_distinguishing_edges": 4,
+"m2_sum_p2": 8.0,
+"m2_overlap": 7.0,
+"m2_overlap_minus_sump2": -1.0,
+"m2_sum_cov": 0.0,
+"m2_cov_abs_quarter_on_D": true,
+"m2_cov_zero_off_D": true
+},
+"pair_note": "exact over all C(m,2) pairs",
+"n_universal": 7,
+"n_uncertain": 4,
+"n_zero": 25,
+"H_marg": 2.772588722239781,
+"ln_m": 0.6931471805599453,
+"entropy_gap": 2.0794415416798357,
+"phi_min": -2.0,
+"phi_max": 2.0,
+"phi_mean": -0.6666666666666666,
+"phi_abs_mean": 2.0,
+"phi_frac_negative": 0.6666666666666666,
+"phi_top": [
+{
+"kind": "most_negative",
+"e": [
+2,
+6
+],
+"f": [
+2,
+7
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.0,
+"phi": -2.0
+},
+{
+"kind": "most_negative",
+"e": [
+2,
+6
+],
+"f": [
+5,
+6
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.0,
+"phi": -2.0
+},
+{
+"kind": "most_negative",
+"e": [
+5,
+6
+],
+"f": [
+5,
+7
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.0,
+"phi": -2.0
+},
+{
+"kind": "most_positive",
+"e": [
+2,
+6
+],
+"f": [
+5,
+7
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.5,
+"phi": 2.0
+},
+{
+"kind": "most_positive",
+"e": [
+2,
+7
+],
+"f": [
+5,
+6
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.5,
+"phi": 2.0
+},
+{
+"kind": "most_positive",
+"e": [
+2,
+7
+],
+"f": [
+5,
+7
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.0,
+"phi": -2.0
+}
+],
+"n_edges_used": 11,
+"n_band_edges": 18,
+"n_band_edges_in_no_opt_tour": 2,
+"p_hist": [
+0,
+0,
+0,
+4,
+0,
+7
+],
+"gmean_p": 0.7772031408854596,
+"tours_digest": [
+[
+0,
+1,
+6,
+2,
+5,
+7,
+4,
+8,
+3
+],
+[
+0,
+1,
+6,
+5,
+2,
+7,
+4,
+8,
+3
+]
+],
+"opt": 3148,
+"eps": 63,
+"truncated": false,
+"band_edge_p0_fraction": 0.1111111111111111
+}
+},
+"ok_sum_p": true,
+"pair_selfcheck_abs": 9.0
+},
+{
+"family": "uniform",
+"n": 9,
+"seed": 2,
+"opt": 2674,
+"eps_abs": [
+27,
+53
+],
+"row_seconds": 0.19,
+"stats": {
+"0": {
+"m": 1,
+"n": 9,
+"p_sum": 9.0,
+"sum_p2": 9.0,
+"pair_mean_overlap": 0.0,
+"co_identity": {
+"m2_holds": null
+},
+"pair_note": "exact over all C(m,2) pairs",
+"n_universal": 9,
+"n_uncertain": 0,
+"n_zero": 27,
+"H_marg": 0.0,
+"ln_m": 0.0,
+"entropy_gap": 0.0,
+"phi_min": null,
+"phi_max": null,
+"phi_mean": null,
+"phi_abs_mean": null,
+"phi_frac_negative": null,
+"phi_top": [],
+"n_edges_used": 9,
+"n_band_edges": 9,
+"n_band_edges_in_no_opt_tour": 0,
+"p_hist": [
+0,
+0,
+0,
+0,
+0,
+9
+],
+"gmean_p": 1.0,
+"tours_digest": [
+[
+0,
+2,
+6,
+1,
+4,
+8,
+5,
+7,
+3
+]
+],
+"opt": 2674,
+"eps": 0,
+"truncated": false,
+"band_edge_p0_fraction": 0.0
+},
+"27": {
+"m": 2,
+"n": 9,
+"p_sum": 9.0,
+"sum_p2": 7.5,
+"pair_mean_overlap": 6.0,
+"co_identity": {
+"m2_n_distinguishing_edges": 6,
+"m2_sum_p2": 7.5,
+"m2_overlap": 6.0,
+"m2_overlap_minus_sump2": -1.5,
+"m2_sum_cov": 0.0,
+"m2_cov_abs_quarter_on_D": true,
+"m2_cov_zero_off_D": true
+},
+"pair_note": "exact over all C(m,2) pairs",
+"n_universal": 6,
+"n_uncertain": 6,
+"n_zero": 24,
+"H_marg": 4.1588830833596715,
+"ln_m": 0.6931471805599453,
+"entropy_gap": 3.465735902799726,
+"phi_min": -2.0,
+"phi_max": 2.0,
+"phi_mean": -0.4,
+"phi_abs_mean": 2.0,
+"phi_frac_negative": 0.6,
+"phi_top": [
+{
+"kind": "most_negative",
+"e": [
+1,
+4
+],
+"f": [
+1,
+5
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.0,
+"phi": -2.0
+},
+{
+"kind": "most_negative",
+"e": [
+1,
+4
+],
+"f": [
+1,
+8
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.0,
+"phi": -2.0
+},
+{
+"kind": "most_negative",
+"e": [
+1,
+4
+],
+"f": [
+4,
+6
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.0,
+"phi": -2.0
+},
+{
+"kind": "most_positive",
+"e": [
+1,
+8
+],
+"f": [
+4,
+6
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.5,
+"phi": 2.0
+},
+{
+"kind": "most_positive",
+"e": [
+1,
+6
+],
+"f": [
+5,
+8
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.5,
+"phi": 2.0
+},
+{
+"kind": "most_positive",
+"e": [
+1,
+5
+],
+"f": [
+4,
+6
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.5,
+"phi": 2.0
+}
+],
+"n_edges_used": 12,
+"n_band_edges": 18,
+"n_band_edges_in_no_opt_tour": 3,
+"p_hist": [
+0,
+0,
+0,
+6,
+0,
+6
+],
+"gmean_p": 0.7071067811865476,
+"tours_digest": [
+[
+0,
+2,
+6,
+1,
+4,
+8,
+5,
+7,
+3
+],
+[
+0,
+2,
+6,
+4,
+8,
+1,
+5,
+7,
+3
+]
+],
+"opt": 2674,
+"eps": 27,
+"truncated": false,
+"band_edge_p0_fraction": 0.16666666666666666
+},
+"53": {
+"m": 2,
+"n": 9,
+"p_sum": 9.0,
+"sum_p2": 7.5,
+"pair_mean_overlap": 6.0,
+"co_identity": {
+"m2_n_distinguishing_edges": 6,
+"m2_sum_p2": 7.5,
+"m2_overlap": 6.0,
+"m2_overlap_minus_sump2": -1.5,
+"m2_sum_cov": 0.0,
+"m2_cov_abs_quarter_on_D": true,
+"m2_cov_zero_off_D": true
+},
+"pair_note": "exact over all C(m,2) pairs",
+"n_universal": 6,
+"n_uncertain": 6,
+"n_zero": 24,
+"H_marg": 4.1588830833596715,
+"ln_m": 0.6931471805599453,
+"entropy_gap": 3.465735902799726,
+"phi_min": -2.0,
+"phi_max": 2.0,
+"phi_mean": -0.4,
+"phi_abs_mean": 2.0,
+"phi_frac_negative": 0.6,
+"phi_top": [
+{
+"kind": "most_negative",
+"e": [
+1,
+4
+],
+"f": [
+1,
+5
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.0,
+"phi": -2.0
+},
+{
+"kind": "most_negative",
+"e": [
+1,
+4
+],
+"f": [
+1,
+8
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.0,
+"phi": -2.0
+},
+{
+"kind": "most_negative",
+"e": [
+1,
+4
+],
+"f": [
+4,
+6
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.0,
+"phi": -2.0
+},
+{
+"kind": "most_positive",
+"e": [
+1,
+8
+],
+"f": [
+4,
+6
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.5,
+"phi": 2.0
+},
+{
+"kind": "most_positive",
+"e": [
+1,
+6
+],
+"f": [
+5,
+8
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.5,
+"phi": 2.0
+},
+{
+"kind": "most_positive",
+"e": [
+1,
+5
+],
+"f": [
+4,
+6
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.5,
+"phi": 2.0
+}
+],
+"n_edges_used": 12,
+"n_band_edges": 18,
+"n_band_edges_in_no_opt_tour": 3,
+"p_hist": [
+0,
+0,
+0,
+6,
+0,
+6
+],
+"gmean_p": 0.7071067811865476,
+"tours_digest": [
+[
+0,
+2,
+6,
+1,
+4,
+8,
+5,
+7,
+3
+],
+[
+0,
+2,
+6,
+4,
+8,
+1,
+5,
+7,
+3
+]
+],
+"opt": 2674,
+"eps": 53,
+"truncated": false,
+"band_edge_p0_fraction": 0.16666666666666666
+}
+},
+"ok_sum_p": true,
+"pair_selfcheck_abs": 9.0
+},
+{
+"family": "uniform",
+"n": 9,
+"seed": 3,
+"opt": 2690,
+"eps_abs": [
+27,
+54
+],
+"row_seconds": 0.15,
+"stats": {
+"0": {
+"m": 1,
+"n": 9,
+"p_sum": 9.0,
+"sum_p2": 9.0,
+"pair_mean_overlap": 0.0,
+"co_identity": {
+"m2_holds": null
+},
+"pair_note": "exact over all C(m,2) pairs",
+"n_universal": 9,
+"n_uncertain": 0,
+"n_zero": 27,
+"H_marg": 0.0,
+"ln_m": 0.0,
+"entropy_gap": 0.0,
+"phi_min": null,
+"phi_max": null,
+"phi_mean": null,
+"phi_abs_mean": null,
+"phi_frac_negative": null,
+"phi_top": [],
+"n_edges_used": 9,
+"n_band_edges": 9,
+"n_band_edges_in_no_opt_tour": 0,
+"p_hist": [
+0,
+0,
+0,
+0,
+0,
+9
+],
+"gmean_p": 1.0,
+"tours_digest": [
+[
+0,
+3,
+4,
+6,
+8,
+7,
+2,
+1,
+5
+]
+],
+"opt": 2690,
+"eps": 0,
+"truncated": false,
+"band_edge_p0_fraction": 0.0
+},
+"27": {
+"m": 2,
+"n": 9,
+"p_sum": 9.0,
+"sum_p2": 7.5,
+"pair_mean_overlap": 6.0,
+"co_identity": {
+"m2_n_distinguishing_edges": 6,
+"m2_sum_p2": 7.5,
+"m2_overlap": 6.0,
+"m2_overlap_minus_sump2": -1.5,
+"m2_sum_cov": 0.0,
+"m2_cov_abs_quarter_on_D": true,
+"m2_cov_zero_off_D": true
+},
+"pair_note": "exact over all C(m,2) pairs",
+"n_universal": 6,
+"n_uncertain": 6,
+"n_zero": 24,
+"H_marg": 4.1588830833596715,
+"ln_m": 0.6931471805599453,
+"entropy_gap": 3.465735902799726,
+"phi_min": -2.0,
+"phi_max": 2.0,
+"phi_mean": -0.4,
+"phi_abs_mean": 2.0,
+"phi_frac_negative": 0.6,
+"phi_top": [
+{
+"kind": "most_negative",
+"e": [
+1,
+2
+],
+"f": [
+1,
+7
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.0,
+"phi": -2.0
+},
+{
+"kind": "most_negative",
+"e": [
+1,
+2
+],
+"f": [
+2,
+6
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.0,
+"phi": -2.0
+},
+{
+"kind": "most_negative",
+"e": [
+1,
+2
+],
+"f": [
+2,
+8
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.0,
+"phi": -2.0
+},
+{
+"kind": "most_positive",
+"e": [
+2,
+7
+],
+"f": [
+6,
+8
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.5,
+"phi": 2.0
+},
+{
+"kind": "most_positive",
+"e": [
+2,
+6
+],
+"f": [
+2,
+8
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.5,
+"phi": 2.0
+},
+{
+"kind": "most_positive",
+"e": [
+1,
+7
+],
+"f": [
+2,
+8
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.5,
+"phi": 2.0
+}
+],
+"n_edges_used": 12,
+"n_band_edges": 18,
+"n_band_edges_in_no_opt_tour": 3,
+"p_hist": [
+0,
+0,
+0,
+6,
+0,
+6
+],
+"gmean_p": 0.7071067811865476,
+"tours_digest": [
+[
+0,
+3,
+4,
+6,
+2,
+8,
+7,
+1,
+5
+],
+[
+0,
+3,
+4,
+6,
+8,
+7,
+2,
+1,
+5
+]
+],
+"opt": 2690,
+"eps": 27,
+"truncated": false,
+"band_edge_p0_fraction": 0.16666666666666666
+},
+"54": {
+"m": 2,
+"n": 9,
+"p_sum": 9.0,
+"sum_p2": 7.5,
+"pair_mean_overlap": 6.0,
+"co_identity": {
+"m2_n_distinguishing_edges": 6,
+"m2_sum_p2": 7.5,
+"m2_overlap": 6.0,
+"m2_overlap_minus_sump2": -1.5,
+"m2_sum_cov": 0.0,
+"m2_cov_abs_quarter_on_D": true,
+"m2_cov_zero_off_D": true
+},
+"pair_note": "exact over all C(m,2) pairs",
+"n_universal": 6,
+"n_uncertain": 6,
+"n_zero": 24,
+"H_marg": 4.1588830833596715,
+"ln_m": 0.6931471805599453,
+"entropy_gap": 3.465735902799726,
+"phi_min": -2.0,
+"phi_max": 2.0,
+"phi_mean": -0.4,
+"phi_abs_mean": 2.0,
+"phi_frac_negative": 0.6,
+"phi_top": [
+{
+"kind": "most_negative",
+"e": [
+1,
+2
+],
+"f": [
+1,
+7
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.0,
+"phi": -2.0
+},
+{
+"kind": "most_negative",
+"e": [
+1,
+2
+],
+"f": [
+2,
+6
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.0,
+"phi": -2.0
+},
+{
+"kind": "most_negative",
+"e": [
+1,
+2
+],
+"f": [
+2,
+8
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.0,
+"phi": -2.0
+},
+{
+"kind": "most_positive",
+"e": [
+2,
+7
+],
+"f": [
+6,
+8
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.5,
+"phi": 2.0
+},
+{
+"kind": "most_positive",
+"e": [
+2,
+6
+],
+"f": [
+2,
+8
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.5,
+"phi": 2.0
+},
+{
+"kind": "most_positive",
+"e": [
+1,
+7
+],
+"f": [
+2,
+8
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.5,
+"phi": 2.0
+}
+],
+"n_edges_used": 12,
+"n_band_edges": 18,
+"n_band_edges_in_no_opt_tour": 3,
+"p_hist": [
+0,
+0,
+0,
+6,
+0,
+6
+],
+"gmean_p": 0.7071067811865476,
+"tours_digest": [
+[
+0,
+3,
+4,
+6,
+2,
+8,
+7,
+1,
+5
+],
+[
+0,
+3,
+4,
+6,
+8,
+7,
+2,
+1,
+5
+]
+],
+"opt": 2690,
+"eps": 54,
+"truncated": false,
+"band_edge_p0_fraction": 0.16666666666666666
+}
+},
+"ok_sum_p": true,
+"pair_selfcheck_abs": 9.0
+},
+{
+"family": "uniform",
+"n": 10,
+"seed": 1,
+"opt": 2855,
+"eps_abs": [
+29,
+57
+],
+"row_seconds": 0.35,
+"stats": {
+"0": {
+"m": 1,
+"n": 10,
+"p_sum": 10.0,
+"sum_p2": 10.0,
+"pair_mean_overlap": 0.0,
+"co_identity": {
+"m2_holds": null
+},
+"pair_note": "exact over all C(m,2) pairs",
+"n_universal": 10,
+"n_uncertain": 0,
+"n_zero": 35,
+"H_marg": 0.0,
+"ln_m": 0.0,
+"entropy_gap": 0.0,
+"phi_min": null,
+"phi_max": null,
+"phi_mean": null,
+"phi_abs_mean": null,
+"phi_frac_negative": null,
+"phi_top": [],
+"n_edges_used": 10,
+"n_band_edges": 10,
+"n_band_edges_in_no_opt_tour": 0,
+"p_hist": [
+0,
+0,
+0,
+0,
+0,
+10
+],
+"gmean_p": 1.0,
+"tours_digest": [
+[
+0,
+1,
+8,
+9,
+3,
+5,
+4,
+2,
+7,
+6
+]
+],
+"opt": 2855,
+"eps": 0,
+"truncated": false,
+"band_edge_p0_fraction": 0.0
+},
+"29": {
+"m": 1,
+"n": 10,
+"p_sum": 10.0,
+"sum_p2": 10.0,
+"pair_mean_overlap": 0.0,
+"co_identity": {
+"m2_holds": null
+},
+"pair_note": "exact over all C(m,2) pairs",
+"n_universal": 10,
+"n_uncertain": 0,
+"n_zero": 35,
+"H_marg": 0.0,
+"ln_m": 0.0,
+"entropy_gap": 0.0,
+"phi_min": null,
+"phi_max": null,
+"phi_mean": null,
+"phi_abs_mean": null,
+"phi_frac_negative": null,
+"phi_top": [],
+"n_edges_used": 10,
+"n_band_edges": 10,
+"n_band_edges_in_no_opt_tour": 0,
+"p_hist": [
+0,
+0,
+0,
+0,
+0,
+10
+],
+"gmean_p": 1.0,
+"tours_digest": [
+[
+0,
+1,
+8,
+9,
+3,
+5,
+4,
+2,
+7,
+6
+]
+],
+"opt": 2855,
+"eps": 29,
+"truncated": false,
+"band_edge_p0_fraction": 0.0
+},
+"57": {
+"m": 1,
+"n": 10,
+"p_sum": 10.0,
+"sum_p2": 10.0,
+"pair_mean_overlap": 0.0,
+"co_identity": {
+"m2_holds": null
+},
+"pair_note": "exact over all C(m,2) pairs",
+"n_universal": 10,
+"n_uncertain": 0,
+"n_zero": 35,
+"H_marg": 0.0,
+"ln_m": 0.0,
+"entropy_gap": 0.0,
+"phi_min": null,
+"phi_max": null,
+"phi_mean": null,
+"phi_abs_mean": null,
+"phi_frac_negative": null,
+"phi_top": [],
+"n_edges_used": 10,
+"n_band_edges": 10,
+"n_band_edges_in_no_opt_tour": 0,
+"p_hist": [
+0,
+0,
+0,
+0,
+0,
+10
+],
+"gmean_p": 1.0,
+"tours_digest": [
+[
+0,
+1,
+8,
+9,
+3,
+5,
+4,
+2,
+7,
+6
+]
+],
+"opt": 2855,
+"eps": 57,
+"truncated": false,
+"band_edge_p0_fraction": 0.0
+}
+},
+"ok_sum_p": true,
+"pair_selfcheck_abs": 10.0
+},
+{
+"family": "uniform",
+"n": 10,
+"seed": 2,
+"opt": 2405,
+"eps_abs": [
+24,
+48
+],
+"row_seconds": 0.35,
+"stats": {
+"0": {
+"m": 1,
+"n": 10,
+"p_sum": 10.0,
+"sum_p2": 10.0,
+"pair_mean_overlap": 0.0,
+"co_identity": {
+"m2_holds": null
+},
+"pair_note": "exact over all C(m,2) pairs",
+"n_universal": 10,
+"n_uncertain": 0,
+"n_zero": 35,
+"H_marg": 0.0,
+"ln_m": 0.0,
+"entropy_gap": 0.0,
+"phi_min": null,
+"phi_max": null,
+"phi_mean": null,
+"phi_abs_mean": null,
+"phi_frac_negative": null,
+"phi_top": [],
+"n_edges_used": 10,
+"n_band_edges": 10,
+"n_band_edges_in_no_opt_tour": 0,
+"p_hist": [
+0,
+0,
+0,
+0,
+0,
+10
+],
+"gmean_p": 1.0,
+"tours_digest": [
+[
+0,
+1,
+2,
+3,
+9,
+5,
+7,
+6,
+8,
+4
+]
+],
+"opt": 2405,
+"eps": 0,
+"truncated": false,
+"band_edge_p0_fraction": 0.0
+},
+"24": {
+"m": 3,
+"n": 10,
+"p_sum": 10.0,
+"sum_p2": 8.222222222222221,
+"pair_mean_overlap": 7.333333333333333,
+"co_identity": {
+"m2_holds": null
+},
+"pair_note": "exact over all C(m,2) pairs",
+"n_universal": 6,
+"n_uncertain": 8,
+"n_zero": 31,
+"H_marg": 5.092113346358502,
+"ln_m": 1.0986122886681098,
+"entropy_gap": 3.993501057690392,
+"phi_min": -1.5000000000000002,
+"phi_max": 1.5000000000000002,
+"phi_mean": -0.21428571428571433,
+"phi_abs_mean": 1.0714285714285714,
+"phi_frac_negative": 0.5714285714285714,
+"phi_top": [
+{
+"kind": "most_negative",
+"e": [
+3,
+5
+],
+"f": [
+3,
+9
+],
+"p_e": 0.3333333333333333,
+"p_f": 0.6666666666666666,
+"p_ef": 0.0,
+"phi": -1.5000000000000002
+},
+{
+"kind": "most_negative",
+"e": [
+3,
+5
+],
+"f": [
+5,
+7
+],
+"p_e": 0.3333333333333333,
+"p_f": 0.6666666666666666,
+"p_ef": 0.0,
+"phi": -1.5000000000000002
+},
+{
+"kind": "most_negative",
+"e": [
+4,
+6
+],
+"f": [
+6,
+7
+],
+"p_e": 0.3333333333333333,
+"p_f": 0.6666666666666666,
+"p_ef": 0.0,
+"phi": -1.5000000000000002
+},
+{
+"kind": "most_positive",
+"e": [
+4,
+6
+],
+"f": [
+7,
+8
+],
+"p_e": 0.3333333333333333,
+"p_f": 0.3333333333333333,
+"p_ef": 0.3333333432674408,
+"phi": 1.5000000000000002
+},
+{
+"kind": "most_positive",
+"e": [
+3,
+9
+],
+"f": [
+5,
+7
+],
+"p_e": 0.6666666666666666,
+"p_f": 0.6666666666666666,
+"p_ef": 0.6666666865348816,
+"phi": 1.5000000000000002
+},
+{
+"kind": "most_positive",
+"e": [
+3,
+5
+],
+"f": [
+7,
+9
+],
+"p_e": 0.3333333333333333,
+"p_f": 0.3333333333333333,
+"p_ef": 0.3333333432674408,
+"phi": 1.5
+}
+],
+"n_edges_used": 14,
+"n_band_edges": 30,
+"n_band_edges_in_no_opt_tour": 4,
+"p_hist": [
+0,
+0,
+4,
+4,
+0,
+6
+],
+"gmean_p": 0.6506805921222896,
+"tours_digest": [
+[
+0,
+1,
+2,
+3,
+5,
+9,
+7,
+6,
+8,
+4
+],
+[
+0,
+1,
+2,
+3,
+9,
+5,
+7,
+6,
+8,
+4
+],
+[
+0,
+1,
+2,
+3,
+9,
+5,
+7,
+8,
+6,
+4
+]
+],
+"opt": 2405,
+"eps": 24,
+"truncated": false,
+"band_edge_p0_fraction": 0.13333333333333333
+},
+"48": {
+"m": 4,
+"n": 10,
+"p_sum": 10.0,
+"sum_p2": 8.0,
+"pair_mean_overlap": 7.333333333333333,
+"co_identity": {
+"m2_holds": null
+},
+"pair_note": "exact over all C(m,2) pairs",
+"n_universal": 6,
+"n_uncertain": 8,
+"n_zero": 31,
+"H_marg": 5.545177444479562,
+"ln_m": 1.3862943611198906,
+"entropy_gap": 4.1588830833596715,
+"phi_min": -1.3333333333333333,
+"phi_max": 1.3333333333333333,
+"phi_mean": -0.19047619047619047,
+"phi_abs_mean": 0.5714285714285714,
+"phi_frac_negative": 0.2857142857142857,
+"phi_top": [
+{
+"kind": "most_negative",
+"e": [
+3,
+5
+],
+"f": [
+3,
+9
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.0,
+"phi": -1.3333333333333333
+},
+{
+"kind": "most_negative",
+"e": [
+3,
+5
+],
+"f": [
+5,
+7
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.0,
+"phi": -1.3333333333333333
+},
+{
+"kind": "most_negative",
+"e": [
+4,
+6
+],
+"f": [
+6,
+7
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.0,
+"phi": -1.3333333333333333
+},
+{
+"kind": "most_positive",
+"e": [
+4,
+8
+],
+"f": [
+6,
+7
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.5,
+"phi": 1.3333333333333333
+},
+{
+"kind": "most_positive",
+"e": [
+4,
+6
+],
+"f": [
+7,
+8
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.5,
+"phi": 1.3333333333333333
+},
+{
+"kind": "most_positive",
+"e": [
+3,
+5
+],
+"f": [
+7,
+9
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.5,
+"phi": 1.3333333333333333
+}
+],
+"n_edges_used": 14,
+"n_band_edges": 40,
+"n_band_edges_in_no_opt_tour": 8,
+"p_hist": [
+0,
+0,
+0,
+8,
+0,
+6
+],
+"gmean_p": 0.6729500963161781,
+"tours_digest": [
+[
+0,
+1,
+2,
+3,
+5,
+9,
+7,
+6,
+8,
+4
+],
+[
+0,
+1,
+2,
+3,
+5,
+9,
+7,
+8,
+6,
+4
+],
+[
+0,
+1,
+2,
+3,
+9,
+5,
+7,
+6,
+8,
+4
+],
+[
+0,
+1,
+2,
+3,
+9,
+5,
+7,
+8,
+6,
+4
+]
+],
+"opt": 2405,
+"eps": 48,
+"truncated": false,
+"band_edge_p0_fraction": 0.2
+}
+},
+"ok_sum_p": true,
+"pair_selfcheck_abs": 10.0
+},
+{
+"family": "uniform",
+"n": 10,
+"seed": 3,
+"opt": 3234,
+"eps_abs": [
+32,
+65
+],
+"row_seconds": 0.35,
+"stats": {
+"0": {
+"m": 1,
+"n": 10,
+"p_sum": 10.0,
+"sum_p2": 10.0,
+"pair_mean_overlap": 0.0,
+"co_identity": {
+"m2_holds": null
+},
+"pair_note": "exact over all C(m,2) pairs",
+"n_universal": 10,
+"n_uncertain": 0,
+"n_zero": 35,
+"H_marg": 0.0,
+"ln_m": 0.0,
+"entropy_gap": 0.0,
+"phi_min": null,
+"phi_max": null,
+"phi_mean": null,
+"phi_abs_mean": null,
+"phi_frac_negative": null,
+"phi_top": [],
+"n_edges_used": 10,
+"n_band_edges": 10,
+"n_band_edges_in_no_opt_tour": 0,
+"p_hist": [
+0,
+0,
+0,
+0,
+0,
+10
+],
+"gmean_p": 1.0,
+"tours_digest": [
+[
+0,
+5,
+7,
+6,
+3,
+4,
+1,
+8,
+2,
+9
+]
+],
+"opt": 3234,
+"eps": 0,
+"truncated": false,
+"band_edge_p0_fraction": 0.0
+},
+"32": {
+"m": 4,
+"n": 10,
+"p_sum": 10.0,
+"sum_p2": 7.5,
+"pair_mean_overlap": 6.666666666666667,
+"co_identity": {
+"m2_holds": null
+},
+"pair_note": "exact over all C(m,2) pairs",
+"n_universal": 5,
+"n_uncertain": 11,
+"n_zero": 29,
+"H_marg": 7.10137084239485,
+"ln_m": 1.3862943611198906,
+"entropy_gap": 5.715076481274959,
+"phi_min": -1.3333333333333335,
+"phi_max": 1.3333333333333333,
+"phi_mean": -0.13304324537485054,
+"phi_abs_mean": 0.6747266473691199,
+"phi_frac_negative": 0.45454545454545453,
+"phi_top": [
+{
+"kind": "most_negative",
+"e": [
+2,
+4
+],
+"f": [
+2,
+9
+],
+"p_e": 0.75,
+"p_f": 0.25,
+"p_ef": 0.0,
+"phi": -1.3333333333333335
+},
+{
+"kind": "most_negative",
+"e": [
+1,
+4
+],
+"f": [
+1,
+6
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.0,
+"phi": -1.3333333333333333
+},
+{
+"kind": "most_negative",
+"e": [
+1,
+6
+],
+"f": [
+3,
+6
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.0,
+"phi": -1.3333333333333333
+},
+{
+"kind": "most_positive",
+"e": [
+2,
+8
+],
+"f": [
+3,
+4
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.5,
+"phi": 1.3333333333333333
+},
+{
+"kind": "most_positive",
+"e": [
+1,
+4
+],
+"f": [
+3,
+6
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.5,
+"phi": 1.3333333333333333
+},
+{
+"kind": "most_positive",
+"e": [
+1,
+6
+],
+"f": [
+3,
+9
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.5,
+"phi": 1.3333333333333333
+}
+],
+"n_edges_used": 16,
+"n_band_edges": 40,
+"n_band_edges_in_no_opt_tour": 11,
+"p_hist": [
+0,
+0,
+3,
+7,
+1,
+5
+],
+"gmean_p": 0.559248022986911,
+"tours_digest": [
+[
+0,
+5,
+7,
+6,
+1,
+8,
+2,
+4,
+3,
+9
+],
+[
+0,
+5,
+7,
+6,
+1,
+8,
+4,
+2,
+3,
+9
+],
+[
+0,
+5,
+7,
+6,
+3,
+2,
+4,
+1,
+8,
+9
+],
+[
+0,
+5,
+7,
+6,
+3,
+4,
+1,
+8,
+2,
+9
+]
+],
+"opt": 3234,
+"eps": 32,
+"truncated": false,
+"band_edge_p0_fraction": 0.275
+},
+"65": {
+"m": 10,
+"n": 10,
+"p_sum": 10.0,
+"sum_p2": 7.04,
+"pair_mean_overlap": 6.711111111111111,
+"co_identity": {
+"m2_holds": null
+},
+"pair_note": "exact over all C(m,2) pairs",
+"n_universal": 3,
+"n_uncertain": 16,
+"n_zero": 26,
+"H_marg": 8.774620464456316,
+"ln_m": 2.302585092994046,
+"entropy_gap": 6.47203537146227,
+"phi_min": -1.111111111111111,
+"phi_max": 0.7407407407407407,
+"phi_mean": -0.07248058022969851,
+"phi_abs_mean": 0.32231727998754583,
+"phi_frac_negative": 0.55,
+"phi_top": [
+{
+"kind": "most_negative",
+"e": [
+0,
+3
+],
+"f": [
+0,
+9
+],
+"p_e": 0.1,
+"p_f": 0.9,
+"p_ef": 0.0,
+"phi": -1.111111111111111
+},
+{
+"kind": "most_negative",
+"e": [
+1,
+4
+],
+"f": [
+1,
+6
+],
+"p_e": 0.6,
+"p_f": 0.6,
+"p_ef": 0.20000000298023224,
+"phi": -0.7407407407407408
+},
+{
+"kind": "most_negative",
+"e": [
+3,
+6
+],
+"f": [
+3,
+9
+],
+"p_e": 0.2,
+"p_f": 0.6,
+"p_ef": 0.0,
+"phi": -0.6804138174397718
+},
+{
+"kind": "most_positive",
+"e": [
+1,
+6
+],
+"f": [
+4,
+8
+],
+"p_e": 0.6,
+"p_f": 0.4,
+"p_ef": 0.4000000059604645,
+"phi": 0.7407407407407407
+},
+{
+"kind": "most_positive",
+"e": [
+0,
+9
+],
+"f": [
+2,
+3
+],
+"p_e": 0.9,
+"p_f": 0.7,
+"p_ef": 0.699999988079071,
+"phi": 0.5657500857970175
+},
+{
+"kind": "most_positive",
+"e": [
+0,
+3
+],
+"f": [
+2,
+9
+],
+"p_e": 0.1,
+"p_f": 0.3,
+"p_ef": 0.10000000149011612,
+"phi": 0.5657500857970174
+}
+],
+"n_edges_used": 19,
+"n_band_edges": 100,
+"n_band_edges_in_no_opt_tour": 33,
+"p_hist": [
+0,
+5,
+3,
+6,
+1,
+4
+],
+"gmean_p": 0.413755184500142,
+"tours_digest": [
+[
+0,
+3,
+9,
+2,
+4,
+8,
+1,
+6,
+7,
+5
+],
+[
+0,
+5,
+7,
+6,
+1,
+4,
+3,
+2,
+8,
+9
+],
+[
+0,
+5,
+7,
+6,
+1,
+4,
+8,
+2,
+3,
+9
+],
+[
+0,
+5,
+7,
+6,
+1,
+8,
+2,
+4,
+3,
+9
+],
+[
+0,
+5,
+7,
+6,
+1,
+8,
+4,
+2,
+3,
+9
+],
+[
+0,
+5,
+7,
+6,
+1,
+8,
+4,
+3,
+2,
+9
+],
+[
+0,
+5,
+7,
+6,
+3,
+2,
+4,
+1,
+8,
+9
+],
+[
+0,
+5,
+7,
+6,
+3,
+4,
+1,
+8,
+2,
+9
+],
+[
+0,
+5,
+7,
+6,
+4,
+1,
+8,
+2,
+3,
+9
+],
+[
+0,
+5,
+7,
+6,
+8,
+1,
+4,
+2,
+3,
+9
+]
+],
+"opt": 3234,
+"eps": 65,
+"truncated": false,
+"band_edge_p0_fraction": 0.33
+}
+},
+"ok_sum_p": true,
+"pair_selfcheck_abs": 10.0
+},
+{
+"family": "uniform",
+"n": 11,
+"seed": 1,
+"opt": 3181,
+"eps_abs": [
+32,
+64
+],
+"row_seconds": 0.81,
+"stats": {
+"0": {
+"m": 1,
+"n": 11,
+"p_sum": 11.0,
+"sum_p2": 11.0,
+"pair_mean_overlap": 0.0,
+"co_identity": {
+"m2_holds": null
+},
+"pair_note": "exact over all C(m,2) pairs",
+"n_universal": 11,
+"n_uncertain": 0,
+"n_zero": 44,
+"H_marg": 0.0,
+"ln_m": 0.0,
+"entropy_gap": 0.0,
+"phi_min": null,
+"phi_max": null,
+"phi_mean": null,
+"phi_abs_mean": null,
+"phi_frac_negative": null,
+"phi_top": [],
+"n_edges_used": 11,
+"n_band_edges": 11,
+"n_band_edges_in_no_opt_tour": 0,
+"p_hist": [
+0,
+0,
+0,
+0,
+0,
+11
+],
+"gmean_p": 1.0,
+"tours_digest": [
+[
+0,
+2,
+1,
+5,
+10,
+9,
+6,
+8,
+3,
+7,
+4
+]
+],
+"opt": 3181,
+"eps": 0,
+"truncated": false,
+"band_edge_p0_fraction": 0.0
+},
+"32": {
+"m": 1,
+"n": 11,
+"p_sum": 11.0,
+"sum_p2": 11.0,
+"pair_mean_overlap": 0.0,
+"co_identity": {
+"m2_holds": null
+},
+"pair_note": "exact over all C(m,2) pairs",
+"n_universal": 11,
+"n_uncertain": 0,
+"n_zero": 44,
+"H_marg": 0.0,
+"ln_m": 0.0,
+"entropy_gap": 0.0,
+"phi_min": null,
+"phi_max": null,
+"phi_mean": null,
+"phi_abs_mean": null,
+"phi_frac_negative": null,
+"phi_top": [],
+"n_edges_used": 11,
+"n_band_edges": 11,
+"n_band_edges_in_no_opt_tour": 0,
+"p_hist": [
+0,
+0,
+0,
+0,
+0,
+11
+],
+"gmean_p": 1.0,
+"tours_digest": [
+[
+0,
+2,
+1,
+5,
+10,
+9,
+6,
+8,
+3,
+7,
+4
+]
+],
+"opt": 3181,
+"eps": 32,
+"truncated": false,
+"band_edge_p0_fraction": 0.0
+},
+"64": {
+"m": 2,
+"n": 11,
+"p_sum": 11.0,
+"sum_p2": 10.0,
+"pair_mean_overlap": 9.0,
+"co_identity": {
+"m2_n_distinguishing_edges": 4,
+"m2_sum_p2": 10.0,
+"m2_overlap": 9.0,
+"m2_overlap_minus_sump2": -1.0,
+"m2_sum_cov": 0.0,
+"m2_cov_abs_quarter_on_D": true,
+"m2_cov_zero_off_D": true
+},
+"pair_note": "exact over all C(m,2) pairs",
+"n_universal": 9,
+"n_uncertain": 4,
+"n_zero": 42,
+"H_marg": 2.772588722239781,
+"ln_m": 0.6931471805599453,
+"entropy_gap": 2.0794415416798357,
+"phi_min": -2.0,
+"phi_max": 2.0,
+"phi_mean": -0.6666666666666666,
+"phi_abs_mean": 2.0,
+"phi_frac_negative": 0.6666666666666666,
+"phi_top": [
+{
+"kind": "most_negative",
+"e": [
+1,
+2
+],
+"f": [
+1,
+9
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.0,
+"phi": -2.0
+},
+{
+"kind": "most_negative",
+"e": [
+1,
+2
+],
+"f": [
+2,
+10
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.0,
+"phi": -2.0
+},
+{
+"kind": "most_negative",
+"e": [
+2,
+10
+],
+"f": [
+9,
+10
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.0,
+"phi": -2.0
+},
+{
+"kind": "most_positive",
+"e": [
+1,
+2
+],
+"f": [
+9,
+10
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.5,
+"phi": 2.0
+},
+{
+"kind": "most_positive",
+"e": [
+1,
+9
+],
+"f": [
+2,
+10
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.5,
+"phi": 2.0
+},
+{
+"kind": "most_positive",
+"e": [
+1,
+9
+],
+"f": [
+9,
+10
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.0,
+"phi": -2.0
+}
+],
+"n_edges_used": 13,
+"n_band_edges": 22,
+"n_band_edges_in_no_opt_tour": 2,
+"p_hist": [
+0,
+0,
+0,
+4,
+0,
+9
+],
+"gmean_p": 0.8079330720145728,
+"tours_digest": [
+[
+0,
+2,
+1,
+5,
+10,
+9,
+6,
+8,
+3,
+7,
+4
+],
+[
+0,
+2,
+10,
+5,
+1,
+9,
+6,
+8,
+3,
+7,
+4
+]
+],
+"opt": 3181,
+"eps": 64,
+"truncated": false,
+"band_edge_p0_fraction": 0.09090909090909091
+}
+},
+"ok_sum_p": true,
+"pair_selfcheck_abs": 11.0
+},
+{
+"family": "uniform",
+"n": 11,
+"seed": 2,
+"opt": 3509,
+"eps_abs": [
+35,
+70
+],
+"row_seconds": 0.81,
+"stats": {
+"0": {
+"m": 1,
+"n": 11,
+"p_sum": 11.0,
+"sum_p2": 11.0,
+"pair_mean_overlap": 0.0,
+"co_identity": {
+"m2_holds": null
+},
+"pair_note": "exact over all C(m,2) pairs",
+"n_universal": 11,
+"n_uncertain": 0,
+"n_zero": 44,
+"H_marg": 0.0,
+"ln_m": 0.0,
+"entropy_gap": 0.0,
+"phi_min": null,
+"phi_max": null,
+"phi_mean": null,
+"phi_abs_mean": null,
+"phi_frac_negative": null,
+"phi_top": [],
+"n_edges_used": 11,
+"n_band_edges": 11,
+"n_band_edges_in_no_opt_tour": 0,
+"p_hist": [
+0,
+0,
+0,
+0,
+0,
+11
+],
+"gmean_p": 1.0,
+"tours_digest": [
+[
+0,
+1,
+7,
+8,
+4,
+2,
+5,
+9,
+6,
+10,
+3
+]
+],
+"opt": 3509,
+"eps": 0,
+"truncated": false,
+"band_edge_p0_fraction": 0.0
+},
+"35": {
+"m": 1,
+"n": 11,
+"p_sum": 11.0,
+"sum_p2": 11.0,
+"pair_mean_overlap": 0.0,
+"co_identity": {
+"m2_holds": null
+},
+"pair_note": "exact over all C(m,2) pairs",
+"n_universal": 11,
+"n_uncertain": 0,
+"n_zero": 44,
+"H_marg": 0.0,
+"ln_m": 0.0,
+"entropy_gap": 0.0,
+"phi_min": null,
+"phi_max": null,
+"phi_mean": null,
+"phi_abs_mean": null,
+"phi_frac_negative": null,
+"phi_top": [],
+"n_edges_used": 11,
+"n_band_edges": 11,
+"n_band_edges_in_no_opt_tour": 0,
+"p_hist": [
+0,
+0,
+0,
+0,
+0,
+11
+],
+"gmean_p": 1.0,
+"tours_digest": [
+[
+0,
+1,
+7,
+8,
+4,
+2,
+5,
+9,
+6,
+10,
+3
+]
+],
+"opt": 3509,
+"eps": 35,
+"truncated": false,
+"band_edge_p0_fraction": 0.0
+},
+"70": {
+"m": 1,
+"n": 11,
+"p_sum": 11.0,
+"sum_p2": 11.0,
+"pair_mean_overlap": 0.0,
+"co_identity": {
+"m2_holds": null
+},
+"pair_note": "exact over all C(m,2) pairs",
+"n_universal": 11,
+"n_uncertain": 0,
+"n_zero": 44,
+"H_marg": 0.0,
+"ln_m": 0.0,
+"entropy_gap": 0.0,
+"phi_min": null,
+"phi_max": null,
+"phi_mean": null,
+"phi_abs_mean": null,
+"phi_frac_negative": null,
+"phi_top": [],
+"n_edges_used": 11,
+"n_band_edges": 11,
+"n_band_edges_in_no_opt_tour": 0,
+"p_hist": [
+0,
+0,
+0,
+0,
+0,
+11
+],
+"gmean_p": 1.0,
+"tours_digest": [
+[
+0,
+1,
+7,
+8,
+4,
+2,
+5,
+9,
+6,
+10,
+3
+]
+],
+"opt": 3509,
+"eps": 70,
+"truncated": false,
+"band_edge_p0_fraction": 0.0
+}
+},
+"ok_sum_p": true,
+"pair_selfcheck_abs": 11.0
+},
+{
+"family": "uniform",
+"n": 11,
+"seed": 3,
+"opt": 3045,
+"eps_abs": [
+30,
+61
+],
+"row_seconds": 0.84,
+"stats": {
+"0": {
+"m": 1,
+"n": 11,
+"p_sum": 11.0,
+"sum_p2": 11.0,
+"pair_mean_overlap": 0.0,
+"co_identity": {
+"m2_holds": null
+},
+"pair_note": "exact over all C(m,2) pairs",
+"n_universal": 11,
+"n_uncertain": 0,
+"n_zero": 44,
+"H_marg": 0.0,
+"ln_m": 0.0,
+"entropy_gap": 0.0,
+"phi_min": null,
+"phi_max": null,
+"phi_mean": null,
+"phi_abs_mean": null,
+"phi_frac_negative": null,
+"phi_top": [],
+"n_edges_used": 11,
+"n_band_edges": 11,
+"n_band_edges_in_no_opt_tour": 0,
+"p_hist": [
+0,
+0,
+0,
+0,
+0,
+11
+],
+"gmean_p": 1.0,
+"tours_digest": [
+[
+0,
+2,
+4,
+9,
+6,
+5,
+8,
+10,
+7,
+1,
+3
+]
+],
+"opt": 3045,
+"eps": 0,
+"truncated": false,
+"band_edge_p0_fraction": 0.0
+},
+"30": {
+"m": 3,
+"n": 11,
+"p_sum": 11.0,
+"sum_p2": 9.222222222222221,
+"pair_mean_overlap": 8.333333333333334,
+"co_identity": {
+"m2_holds": null
+},
+"pair_note": "exact over all C(m,2) pairs",
+"n_universal": 7,
+"n_uncertain": 8,
+"n_zero": 40,
+"H_marg": 5.092113346358502,
+"ln_m": 1.0986122886681098,
+"entropy_gap": 3.993501057690392,
+"phi_min": -1.5000000000000002,
+"phi_max": 1.5000000000000002,
+"phi_mean": -0.21428571428571427,
+"phi_abs_mean": 1.0714285714285714,
+"phi_frac_negative": 0.5714285714285714,
+"phi_top": [
+{
+"kind": "most_negative",
+"e": [
+0,
+1
+],
+"f": [
+0,
+2
+],
+"p_e": 0.3333333333333333,
+"p_f": 0.6666666666666666,
+"p_ef": 0.0,
+"phi": -1.5000000000000002
+},
+{
+"kind": "most_negative",
+"e": [
+0,
+1
+],
+"f": [
+1,
+3
+],
+"p_e": 0.3333333333333333,
+"p_f": 0.6666666666666666,
+"p_ef": 0.0,
+"phi": -1.5000000000000002
+},
+{
+"kind": "most_negative",
+"e": [
+1,
+3
+],
+"f": [
+2,
+3
+],
+"p_e": 0.6666666666666666,
+"p_f": 0.3333333333333333,
+"p_ef": 0.0,
+"phi": -1.5000000000000002
+},
+{
+"kind": "most_positive",
+"e": [
+5,
+10
+],
+"f": [
+7,
+8
+],
+"p_e": 0.3333333333333333,
+"p_f": 0.3333333333333333,
+"p_ef": 0.3333333432674408,
+"phi": 1.5000000000000002
+},
+{
+"kind": "most_positive",
+"e": [
+0,
+2
+],
+"f": [
+1,
+3
+],
+"p_e": 0.6666666666666666,
+"p_f": 0.6666666666666666,
+"p_ef": 0.6666666865348816,
+"phi": 1.5000000000000002
+},
+{
+"kind": "most_positive",
+"e": [
+0,
+1
+],
+"f": [
+2,
+3
+],
+"p_e": 0.3333333333333333,
+"p_f": 0.3333333333333333,
+"p_ef": 0.3333333432674408,
+"phi": 1.5
+}
+],
+"n_edges_used": 15,
+"n_band_edges": 33,
+"n_band_edges_in_no_opt_tour": 4,
+"p_hist": [
+0,
+0,
+4,
+4,
+0,
+7
+],
+"gmean_p": 0.6695915992510076,
+"tours_digest": [
+[
+0,
+1,
+7,
+10,
+8,
+5,
+6,
+9,
+4,
+2,
+3
+],
+[
+0,
+2,
+4,
+9,
+6,
+5,
+8,
+10,
+7,
+1,
+3
+],
+[
+0,
+2,
+4,
+9,
+6,
+5,
+10,
+8,
+7,
+1,
+3
+]
+],
+"opt": 3045,
+"eps": 30,
+"truncated": false,
+"band_edge_p0_fraction": 0.12121212121212122
+},
+"61": {
+"m": 5,
+"n": 11,
+"p_sum": 11.0,
+"sum_p2": 8.760000000000002,
+"pair_mean_overlap": 8.2,
+"co_identity": {
+"m2_holds": null
+},
+"pair_note": "exact over all C(m,2) pairs",
+"n_universal": 7,
+"n_uncertain": 10,
+"n_zero": 38,
+"H_marg": 6.384898183150428,
+"ln_m": 1.6094379124341003,
+"entropy_gap": 4.775460270716327,
+"phi_min": -1.25,
+"phi_max": 1.25,
+"phi_mean": -0.1370181386215992,
+"phi_abs_mean": 0.5610733142802353,
+"phi_frac_negative": 0.5777777777777777,
+"phi_top": [
+{
+"kind": "most_negative",
+"e": [
+0,
+1
+],
+"f": [
+0,
+2
+],
+"p_e": 0.4,
+"p_f": 0.6,
+"p_ef": 0.0,
+"phi": -1.25
+},
+{
+"kind": "most_negative",
+"e": [
+0,
+2
+],
+"f": [
+2,
+3
+],
+"p_e": 0.6,
+"p_f": 0.4,
+"p_ef": 0.0,
+"phi": -1.25
+},
+{
+"kind": "most_negative",
+"e": [
+5,
+8
+],
+"f": [
+7,
+8
+],
+"p_e": 0.6,
+"p_f": 0.4,
+"p_ef": 0.0,
+"phi": -1.25
+},
+{
+"kind": "most_positive",
+"e": [
+5,
+10
+],
+"f": [
+7,
+8
+],
+"p_e": 0.4,
+"p_f": 0.4,
+"p_ef": 0.4000000059604645,
+"phi": 1.25
+},
+{
+"kind": "most_positive",
+"e": [
+0,
+1
+],
+"f": [
+2,
+3
+],
+"p_e": 0.4,
+"p_f": 0.4,
+"p_ef": 0.4000000059604645,
+"phi": 1.25
+},
+{
+"kind": "most_positive",
+"e": [
+1,
+10
+],
+"f": [
+3,
+7
+],
+"p_e": 0.2,
+"p_f": 0.2,
+"p_ef": 0.20000000298023224,
+"phi": 1.25
+}
+],
+"n_edges_used": 17,
+"n_band_edges": 55,
+"n_band_edges_in_no_opt_tour": 10,
+"p_hist": [
+0,
+2,
+6,
+2,
+0,
+7
+],
+"gmean_p": 0.5639219081139781,
+"tours_digest": [
+[
+0,
+1,
+7,
+8,
+10,
+5,
+6,
+9,
+4,
+2,
+3
+],
+[
+0,
+1,
+7,
+10,
+8,
+5,
+6,
+9,
+4,
+2,
+3
+],
+[
+0,
+2,
+4,
+9,
+6,
+5,
+8,
+10,
+1,
+7,
+3
+],
+[
+0,
+2,
+4,
+9,
+6,
+5,
+8,
+10,
+7,
+1,
+3
+],
+[
+0,
+2,
+4,
+9,
+6,
+5,
+10,
+8,
+7,
+1,
+3
+]
+],
+"opt": 3045,
+"eps": 61,
+"truncated": false,
+"band_edge_p0_fraction": 0.18181818181818182
+}
+},
+"ok_sum_p": true,
+"pair_selfcheck_abs": 11.0
+},
+{
+"family": "uniform",
+"n": 12,
+"seed": 1,
+"opt": 3471,
+"eps_abs": [
+35,
+69
+],
+"row_seconds": 1.92,
+"stats": {
+"0": {
+"m": 1,
+"n": 12,
+"p_sum": 12.0,
+"sum_p2": 12.0,
+"pair_mean_overlap": 0.0,
+"co_identity": {
+"m2_holds": null
+},
+"pair_note": "exact over all C(m,2) pairs",
+"n_universal": 12,
+"n_uncertain": 0,
+"n_zero": 54,
+"H_marg": 0.0,
+"ln_m": 0.0,
+"entropy_gap": 0.0,
+"phi_min": null,
+"phi_max": null,
+"phi_mean": null,
+"phi_abs_mean": null,
+"phi_frac_negative": null,
+"phi_top": [],
+"n_edges_used": 12,
+"n_band_edges": 12,
+"n_band_edges_in_no_opt_tour": 0,
+"p_hist": [
+0,
+0,
+0,
+0,
+0,
+12
+],
+"gmean_p": 1.0,
+"tours_digest": [
+[
+0,
+2,
+4,
+7,
+1,
+10,
+6,
+9,
+3,
+5,
+8,
+11
+]
+],
+"opt": 3471,
+"eps": 0,
+"truncated": false,
+"band_edge_p0_fraction": 0.0
+},
+"35": {
+"m": 3,
+"n": 12,
+"p_sum": 12.0,
+"sum_p2": 10.222222222222223,
+"pair_mean_overlap": 9.333333333333334,
+"co_identity": {
+"m2_holds": null
+},
+"pair_note": "exact over all C(m,2) pairs",
+"n_universal": 8,
+"n_uncertain": 8,
+"n_zero": 50,
+"H_marg": 5.092113346358502,
+"ln_m": 1.0986122886681098,
+"entropy_gap": 3.993501057690392,
+"phi_min": -1.5000000000000002,
+"phi_max": 1.5000000000000002,
+"phi_mean": -0.21428571428571427,
+"phi_abs_mean": 0.9642857142857143,
+"phi_frac_negative": 0.5714285714285714,
+"phi_top": [
+{
+"kind": "most_negative",
+"e": [
+2,
+4
+],
+"f": [
+2,
+5
+],
+"p_e": 0.6666666666666666,
+"p_f": 0.3333333333333333,
+"p_ef": 0.0,
+"phi": -1.5000000000000002
+},
+{
+"kind": "most_negative",
+"e": [
+3,
+5
+],
+"f": [
+4,
+5
+],
+"p_e": 0.3333333333333333,
+"p_f": 0.6666666666666666,
+"p_ef": 0.0,
+"phi": -1.5000000000000002
+},
+{
+"kind": "most_negative",
+"e": [
+3,
+5
+],
+"f": [
+3,
+8
+],
+"p_e": 0.3333333333333333,
+"p_f": 0.6666666666666666,
+"p_ef": 0.0,
+"phi": -1.5000000000000002
+},
+{
+"kind": "most_positive",
+"e": [
+3,
+8
+],
+"f": [
+4,
+5
+],
+"p_e": 0.6666666666666666,
+"p_f": 0.6666666666666666,
+"p_ef": 0.6666666865348816,
+"phi": 1.5000000000000002
+},
+{
+"kind": "most_positive",
+"e": [
+3,
+5
+],
+"f": [
+5,
+8
+],
+"p_e": 0.3333333333333333,
+"p_f": 0.3333333333333333,
+"p_ef": 0.3333333432674408,
+"phi": 1.5000000000000002
+},
+{
+"kind": "most_positive",
+"e": [
+4,
+7
+],
+"f": [
+5,
+8
+],
+"p_e": 0.6666666666666666,
+"p_f": 0.3333333333333333,
+"p_ef": 0.3333333432674408,
+"phi": 0.7500000000000001
+}
+],
+"n_edges_used": 16,
+"n_band_edges": 36,
+"n_band_edges_in_no_opt_tour": 6,
+"p_hist": [
+0,
+0,
+4,
+4,
+0,
+8
+],
+"gmean_p": 0.6865890479690392,
+"tours_digest": [
+[
+0,
+2,
+4,
+5,
+7,
+1,
+10,
+6,
+9,
+3,
+8,
+11
+],
+[
+0,
+2,
+4,
+7,
+1,
+10,
+6,
+9,
+3,
+5,
+8,
+11
+],
+[
+0,
+2,
+5,
+4,
+7,
+1,
+10,
+6,
+9,
+3,
+8,
+11
+]
+],
+"opt": 3471,
+"eps": 35,
+"truncated": false,
+"band_edge_p0_fraction": 0.16666666666666666
+},
+"69": {
+"m": 4,
+"n": 12,
+"p_sum": 12.0,
+"sum_p2": 9.875,
+"pair_mean_overlap": 9.166666666666666,
+"co_identity": {
+"m2_holds": null
+},
+"pair_note": "exact over all C(m,2) pairs",
+"n_universal": 7,
+"n_uncertain": 11,
+"n_zero": 48,
+"H_marg": 6.316498626748028,
+"ln_m": 1.3862943611198906,
+"entropy_gap": 4.930204265628137,
+"phi_min": -1.3333333333333335,
+"phi_max": 1.3333333333333335,
+"phi_mean": -0.13304324537485057,
+"phi_abs_mean": 0.6328929945510203,
+"phi_frac_negative": 0.5636363636363636,
+"phi_top": [
+{
+"kind": "most_negative",
+"e": [
+0,
+5
+],
+"f": [
+0,
+11
+],
+"p_e": 0.25,
+"p_f": 0.75,
+"p_ef": 0.0,
+"phi": -1.3333333333333335
+},
+{
+"kind": "most_negative",
+"e": [
+2,
+4
+],
+"f": [
+2,
+5
+],
+"p_e": 0.75,
+"p_f": 0.25,
+"p_ef": 0.0,
+"phi": -1.3333333333333335
+},
+{
+"kind": "most_negative",
+"e": [
+0,
+11
+],
+"f": [
+5,
+11
+],
+"p_e": 0.75,
+"p_f": 0.25,
+"p_ef": 0.0,
+"phi": -1.3333333333333335
+},
+{
+"kind": "most_positive",
+"e": [
+3,
+5
+],
+"f": [
+5,
+8
+],
+"p_e": 0.25,
+"p_f": 0.25,
+"p_ef": 0.25,
+"phi": 1.3333333333333335
+},
+{
+"kind": "most_positive",
+"e": [
+0,
+5
+],
+"f": [
+5,
+11
+],
+"p_e": 0.25,
+"p_f": 0.25,
+"p_ef": 0.25,
+"phi": 1.3333333333333335
+},
+{
+"kind": "most_positive",
+"e": [
+4,
+5
+],
+"f": [
+5,
+7
+],
+"p_e": 0.5,
+"p_f": 0.25,
+"p_ef": 0.25,
+"phi": 0.769800358919501
+}
+],
+"n_edges_used": 18,
+"n_band_edges": 48,
+"n_band_edges_in_no_opt_tour": 9,
+"p_hist": [
+0,
+0,
+6,
+1,
+4,
+7
+],
+"gmean_p": 0.5686241280637971,
+"tours_digest": [
+[
+0,
+2,
+4,
+5,
+7,
+1,
+10,
+6,
+9,
+3,
+8,
+11
+],
+[
+0,
+2,
+4,
+7,
+1,
+10,
+6,
+9,
+3,
+5,
+8,
+11
+],
+[
+0,
+2,
+4,
+7,
+1,
+10,
+6,
+9,
+3,
+8,
+11,
+5
+],
+[
+0,
+2,
+5,
+4,
+7,
+1,
+10,
+6,
+9,
+3,
+8,
+11
+]
+],
+"opt": 3471,
+"eps": 69,
+"truncated": false,
+"band_edge_p0_fraction": 0.1875
+}
+},
+"ok_sum_p": true,
+"pair_selfcheck_abs": 12.0
+},
+{
+"family": "uniform",
+"n": 12,
+"seed": 2,
+"opt": 3295,
+"eps_abs": [
+33,
+66
+],
+"row_seconds": 1.92,
+"stats": {
+"0": {
+"m": 1,
+"n": 12,
+"p_sum": 12.0,
+"sum_p2": 12.0,
+"pair_mean_overlap": 0.0,
+"co_identity": {
+"m2_holds": null
+},
+"pair_note": "exact over all C(m,2) pairs",
+"n_universal": 12,
+"n_uncertain": 0,
+"n_zero": 54,
+"H_marg": 0.0,
+"ln_m": 0.0,
+"entropy_gap": 0.0,
+"phi_min": null,
+"phi_max": null,
+"phi_mean": null,
+"phi_abs_mean": null,
+"phi_frac_negative": null,
+"phi_top": [],
+"n_edges_used": 12,
+"n_band_edges": 12,
+"n_band_edges_in_no_opt_tour": 0,
+"p_hist": [
+0,
+0,
+0,
+0,
+0,
+12
+],
+"gmean_p": 1.0,
+"tours_digest": [
+[
+0,
+9,
+2,
+3,
+4,
+10,
+7,
+6,
+1,
+8,
+5,
+11
+]
+],
+"opt": 3295,
+"eps": 0,
+"truncated": false,
+"band_edge_p0_fraction": 0.0
+},
+"33": {
+"m": 3,
+"n": 12,
+"p_sum": 12.0,
+"sum_p2": 10.0,
+"pair_mean_overlap": 9.0,
+"co_identity": {
+"m2_holds": null
+},
+"pair_note": "exact over all C(m,2) pairs",
+"n_universal": 8,
+"n_uncertain": 9,
+"n_zero": 49,
+"H_marg": 5.728627514653315,
+"ln_m": 1.0986122886681098,
+"entropy_gap": 4.630015225985205,
+"phi_min": -1.5000000000000002,
+"phi_max": 1.5000000000000002,
+"phi_mean": -0.1875,
+"phi_abs_mean": 0.9375,
+"phi_frac_negative": 0.5833333333333334,
+"phi_top": [
+{
+"kind": "most_negative",
+"e": [
+0,
+2
+],
+"f": [
+0,
+9
+],
+"p_e": 0.3333333333333333,
+"p_f": 0.6666666666666666,
+"p_ef": 0.0,
+"phi": -1.5000000000000002
+},
+{
+"kind": "most_negative",
+"e": [
+0,
+3
+],
+"f": [
+0,
+11
+],
+"p_e": 0.6666666666666666,
+"p_f": 0.3333333333333333,
+"p_ef": 0.0,
+"phi": -1.5000000000000002
+},
+{
+"kind": "most_negative",
+"e": [
+0,
+3
+],
+"f": [
+2,
+3
+],
+"p_e": 0.6666666666666666,
+"p_f": 0.3333333333333333,
+"p_ef": 0.0,
+"phi": -1.5000000000000002
+},
+{
+"kind": "most_positive",
+"e": [
+0,
+11
+],
+"f": [
+2,
+3
+],
+"p_e": 0.3333333333333333,
+"p_f": 0.3333333333333333,
+"p_ef": 0.3333333432674408,
+"phi": 1.5000000000000002
+},
+{
+"kind": "most_positive",
+"e": [
+2,
+4
+],
+"f": [
+3,
+11
+],
+"p_e": 0.3333333333333333,
+"p_f": 0.3333333333333333,
+"p_ef": 0.3333333432674408,
+"phi": 1.5000000000000002
+},
+{
+"kind": "most_positive",
+"e": [
+0,
+2
+],
+"f": [
+9,
+11
+],
+"p_e": 0.3333333333333333,
+"p_f": 0.3333333333333333,
+"p_ef": 0.3333333432674408,
+"phi": 1.5
+}
+],
+"n_edges_used": 17,
+"n_band_edges": 36,
+"n_band_edges_in_no_opt_tour": 6,
+"p_hist": [
+0,
+0,
+6,
+3,
+0,
+8
+],
+"gmean_p": 0.6317268486374482,
+"tours_digest": [
+[
+0,
+2,
+9,
+11,
+5,
+8,
+1,
+6,
+7,
+10,
+4,
+3
+],
+[
+0,
+3,
+11,
+5,
+8,
+1,
+6,
+7,
+10,
+4,
+2,
+9
+],
+[
+0,
+9,
+2,
+3,
+4,
+10,
+7,
+6,
+1,
+8,
+5,
+11
+]
+],
+"opt": 3295,
+"eps": 33,
+"truncated": false,
+"band_edge_p0_fraction": 0.16666666666666666
+},
+"66": {
+"m": 5,
+"n": 12,
+"p_sum": 11.999999999999998,
+"sum_p2": 9.92,
+"pair_mean_overlap": 9.4,
+"co_identity": {
+"m2_holds": null
+},
+"pair_note": "exact over all C(m,2) pairs",
+"n_universal": 8,
+"n_uncertain": 11,
+"n_zero": 47,
+"H_marg": 6.194863632804341,
+"ln_m": 1.6094379124341003,
+"entropy_gap": 4.585425720370241,
+"phi_min": -1.25,
+"phi_max": 1.25,
+"phi_mean": -0.125,
+"phi_abs_mean": 0.5279684536706882,
+"phi_frac_negative": 0.6181818181818182,
+"phi_top": [
+{
+"kind": "most_negative",
+"e": [
+0,
+2
+],
+"f": [
+0,
+9
+],
+"p_e": 0.4,
+"p_f": 0.6,
+"p_ef": 0.0,
+"phi": -1.25
+},
+{
+"kind": "most_negative",
+"e": [
+0,
+3
+],
+"f": [
+0,
+11
+],
+"p_e": 0.6,
+"p_f": 0.4,
+"p_ef": 0.0,
+"phi": -1.25
+},
+{
+"kind": "most_negative",
+"e": [
+3,
+4
+],
+"f": [
+3,
+11
+],
+"p_e": 0.8,
+"p_f": 0.2,
+"p_ef": 0.0,
+"phi": -1.25
+},
+{
+"kind": "most_positive",
+"e": [
+2,
+4
+],
+"f": [
+3,
+11
+],
+"p_e": 0.2,
+"p_f": 0.2,
+"p_ef": 0.20000000298023224,
+"phi": 1.25
+},
+{
+"kind": "most_positive",
+"e": [
+0,
+11
+],
+"f": [
+2,
+3
+],
+"p_e": 0.4,
+"p_f": 0.2,
+"p_ef": 0.20000000298023224,
+"phi": 0.7654655446197433
+},
+{
+"kind": "most_positive",
+"e": [
+0,
+2
+],
+"f": [
+9,
+11
+],
+"p_e": 0.4,
+"p_f": 0.2,
+"p_ef": 0.20000000298023224,
+"phi": 0.7654655446197431
+}
+],
+"n_edges_used": 19,
+"n_band_edges": 60,
+"n_band_edges_in_no_opt_tour": 10,
+"p_hist": [
+0,
+6,
+2,
+2,
+1,
+8
+],
+"gmean_p": 0.5116007603747471,
+"tours_digest": [
+[
+0,
+2,
+9,
+3,
+4,
+10,
+7,
+6,
+1,
+8,
+5,
+11
+],
+[
+0,
+2,
+9,
+11,
+5,
+8,
+1,
+6,
+7,
+10,
+4,
+3
+],
+[
+0,
+3,
+4,
+10,
+7,
+6,
+1,
+8,
+5,
+11,
+2,
+9
+],
+[
+0,
+3,
+11,
+5,
+8,
+1,
+6,
+7,
+10,
+4,
+2,
+9
+],
+[
+0,
+9,
+2,
+3,
+4,
+10,
+7,
+6,
+1,
+8,
+5,
+11
+]
+],
+"opt": 3295,
+"eps": 66,
+"truncated": false,
+"band_edge_p0_fraction": 0.16666666666666666
+}
+},
+"ok_sum_p": true,
+"pair_selfcheck_abs": 12.0
+},
+{
+"family": "uniform",
+"n": 12,
+"seed": 3,
+"opt": 3414,
+"eps_abs": [
+34,
+68
+],
+"row_seconds": 1.93,
+"stats": {
+"0": {
+"m": 1,
+"n": 12,
+"p_sum": 12.0,
+"sum_p2": 12.0,
+"pair_mean_overlap": 0.0,
+"co_identity": {
+"m2_holds": null
+},
+"pair_note": "exact over all C(m,2) pairs",
+"n_universal": 12,
+"n_uncertain": 0,
+"n_zero": 54,
+"H_marg": 0.0,
+"ln_m": 0.0,
+"entropy_gap": 0.0,
+"phi_min": null,
+"phi_max": null,
+"phi_mean": null,
+"phi_abs_mean": null,
+"phi_frac_negative": null,
+"phi_top": [],
+"n_edges_used": 12,
+"n_band_edges": 12,
+"n_band_edges_in_no_opt_tour": 0,
+"p_hist": [
+0,
+0,
+0,
+0,
+0,
+12
+],
+"gmean_p": 1.0,
+"tours_digest": [
+[
+0,
+2,
+5,
+3,
+10,
+4,
+6,
+8,
+1,
+9,
+7,
+11
+]
+],
+"opt": 3414,
+"eps": 0,
+"truncated": false,
+"band_edge_p0_fraction": 0.0
+},
+"34": {
+"m": 2,
+"n": 12,
+"p_sum": 12.0,
+"sum_p2": 11.0,
+"pair_mean_overlap": 10.0,
+"co_identity": {
+"m2_n_distinguishing_edges": 4,
+"m2_sum_p2": 11.0,
+"m2_overlap": 10.0,
+"m2_overlap_minus_sump2": -1.0,
+"m2_sum_cov": 0.0,
+"m2_cov_abs_quarter_on_D": true,
+"m2_cov_zero_off_D": true
+},
+"pair_note": "exact over all C(m,2) pairs",
+"n_universal": 10,
+"n_uncertain": 4,
+"n_zero": 52,
+"H_marg": 2.772588722239781,
+"ln_m": 0.6931471805599453,
+"entropy_gap": 2.0794415416798357,
+"phi_min": -2.0,
+"phi_max": 2.0,
+"phi_mean": -0.6666666666666666,
+"phi_abs_mean": 2.0,
+"phi_frac_negative": 0.6666666666666666,
+"phi_top": [
+{
+"kind": "most_negative",
+"e": [
+1,
+6
+],
+"f": [
+1,
+9
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.0,
+"phi": -2.0
+},
+{
+"kind": "most_negative",
+"e": [
+1,
+6
+],
+"f": [
+6,
+8
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.0,
+"phi": -2.0
+},
+{
+"kind": "most_negative",
+"e": [
+6,
+8
+],
+"f": [
+8,
+9
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.0,
+"phi": -2.0
+},
+{
+"kind": "most_positive",
+"e": [
+1,
+6
+],
+"f": [
+8,
+9
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.5,
+"phi": 2.0
+},
+{
+"kind": "most_positive",
+"e": [
+1,
+9
+],
+"f": [
+6,
+8
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.5,
+"phi": 2.0
+},
+{
+"kind": "most_positive",
+"e": [
+1,
+9
+],
+"f": [
+8,
+9
+],
+"p_e": 0.5,
+"p_f": 0.5,
+"p_ef": 0.0,
+"phi": -2.0
+}
+],
+"n_edges_used": 14,
+"n_band_edges": 24,
+"n_band_edges_in_no_opt_tour": 2,
+"p_hist": [
+0,
+0,
+0,
+4,
+0,
+10
+],
+"gmean_p": 0.820335356007638,
+"tours_digest": [
+[
+0,
+2,
+5,
+3,
+10,
+4,
+6,
+1,
+8,
+9,
+7,
+11
+],
+[
+0,
+2,
+5,
+3,
+10,
+4,
+6,
+8,
+1,
+9,
+7,
+11
+]
+],
+"opt": 3414,
+"eps": 34,
+"truncated": false,
+"band_edge_p0_fraction": 0.08333333333333333
+},
+"68": {
+"m": 4,
+"n": 12,
+"p_sum": 12.0,
+"sum_p2": 9.375,
+"pair_mean_overlap": 8.5,
+"co_identity": {
+"m2_holds": null
+},
+"pair_note": "exact over all C(m,2) pairs",
+"n_universal": 6,
+"n_uncertain": 13,
+"n_zero": 47,
+"H_marg": 7.702792987867919,
+"ln_m": 1.3862943611198906,
+"entropy_gap": 6.316498626748028,
+"phi_min": -1.3333333333333335,
+"phi_max": 1.3333333333333335,
+"phi_mean": -0.11090656190961685,
+"phi_abs_mean": 0.7861055511513753,
+"phi_frac_negative": 0.5512820512820513,
+"phi_top": [
+{
+"kind": "most_negative",
+"e": [
+1,
+6
+],
+"f": [
+6,
+8
+],
+"p_e": 0.25,
+"p_f": 0.75,
+"p_ef": 0.0,
+"phi": -1.3333333333333335
+},
+{
+"kind": "most_negative",
+"e": [
+1,
+6
+],
+"f": [
+1,
+9
+],
+"p_e": 0.25,
+"p_f": 0.75,
+"p_ef": 0.0,
+"phi": -1.3333333333333335
+},
+{
+"kind": "most_negative",
+"e": [
+2,
+10
+],
+"f": [
+4,
+10
+],
+"p_e": 0.25,
+"p_f": 0.75,
+"p_ef": 0.0,
+"phi": -1.3333333333333335
+},
+{
+"kind": "most_positive",
+"e": [
+1,
+6
+],
+"f": [
+8,
+9
+],
+"p_e": 0.25,
+"p_f": 0.25,
+"p_ef": 0.25,
+"phi": 1.3333333333333335
+},
+{
+"kind": "most_positive",
+"e": [
+1,
+9
+],
+"f": [
+6,
+8
+],
+"p_e": 0.75,
+"p_f": 0.75,
+"p_ef": 0.75,
+"phi": 1.3333333333333335
+},
+{
+"kind": "most_positive",
+"e": [
+2,
+10
+],
+"f": [
+3,
+4
+],
+"p_e": 0.25,
+"p_f": 0.25,
+"p_ef": 0.25,
+"phi": 1.3333333333333335
+}
+],
+"n_edges_used": 19,
+"n_band_edges": 48,
+"n_band_edges_in_no_opt_tour": 8,
+"p_hist": [
+0,
+0,
+6,
+3,
+4,
+6
+],
+"gmean_p": 0.5445551233093399,
+"tours_digest": [
+[
+0,
+2,
+5,
+3,
+10,
+4,
+6,
+1,
+8,
+9,
+7,
+11
+],
+[
+0,
+2,
+5,
+3,
+10,
+4,
+6,
+8,
+1,
+9,
+7,
+11
+],
+[
+0,
+7,
+9,
+1,
+8,
+6,
+4,
+3,
+5,
+2,
+10,
+11
+],
+[
+0,
+7,
+9,
+1,
+8,
+6,
+4,
+10,
+3,
+5,
+2,
+11
+]
+],
+"opt": 3414,
+"eps": 68,
+"truncated": false,
+"band_edge_p0_fraction": 0.16666666666666666
+}
+},
+"ok_sum_p": true,
+"pair_selfcheck_abs": 12.0
+}
+],
+"seconds": 10.4,
+"families": [
+"uniform"
+],
+"seeds": 3,
+"eps_relative": [
+0.01,
+0.02
+]
+}

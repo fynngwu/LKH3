@@ -1,83 +1,114 @@
-# O-MA-001 — Exactness thresholds of k-opt and cycle-exchange local search
+# O-MA-001 — Exactness thresholds and local-search barriers (rewritten)
 
 - **Type:** Open Problem
 - **Route:** M-A
-- **Owner:** math-graph
-- **Date:** 2026-12-01
-- **Status:** open
-- **Strength:** speculative
-- **Provenance:** [ORIGINAL] (framing; the underlying "local optima can be non-optimal" facts are classical/folklore, literature check pending)
+- **Owner:** route-ma (rewritten from `math-graph`'s 2026-12-01 version)
+- **Date:** 2026-12-02 (original 2026-12-01)
+- **Status:** open (partially **resolved** by L-MA-003 / X-MA-002: the threshold tables for
+  `N_2`, `N_k`, `N_cyc`, `N_trail` are settled for the readings given; what remains open is
+  the metric/Euclidean refinement and the superposition question with ≥ 2 pieces)
+- **Strength:** proved (parts), speculative (parts)
+- **Provenance:** [ORIGINAL]
 - **Review:** unreviewed
-- **Dependencies:** D-MA-001, D-MA-002, L-MA-002, DR-MA-001, C-MA-001, C-MA-002
+- **Dependencies:** D-MA-001 (corrected), D-MA-002 (corrected), L-MA-003, X-MA-001, X-MA-002, L-MA-004
 
 ## Statement
 
-Determine, for each move family, the smallest n for which a non-optimal local optimum can
-exist (any symmetric cost matrix):
- (a) 2-opt: L-MA-002 gives exactness for n <= 5, so the candidate threshold is n=6
-     (a failure would have T△T* a single 6-cycle);
- (b) 3-opt (|T\T'| <= 3): exactness for n <= 7, so the candidate threshold is n=8
-     (needs T△T* = two 4-cycles);
- (c) N_cyc (single alternating cycle of any length): exactness for n <= 7, candidate
-     threshold n=8 (C-MA-001);
- (d) general question: is there a k-opt / cycle-exchange exactness threshold at all, or is
-     CE-local = optimal for every n?
-Full statement of (d): is every CE-local tour globally optimal?
+**(Q1) Threshold tables — SETTLED (L-MA-003).** For a move family `X ∈ {N_k (k-opt distance),
+N^k_strict (genuine k-opt), N_cyc (strict simple cycle), N_trail (single alternating trail)}` and
+`n`, define
+
+    δ*_X(n) := max over c ≥ 0, Σ c_e ≤ 1, T'-local for every T' ∈ X(T), and T* ∉ X(T)
+               of   c(T) − c(T*),
+
+computed for the canonical `T = (0,1,…,n−1)` (every tour is a relabelling, so one LP per `(n,X)`
+suffices). `δ*_X(n) > 0` ⟺ an `X`-local non-optimal tour exists at scale `n`. L-MA-003 proves the
+tables, with exact Farkas certificates for the exact cases.
+
+**(Q2) Metric version — settled except Euclidean.** Same question with the triangle inequalities
+`c_ab ≤ c_ac + c_bc` added to the LP, plus the Euclidean realisation question: for which `(n,X)`
+is there a **Euclidean** (point-set) instance? The `n=5` metric witness is **not** Euclidean
+(Schoenberg eigenvalues negative, X-MA-001), and the LP with triangle inequalities is not small
+enough to be solved in exact rational arithmetic at `n = 7, 8` in this session; whatever is known
+is recorded in L-MA-003 §4 with its method.
+
+**(Q3) Superposition — the real barrier question (X-MA-002, L-MA-004).** Given a tour `T` and a
+tour `T*` with `k = |T\T*| = k_1 + k_2` and `T△T* = D_1 ⊔ D_2` (edge-disjoint, each `D_i` a single
+alternating trail), can one have `g(D_1) < 0`, `g(D_2) < 0` while every **single connected**
+exchange `T△D` with `D ⊆ D_1 ∪ D_2` is non-negative or non-tour-producing? Equivalently: how many
+"negative pieces" can a local optimum hide?
+
+**(Q4) General structure.** Is there a *monotone* exactness theorem of the form "`X`-local ⇒
+optimal for `n ≤ n_X`" with `n_X` growing in the neighbourhood, and can `n_X` be characterised
+combinatorially (e.g. by the smallest `k` with `2k > n`)? Known: `n_{N_cyc} = 4 < n_{N_2}`, i.e.
+the strict cycle-exchange family is *not* monotone in `k` (L-MA-003 §2).
 
 ## Assumptions
 
-Symmetric costs on K_n, no metric assumption. k-opt-local as "no T' with |T\T'| <= k and
-c(T') < c(T)". Ties allowed (exactness with respect to strict improvement).
+Symmetric costs; `δ*` normalisation `c ≥ 0, Σ_e c_e ≤ 1` (homogeneity — cost matrices are cones);
+ties allowed (non-strict locality); tours undirected. Metric clause: triangle inequality; Euclidean
+clause: `c_ab = ‖p_a − p_b‖_2` for points `p_i ∈ R^d`, any `d`.
 
 ## Motivation
 
-L-MA-002 converts these into finite, sharply localised existence questions. Answers would
-give a clean hierarchy "k-opt local search is an exact algorithm iff n <= N(k) / is never
-exact", a foundational statement about the power of local search on TSP, and would delimit
-what sequential k-opt-style moves can in principle achieve. If (d) is true, local search
-with the full single-cycle neighbourhood is exact — a strong (and surprising) structural
-theorem about the TSP cycle lattice.
+Replaces the old framing, which rested on the false belief that the smallest obstruction is two
+vertex-disjoint 4-cycles at `n = 8` (see correction history). The threshold tables tell exactly
+where sequential local search can be trapped, and Q3 is the honest local-search-barrier question
+that survives the correction.
 
 ## Derivation
 
-Counting argument (L-MA-002): a non-optimal local optimum T with optimal T* needs a
-non-single-cycle or too-long-cycle difference; the smallest configuration for a
-multi-cycle difference is two 4-cycles (8 vertices), and for a single k-opt-invisible cycle
-length 2k+2. This yields the candidate thresholds above; existence at those n is unproved.
+Q1 is a finite LP per `(n,X)`; exactness proofs are Farkas certificates (L-MA-003). Q2: the
+triangle inequalities are homogeneous and add `6·C(n,3)` rows. Q3: see L-MA-004 for what is
+provable; the key structural fact is D-MA-001(C) — with `z(D) = 2` the *same* `D` admits a
+decomposition into two 4-gons and one into an 8-trail, so "two negative pieces" and "one negative
+move" are different objects only because no *legal* single move corresponds to the 8-trail.
 
 ## Evidence
 
-No computation (session interrupted). L-MA-002 supplies the upper bounds (exactness up to
-n=5 for 2-opt, n=7 for 3-opt/N_cyc); existence at the candidate thresholds is open.
-
-## Counterexamples
-
-None yet. Candidate constructions: n=6 single-6-cycle wiring for (a); n=8 two disconnected
-4-cycles wiring (DR-MA-001) for (b),(c).
+`tsp/routes/ma_graph/exactlp.py` (exact rational LP + Farkas certificates, `exactlp.json`);
+`tsp/routes/ma_graph/superpose.py` (Q3, `superpose.json`); `X-MA-001`; `X-MA-002`.
 
 ## Status
 
-open (2026-12-01).
+open; Q1 settled by L-MA-003 (2026-12-02), Q3 attacked with an explicit smallest example in
+X-MA-002.
 
-## Dependencies
+## Correction history
 
-L-MA-002 (bounds and counting), DR-MA-001 (n=8 structure), C-MA-001, C-MA-002.
+**Wrong sentences, quoted verbatim (original 2026-12-01):**
 
-## Implications
+> (a) 2-opt: L-MA-002 gives exactness for n <= 5, so the candidate threshold is n=6
+>      (a failure would have T△T* a single 6-cycle);
 
-Decides when local-search-based TSP algorithms are provably exact on small instances and
-identifies the minimal obstruction mechanisms for larger ones; informs whether sequential
-(positive partial gain) k-opt can be systematically trapped (DR-MA-001 says yes only if
-C-MA-001 true).
+> (b) 3-opt (|T\T'| <= 3): exactness for n <= 7, so the candidate threshold is n=8
+>      (needs T△T* = two 4-cycles);
+
+> (c) N_cyc (single alternating cycle of any length): exactness for n <= 7, candidate
+>      threshold n=8 (C-MA-001);
+
+> Counting argument (L-MA-002): a non-optimal local optimum T with optimal T* needs a
+> non-single-cycle or too-long-cycle difference; the smallest configuration for a
+> multi-cycle difference is two 4-cycles (8 vertices), and for a single k-opt-invisible cycle
+> length 2k+2.
+
+**Verdict.** Every one of these is the **vertex-disjointness step** in disguise: "two 4-cycles
+need 8 vertices", "a 6-cycle needs 6 vertices", "a single k-opt-invisible cycle has length 2k+2"
+all count *distinct vertices of a simple cycle*, but the difference of two tours is an Eulerian
+graph of maximum degree 4 whose pieces are closed *trails* that revisit vertices, so the resource
+count is the trail length `2k`, not `4` per piece. The true thresholds (L-MA-003) are
+`n=5` for `N_2` and `N_cyc` (not 6, not 8), `n=6` for `N_3` (not 8), and the "multi-cycle vs
+long-cycle" dichotomy is replaced by "strict simple cycle vs repeated-vertex trail".
 
 ## Open Questions
 
-1. Decide (a) at n=6 by exhaustive enumeration over random symmetric matrices (360 tours;
-   trivial compute).
-2. Decide (b)/(c) at n=8 by exhaustive enumeration over 20160 tours + connected-type
-   alternating-cycle scan (the decisive experiment; see HANDOFF).
-3. If CE-local = optimal is conjectured, seek a proof via the cycle lattice / parity.
+1. (Q2) Euclidean realisability per `(n, X)`; smallest `n` with a Euclidean 3-opt-local
+   non-optimal instance (random search found one at `n=6`, needs a written record).
+2. (Q3) ≥ 3 negative pieces in one local optimum; does the number of hidden negative pieces grow
+   with `n` (it must, by the padding construction)?
+3. (Q4) Is `n_X` always `4` for `N_cyc`/`N_2`-like families, i.e. is there any family whose
+   exactness threshold exceeds `n = 5`? (`N_trail` seems to be such a family, L-MA-003.)
 
 ## Review Notes
 
-(empty — not yet reviewed)
+(empty)

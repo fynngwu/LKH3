@@ -122,20 +122,51 @@ def nearest_neighbour_tour(C):
 # ------------------------------------------------------- the MG quantities ---
 
 
-def arrival_positions(t, C):
-    """arrival[u] = arc length of T from t[0] to u along the tour order."""
+# --- CORRECTED 2026-12-01 21:30 -------------------------------------------
+# The original `arrival_positions` returned arr[u0] = 0 and every other vertex
+# at its arc length *from u0 along the tour order* -- that is a LAYOUT OF THE
+# TOUR ORDER ON A LINE, not an arc length of the closed curve.  It is
+# discontinuous at u0 (going "the other way" from u0 the coordinate jumps to
+# L).  Everything built on it (the identity Q = (S - N_2)/L, the defect
+# sandwich, the stationarity claims) was therefore WRONG and is retracted in
+# the records.  The corrected lift keeps the torus:
+
+def tour_on_torus(t, C):
+    """Arc-length lift of the closed curve: u -> (arc length from t[0] along
+    the tour order) mod L, but returned *continuously* by letting the values
+    grow: with E_u = arc length of the T-shorter arc from t[0] to u (ties
+    broken towards the tour order), the pair (E_u, W_u = min(E_u, L-E_u)) is
+    the torus coordinate.  Returns (dist_to_u0, signed offset, L)."""
     n = len(t)
     L = cost(t, C)
-    s = np.zeros(n)
+    E = {t[0]: 0.0}
     acc = 0.0
+    for k in range(n):
+        u, v = t[k], t[(k + 1) % n]
+        acc += C[u, v]
+        E[v] = acc
+    E_short = {u: min(E[u], L - E[u]) for u in E}
+    return E_short, E, L
+
+
+def arrival_positions(t, C):
+    """DEPRECATED (retracted object): layout of the tour order on [0,L]."""
+    n = len(t)
+    L = cost(t, C)
     arr = np.zeros(n)
+    acc = 0.0
     for k in range(n):
         arr[t[k]] = acc
         acc += C[t[k], t[(k + 1) % n]]
-    # numerical safety: acc should equal L
-    if abs(acc - L) > 1e-9 * max(1.0, L):
-        arr[t[0]] = 0.0
     return arr, L
+
+
+def torus_energy(t, C, p=2.0):
+    """H^1-like energy of the *continuous* lift: sum over tour edges of
+    c_uv * |Delta|^2 where Delta is the lift difference (always +/- c_uv, so
+    this is sum c_uv^3 -- the object has collapsed).  Returned for the
+    notebook: see research/notes/mg-open.md."""
+    return float(sum(C[t[k], t[(k + 1) % len(t)]] ** 3 for k in range(len(t))))
 
 
 def norm_sq(t, C):
