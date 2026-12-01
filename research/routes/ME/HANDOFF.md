@@ -119,3 +119,72 @@ mode removed after verifier FAIL) — do not resurrect the old rule.
    `--all` on berlin52/eil51/eil101/pr1002/fnl4461 + the 32 exact n=9–12.
 3. Only then: T-ME-001 rewrite (+ Correction history), T-ME-002 preprocessing
    costs, E-ME-001/L-ME-001 restatement vs the real α, C-ME-001, TASK 3.
+
+## 2026-12-02 THIRD block — real LKH α extracted; EXT1-03 items 1–3 addressed
+
+### Headline
+* **L-ME-001 is now CONDITIONAL, not refuted.** LKH's α equals the MST forcing
+  sensitivity γ on **every pair not incident with the 1-tree's special leaf**
+  — verified exactly on 1,006,900 pairs across berlin52 / eil51 / eil101 /
+  pr1002 (0 exceptions, integer equality). The O(n) leaf star is the only
+  exception (LKH uses the extra-edge cost there). The 2026-12-01 unconditional
+  claim is withdrawn.
+* **The α the search uses comes from the last DENSE post-ascent 1-tree.**
+  Dump tag: `GenerateCandidates` call 1 ← `Minimum1TreeCost` call 240
+  (berlin52), 284 (eil51), 293 (eil101), 1845 (pr1002), all `Sparse=0`.
+  `Ascent()` ends with `FreeCandidateSets()` + a dense recompute
+  (Ascent.c:181-183) before `CreateCandidateSet.c:149`. The Norm of those trees
+  is 0 / 8 / 24 / 120 — i.e. generally **not** a tour, and its cost is the
+  printed LB.
+* **E-ME-001 F3 is retracted.** The "LKH-α" column was γ. With the real α:
+  α ≥ Δ on 4/4 instances (eil51 0.9927 vs 0.9913; berlin52 1.0000 vs 0.9996;
+  eil101 0.9974 vs 0.9968; pr1002 0.9998 vs 0.9997). "Δ 0.980 > α 0.964" does
+  not survive — it compared Δ with γ and the sign reverses with the true α.
+  In absolute terms all three dual scores are within 0.002 AUC; reduced cost
+  is clearly worse (0.48–0.56).
+* **T-ME-001 repaired** (EXT1-03(1)): wrong-direction chain replaced by the
+  direct feasibility argument; `## Correction history` added.
+* **T-ME-002** (EXT1-03(2)): `## Preprocessing and query costs` added —
+  binary lifting O(n log n) build / O(log n) query vs HLD/O(1); the full
+  per-edge sweep is **O(n²)** (Θ(n²) queries), never O(n) per edge overall;
+  LKH's own O(n²)/O(n)-space propagation beats lifting here.
+
+### Tooling state (IMPORTANT for the next session)
+`tsp/routes/r6_dual/me_lkhalpha.py` was **rewritten from scratch** this block.
+Source-level facts established (all now in code comments):
+* Dense Prim scans **all** nodes of the Suc list, not only Blue's successors
+  (blue nodes carry `Cost = INT_MAX`); `Follow(NextBlue, Blue)` splices the
+  new blue right after Blue.
+* `Minimum1TreeCost` ends with `Precede(N1, FirstNode)`, so **the Suc list is
+  mutated between calls** — a from-scratch Prim on a fixed order cannot
+  reproduce call k>0, which is the *main* open tooling gap.
+* `Connect` commits `NextCost = d` **before** the `d <= Max` early `return`
+  and commits `Next = N` **after** it; `Minimum1TreeCost` only counts leaves
+  with `Next != 0 && NextCost > Max`.
+* LKH's `Sum` is in Precision=100 units: `Sum = 100·Σ tree D + NextCost`.
+* berlin52 call 0 reproduces **exactly** (52/52 Dad, W=655300, Norm=22, extra
+  edge 33→51 at 47500) with `FirstNode`=node 1.
+* Overall replay: **14/241 calls exact**, 8927/12532 node agreements. The
+  residual error is purely the `Connect` leaf choice under multi-leaf `Max`
+  ties. **Not a blocker** — every scientific claim above comes from the dump
+  (ground truth), not from the port.
+
+### New/changed files
+* `tsp/routes/r6_dual/me_lkhalpha.py` — rewritten (port + dumps + verify).
+* `tsp/routes/r6_dual/lkhdump/patch_alpha.py` — now also tags each `A` line
+  with the tree call that supplied `Dad`/`Cost` (6th field); `MEset_tree` via
+  `LKH.h`. `build.sh` unchanged; `vendor/` still untouched.
+* `tsp/routes/r6_dual/me_alpha_extract.py` — per-instance α/γ extraction →
+  `tsp/runs/r6dual/me/alpha_<NAME>.json`.
+* `tsp/routes/r6_dual/me_auc_real.py` — the re-ranking table → `auc_real.json`.
+* `data/raw/tsplib/tours/{eil101,pr1002,fnl4461}.tour` — generated with stock
+  LKH, each verified to hit the published optimum.
+
+### Next (smallest decisive step first)
+1. Fix the `Connect` tie model (needs a dump of the live Suc list, not the
+   NextCost chain) → 241/241 reproduction, then delete the "unverified" caveat.
+2. Run the 32 exact n=9–12 instances **through LKH** (write .tsp, run
+   instrumented LKH, dump α) so the real α is measured on the same instances
+   where Δ and γ were compared in block 1 — closes E-ME-001 F3 properly.
+3. Then C-ME-001 (forced-dual strengthening) and the subtour LP (STEP 5),
+   neither of which was reached this block.

@@ -470,6 +470,67 @@ def test_enumerate():
 
 
 # ---------------------------------------------------------------------------
+# dual
+# ---------------------------------------------------------------------------
+
+def test_dual():
+    section("dual")
+    du = _try_import("dual")
+    if du is None:
+        print("  skip  dual not shipped yet")
+        return
+    ex = READY.get("exact") or _try_import("exact")
+    D = random_metric(9, 21).astype(np.float64)
+    opt = ex.held_karp_value(D) if ex is not None else None
+    check(opt is not None, "exact optimum available for the dual check")
+
+    # the 1-tree bound is a valid lower bound for EVERY tour
+    r0 = du.one_tree(D)
+    tours = _all_tours(9)
+    check(all(r0.bound <= tourio.tour_cost(D, t) + 1e-9 for t in tours),
+          "1-tree bound (pi=0) <= every tour cost", f"bound={r0.bound:.1f}")
+
+    r = du.held_karp_bound(D, iterations=200, ub=float(opt) if opt else None)
+    check(r.bound >= r0.bound - 1e-9, "subgradient ascent does not decrease the bound",
+          f"{r0.bound:.2f} -> {r.bound:.2f}")
+    check(all(r.bound <= tourio.tour_cost(D, t) + 1e-9 for t in tours),
+          "ascent bound is still <= every tour cost (no over-claim)")
+    if opt is not None:
+        check(r.bound <= opt + 1e-9, "ascent bound <= optimum", f"{r.bound:.3f} vs {opt}")
+        check(r.bound / opt > 0.9, "ascent bound is a meaningful fraction of the optimum",
+              f"{100 * r.bound / opt:.2f}%")
+    r2 = du.held_karp_bound(D, iterations=200, ub=float(opt) if opt else None)
+    check(np.array_equal(r.pi, r2.pi), "held_karp_bound is deterministic")
+
+    # certified exclusion is sound against exhaustive enumeration
+    rep = du.certified_exclusion_check(D, r.pi, r.ub)
+    check(rep["sound"], "certified exclusion is sound (no optimal tour uses an excluded edge)",
+          f"{rep}")
+
+    # a 1-tree is a tree: n edges, and its degrees differ from 2
+    ot = du.one_tree(D, r.pi)
+    check_eq(len(ot.edges), 9, "1-tree has exactly n edges")
+    check(int(ot.degree.sum()) == 18, "1-tree degree sum is 2n")
+
+    # max edge on the 1-tree path
+    a, b = 0, 1
+    mx = du.max_edge_on_path(D, r.pi, ot.edges, a, b)
+    check(mx is not None and mx[1] >= 0, "max_edge_on_path returns an edge on the tree path",
+          f"{mx}")
+
+    # sensitivity entries are well formed
+    sens = du.sensitivity(D, r.pi, edges=[(0, 1), (2, 3)])
+    check(all({"rc", "forced", "in_one_tree"} <= set(v) for v in sens.values()),
+          "sensitivity reports rc/forced/in_one_tree per edge")
+
+    # a real instance: eil51 bound should be a high fraction of 426
+    De = tourio.distance_matrix("eil51").astype(np.float64)
+    rr = du.held_karp_bound(De, iterations=200, ub=426.0)
+    check(0.98 < rr.bound / 426.0 <= 1.0, "eil51: HK bound within [98%, 100%] of the optimum",
+          f"bound={rr.bound:.3f} ratio={rr.bound / 426.0:.5f}")
+
+
+# ---------------------------------------------------------------------------
 # lpmatrix
 # ---------------------------------------------------------------------------
 
@@ -529,6 +590,7 @@ SECTIONS = {
     "lpmatrix": test_lpmatrix,
     "local": test_local,
     "enumerate": test_enumerate,
+    "dual": test_dual,
 }
 
 

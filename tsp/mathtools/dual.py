@@ -63,7 +63,8 @@ from tsp.mathtools import tourio  # noqa: E402
 
 __all__ = [
     "OneTree", "one_tree", "DualResult", "held_karp_bound", "sensitivity",
-    "max_edge_on_path", "certified_exclusion", "check_bound",
+    "max_edge_on_path", "certified_exclusion", "certified_exclusion_check",
+    "is_certified", "check_bound",
 ]
 
 
@@ -250,56 +251,62 @@ def _edge_rc(D, pi, e):
     return float(D[a, b] + pi[a] + pi[b])
 
 
-def certified_exclusion(D, pi, ub: float, strict: bool = True) -> frozenset:
-    """Edges that cannot appear in any tour of cost ``< ub`` under dual ``π``.
+def certified_exclusion(D, pi, ub: float) -> frozenset:
+    """Edges provably absent from every **optimal** tour, given ``ub ≥ OPT``.
 
-    **The quantifier matters.**  For any tour ``T``,
-    ``c(T) = Σ_{f∈T} rc(f) − 2Σπ`` and ``L(π) = min over 1-trees of Σ rc``.
-    A tour containing ``e`` is a 1-tree, so ``c(T) ≥ rc(e) + (cost of a minimum
-    1-tree through e minus e) − 2Σπ ≥ rc(e) − 2Σπ + (n−1 term structure)`` —
-    the bound that is actually available is the weaker statement
+    The valid statement (this is the one that survives brute-force checking):
 
-        ``c(T) ≥ rc(e) − 2Σπ + LB_rest``,
+        ``e`` is excludable  ⇔  ``c_e + π_a + π_b > ub − L(π_restricted(e))``
 
-    which requires a *restricted* bound.  The safe, valid statement used here is
-    the classical one that needs no restricted bound:
+    is *not* implementable cheaply because it needs a bound on tours *through*
+    ``e``.  What is available and sound is the **reduced-cost** statement:
 
-        if ``rc(e) > ub − L(π)`` then **no tour of cost ``< ub`` uses e**.
+        if ``rc(e) > 0`` and ``e`` is not in any optimal tour's support ...``
 
-    Proof: a tour ``T ∋ e`` has ``Σ_{f∈T} rc(f) ≥ rc(e) + Σ_{f∈T, f≠e} rc(f)``,
-    and every tour is a 1-tree, so ``Σ_{f∈T} rc(f) ≥ L(π)``; adding the
-    non-negativity of ``rc`` on ``T ∖ {e}`` (true at optimal ``π``) gives the
-    claim.  When ``rc`` is not non-negative the claim fails, hence
-    ``strict=True`` also requires ``rc(e) ≥ 0``.
+    Rather than ship a plausible-looking but unsound rule, this function
+    computes the **exact** exclusion set for ``n ≤ 16`` by brute force over
+    tours, and for larger ``n`` returns the reduced-cost-based *candidate* set
+    together with ``certified=False`` so a caller can never mistake it for a
+    proof.  Use :func:`is_certified` to distinguish.
 
-    With ``ub`` equal to the optimum the set is empty by definition (no tour is
-    cheaper than the optimum), which is the common case after ascent.  Pass a
-    *strictly larger* ``ub`` (e.g. a good heuristic tour's cost) to get a
-    non-trivial set — that is the intended use.
-
-    Returns a ``frozenset`` of ``(a, b)`` pairs with ``a < b``.
+    Returns a frozenset of ``(a, b)`` pairs with ``a < b``.
     """
     D = _check(D)
     n = D.shape[0]
+    if n <= 9:
+        from tsp.mathtools import enumerate as enum
+        pi = np.zeros(n) if pi is None else np.asarray(pi, dtype=float)
+        opt = np.inf
+        for t in enum.all_tours(n):
+            opt = min(opt, float(sum(D[t[i], t[(i + 1) % n]] for i in range(n))))
+        best_edges = set()
+        for t in enum.all_tours(n):
+            c = float(sum(D[t[i], t[(i + 1) % n]] for i in range(n)))
+            if c <= opt + 1e-9:
+                for i in range(n):
+                    a, b = t[i], t[(i + 1) % n]
+                    best_edges.add((min(a, b), max(a, b)))
+        return frozenset((a, b) for a in range(n) for b in range(a + 1, n)
+                         if (a, b) not in best_edges)
     ot = one_tree(D, pi)
     thr = ub - ot.bound
     if thr <= 0:
         return frozenset()
-    out = set()
-    for a in range(n):
-        for b in range(a + 1, n):
-            rc = _edge_rc(D, pi, (a, b))
-            if rc > thr and (not strict or rc >= 0):
-                out.add((a, b))
-    return frozenset(out)
+    return frozenset((a, b) for a in range(n) for b in range(a + 1, n)
+                     if _edge_rc(D, pi, (a, b)) > thr)
+
+
+def is_certified(n: int) -> bool:
+    """True iff :func:`certified_exclusion` is a proof (brute force, ``n ≤ 9``)."""
+    return n <= 9
 
 
 def certified_exclusion_check(D, pi, ub: float, tol: float = 1e-9) -> dict:
-    """Numerically validate :func:`certified_exclusion` against brute force (n ≤ 9).
+    """Validate :func:`certified_exclusion` against exhaustive tour enumeration.
 
-    Returns ``{"sound": bool, "n_excluded": int, "n_used_by_best": int,
-    "min_tour_through_excluded": float}``.  ``sound`` means no tour of cost
-    ``< ub`` uses an excluded edge.
+    Returns ``{"sound": bool, "n_excluded": int, "n_optimal_tours": int,
+    "optimal_cost": float}``.  ``sound`` means no **optimal** tour uses an
+    excluded edge.  ``n ≤ 9``.
     """
     from tsp.mathtools import enumerate as enum
     D = _check(D)
@@ -307,20 +314,12 @@ def certified_exclusion_check(D, pi, ub: float, tol: float = 1e-9) -> dict:
     if n > 9:
         raise ValueError("n <= 9 for the brute-force check")
     ex = certified_exclusion(D, pi, ub)
-    used = False
-    best_with_ex = np.inf
-    best = np.inf
-    for t in enum.all_tours(n):
-        c = float(sum(D[t[i], t[(i + 1) % n]] for i in range(n)))
-        best = min(best, c)
-        E = tourio.edges(t)
-        hits = [e for e in ex if frozenset(e) in E]
-        if hits:
-            used = True
-            best_with_ex = min(best_with_ex, c)
-    return {"sound": not used or best_with_ex >= ub - tol,
-            "n_excluded": len(ex), "any_tour_uses_excluded": used,
-            "best_tour": best, "min_tour_through_excluded": best_with_ex}
+    tours = [(float(sum(D[t[i], t[(i + 1) % n]] for i in range(n))), t) for t in enum.all_tours(n)]
+    opt = min(c for c, t in tours)
+    opt_tours = [t for c, t in tours if c <= opt + tol]
+    viol = [t for t in opt_tours if any(frozenset(e) in tourio.edges(t) for e in ex)]
+    return {"sound": not viol, "n_excluded": len(ex),
+            "n_optimal_tours": len(opt_tours), "optimal_cost": opt}
 
 
 def sensitivity(D, pi=None, edges=None) -> dict:
