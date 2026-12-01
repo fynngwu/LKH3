@@ -283,3 +283,65 @@ broken interpreter, and an integrity alarm must be *reproduced by a second
 party before it is propagated*. M-B has been instructed to rewrite the file as
 a corrected false alarm and to check whether a real bug in its own code
 produced the "two spellings disagree" observation.
+
+---
+
+## Addendum 2 — Lead arithmetic error in the m=2 overlap law (caught by route-mc)
+
+In my instruction to route-mc I asserted, for an instance with exactly two
+optima and d = |T1△T2|:
+
+    E|T1∩T2| = Σp_e² − d/4,   Σp_e² = n − d/2,   E|T1∩T2| = n − d
+
+**Both formulas are wrong.** With c = |T1∩T2| (so c + d/2 = n): common edges
+have p_e = 1, symmetric-difference edges p_e = 1/2, hence
+
+    Σ p_e² = c + d/4 = n − d/4        (I wrote n − d/2 — I applied p(1−p)=0
+                                       to the common edges instead of p²=1)
+    E|T1∩T2| = c + d/4 = n − d/4      (I wrote n − d)
+
+Lead's independent check (random integer metrics, n=7, m=2 instances,
+200,000 independent draws): Σp_e² = 6.0, measured E|T1∩T2| = 5.99908, and
+n − d/4 = 6.0 while my n − d = 3. So E|T1∩T2| = Σp_e² **exactly**, for m=2 and
+(independently, by linearity of expectation over independent draws) for every m.
+
+**Consequences.**
+1. E-MC-003 statement 4 ("overlap = Σp² − |D|/4") is **retracted** by route-mc;
+   L-MC-001 now proves E|T1∩T2| = Σp_e² for all m. A measured deviation from a
+   linearity identity is always an instrument bug, never a finding — recorded as
+   a lesson.
+2. My structural claim survives and is now proved: since 1_e is affine in the
+   single bit X = 1[T = T1], Cov(1_e,1_f) = +1/4 on D for **all** pairs (one
+   sign, not ±), and 0 if either edge is outside D.
+3. The "up to 96 % of (A)-support never sampled" figure came from a broken
+   family: `family_coords("att532", n, ·)` built a lattice then truncated with
+   P[:n], so every n ≤ 12 kept only the first column — n *collinear* points.
+   21 E-MC-003 rows and 12 E-MC-005 rows are VOID (quarantined under
+   `research/routes/MC/artifacts/void/`). On correct 2-D instances 20 LKH seeds
+   cover 8/8 (3×3) and 5/6 (4×4) of the optimum set: 83–100 %, with zero edges
+   having q_e = 0 while p_e > 0. The figure must not be cited.
+   What survives is the mechanism: (B) is deterministic per seed, so the
+   empirical measure has only min(k, |supp B|) atoms and coverage plateaus.
+   For fusion F2 the operative point is that p̂_e = 0 means "unobserved", not
+   "impossible".
+4. **Process lesson for the Lead:** handing a collaborator an unverified formula
+   is the same failure mode as a lab publishing an unverified number. Route
+   owners are expected to re-derive anything the Lead asserts, and route-mc did.
+
+## Addendum 3 — the LKH trace parser defect is programme-wide
+
+route-mf found that LKH prints a non-improving trial WITHOUT the two-space
+prefix, so the block-1/2 regexes matched only improving lines: u1k seed 1's
+1000 trials were recorded as 4 rows, all marked improving. This voids E-MF-001
+items 1–2, C-MF-001(a),(b), and the handoff "verified facts" 1–3.
+
+It also means **every route that parses LKH TRACE_LEVEL output for improvement
+times is exposed** (R1 anytime scheduling, R2 block LNS inputs, R6 dual
+candidate runs, and any E-* record built from trial sequences). One-line check:
+the number of rows must equal `Trials.min` in the log.
+
+Corrected result (new decoder, held-out log-loss in nats/trial, lower better):
+a plain power law p ∝ t^(−α), α ≈ 1.46, is the right model; `age` w is WORSE
+than plain time-decay in 0/8 held-out runs; non-parametric 10-bin hazards
+overfit by +0.016 nats. **"Age is a state variable" is NOT supported.** Any
+aging/restart argument for LKH at these budgets must be withdrawn.
