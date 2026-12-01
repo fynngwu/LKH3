@@ -8,7 +8,15 @@
 - **Strength:** numerical
 - **Provenance:** [ORIGINAL] applies replica-overlap statistics to LKH tour ensembles; overlap/backbone phenomena in TSP heuristics are folklore-adjacent (classical, source to locate).
 - **Review:** unreviewed
-- **Dependencies:** D-MF-002, E-MF-001
+- **Dependencies:** D-MF-002, E-MF-001, E-MF-004 (correction of part (c))
+
+> **CORRECTION 2026-12-01 (E-MF-004).** Part **(c)** of this conjecture — "N_eff ≪ K" —
+> is **not supported as a statement about ensemble diversity**: N_eff = exp(H_marg/n) is a
+> *marginal* proxy bounded by the number of distinct tours, and on exact ensembles it
+> measures 0.25–0.74 × m (≤ m provably). A perfectly uniform K-member ensemble of distinct
+> tours would still report N_eff ≈ K^{0.25…0.74}. Parts (a)/(b) (overlap concentration and
+> unimodality vs the random-tour null) are **unaffected** (they use q, not H). The N_eff
+> values of E-MF-001 must be read with the E-MF-004 bounds.
 
 ## Statement
 For independent LKH-3 runs on the same Euclidean instance at the same wall budget, the final-tour ensemble A (K≥4) satisfies:

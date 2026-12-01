@@ -112,3 +112,44 @@ Usable now: `tourio`, `exact`. Not yet: `altstruct`, `lpmatrix`, `local`, `enume
 | `enumerate.py` | **new, tested.** all tours, rank bijection, all local optima n≤10, basins, descent targets, seeded instances. |
 
 Gaps: `dual.py`, `geometry.py`, `stats.py`, `basin.py`, `refdiff.py`, `README.md`.
+
+## State note 2026-12-01 23:40 (mathtools drop4 — MVP COMPLETE)
+
+**Green:** `taskset -c 15 .venv/bin/python -m tsp.mathtools.selftest` → **112 checks, 0 failed, 3.3 s**.
+`--quick` → 109 checks, 2.5 s. Exit code 0 iff green.
+
+### Usable now (API contract frozen in `tsp/mathtools/README.md`)
+
+| module | key entry points | limits |
+|---|---|---|
+| `tourio` | `distance_matrix`, `canonical_tour`, `edges`, `find_reference_tour` | any n |
+| `exact` | `held_karp`, `brute_force`, `count_optimal_tours`, `enumerate_optimal_tours` | HK n≤18, brute n≤9, enum n≤12 |
+| `altstruct` | `decompose_alternating_trails`, `verify_decomposition`, `exchange`, `verify_symmetric_difference` | any n, O(n log n) |
+| `lpmatrix` | `exists_matrix_making_tour_local`, `verify_witness` | n≤9 (practical 8) |
+| `local` | `descend`, `ils`, `is_k_opt_local`, `neighbours_exhaustive`, `two_opt/or_opt/three_opt` (+O(1) gains) | 3-opt n≤150 |
+| `enumerate` | `all_tours`, `tour_index`/`index_tour`, `all_local_optima`, `basin_sizes`, `random_instance` | n≤10 |
+| `dual` | `one_tree`, `held_karp_bound`, `sensitivity`, `max_edge_on_path`, `certified_exclusion` | n≤5000; proofs n≤9 |
+| `refdiff` | `diff_report` (EXT1-09) | O(2^trails) |
+
+### Cross-cutting guarantees
+* Determinism: every function is enumerative or seeded; tie rules stated per function.
+* C and Python backends of `exact` agree bit-identically (value + canonical tour).
+* §4 of `research/notes/tool-mathtools.md` documents the lpmatrix Σc=1 vs Lead's Σc≤1 rescaling.
+
+### Known limits / warnings for consumers
+1. `dual.certified_exclusion` is a **proof only for n≤9** (brute-forced). For larger n it returns
+   reduced-cost *candidates*; the naive `rc > ub − LB` rule is UNSOUND (refuted by exhaustive check). Use `is_certified(n)`.
+2. `local.descend(neighbour_lists=...)` is a heuristic scan, not exhaustive.
+3. `enumerate.all_local_optima` on random Euclidean n=8 often yields ONE local optimum — a property of the
+   instance family, not a general fact.
+4. `lpmatrix` δ* is unit-sum-normalised; not comparable to raw edge weights. Always `verify_witness` before publishing.
+
+### Not written (deferred, in priority order)
+`geometry.py`, `stats.py`, `basin.py` (partial coverage exists in `enumerate.basin_sizes` / `descent_targets`).
+
+### Reproduce
+```
+taskset -c 15 .venv/bin/python -m tsp.mathtools.selftest
+taskset -c 15 .venv/bin/python -m tsp.mathtools.lpmatrix --n 5 6 --k 2 3 --metric --verify
+taskset -c 15 .venv/bin/python -m tsp.mathtools.dual eil51 --iterations 300
+```

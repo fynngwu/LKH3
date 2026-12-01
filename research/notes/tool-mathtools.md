@@ -133,3 +133,37 @@ slack form is a relaxation, but the optimum is attained at `Σ c = 1` whenever a
 witness exists, because scaling preserves all constraints and the objective is
 homogeneous of degree 1). Tables must state which form was used *and* that the
 values are unit-sum-normalised (they are not comparable to raw TSPLIB costs).
+
+---
+
+## 5. LP bugs that make a threshold table quietly wrong (found 2026-12-01)
+
+Both were found only by brute-force verifying a witness, and both produce a
+*confident, wrong* answer rather than an error:
+
+1. **Missing far-tour row.** With `c(T) − c(T*) ≥ δ` absent from `A_ub`, δ is
+   free and the LP optimises it up to whatever bound is present — it returned
+   exactly the cap (`δ = n`) and would have been read as "counterexample with a
+   huge gap". Any LP whose objective appears in exactly one constraint must be
+   checked by asking *what bounds it from above*.
+2. **Incomplete triangle rows.** Generating metric constraints for only one
+   "long side" per triple (`a<b<c` with `c` long) certifies non-metric solutions
+   as metric. Symptom: `verify_witness(...)["metric_ok"] == False`. Every triple
+   needs all three rows.
+3. Sign trap: the δ bound row must be `δ ≤ n`, i.e. `+1·δ ≤ n`; `−1·δ ≤ −n`
+   states `δ ≥ n` and makes the model infeasible.
+
+**Rule for every LP table in this programme:** each published δ* must be
+re-derived by `lpmatrix.verify_witness` (brute force over all tours) on the
+witness matrix, and the result `local=True, optimal=False, metric_ok=True`
+recorded next to it.
+
+## 6. `dual.certified_exclusion` — a rule that looks right and is not
+
+`rc(e) > UB − LB ⇒ e excluded` was implemented, then **refuted** by
+`certified_exclusion_check` (an optimal tour used an "excluded" edge). The
+justification usually given silently assumes the reduced costs of the *rest* of
+the tour are non-negative, which is only true with a restricted bound on tours
+through `e`. The shipped function therefore brute-forces the answer for
+`n ≤ 9` and returns reduced-cost *candidates* (flagged, `is_certified(n)=False`)
+above that. Do not upgrade those candidates to proofs.

@@ -23,6 +23,22 @@ non-overlapping 95 % CIs — i.e. the age carries predictive information about
 the next trial's improvement *beyond* the elapsed trial index, because the
 search accumulates information (a non-memoryless, aging process).
 
+**Scope of the refutation (read this before citing it).** Instrument LKH-3 with
+`RUNS=1, TRACE_LEVEL=2, STOP_AT_OPTIMUM=NO, DELAUNAY, INITIAL_PERIOD=100,
+MAX_CANDIDATES=5`, single pinned process. Instance families: (1) **uniform**
+`u1k`, n = 1000, T = 1000, 8 runs; (2) **clustered** `c1k` (two clumps, suite
+seed 13), n = 1000, T = 2000, 16 runs; (3) **TSPLIB non-uniform** `pr2392`
+(printing industry), n = 2392, T = 2392, 16 runs. Held-out = odd seeds, train =
+even seeds. T is exact (decoded trial count = `Trials.min`), i.e. **no budget
+censoring**. It is a statement about *these* instance families, *this* solver
+configuration and *these* trial budgets (T = 1000–2392). It is NOT a statement
+about LKH with kicks/backbone/POPMUSIC/IPT enabled, about TSPLIB instances with
+n ≫ 3000, or about budgets ≫ 2400 trials. Effect size: +0.0038 to +0.0158
+nats/trial against a constant-hazard model whose total loss is 0.0118 (c1k),
+0.0324 (pr2392) and 0.0341 (u1k) nats/trial, i.e. the age model **costs 32 %,
+49 % and 40 % of the whole signal** relative to the plain power law; all three
+CIs exclude 0 (paired run bootstrap, B = 4000).
+
 **Refutation**: on every cell measured, `LL(w) > LL(p ∝ t^-α)`
 (pr2392 +0.0158 [+0.0121,+0.0194]; c1k +0.0038 [+0.0022,+0.0057];
 u1k +0.0136 [+0.0067,+0.0222] nats/trial), and `LL(w) − LL(t)` is ≈ 0

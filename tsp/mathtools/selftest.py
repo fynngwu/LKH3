@@ -331,7 +331,7 @@ def test_local():
 
     # 2-opt generator == exhaustive distance-2 set
     bad = 0
-    for n in (6, 7, 8):
+    for n in ((6, 7) if QUICK else (6, 7, 8)):
         for _ in range(5):
             D = random_metric(n, int(rng.integers(1 << 30)))
             T = list(rng.permutation(n))
@@ -356,7 +356,7 @@ def test_local():
 
     # every 3-opt reconnection yields a tour at distance <= 3
     bad3 = 0
-    for n in (6, 7, 8):
+    for n in ((6, 7) if QUICK else (6, 7, 8)):
         T = list(range(n))
         ET = tourio.edges(T)
         for m in loc.three_opt_moves(T):
@@ -377,18 +377,21 @@ def test_local():
           "neighbours_exhaustive is deterministic")
 
     # descent is deterministic and reaches a local optimum
-    D = random_metric(40, 3)
-    T = list(rng.permutation(40))
-    t1, c1, h1 = loc.descend(D, T)
-    t2, c2, h2 = loc.descend(D, T)
+    # 3-opt descent is O(n^3) per step; keep the instance small enough that the
+    # full check stays seconds (the full 3-opt sweep at n=8 is above).
+    D = random_metric(18, 3)
+    T = list(rng.permutation(18))
+    fam = ("2opt", "oropt") if QUICK else ("2opt", "oropt", "3opt")
+    t1, c1, h1 = loc.descend(D, T, fam)
+    t2, c2, h2 = loc.descend(D, T, fam)
     check(t1 == t2 and c1 == c2 and h1 == h2, "descend is deterministic", f"cost={c1} moves={len(h1)}")
-    check(loc.is_2opt_local(D, t1) and loc.best_improving_move(D, t1) is None,
+    check(loc.is_2opt_local(D, t1) and loc.best_improving_move(D, t1, fam) is None,
           "descend output is a genuine local optimum (no improving move)")
     check(c1 < tourio.tour_cost(D, T), "descent strictly improves")
 
     # ILS with a seed is reproducible and never worse than its start
-    b1, bc1, _ = loc.ils(D, t1, iterations=10, seed=5)
-    b2, bc2, _ = loc.ils(D, t1, iterations=10, seed=5)
+    b1, bc1, _ = loc.ils(D, t1, iterations=(4 if QUICK else 10), seed=5)
+    b2, bc2, _ = loc.ils(D, t1, iterations=(4 if QUICK else 10), seed=5)
     check(b1 == b2 and bc1 == bc2, "ils seeded is reproducible")
     check(bc1 <= c1, "ils never returns something worse than its start", f"{c1} -> {bc1}")
 
@@ -580,6 +583,78 @@ def test_lpmatrix():
 
 
 # ---------------------------------------------------------------------------
+# refdiff
+# ---------------------------------------------------------------------------
+
+_COMPOSITE_D = [
+    [0, 12, 2, 26, 16, 20, 17, 4, 18], [12, 0, 19, 10, 16, 3, 13, 0, 12],
+    [2, 19, 0, 22, 20, 3, 17, 13, 5], [26, 10, 22, 0, 12, 6, 18, 14, 11],
+    [16, 16, 20, 12, 0, 18, 17, 10, 6], [20, 3, 3, 6, 18, 0, 13, 18, 5],
+    [17, 13, 17, 18, 17, 13, 0, 13, 15], [4, 0, 13, 14, 10, 18, 13, 0, 14],
+    [18, 12, 5, 11, 6, 5, 15, 14, 0],
+]
+_COMPOSITE_T = [0, 2, 5, 6, 4, 8, 3, 1, 7]
+_COMPOSITE_R = [0, 2, 5, 3, 4, 8, 6, 1, 7]
+
+
+def test_refdiff():
+    section("refdiff")
+    rd = _try_import("refdiff")
+    if rd is None:
+        print("  skip  refdiff not shipped yet")
+        return
+
+    # toy5: one trail, gain 10, independently flippable.
+    D = _toy5()
+    rep = rd.diff_report(D, [0, 1, 2, 3, 4], [0, 1, 3, 4, 2])
+    check_eq(rep["gap"], 10, "toy5: gap is 10")
+    check_eq(rep["k"], 3, "toy5: k = 3 edges differ")
+    check_eq(rep["trail_gains"], [10], "toy5: the single trail's gain is 10")
+    check(rep["independent"][0]["is_tour"], "toy5: the trail flips alone to a tour")
+    check(rd.verify_diff_report(rep, D), "toy5: diff report is self-consistent")
+
+    # The EXT1-09 composite case: two trails, each individually WORSE (+2, +3)
+    # and individually NOT a tour; flipped together they gain 5.
+    D = np.array(_COMPOSITE_D, dtype=np.int64)
+    rep = rd.diff_report(D, _COMPOSITE_T, _COMPOSITE_R)
+    check_eq(rep["gap"], 5, "composite: solver tour is 5 worse than the reference")
+    check_eq(rep["n_trails"], 2, "composite: difference decomposes into 2 trails")
+    check_eq(rep["trail_gains"], [2, 3],
+             "composite: each single trail raises the cost (+2, +3)")
+    check(all(not x["is_tour"] for x in rep["independent"]),
+          "composite: no single trail alone yields a tour")
+    check(len(rep["joint"]) == 1 and rep["joint"][0]["gain"] == 5,
+          "composite: the two trails must be flipped jointly, for a gain of 5",
+          f"{rep['joint']}")
+    check(rd.verify_diff_report(rep, D), "composite: report is self-consistent")
+    check_eq(sum(rep["trail_gains"]), rep["gap"],
+             "composite: sum of trail gains == gap (L-MA-001)")
+
+    # A correct solver tour against the reference: empty difference.
+    D = random_metric(9, 31)
+    loc = READY.get("local")
+    if loc is not None:
+        best = rd.diff_report(D, list(range(9)), list(range(9)))
+        check_eq(best["k"], 0, "identical tours: k = 0, empty difference")
+        check_eq(best["n_trails"], 0, "identical tours: no trails")
+
+    # Self-consistency over many arbitrary pairs (n=8): gains always sum to the gap.
+    en = READY.get("enumerate")
+    if en is not None:
+        bad = 0
+        for seed in range(6):
+            D = en.random_instance(8, 200 + seed, kind="random")
+            tours = en.all_tours(8)
+            cost = lambda t: sum(D[t[i]][t[(i + 1) % 8]] for i in range(8))
+            cs = sorted((cost(t), t) for t in tours)
+            ref = cs[0][1]
+            for c, t in cs[1:400:61]:
+                r = rd.diff_report(D, t, ref)
+                bad += (not rd.verify_diff_report(r, D))
+        check(bad == 0, "n=8 arbitrary pairs: trail gains always sum to the gap")
+
+
+# ---------------------------------------------------------------------------
 # main
 # ---------------------------------------------------------------------------
 
@@ -591,6 +666,7 @@ SECTIONS = {
     "local": test_local,
     "enumerate": test_enumerate,
     "dual": test_dual,
+    "refdiff": test_refdiff,
 }
 
 

@@ -174,3 +174,21 @@ the *ratio* Δ(w)/Δ(plaw-W) because its generator is itself a power law in age.
 
 ### F3: held-out hazard results (E-MF-003, C-MF-003) — see the records
 Age is not a state variable; p ∝ t^-1.46; exponential worse than constant.
+
+### F4: parser audit across routes (Lead request) -> research/routes/MF/PARSER-AUDIT.md
+9 consumers. DEFECT=yes: R1 `run_lkh.py` (publishes numbers: u5k P3 cells' `n_trials`
+26/20/41/18/52 are really 1385/414/1000/818/923 trials; the CSV value = improving
+trials + 1 = the `Run 1:` line), `tsp/harness.py:_parse_anytime_lkh` (latent, repo-wide),
+R6 `common.py:parse_lkh_log` events (A/B_n_events, seq_same). No defect: everything that
+uses only `Cost.min`/tour/dump files (r6 exp_budget, me_lkhalpha, most of R6; all of
+tsp/analysis/struct, tsplib, blocklns) and TRACE_LEVEL=0 consumers.
+Confirmed at TRACE_LEVEL=1 LKH prints the ordinal ONLY on improving trials.
+
+### F5: marginal vs joint entropy (E-MF-004) on M-C's exact ensembles
+Excluded att532 (M-C retraction); used E3-{grid,tie_rich,clustered,uniform,convex,circle}
+= 111 eps=0 rows, 21 with m>=2. Results: N_eff <= m in 21/21; N_eff/m in [0.247,0.743];
+H_marg <= 0.571 n log m everywhere; the gap is linear in the number of uncertain edges
+(0.34-0.58 nats/edge). m=1 rows: H_marg=0, N_eff=1 (vacuous). Corrected D-MF-002 and
+C-MF-002(c). Script: src/entropy_gap_mc.py (reads M-C artifacts; no re-enumeration).
+n>=16 exact enumeration with the tie-rich generator was too slow (killed after 10 min) —
+left as an open question.

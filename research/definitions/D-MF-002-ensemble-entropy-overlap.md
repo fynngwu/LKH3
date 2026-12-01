@@ -35,7 +35,15 @@ E-MF-001: pcb3038 K=4 → q̄=0.970, N_eff=1.034; u1k K=8, pr1002 K=8 → all to
 None applicable (definition).
 
 ## Status
-Definition fixed 2026-12-01.
+Definition fixed 2026-12-01. **Correction 2026-12-01 (E-MF-004):** `H` is a
+*marginal* proxy, not the joint entropy of the solution set. On exact ensembles
+(uniform on m tours) the true joint entropy is `log m` and
+`H ≥ log m` (subadditivity), so `N_eff = m^{H/(n log m)} ≤ m`: N_eff can never
+exceed the number of distinct solutions and is measured at **0.25–0.74 × m**
+(n ≤ 12, 21 exact rows, M-C artifacts). "N_eff = number of effectively distinct
+solutions" must be read as a *lower* effective count normalised by the
+edge-occupation marginal, and is vacuous (0/1) whenever the solution set is a
+single tour. See E-MF-004 for the bounds and the measurements.
 
 ## Dependencies
 None.

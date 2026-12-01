@@ -39,6 +39,16 @@ age), `t,w` (additive), **mandatory controls** `plaw-P` (p = A t^-α), `exp-P`
 (p = A e^{-t/τ}) and the age-clock version `plaw-W` (p = A w^-α), plus
 `plaw-P,W`.
 
+**Scope (binding for every citation of this record).** LKH-3, `RUNS=1`,
+`TRACE_LEVEL=2`, `STOP_AT_OPTIMUM=NO`, `DELAUNAY`/`INITIAL_PERIOD=100`/`MAX_CANDIDATES=5`,
+one pinned process. Instance families: uniform (u1k, n=1000, T=1000, 8 runs);
+clustered c1k (n=1000, T=2000, 16 runs); TSPLIB pr2392 (n=2392, T=2392, 16 runs).
+Budgets = these trial counts; no other LKH feature (kicks, backbone, POPMUSIC,
+IPT) toggled; nothing is claimed for n > 3000, for other TSPLIB families, or for
+T > 2400 trials. Effect sizes are nats/trial with paired 95 % CIs; the constant
+model's own loss is 0.0118 (c1k) / 0.0324 (pr2392) / 0.0341 (u1k) nats/trial, so
+the decisive "+0.0158" is 49 % of the entire signal, not a rounding error.
+
 **Findings.**
 
 1. **Age is not a state variable (the decisive contrast).** On the held-out

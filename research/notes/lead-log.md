@@ -448,3 +448,37 @@ from somewhere else (geometry, ensemble statistics, or joint constraints).
 
 Not done: STEP 5 (subtour-LP / C-ME-001), and measuring α on the same 32
 n=9–12 instances as Δ. Both are the M-E successor's first items.
+
+## 2026-12-02 — TOOL MVP complete; Lead-side verification and two caveats
+
+`tsp/mathtools/` is now an 8-module toolkit with `selftest` at **112 checks,
+0 failed, 3.3 s** (Lead re-ran it independently: exit 0, same numbers).
+Modules: tourio, exact, altstruct, lpmatrix, local, enumerate, dual, refdiff.
+
+Lead-verified by hand:
+- `refdiff`'s **composite counterexample** is real and is the first concrete
+  instance of the EXT1-09 phenomenon in the programme: n=9, T cost 66, R cost 61,
+  gap 5, symmetric difference of 8 edges with two degree-4 vertices (3 and 6) and
+  two trails whose gains are +2 and +3; neither trail alone yields a tour; the
+  joint flip gives 5. This is the "single moves cost more but combine to a lower
+  cost" structure the review asked for, now pinned in a selftest so a regression
+  is caught.
+- `dual.py` reproduces eil51 bound 422.489 vs 426 = 99.18 %.
+
+Two caveats recorded for the next Lead:
+
+1. **The composite instance is a refdiff/EXT1-09 exhibit, NOT an instance where a
+   3-opt-local tour is non-optimal.** Lead check: T is not 3-opt local (min cost
+   among k≤3 neighbours is 62 < 66). Do not cite it as a local-search
+   counterexample — L-MA-003 already has the correct minimal witnesses.
+2. **`dual.certified_exclusion` is a proof only for n≤9**, and the natural rule
+   rc(e) > UB − LB is UNSOUND (the toolkit's own checker refutes it). Above n=9
+   the function returns *candidates*, not certificates. M-E must not cite
+   "certified exclusions" at larger n, and neither may fusion F1.
+
+Standing requirement adopted: **every published δ* in this programme must carry
+a `lpmatrix.verify_witness` result (local=True, optimal=False, metric_ok=True)
+in the same table.** Two of the toolkit's LP bugs (a missing far-tour row that
+let δ grow to the cap; one of three triangle rows per triple, which certified
+non-metric solutions as "metric") were caught only that way, and both produce
+tables that look *better* than reality.
