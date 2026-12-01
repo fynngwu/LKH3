@@ -1,0 +1,255 @@
+{
+ "matrix": [
+  [
+   0,
+   10,
+   10,
+   20,
+   20
+  ],
+  [
+   10,
+   0,
+   10,
+   10,
+   20
+  ],
+  [
+   10,
+   10,
+   0,
+   10,
+   10
+  ],
+  [
+   20,
+   10,
+   10,
+   0,
+   10
+  ],
+  [
+   20,
+   20,
+   10,
+   10,
+   0
+  ]
+ ],
+ "n_tours": 12,
+ "tours_and_costs": [
+  {
+   "tour": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "cost": 60
+  },
+  {
+   "tour": [
+    0,
+    1,
+    2,
+    4,
+    3
+   ],
+   "cost": 60
+  },
+  {
+   "tour": [
+    0,
+    1,
+    3,
+    2,
+    4
+   ],
+   "cost": 60
+  },
+  {
+   "tour": [
+    0,
+    1,
+    3,
+    4,
+    2
+   ],
+   "cost": 50
+  },
+  {
+   "tour": [
+    0,
+    1,
+    4,
+    2,
+    3
+   ],
+   "cost": 70
+  },
+  {
+   "tour": [
+    0,
+    1,
+    4,
+    3,
+    2
+   ],
+   "cost": 60
+  },
+  {
+   "tour": [
+    0,
+    2,
+    1,
+    3,
+    4
+   ],
+   "cost": 60
+  },
+  {
+   "tour": [
+    0,
+    2,
+    1,
+    4,
+    3
+   ],
+   "cost": 70
+  },
+  {
+   "tour": [
+    0,
+    2,
+    3,
+    1,
+    4
+   ],
+   "cost": 70
+  },
+  {
+   "tour": [
+    0,
+    2,
+    4,
+    1,
+    3
+   ],
+   "cost": 70
+  },
+  {
+   "tour": [
+    0,
+    3,
+    1,
+    2,
+    4
+   ],
+   "cost": 70
+  },
+  {
+   "tour": [
+    0,
+    3,
+    2,
+    1,
+    4
+   ],
+   "cost": 80
+  }
+ ],
+ "T": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "cost_T": 60,
+ "T_star": [
+  0,
+  1,
+  3,
+  4,
+  2
+ ],
+ "cost_T_star": 50,
+ "optimal_cost": 50,
+ "optimal_tours": [
+  [
+   0,
+   1,
+   3,
+   4,
+   2
+  ]
+ ],
+ "triangle_inequality_violations": [],
+ "symdiff": [
+  [
+   0,
+   2
+  ],
+  [
+   0,
+   4
+  ],
+  [
+   1,
+   2
+  ],
+  [
+   1,
+   3
+  ],
+  [
+   2,
+   3
+  ],
+  [
+   2,
+   4
+  ]
+ ],
+ "deg_symdiff": {
+  "0": 2,
+  "1": 2,
+  "2": 4,
+  "3": 2,
+  "4": 2
+ },
+ "deg_formula_check": {
+  "0": 2,
+  "1": 2,
+  "2": 4,
+  "3": 2,
+  "4": 2
+ },
+ "n_2opt_neighbours": 5,
+ "2opt_neighbour_costs": [
+  60,
+  60,
+  60,
+  60,
+  80
+ ],
+ "T_is_2opt_local": true,
+ "T_is_3opt_local": false,
+ "dist_to_T_star": 3,
+ "symdiff_simple_cycle": false,
+ "n_cyc_neighbourhood": 5,
+ "cyc_neighbour_costs": [
+  60,
+  60,
+  60,
+  60,
+  80
+ ],
+ "T_is_CE_local_strict_definition": true,
+ "T_star_in_Ncyc": false,
+ "alt_trail_decompositions": [
+  "0-4-2-1-3-2-0",
+  "0-4-2-3-1-2-0"
+ ]
+}

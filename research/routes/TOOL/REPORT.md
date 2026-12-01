@@ -55,7 +55,9 @@ Instances (n / LKH-60 s tour): u5k 5000 / 5,079,551 · c5k 5000 / 3,189,341 ·
 pr2392 2392 / 378,032 (= opt) · pcb3038 3038 / 137,694 (= opt) ·
 fnl4461 4461 / 182,571 (opt 182,566; **5 above optimum**).
 
-**Result: 9571/9571 windows exactly segment-optimal at every m; exact block
+**Result: 7,403/7,403 disjoint uniform-cut windows exactly segment-optimal at
+every m (a further 2,168 weak-cut windows in the same cell directory are also
+0-improvable, giving 9,571 evaluations; see the correction note below). Exact block
 re-optimisation finds 0 length that LKH-3's 5-opt left behind on converged
 tours.** Segment-optimality ≠ global optimality: fnl4461 (5 above optimum) and
 a u5k 45 s tour (555 above its own 60 s tour) are both segment-optimal at m=14.
@@ -77,3 +79,24 @@ under multi-agent load (load 6–8; use DP-transition counts), no test-split dat
 | `tsp/runs/blocklns/cells/**/*.segments.csv` | per-window gains + edge stats |
 | `tsp/runs/blocklns/scripts/{gen_lkh_inputs,run_blocklns_sweep,analyze_r2}.py` | reproduction |
 | `research/notes/r2-block-lns.md` | full lab notebook |
+
+---
+
+## Correction 2026-12-02 (Lead, EXT1-08) — window accounting
+
+The window count in this document mixed two cell sets. Verified against the raw
+artifacts (`tsp/runs/blocklns/results/main.csv`, `weak14.csv`, and every
+`cells/**/*.segments.csv`):
+
+| cell set | windows | improvable |
+|---|---:|---:|
+| `cells/main60s_s1/`, uniform-cut cells (= `results/main.csv`) | 7,403 | 0 |
+| `cells/main60s_s1/`, weak-cut cells (not in `main.csv`) | 2,168 | 0 |
+| total of that cell directory | 9,571 | 0 |
+| `cells/weak14_*/` (= `results/weak14.csv`), separate experiment | 2,525 | 0 |
+
+The summary table in this document reports only the 7,403 uniform-cut windows.
+"9,571 windows, all segment-optimal" is true only as a total of *evaluated*
+windows (uniform + weak in `main60s_s1`), not as the table's sum. No claim is
+made about contiguous windows that were never selected. See
+`research/audits/EXT-2026-12-02-external-review-1.md` item EXT1-08.

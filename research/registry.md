@@ -7,14 +7,14 @@ Read `research/MATHEMATICS_PROGRAM.md` first. Status: `planning` · `active` ·
 
 | route | mathematical basis | current object of study | status | owner | write scope |
 |---|---|---|---|---|---|
-| M-A | graph theory / combinatorics | structure of optimal & 2-/3-opt-local tours; alternating-cycle decomposition + gain identity; CE-locality; small-n exactness thresholds (proved n≤5/n≤7); n=8 obstruction | active (handoff) | math-graph | `tsp/routes/ma_graph/**`, `research/{definitions,conjectures,lemmas,theorems,derivations,open-problems,counterexamples}/*ma*`, `research/notes/ma-*` |
-| M-B | computational geometry | point geometry → tour edges: uncrossing/angle/lune lemmas, Delaunay/Gabriel/RNG/β-skeleton containment and counterexamples, convex-position and cluster-cut structure, geometric candidate filters (Euclidean-only claims separated) | planning (not launched) | math-geom | `tsp/routes/mb_geom/**`, KB files tagged mb, `research/notes/mb-*` |
-| M-C | probability / statistics | optimal-tour ensemble + overlap identity; edge-rank law (0.56–0.59 minrank≤0 across 10 instances); ensemble disagreement; non-Delaunay counterexample (n=8) + violation rates; record-law hint | active (handoff, records published) | struct-stats | `tsp/analysis/struct/**`, KB files tagged mc, `research/notes/mc-*` |
-| M-D | dynamical systems / topology | local search as discrete dynamical system: basin/attractor structure, exhaustive solution-space and local-optimum transition graphs for small n, perturbation-induced connectivity, metastability, spectral gaps | active | math-dyn | `tsp/routes/md_dyn/**`, KB tagged md, `research/notes/md-*` |
-| M-E | mathematical programming / duality | **L-ME-001 α=MST forcing sensitivity (proved); T-ME-001 sound certified exclusion; T-ME-002 O(1) gain formulas; X-ME-001 naive rule unsound; E-ME-001 40–73% certifiable exclusions at 1% UB gap (AUC .980)**; LP/2-matching next | active (handoff, records published) | dual-lab | `tsp/routes/r6_dual/**`, KB tagged me, `research/notes/me-*` |
-| M-F | information theory / statistical physics | **non-stationary improvement hazard (0.90→0.0005, held-out log-loss −51%); replica overlap 1470× null, N_eff≈1.03; estimator self-refuted**; causal estimator + u5k ensemble next | active (handoff, records published) | sched-lab | `tsp/routes/mf_info/**`, KB tagged mf, `research/notes/mf-*` |
-| M-G | open-ended mathematics | spectral graph theory & Fiedler methods; matrix analysis (Birkhoff/doubly stochastic, cyclic permutation matrices); optimal transport/Sinkhorn; random processes; coding/complex networks; BHH asymptotics; report what explains/fails | planning (not launched) | math-open | `tsp/routes/mg_open/**`, KB tagged mg, `research/notes/mg-*` |
-| TOOL | engineering support | **not built** (session closed before start); concrete 4-step plan in `research/routes/TOOL/HANDOFF.md`; exact segment-DP instrument exists in `tsp/solvers/blocklns/`; independent exact toolkit in `research/audits/tools-v1/` | paused | — | `tsp/mathtools/**` |
+| M-A | graph theory / combinatorics | **round 2: D-MA-001 degree error under repair** — correct object is the alternating *Eulerian* subgraph (deg_D∈{0,2,4}, trail decomposition non-unique); minimal failing scale re-computed by LP (2-opt fails at n=5 with a metric witness; 3-opt at n=6); then coloured Eulerian graphs / circuit partitions / coexistence of negative-gain exchanges | active (correction + new math) | math-graph |
+| M-B | computational geometry | **launched round 2**: uncrossing, sharp lens/β condition, convex position, order-k Delaunay containment, valid candidate filters, geometric barriers | active | math-geom |
+| M-C | probability / statistics | **round 2: four distributions separated** (true optimal ensemble / LKH-induced / single reference optimum / multi-run empirical); exact small-n joint + conditional statistics, entropy-proxy vs true joint entropy, dependence modules | active | struct-stats |
+| M-D | dynamical systems / topology | **round 2: sweep being measured** — attractors/basins on exhaustive n=6..9, transition graphs, cost barrier height (not graph distance), landscape statistics vs search difficulty | active | math-dyn |
+| M-E | mathematical programming / duality | **round 2: real LKH α must replace the MST proxy**; T-ME-001 inequality repaired; subtour-LP/2-matching, per-edge forced duals, joint constraints, exclusions vs realistic gap | active | dual-lab |
+| M-F | information theory / statistical physics | **round 2: causal hazard + time-decay control**; marginal entropy is a proxy (quantify the gap to log m); mechanism for decay (record process / defect saturation / perturbation information) | active | math-inf |
+| M-G | open-ended mathematics | **launched round 2**: spectral/Fiedler, Birkhoff/doubly stochastic, optimal transport/Sinkhorn, conditionally negative-definite distance matrices, cycle-space/algebraic view | active | math-open |
+| TOOL | engineering support | **round 2: build underway** — tourio/exact/local/enumerate/altstruct/lpmatrix/dual/geometry/stats/basin/refdiff + selftest; contract in `tsp/mathtools/README.md` | active | toolsmith |
 | V | independent review | proof checking, counterexample reproduction, statistics/leakage audit, literature-novelty check, math↔algorithm link audit | active | verifier | `research/audits/**` |
 | DATA | data curation | TSPLIB instances + reference optimal tours + index (user request) | active | tsplib-cases | `data/raw/tsplib/**`, `tsp/analysis/tsplib/**` |
 | FUSION | cross-route synthesis | joint objects/definitions combining ≥3 routes, leading to candidate theorems/scores/algorithms | planning | lead | `research/derivations/*fusion*`, `tsp/routes/fusion/**` |
@@ -46,3 +46,21 @@ Dependencies fields). Edges: record → records/external results it needs.
 - 2026-12-01 17:45 **snapshot note**: M-B and M-G were never launched
   (agent-slot rotation); their status above is recorded as `planning (not
   launched)` rather than `active`. All other statuses are as of the handoff.
+
+## Round-2 history (2026-12-02)
+
+- External review round 1 received (M-A degree error, M-E LKH-α baseline,
+  M-C distribution conflation, M-D unmeasured, M-F controls, M-B/M-G unlaunched,
+  R2 window count). Intake and assignments:
+  `research/audits/EXT-2026-12-02-external-review-1.md` (items EXT1-01…EXT1-10).
+- **Lead independent verification, same day:** the 5-point metric counterexample
+  is real (`research/audits/artifacts-v2/ext1-five-point.py`; T cost 60, all
+  five 2-opt neighbours ≥ 60, 3-opt neighbour at 50, deg_D = (2,2,4,2,2), two
+  distinct alternating-trail decompositions, and at n=5 N_cyc = N_2 so the tour is
+  also CE-local and non-optimal). LP decision procedure per (n,k) implemented in
+  `artifacts-v2/ext1-lp-thresholds.py`: 2-opt-local non-optimal exists at n=5
+  (even metric), 3-opt at n=6 (even metric), CE at n=5. L-MA-002's n≤5/n≤7
+  clauses and DR-MA-001's n≥8 obstruction are therefore void.
+- **R2 window accounting corrected** (EXT1-08): 7,403 uniform + 2,168 weak =
+  9,571 evaluated windows in `cells/main60s_s1`, plus 2,525 in the separate
+  `weak14` experiment; the table reports only the 7,403. Files corrected.

@@ -218,21 +218,43 @@ def basin_connectivity(root, attractors, Nidx):
 
 # ------------------------------------------------------------- double bridge --
 def canonical_tour_tuple(t):
-    n = len(t)
+    """Canonical representative: rotate so label 0 is first, then orient by t[1] < t[-1].
+
+    BUGFIX 2026-12-01: the original version only fixed the orientation, which is
+    correct only when the input already starts at label 0 (true for `states` but
+    NOT for double-bridge kick tours, which are concatenations of arbitrary arcs).
+    That made `transition_graph` raise "kick tour not canonicalised correctly" on
+    the very first instance, which is why the family sweep had never produced data.
+    """
+    t = tuple(int(x) for x in t)
+    z = t.index(0)
+    if z:
+        t = t[z:] + t[:z]
     if t[1] > t[-1]:
         t = (t[0],) + tuple(reversed(t[1:]))
     return t
 
 
-def double_bridge_kicks(t, n):
-    """All distinct non-identity double-bridge tours reachable from tour t.
+def _directed_edges(t):
+    n = len(t)
+    return {(int(t[i]), int(t[(i + 1) % n])) for i in range(n)}
 
-    Cut 4 edges (positions p1<p2<p3<p4, edges (p,p+1 mod n)); the 4 segments are
-    reordered in every way; keep distinct canonical tours different from t.
-    For n=9 there are 2 distinct non-trivial reconnections per 4-cut choice.
+
+def double_bridge_kicks(t, n, require_4edge=True):
+    """All distinct genuine double-bridge tours reachable from tour t.
+
+    Cut 4 edges (positions p1<p2<p3<p4, edges (p,p+1 mod n)); the 4 resulting
+    paths are re-concatenated in every order (no path is reversed).  Of the
+    4!/4/2 = 3 distinct undirected tours this yields (t itself plus 2), some
+    reconnections restore one cut edge and change only 3 edges; those are
+    *not* double bridges (they are 3-edge reconnections and much easier moves).
+    With require_4edge=True (the classic operator, and the definition used for
+    all published M-D numbers) only tours sharing exactly n-4 directed edges
+    with t are kept, i.e. exactly 4 edges change.
     """
-    seen = set()
     t = tuple(int(x) for x in t)
+    eset = _directed_edges(t)
+    seen = set()
     base = canonical_tour_tuple(t)
     for combo in itertools.combinations(range(n), 4):
         p = list(combo)
@@ -254,6 +276,9 @@ def double_bridge_kicks(t, n):
             c = canonical_tour_tuple(tuple(w))
             if c == base or c in seen:
                 continue
+            if require_4edge:
+                if len(eset & _directed_edges(c)) != n - 4:
+                    continue
             seen.add(c)
     return list(seen)
 
@@ -333,6 +358,39 @@ def _naive_neighbour(t, i, j, n):
     w = list(t)
     w[i + 1:j + 1] = reversed(w[i + 1:j + 1])
     return canonical_tour_tuple(tuple(w))
+
+
+def selftest_kicks(n=6, verbose=True):
+    """Independent brute-force check of `double_bridge_kicks`.
+
+    Characterisation used (does not reuse the kick enumeration): k is a
+    no-reversal 4-cut reconnection of t  <=>  t and k share exactly n-4
+    *directed* edges.  (Common directed edges form disjoint directed paths;
+    a partial permutation on n vertices with n-4 edges has exactly 4 paths.)
+    Brute force over the whole state space X_n.
+    """
+    states, codes = enumerate_states(n)
+    rng = np.random.default_rng(7)
+    for trial in range(3):
+        t = tuple(int(x) for x in states[rng.integers(len(states))])
+        dt = _directed_edges(t)
+        got = {canonical_tour_tuple(k) for k in double_bridge_kicks(t, n)}
+        want = set()
+        for j in range(len(states)):
+            k = tuple(int(x) for x in states[j])
+            if k == t:
+                continue
+            if len(dt & _directed_edges(k)) == n - 4:
+                want.add(k)
+        ok = got == want
+        if verbose:
+            print(f"selftest_kicks n={n} trial={trial}: |got|={len(got)} "
+                  f"|want|={len(want)} equal={ok} "
+                  f"unique_up_to_4!/2={want == got}")
+        assert ok
+    if verbose:
+        print("KICK SELFTEST PASS")
+    return True
 
 
 def selftest(n=6, seed=0, verbose=True):
@@ -480,6 +538,7 @@ def main(argv=None):
     (DATA / "raw").mkdir(parents=True, exist_ok=True)
     if args.selftest:
         selftest(args.selftest_n)
+        selftest_kicks(args.selftest_n)
         return 0
     ns = [int(x) for x in args.n.split(",") if x.strip()]
     ops = [x.strip() for x in args.ops.split(",") if x.strip()]

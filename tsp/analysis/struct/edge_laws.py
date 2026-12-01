@@ -105,7 +105,7 @@ def rand_pairs(n: int, n_sample: int) -> np.ndarray:
     seen = set()
     pairs = []
     while len(pairs) < n_sample:
-        u, v = int(x) for x in rng.choice(n, 2, replace=False)
+        u, v = (int(x) for x in rng.choice(n, 2, replace=False))
         if u > v:
             u, v = v, u
         if (u, v) in seen:

@@ -14,7 +14,7 @@ duplicated mechanisms are detected and under-explored families receive resources
 | F6 Lagrangian duality / mathematical programming | 1-tree Lagrangian dual, α-nearness, reduced costs, LP/2-matching/blossom relaxations, certified exclusion | M-E (active), AUX R6 (candidate injection instrument) | LOW | active; §1.4 budget model refuted, must be corrected |
 | F7 information-theoretic functionals | structure entropy, mutual information, effective number of solutions, diversity, predictability | M-F (active) | MEDIUM with F4 (shared estimators) | partially explored |
 | F8 spectral / matrix / transport embeddings | Laplacian/Fiedler, Birkhoff/doubly-stochastic, cyclic permutation matrices, Sinkhorn/optimal transport, BHH asymptotics | M-G (not started) | LOW | not started |
-| F9 local-neighbourhood exact optimisation | fixed-endpoint segment Held–Karp DP, large-neighbourhood search | AUX R2 (closed) | — | **refuted as engineering**: 0 ppm on 9,571 converged windows (kept as structural fact) |
+| F9 local-neighbourhood exact optimisation | fixed-endpoint segment Held–Karp DP, large-neighbourhood search | AUX R2 (closed) | — | **refuted as engineering**: 0 ppm on 9,571 evaluated windows (7,403 uniform + 2,168 weak; scoped, see EXT1-08) (kept as structural fact) |
 | F10 anytime/budget scheduling | preprocessing-vs-search allocation, parameter policies | AUX R1 (closed) | — | **refuted** except at the DNF boundary; quality plateau 0.15% at B=60 s |
 | F11 decomposition / geometric construction | k-d bisection, space-filling curve, boundary repair | AUX R4 (closed) | — | auxiliary; boundary-repair hypothesis refuted on 1 instance |
 

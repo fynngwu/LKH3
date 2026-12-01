@@ -51,7 +51,7 @@ Measurement facts (auxiliary, load caveats recorded):
    budgets: u5k B=60 s, 10 configs with preprocessing 0.03–32.9 s all within
    0.15% (5,077,322–5,084,851).
 4. **Refuted (kept, R2):** exact segment re-optimisation (Held–Karp DP, m≤18,
-   9,571 windows on 5 instances) finds **0 ppm** improvement on converged LKH
+   9,571 evaluated windows — 7,403 uniform + 2,168 weak — on 5 instances) finds **0 ppm** improvement on converged LKH
    tours. Strong structural fact: segment-optimality ≠ global optimality.
    Double-bridge control shows the operator does find gains when they exist, but
    repairs only 1.7–3.4% of kick damage ⇒ escapes are non-local in tour order.
@@ -180,7 +180,7 @@ Published with full template sections (all dates 2026-12-01):
 
 **Verifier (V)**: independent PASS on X-MC-001 and on the n=8–12 non-Delaunay rate statistics; FAIL on R6 §1.4 budget model (fixed by M-E); audit of infrastructure completed (117/117 recorded tours recompute correctly); remaining review queue: D-MF-001, DR-FUSION-000, and the lemma/theorem records above — **none of the M-A/M-E/M-F/M-C records has an AUD link yet**, so their statuses remain "unreviewed" and must be reviewed next session before promotion.
 
-**Auxiliary engineering routes, closed**: R1 scheduling refuted except DNF boundary; R2 exact block LNS 0 ppm on 9,571 converged windows (segment-optimal ≠ global-optimal); R4 decomposition auxiliary (boundary hypothesis refuted on one instance); R6 candidate-file instrument + §1.4 correction.
+**Auxiliary engineering routes, closed**: R1 scheduling refuted except DNF boundary; R2 exact block LNS 0 ppm on 9,571 evaluated windows (7,403 uniform + 2,168 weak; EXT1-08) (segment-optimal ≠ global-optimal); R4 decomposition auxiliary (boundary hypothesis refuted on one instance); R6 candidate-file instrument + §1.4 correction.
 
 **Record count (re-verified against the files at archival, 2026-12-01)**:
 25 knowledge files (24 records + 1 fusion plan) + EVAL protocol; 10/10 route

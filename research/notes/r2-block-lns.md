@@ -66,7 +66,10 @@ raw `tsp/runs/blocklns/results/main.csv` / `main.jsonl`, segments under
 | 16 | 1240 | 0 | 0.000% | 0 | 2,453,667,840 | 23,245 | 18.75 |
 | 18 | 1101 | 0 | 0.000% | 0 | 11,109,924,864 | 96,989 | 88.09 |
 
-**9571 windows evaluated exactly; 0 improvable; total gain 0 at every m.**
+**7,403 disjoint uniform-cut windows evaluated exactly (table sum); 0 improvable;
+total gain 0 at every m.** The cell directory also holds 2,168 weak-cut windows
+(0 improvable), so 9,571 windows were evaluated in total — but the number cannot
+be read off this table (correction 2026-12-02, EXT1-08).
 The 60 s LKH tours are segment-optimal with fixed outside endpoints for every
 tested segment length on all five instances (including fnl4461, which is 5
 length units above the published optimum, and u5k/c5k whose true optimum is
@@ -105,7 +108,7 @@ overlap the kicked positions, but most damage is *between* segments and remains.
 1. **Exact segment-optimality is a strong, measurable property of converged
    LKH-3 tours** — stronger than 5-opt: the DP fixes only the two outside
    neighbours and searches all `m!` internal orders *and* both boundary edges
-   (for m=18 that is 2^18·18·… states per window). Zero violations over 9571
+   (for m=18 that is 2^18·18·… states per window). Zero violations over 9,571
    windows is strong numerical evidence that near-optimal Euclidean tours are
    locally "strip-like" at segment scale.
 2. **Segment-optimality does not imply global optimality.** Three witnesses:
@@ -150,3 +153,24 @@ overlap the kicked positions, but most damage is *between* segments and remains.
 | `tsp/runs/blocklns/results/table_main.md`, `segment_stats.json` | generated tables |
 | `tsp/runs/blocklns/cells/**/*.segments.csv` | per-window gains + edge statistics |
 | `tsp/runs/blocklns/scripts/{gen_lkh_inputs,run_blocklns_sweep,analyze_r2}.py` | reproduce |
+
+---
+
+## Correction 2026-12-02 (Lead, EXT1-08) — window accounting
+
+The window count in this document mixed two cell sets. Verified against the raw
+artifacts (`tsp/runs/blocklns/results/main.csv`, `weak14.csv`, and every
+`cells/**/*.segments.csv`):
+
+| cell set | windows | improvable |
+|---|---:|---:|
+| `cells/main60s_s1/`, uniform-cut cells (= `results/main.csv`) | 7,403 | 0 |
+| `cells/main60s_s1/`, weak-cut cells (not in `main.csv`) | 2,168 | 0 |
+| total of that cell directory | 9,571 | 0 |
+| `cells/weak14_*/` (= `results/weak14.csv`), separate experiment | 2,525 | 0 |
+
+The summary table in this document reports only the 7,403 uniform-cut windows.
+"9,571 windows, all segment-optimal" is true only as a total of *evaluated*
+windows (uniform + weak in `main60s_s1`), not as the table's sum. No claim is
+made about contiguous windows that were never selected. See
+`research/audits/EXT-2026-12-02-external-review-1.md` item EXT1-08.

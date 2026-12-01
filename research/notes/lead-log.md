@@ -170,3 +170,47 @@ M-C partial records, M-D definitions only, M-E partial, M-F one definition recor
 instances, tours partial). Aux routes R1/R2/R4/R6 closed with kept negative
 results. Next session: read ROOT_HANDOFF.md §7 and follow the plan; first fix
 tsp/mathtools, consolidate KB records, then launch M-B/M-G and fusion.
+
+## 2026-12-02 — Phase-2 round 2 opens: external review intake + 8 labs launched
+
+Received external review round 1 (user message). Written up as
+`research/audits/EXT-2026-12-02-external-review-1.md` (EXT1-01 … EXT1-10) with
+owner, first deliverable and acceptance criteria per item. Registry rows updated;
+route history appended.
+
+Lead's own verification before delegating (artifacts in
+`research/audits/artifacts-v2/`):
+1. `ext1-five-point.py` — the reviewer's 5-point example is a genuine metric
+   counterexample to "2-opt-local ⇒ optimal for n≤5": T=(0,1,2,3,4) cost 60,
+   five 2-opt neighbours 60/60/60/60/80, T*=(0,1,3,4,2) cost 50, triangle
+   inequality clean on all triples. deg_D = (2,2,4,2,2) — the missing degree-4
+   case. The same D admits two distinct single-trail decompositions
+   (0-4-2-1-3-2-0 and 0-4-2-3-1-2-0), so non-uniqueness is a witness, not a
+   caveat. Since a 6-cycle needs 6 distinct vertices, at n=5 the CE
+   neighbourhood equals the 2-opt neighbourhood, so this tour is also a
+   CE-local non-optimal tour: the whole DR-MA-001 "n≥8, two 4-cycles" analysis
+   is void, as is L-MA-002's n≤7 clause.
+2. `ext1-lp-thresholds.py` — decisive LP per (n,k): all tours are
+   relabelling-equivalent and costs are homogeneous, so "∃ c and a k-opt-local
+   non-optimal tour" is ONE LP. Non-metric δ*: (5,2)=1/3, (6,3)=1/6, (7,3)=0.154,
+   (8,4)=0.091; (5,3)=0 (exact). Metric variant: (5,2)=0.111, (6,3)=0.0625 —
+   so **3-opt can fail at n=6 even with the triangle inequality**. Random
+   Euclidean search found 2-opt-local non-optimal instances at n=6,7,8 and a
+   3-opt-local non-optimal 6-point instance. Exactness survives only at the
+   trivial scales (2-opt n≤4; 3-opt n=5); this is handed to M-A with the LP
+   method as the decisive instrument.
+3. R2 window accounting (EXT1-08): the 9,571 figure is real but mis-scoped — it
+   is the whole `cells/main60s_s1` directory (7,403 uniform + 2,168 weak), while
+   the table reports only the 7,403 uniform cells; the separate m=14 weak
+   experiment adds 2,525. Corrected in 6 files with a dated note; the claim is
+   now scoped and does not assert anything about unselected windows.
+
+Roster this round (8 concurrent, core pin per lab): M-A math-graph (correction +
+LP thresholds + coloured-Eulerian/EAX structure), M-E dual-lab (real LKH α,
+proof repair, subtour LP/forced duals), M-C struct-stats (four distributions,
+exact ensembles, entropy proxy gap), M-D math-dyn (sweep, barrier heights,
+landscape→difficulty prediction), M-F math-inf (causal hazard + decay control,
+entropy proxy, mechanism), M-B math-geom (launched), M-G math-open (launched),
+TOOL toolsmith (mathtools incl. altstruct/lpmatrix/refdiff). Route V (audit)
+starts as soon as a slot frees; its first targets are the corrected M-A records
+and the first-round records with no AUD link.

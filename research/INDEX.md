@@ -157,7 +157,7 @@ or `numerically-supported` mathematical claims.
 | **F1** — preprocessing wall-clock / DNF boundary | LKH-3 preprocessing is paid before trial 1; `TIME_LIMIT` includes it; if B < preprocessing time no tour is written; DELAUNAY candidates remove the O(n²) candidate floor with equal dual bound; cutting preprocessing did **not** improve anytime cost at u5k B=60 s (10 configs within 0.15%). | AUXILIARY; empirical, load-sensitive | `research/findings/F1-preprocessing-wall-clock.md` |
 | **F4** — large-n decomposition | On u20k (one seed), the improved tour has a larger cross-cell cost share than the construction (12.9%→24.5%) while total cost falls 12.7%; the “boundary-repair excess” hypothesis is rejected as stated. | AUXILIARY / preliminary; one instance | `research/findings/F4-large-n-decomposition.md` |
 | **R1** — anytime scheduling | DNF boundary and preprocessing facts; fitted `n^2.16` law is load-confounded; extra trials do not buy cost at B=60 s/n=5k. | AUXILIARY; closed | `research/notes/r1-anytime-scheduling.md` |
-| **R2** — exact block LNS | 9,571/9,571 windows exactly segment-optimal at m=10…18 on five converged LKH tours; 0 ppm improvement; double-bridge control repairs only 1.7–3.4% of kick damage. Segment-optimality ≠ global optimality. | AUXILIARY tool; measured | `research/notes/r2-block-lns.md`, `../tsp/solvers/blocklns/` |
+| **R2** — exact block LNS | 7,403 uniform-cut windows exactly segment-optimal at m=10…18 on five converged LKH tours (+2,168 weak-cut windows, 9,571 evaluations in the same cell set); 0 ppm improvement; double-bridge control repairs only 1.7–3.4% of kick damage. Segment-optimality ≠ global optimality. | AUXILIARY tool; measured | `research/notes/r2-block-lns.md`, `../tsp/solvers/blocklns/` |
 | **R4** — hierarchical decomposition | Negative result above; the construction itself (44 ms verified u20k tour) works as a budget-cheap initial tour. | AUXILIARY; closed | `research/notes/r4-large-n.md` |
 | **R6** — candidate-file injection | Injection semantics verified by round-trip control; §1.4 “TIME_LIMIT excludes preprocessing” is **FAIL/wrong**; the equal-CPU driver was removed/disabled after the verifier audit. | AUXILIARY instrument; §1.4 refuted | `research/notes/r6-dual-candidates.md`, `../tsp/routes/r6_dual/exp_budget.py` |
 | **EAX baseline** | Vendored GA-EAX, reproducible build, independently validated (eil101 629, pr1002 259045, pr2392 378032); O(n²) memory, CPU-clock cutoff, practical n≲10k; no fair equal-quality win measured. | AUXILIARY baseline | `research/notes/eax-baseline.md`, `../tsp/baselines/eax/` |
@@ -170,7 +170,7 @@ or `numerically-supported` mathematical claims.
   limit stops with no tour. See `routes/V/REPORT.md` and `notes/r6-dual-candidates.md`.
 * **R1** — “cut preprocessing to buy anytime quality” is not supported at
   non-DNF budgets (u5k B=60: 0.15% spread across ten configs).
-* **R2** — exact segment re-optimisation finds 0 ppm on 9,571 converged
+* **R2** — exact segment re-optimisation finds 0 ppm on 9,571 evaluated (7,403 uniform + 2,168 weak) converged
   windows; the operator only repairs 1.7–3.4% of double-bridge damage.
 * **R4** — boundary-repair excess is refuted on the one measured u20k instance;
   the excess is intra-cell.
