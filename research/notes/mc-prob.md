@@ -173,3 +173,61 @@ single-trace hint only, unconfirmed). Formal report + handoff:
 Unfinished at interrupt: `optensemble.py` (all-optimal-tour ground truth; C
 enumerator validated, run killed mid-way), trial-trace record-law analysis
 (12 TRACE_LEVEL=2 traces collected, unparsed), out-of-sample p_e model.
+
+---
+
+## 8. Session 2026-12-02 (EXT1-04 block) — STOPPED EARLY BY LEAD
+
+**What was done.**
+1. `enumtours.c` compiles (`cc -O2`) and was fixed for a header-format bug:
+   `capped` was declared `long long` but printed with `%d` (also `static`-mutable
+   inside a recursive function). Fix applied in place:
+   `static int capped;` + `fflush(stdout)` after the header print.
+   **NOTE on the fix:** the header is still printed *after* `rec(...)` and the
+   emitted tour lines precede it, so a caller must parse the LAST line as the
+   header (or move the print before `rec`). Observed anomaly in this box's
+   toolchain: with the header printed before `rec`, the values printed are the
+   pre-recursion zeros (`4 0 0 0`) even though `ncnt` ends at 3/6 — an
+   optimisation/register artefact; printing after `rec` is the working variant.
+2. Validation vs brute force (all `(n-1)!` oriented tours) was **started but not
+   completed**: the first validation harness mis-parsed the header (it is the
+   last line, not the first) and reported `HDRBAD` on all rows, then the session
+   was stopped. So **`enumtours.c` is NOT yet validated** — do not use it as an
+   instrument until the re-run below passes.
+
+**Exact next command (resume point).**
+
+```bash
+cc -O2 -o /tmp/mc/bin/enumtours tsp/analysis/struct/enumtours.c
+taskset -c 10 .venv/bin/python - <<'PY'
+import numpy as np, subprocess, itertools
+rng=np.random.default_rng(7); bad=0
+for trial in range(20):
+    n=int(rng.integers(6,9)); P=rng.integers(0,8 if trial%3==0 else 1000,size=(n,2))
+    D=np.rint(np.hypot(P[:,None,0]-P[None,:,0],P[:,None,1]-P[None,:,1])).astype(np.int64)
+    inp=f"{n}\n"+"\n".join(" ".join(map(str,r)) for r in D)+"\n"
+    costs=np.array([sum(int(D[(0,)+p][i],[(0,)+p][(i+1)%n]]) for p in itertools.permutations(range(1,n))])
+    best=int(costs.min())
+    for eps in (0,1,5):
+        out=subprocess.run(["/tmp/mc/bin/enumtours",str(eps),"2000000"],input=inp,
+                           capture_output=True,text=True).stdout.splitlines()
+        hdr=list(map(int,out[-1].split())); opt,m,em,cap=hdr      # header = LAST line
+        lines=[l for l in out[:-1]]
+        canon={min(t[:1]+t[1:], (0,)+tuple(reversed(t[1:]))) for t in (tuple(map(int,l.split()[1:])) for l in lines)}
+        bf=int((costs<=best+eps).sum())//2
+        ok = cap==1 or (opt==best and m==bf and em==len(lines) and len(canon)==bf
+                        and all(int(l.split()[0])<=best+eps for l in lines))
+        bad += not ok; print(n,eps,best,m,bf,len(canon),cap,"OK" if ok else "BAD")
+print("bad",bad)
+PY
+```
+(Hand-check taken already: 4-point unit square, `eps=0` → `m=6` directed / 3
+undirected optimal tours, `eps=1,2` → same 3 tours, exhaustive.)
+
+**Records written this session:** none (D-MC-001 rewrite, E-MC-002 demotion,
+E-MC-003 all NOT written — stoppage arrived before Step 1 output landed).
+
+**Blockers:** (a) stop request; (b) enumerator header contract undocumented in
+the C usage comment (line 13 says "line 1"), which is what broke the first
+validation pass — fix the comment and move the print ahead of `rec` with a
+`volatile` snapshot of the counters, or keep header-last and document it.

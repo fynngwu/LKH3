@@ -1,109 +1,91 @@
 # HANDOFF — MA (Graph theory & combinatorics of TSP tours)
 
 **Status:** continue
-**Generation:** math-graph (session 2026-12-01 17:19–17:30) → successor
-**Last updated:** 2026-12-01 17:30
-**Context trigger:** session closed by user (stop-and-handoff, compute not yet started)
+**Generation:** successor of the pre-continuation agent → `ma-correction` (2026-12-02, EXT1-01/02 round, **STOPPED EARLY after ~25 min by Lead order**) → next holder
+**Last updated:** 2026-12-02
+**Context trigger:** session stopped mid-round by the Lead; Step 1 (correction records) only 1 of 8 done, Steps 2–3 not started.
 
 ## Current mathematical problem
 
-Characterize the **cycle-exchange neighbourhood** of a tour and its exactness as a local
-search: N_cyc(T) = {tour T' : T△T' is a single alternating cycle}. We proved CE-local
-optima are globally optimal for n <= 7 (counting: >=2 alternating cycles need >=8
-vertices) and reduced the failure case at n=8 to a precise obstruction: a CE-local
-non-optimal tour must have T△T* = two 4-cycles, each of disconnected type, with total
-negative gain (DR-MA-001). The open problem is whether this obstruction is realizable —
-i.e. whether the single-cycle-exchange neighbourhood is exact for all n or fails at n=8.
+The M-A route was **substantially wrong** and is in a correction round (external review
+EXT-01, confirmed by the Lead). The old picture ("for n≤7 a CE-local tour is optimal
+because two alternating cycles need ≥8 vertices; the n=8 obstruction is two vertex-disjoint
+4-cycles") is **void**: `T△T'` has vertex degrees in {0,2,4}, the alternating closed-trail
+decomposition is not unique, and a 3-opt-neighbour optimum can be invisible to the strict
+simple-cycle neighbourhood. **The real object** is now:
 
-## Established definitions and results
+> For each (n,k) and each reading of the move family (strict simple-cycle `N_cyc`,
+> single-trail exchange, `k`-opt distance), what is the LP threshold `δ*(n,k)` — the largest
+> `δ` such that a tour can be locally optimal and `c(T) − c(T*) ≥ δ`? `δ* > 0` ⇒ failure exists.
 
-- **D-MA-001** Alternating-cycle decomposition of T△T' + cycle gain g(C)
-  (`research/definitions/D-MA-001-alternating-cycle-decomposition.md`) — proved prep.
-- **D-MA-002** Cycle-exchange neighbourhood N_cyc(T); CE-local tour; connected- vs
-  disconnected-type alternating cycle (`research/definitions/D-MA-002-cycle-exchange-neighborhood.md`).
-- **L-MA-001** Gain identity sum_i g(C_i) = c(T')-c(T); |C∩T|=|C∩T'|=|C|/2 — fully proved
-  (`research/lemmas/L-MA-001-alternating-cycle-gain-identity.md`).
-- **L-MA-002** Exactness thresholds, fully proved, no metric assumption: 2-opt-local =>
-  optimal for n<=5; 3-opt-local => optimal for n<=7; CE-local => optimal for n<=7
-  (`research/lemmas/L-MA-002-small-n-exactness-thresholds.md`).
-- **DR-MA-001** Obstruction: negative-gain cycles of T△T* (T CE-local) must be
-  disconnected-type; at n=8 T△T* must be two 4-cycles. Partial theorem + exact gap
-  (`research/derivations/DR-MA-001-obstruction-negative-cycles.md`).
-- **O-MA-001** Open problem: minimal n where 2-opt / 3-opt / CE local search can fail
-  (`research/open-problems/O-MA-001-minimal-counterexample-thresholds.md`).
+## Established definitions and results (CAREFULLY: only these are trustworthy)
 
-## Unproven conjectures
-
-- **C-MA-001** CE-local non-optimal tour exists for n=8. Prediction: explicit symmetric
-  cost matrix (28 distances) + tour T + finite certificate that every connected
-  single-cycle exchange has gain >= 0 while some tour is cheaper. Evidence: none yet
-  (DR-MA-001 gives only the necessary structure). This is the decisive experiment.
-- **C-MA-002** CE-local non-optimal tours exist for every n >= 8 (extension construction
-  from the n=8 object). Evidence: none.
-
-## Exact position of current proof/derivation
-
-L-MA-002 proved through "n<=7 => D is a single alternating cycle". DR-MA-001 proved
-through "negative cycles are disconnected, hence n>=8 and at n=8 D = two 4-cycles".
-The precise missing step: show the system of strict linear inequalities
-{ g(C) >= 0 for all connected-type alternating cycles C of T } is feasible together with
-{ c(T*) - c(T) < 0 } for a concrete n=8 instance (or prove it infeasible). Difficulty:
-the constraints are over the cycle lattice of T, not only the two 4-cycles; the union
-exchange must give a tour; gains are signed sums over disjointly supported cycles, so no
-termwise sign argument works (superposition obstruction).
+- **D-MA-001 (corrected, still to be *written up*; the file on disk is WRONG).** Put
+  `m(v) = |E(T) ∩ E(T') at v|`. Then `deg_D(v) = 4 − 2m(v) ∈ {0,2,4}`; `D` is Eulerian;
+  `D` is 2-regular exactly at vertices with `m(v)=1`. Each vertex of degree 4 has its
+  incumbent edges one in `T` and one in `T'`; the ×2 switch at a degree-4 vertex is a
+  **transition system**. `#{trails decompositions} = 2^{z(D)}`, `z(D) = #{v : deg_D(v)=4}` (**verified** in `altcycle.py`).
+  **Invariant:** `z(D) + r(D)` is fixed and every T-edge alteration is compensated by
+  a non-T edge, so `|T \ T'| = |D|/2 = ... = k`.
+- **D-MA-002 (corrected):** `N_2 ⊆ N_k`; `N_3 ⊄ N_cyc`  (witness: X-MA-001).
+- **X-MA-001 (WRITTEN, verified).** n=5 metric instance: `T` 2-opt-local & CE-local (strict),
+  `c(T)=60 > c(T*)=50`; `deg_D=(2,2,4,2,2)`; two trail decompositions; metric but **NOT
+  Euclidean** (Schoenberg negative eigenvalues).
 
 ## Known counterexamples and failed methods
 
-None yet. Failed method: none attempted computationally. Rejected approach (mathematically):
-trying to prove CE-local => optimal by a termwise gain argument fails because sum_i g < 0
-does not imply some g_i < 0.
+- **X-MA-001** (above) — kills L-MA-002(i) and (iii) at n=5, the inclusion `N_3 ⊆ N_cyc`, and
+  the uniqueness/vertex-disjointness clauses of old D-MA-001.
+- **lpthresh.py `certificate()` is BROKEN** (fails `--selftest`): it solves a homogeneous
+  Farkas system that does not encode the `c ≥ 0, Σe c_e ≤ 1` normalisation. The correct
+  general certificate shape appears to be `c(T) − c(T*) ≤ Σe c_e` (both sides bound by the
+  same normalisation), which is **valid but weak**; it must be sharpened with the neighbour
+  multipliers to give the true `δ*(n,k)`.
 
 ## Main mathematical obstacle
 
-Realizability/joint feasibility of the n=8 obstruction: find 28 distances making all
-connected single-cycle exchanges non-improving while a two-4-cycle superposition tour is
-cheaper. New tool that would unblock it: exhaustive tour enumeration at n=8 + CE scan
-(code not yet written), or an LP over distance variables with symbolic tour inequalities;
-if infeasible, a cycle-lattice/parity argument to prove CE-local = optimal for all n.
+Proving `δ* = 0` requires a *non-trivial* non-negative rational combination `λ` of the
+neighbour-tour incidence vectors `v_T − v_{T'}` with a matching normalisation bound — not the
+trivial `λ = 0` certificate that `lpthresh.py` returns. **This is the blocker for L-MA-003.**
 
-## Next concrete mathematical questions
+## Next concrete steps (ordered, small, each persists a file)
 
-1. (decisive, cheap) Exhaustive n=8 hunt for C-MA-001: for random symmetric matrices,
-   enumerate 20160 tours, filter 2-opt-local, then scan all connected single-cycle
-   exchanges; check whether any CE-local tour is non-optimal. Smallest experiment:
-   100 random iid-uniform symmetric matrices n=8.
-2. If found: is the 2-opt-local threshold at n=6 and the 3-opt-local threshold at n=8
-   (counting suggests 2-opt failure needs a single 6-cycle => n>=6; 3-opt failure needs
-   n>=8)? Construct minimal examples.
-3. If not found: prove CE-local => optimal for all n, or find a larger-n counterexample
-   by LP-guided search (n=9,10); characterize exactness of N_cyc vs OPT(n).
+1. **Fix `certificate()`** so it emits `λ ≥ 0` such that `d + Aλ ≤ t·1` with `t` the LP value,
+   and verify with `Fraction` and in exact integer arithmetic. (Half-done: `d + Aλ ≤ 1·1` is
+   always feasible; the interesting part is forcing the *tight* `t` and then re-deriving
+   `δ*` from the primal.) Write `L-MA-003` when `δ*` table is exact.
+2. **Write** the seven missing correction records (`D-MA-001`, `D-MA-002`, `L-MA-002`,
+   `DR-MA-001`, `C-MA-001`, `C-MA-002`, `O-MA-001`) with `## Correction history` quoting the
+   wrong sentence. Copy the exact wrong quotes from the pre-correction files still on disk.
+3. **Euclidean question** (open, needs its own search): *metric* ≠ *Euclidean*; the n=5
+   witness is **not** Euclidean. Re-search with MDS-based random search + exact verification
+   for the smallest n with a 3-opt-local non-optimal Euclidean instance, and 4-opt.
+4. **Step 3 (superposition)** — see below.
+
+## Exact position / gaps
+
+Old L-MA-002 proof's fatal step: "the components are vertex-disjoint, so `c ≥ 2 ⇒ n ≥ 8`".
+`D` is a single *trail* at n=5 with degree-4 vertices, so "2-cycles ⇒ ≥8 vertices" is false;
+and a 3-opt move is a *6-cycle*, not a 4-cycle, at n=5. **Both clauses of L-MA-002 refuted.**
 
 ## Must-read files and knowledge IDs
 
-`research/routes/MA/REPORT.md`; D-MA-001, D-MA-002, L-MA-001, L-MA-002, DR-MA-001,
-C-MA-001, C-MA-002, O-MA-001; `research/notes/ma-graph.md`. Do not re-read the whole KB.
+`research/counterexamples/X-MA-001-*.md`; `tsp/routes/ma_graph/altcycle.py` (correct,
+reuse it); `tsp/routes/ma_graph/lpthresh.py` (reuse the LP, **fix the certificate**);
+`research/audits/artifacts-v2/ext1-five-point.{py,json}` (Lead's independent copy).
 
-## Running experiments and how to resume
+## Running experiments / resume
 
-None running; no partial state. Planned module (not written):
-`tsp/routes/ma_graph/altcycle.py` — enumerate_tours(n) (canonical: start 0, orientation
-fixed), vectorized 2-opt-locality mask, cyclic_matchings(n) (precomputed subsets of edge
-indices with no two cyclically adjacent), perfect matchings avoiding T-edges, connectivity
-test of the exchange by contracting T-edges of the alternating cycle, gain computation,
-symmetric-difference decomposition. Experiments: `.venv/bin/python
-tsp/routes/ma_graph/exp1_hunt.py`, pinned `taskset -c 7`. Expected: n=8 exhaustive over
-20160 tours is seconds; CE scan is a few hundred candidate cycles per 2-opt-local tour.
+None running; no partial compute state. Everything reproducible with
+`taskset -c 8 .venv/bin/python tsp/routes/ma_graph/altcycle.py --selftest` (green).
 
-## Resource / coordination notes
+## Resource/coordination notes
 
-Python/numpy only, tiny n (<=10 exhaustive); <=2 processes pinned `taskset -c 7`; 1-2 GB
-RAM. Write only under `tsp/routes/ma_graph/**`, `research/notes/ma-graph.md`,
-`research/{definitions,conjectures,lemmas,theorems,derivations,open-problems,counterexamples}`
-matching M-A IDs, `research/routes/MA/**`.
+Pinned `taskset -c 8`; ≤2 processes; ~3 GB. Write scope: `tsp/routes/ma_graph/**`,
+`research/notes/ma-*`, `research/routes/MA/**`, `*-MA-*` KB records.
 
 ## Recommendation to successor
 
-Continue the same object, start with the decisive n=8 exhaustive hunt (question 1); it is
-cheap (minutes) and settles C-MA-001. Do not skip the finite certificate: CE-locality must
-be shown by listing/checking all connected single-cycle exchanges, otherwise the status
-stays conjecture.
+**Do Step 1 first** (cheap, fully specified, the parent is waiting on exactly these
+records); the science content is already settled and lives in X-MA-001 + this file. Only
+then touch the LP. Do not attempt any long computation before the correction records exist.

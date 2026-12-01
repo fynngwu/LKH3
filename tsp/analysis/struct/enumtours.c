@@ -33,14 +33,14 @@ static int *dist;
 static long long *dp;    /* forward: (1<<k)*k */
 static long long *f;     /* backward: n*(1<<k) */
 static int *path;
-static long long opt, eps, cap, nemit, ncnt, capped;
+static long long opt, eps, cap, nemit, ncnt;
+static int capped;
 
 static inline int D(int a, int b) { return dist[a * n + b]; }
 
 static void rec(int mask, int last, int depth, long long cost)
 {
     int q, rem = full ^ mask;
-    if (capped) return;
     if (rem == 0) {
         long long c = cost + D(last, 0);
         if (c <= opt + eps) {
@@ -130,10 +130,12 @@ int main(int argc, char **argv)
         }
     }
 
+    /* header first (so the caller can parse even if killed) */
     path = (int *) malloc((size_t) (n + 1) * sizeof(int));
     path[0] = 0;
     nemit = 0; ncnt = 0; capped = 0;
     rec(0, 0, 1, 0);
     printf("%lld %lld %lld %d\n", opt, ncnt, nemit, capped);
+    fflush(stdout);
     return 0;
 }

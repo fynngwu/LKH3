@@ -79,3 +79,37 @@ taskset -c 12 .venv/bin/python tsp/analysis/struct/optensemble.py   # ~1-2 min a
 ls /tmp/r3/traces/*/*/solver.log   # 12 logs, TRACE_LEVEL=2, full trial costs
 ```
 Re-run counterexamples: `.venv/bin/python tsp/analysis/struct/counterexamples.py delaunay`.
+
+---
+
+## Session 2026-12-02 (EXT1-04 block) — interrupted on Lead's stop request
+
+- **Status:** continue (Step 1 of the EXT1-04 plan NOT finished; nothing published).
+- **Records written:** none. D-MC-001 rewrite, E-MC-002 demotion of the
+  "10/10 identical" claim, E-MC-003 (exact (A) tables) and X-MC-001 literature
+  pass are all **outstanding**. `D-MC-001` and `E-MC-002` are unchanged from
+  2026-12-01 (still conflating (A)/(B)/(C)/(D)).
+- **Code change:** `tsp/analysis/struct/enumtours.c` — `capped` changed from
+  `long long` to `int` (it was printed with `%d`; the old binary emitted the
+  header with the wrong field count/alignment) and `fflush(stdout)` added after
+  the header. Contract detail that bit the first validation pass: **the header
+  line is the LAST line of stdout, printed after all tour lines** (the usage
+  comment says "line 1" — wrong; fix the comment). Compiles clean with
+  `cc -O2 -Wall`.
+- **Validation state:** brute-force comparison (n=6..8, 20 instances, eps=0/1/5)
+  was written but aborted after a header-parsing error; hand-check on the unit
+  square passes (m=3 undirected optimal tours, eps=0/1/2). The exact resume
+  script is in `research/notes/mc-prob.md` §8. Do not call the enumerator
+  "validated" until that script reports `bad 0`.
+- **Next concrete steps (in order):**
+  1. Run the §8 validation script; expect `bad 0`.
+  2. Step 1: rewrite `D-MC-001` as four measures (A) uniform on OPT, (B) LKH at
+     fixed config/budget, (C) single reference tour, (D) empirical over runs,
+     each with its own estimator + bias statement + `## Correction history`;
+     edit `E-MC-002`'s 10/10-identical claim to (B)/(D).
+  3. Step 2: exact (A) for n=6..12, 6 families × ≥3 seeds → `E-MC-003`
+     (m, p_e, Σp_e² vs E|T1∩T2| self-check, entropy gap, p_e=0 fractions at
+     eps=0/1%/2%).
+  4. Step 4: (A)-vs-(B) comparison at n≤12 + literature citations for
+     non-Delaunay optimal edges in `X-MC-001`.
+- **No background jobs running.**

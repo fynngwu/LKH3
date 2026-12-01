@@ -1,0 +1,12 @@
+{
+  "runs": [
+    {"tag": "haz_c1k", "instance": "c1k", "budget": 20, "seed": 1},
+    {"tag": "haz_c1k", "instance": "c1k", "budget": 20, "seed": 2},
+    {"tag": "haz_c1k", "instance": "c1k", "budget": 20, "seed": 3},
+    {"tag": "haz_c1k", "instance": "c1k", "budget": 20, "seed": 4},
+    {"tag": "haz_c1k", "instance": "c1k", "budget": 20, "seed": 5},
+    {"tag": "haz_c1k", "instance": "c1k", "budget": 20, "seed": 6},
+    {"tag": "haz_c1k", "instance": "c1k", "budget": 20, "seed": 7},
+    {"tag": "haz_c1k", "instance": "c1k", "budget": 20, "seed": 8}
+  ]
+}
