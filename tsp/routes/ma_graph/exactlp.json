@@ -1,0 +1,1828 @@
+[
+ {
+  "n": 4,
+  "family": "dist2",
+  "metric": false,
+  "n_close": 2,
+  "n_far": 0,
+  "verdict": "vacuous: every tour is a neighbour (no far tour)"
+ },
+ {
+  "n": 4,
+  "family": "dist2",
+  "metric": true,
+  "n_close": 2,
+  "n_far": 0,
+  "verdict": "vacuous: every tour is a neighbour (no far tour)"
+ },
+ {
+  "n": 4,
+  "family": "dist3",
+  "metric": false,
+  "n_close": 2,
+  "n_far": 0,
+  "verdict": "vacuous: every tour is a neighbour (no far tour)"
+ },
+ {
+  "n": 4,
+  "family": "dist3",
+  "metric": true,
+  "n_close": 2,
+  "n_far": 0,
+  "verdict": "vacuous: every tour is a neighbour (no far tour)"
+ },
+ {
+  "n": 4,
+  "family": "dist4",
+  "metric": false,
+  "n_close": 2,
+  "n_far": 0,
+  "verdict": "vacuous: every tour is a neighbour (no far tour)"
+ },
+ {
+  "n": 4,
+  "family": "dist4",
+  "metric": true,
+  "n_close": 2,
+  "n_far": 0,
+  "verdict": "vacuous: every tour is a neighbour (no far tour)"
+ },
+ {
+  "n": 4,
+  "family": "cycle",
+  "metric": false,
+  "n_close": 2,
+  "n_far": 0,
+  "verdict": "vacuous: every tour is a neighbour (no far tour)"
+ },
+ {
+  "n": 4,
+  "family": "cycle",
+  "metric": true,
+  "n_close": 2,
+  "n_far": 0,
+  "verdict": "vacuous: every tour is a neighbour (no far tour)"
+ },
+ {
+  "n": 4,
+  "family": "trail",
+  "metric": false,
+  "n_close": 2,
+  "n_far": 0,
+  "verdict": "vacuous: every tour is a neighbour (no far tour)"
+ },
+ {
+  "n": 4,
+  "family": "trail",
+  "metric": true,
+  "n_close": 2,
+  "n_far": 0,
+  "verdict": "vacuous: every tour is a neighbour (no far tour)"
+ },
+ {
+  "n": 4,
+  "family": "good2",
+  "metric": false,
+  "n_close": 2,
+  "n_far": 0,
+  "verdict": "vacuous: every tour is a neighbour (no far tour)"
+ },
+ {
+  "n": 4,
+  "family": "good2",
+  "metric": true,
+  "n_close": 2,
+  "n_far": 0,
+  "verdict": "vacuous: every tour is a neighbour (no far tour)"
+ },
+ {
+  "n": 4,
+  "family": "trail2",
+  "metric": false,
+  "n_close": 2,
+  "n_far": 0,
+  "verdict": "vacuous: every tour is a neighbour (no far tour)"
+ },
+ {
+  "n": 4,
+  "family": "trail2",
+  "metric": true,
+  "n_close": 2,
+  "n_far": 0,
+  "verdict": "vacuous: every tour is a neighbour (no far tour)"
+ },
+ {
+  "n": 5,
+  "family": "dist2",
+  "metric": false,
+  "n_close": 5,
+  "n_far": 6,
+  "float_delta": 0.33333333333333337,
+  "far_tour": [
+   0,
+   1,
+   4,
+   2,
+   3
+  ],
+  "delta_star_rational": "1/3",
+  "metric_residual": "1/2",
+  "c": [
+   1,
+   2,
+   1,
+   1,
+   2,
+   2,
+   1,
+   1,
+   1,
+   1
+  ],
+  "verify": {
+   "all_neighbours_ge": true,
+   "min_neighbour_gain": 0,
+   "argmin": [
+    0,
+    1,
+    2,
+    4,
+    3
+   ],
+   "far_gain": -1,
+   "metric": true,
+   "c(T)": 6,
+   "n_close": 5
+  },
+  "verdict": "FAILS (delta* > 0; integer witness verified)"
+ },
+ {
+  "n": 5,
+  "family": "dist2",
+  "metric": true,
+  "n_close": 5,
+  "n_far": 6,
+  "float_delta": 0.11111111111111119,
+  "far_tour": [
+   0,
+   1,
+   4,
+   2,
+   3
+  ],
+  "delta_star_rational": "1/9",
+  "metric_residual": "0",
+  "c": [
+   4,
+   10,
+   7,
+   7,
+   7,
+   10,
+   4,
+   4,
+   4,
+   7
+  ],
+  "verify": {
+   "all_neighbours_ge": true,
+   "min_neighbour_gain": 0,
+   "argmin": [
+    0,
+    1,
+    2,
+    4,
+    3
+   ],
+   "far_gain": -6,
+   "metric": true,
+   "c(T)": 29,
+   "n_close": 5
+  },
+  "verdict": "FAILS (delta* > 0; integer witness verified)"
+ },
+ {
+  "n": 5,
+  "family": "dist3",
+  "metric": false,
+  "n_close": 10,
+  "n_far": 1,
+  "float_delta": 0.0,
+  "far_tour": [
+   0,
+   2,
+   4,
+   1,
+   3
+  ],
+  "delta_star": 0,
+  "verdict": "EXACT (delta* = 0)",
+  "certificates_all_ok": true,
+  "certificates": [
+   {
+    "far": [
+     0,
+     2,
+     4,
+     1,
+     3
+    ],
+    "ok": true,
+    "den": 3,
+    "n_nonzero": 5,
+    "sum_lam": "5/3"
+   }
+  ]
+ },
+ {
+  "n": 5,
+  "family": "dist3",
+  "metric": true,
+  "n_close": 10,
+  "n_far": 1,
+  "float_delta": 0.0,
+  "far_tour": [
+   0,
+   2,
+   4,
+   1,
+   3
+  ],
+  "delta_star": 0,
+  "verdict": "EXACT (delta* = 0)",
+  "certificates_all_ok": true,
+  "certificates": [
+   {
+    "far": [
+     0,
+     2,
+     4,
+     1,
+     3
+    ],
+    "ok": true,
+    "den": 3,
+    "n_nonzero": 5,
+    "sum_lam": "5/3"
+   }
+  ]
+ },
+ {
+  "n": 5,
+  "family": "dist4",
+  "metric": false,
+  "n_close": 10,
+  "n_far": 1,
+  "float_delta": 0.0,
+  "far_tour": [
+   0,
+   2,
+   4,
+   1,
+   3
+  ],
+  "delta_star": 0,
+  "verdict": "EXACT (delta* = 0)",
+  "certificates_all_ok": true,
+  "certificates": [
+   {
+    "far": [
+     0,
+     2,
+     4,
+     1,
+     3
+    ],
+    "ok": true,
+    "den": 3,
+    "n_nonzero": 5,
+    "sum_lam": "5/3"
+   }
+  ]
+ },
+ {
+  "n": 5,
+  "family": "dist4",
+  "metric": true,
+  "n_close": 10,
+  "n_far": 1,
+  "float_delta": 0.0,
+  "far_tour": [
+   0,
+   2,
+   4,
+   1,
+   3
+  ],
+  "delta_star": 0,
+  "verdict": "EXACT (delta* = 0)",
+  "certificates_all_ok": true,
+  "certificates": [
+   {
+    "far": [
+     0,
+     2,
+     4,
+     1,
+     3
+    ],
+    "ok": true,
+    "den": 3,
+    "n_nonzero": 5,
+    "sum_lam": "5/3"
+   }
+  ]
+ },
+ {
+  "n": 5,
+  "family": "cycle",
+  "metric": false,
+  "n_close": 5,
+  "n_far": 6,
+  "float_delta": 0.33333333333333337,
+  "far_tour": [
+   0,
+   1,
+   4,
+   2,
+   3
+  ],
+  "delta_star_rational": "1/3",
+  "metric_residual": "1/2",
+  "c": [
+   1,
+   2,
+   1,
+   1,
+   2,
+   2,
+   1,
+   1,
+   1,
+   1
+  ],
+  "verify": {
+   "all_neighbours_ge": true,
+   "min_neighbour_gain": 0,
+   "argmin": [
+    0,
+    1,
+    2,
+    4,
+    3
+   ],
+   "far_gain": -1,
+   "metric": true,
+   "c(T)": 6,
+   "n_close": 5
+  },
+  "verdict": "FAILS (delta* > 0; integer witness verified)"
+ },
+ {
+  "n": 5,
+  "family": "cycle",
+  "metric": true,
+  "n_close": 5,
+  "n_far": 6,
+  "float_delta": 0.11111111111111119,
+  "far_tour": [
+   0,
+   1,
+   4,
+   2,
+   3
+  ],
+  "delta_star_rational": "1/9",
+  "metric_residual": "0",
+  "c": [
+   4,
+   10,
+   7,
+   7,
+   7,
+   10,
+   4,
+   4,
+   4,
+   7
+  ],
+  "verify": {
+   "all_neighbours_ge": true,
+   "min_neighbour_gain": 0,
+   "argmin": [
+    0,
+    1,
+    2,
+    4,
+    3
+   ],
+   "far_gain": -6,
+   "metric": true,
+   "c(T)": 29,
+   "n_close": 5
+  },
+  "verdict": "FAILS (delta* > 0; integer witness verified)"
+ },
+ {
+  "n": 5,
+  "family": "trail",
+  "metric": false,
+  "n_close": 11,
+  "n_far": 0,
+  "verdict": "vacuous: every tour is a neighbour (no far tour)"
+ },
+ {
+  "n": 5,
+  "family": "trail",
+  "metric": true,
+  "n_close": 11,
+  "n_far": 0,
+  "verdict": "vacuous: every tour is a neighbour (no far tour)"
+ },
+ {
+  "n": 5,
+  "family": "good2",
+  "metric": false,
+  "n_close": 5,
+  "n_far": 6,
+  "float_delta": 0.33333333333333337,
+  "far_tour": [
+   0,
+   1,
+   4,
+   2,
+   3
+  ],
+  "delta_star_rational": "1/3",
+  "metric_residual": "1/2",
+  "c": [
+   1,
+   2,
+   1,
+   1,
+   2,
+   2,
+   1,
+   1,
+   1,
+   1
+  ],
+  "verify": {
+   "all_neighbours_ge": true,
+   "min_neighbour_gain": 0,
+   "argmin": [
+    0,
+    1,
+    2,
+    4,
+    3
+   ],
+   "far_gain": -1,
+   "metric": true,
+   "c(T)": 6,
+   "n_close": 5
+  },
+  "verdict": "FAILS (delta* > 0; integer witness verified)"
+ },
+ {
+  "n": 5,
+  "family": "good2",
+  "metric": true,
+  "n_close": 5,
+  "n_far": 6,
+  "float_delta": 0.11111111111111119,
+  "far_tour": [
+   0,
+   1,
+   4,
+   2,
+   3
+  ],
+  "delta_star_rational": "1/9",
+  "metric_residual": "0",
+  "c": [
+   4,
+   10,
+   7,
+   7,
+   7,
+   10,
+   4,
+   4,
+   4,
+   7
+  ],
+  "verify": {
+   "all_neighbours_ge": true,
+   "min_neighbour_gain": 0,
+   "argmin": [
+    0,
+    1,
+    2,
+    4,
+    3
+   ],
+   "far_gain": -6,
+   "metric": true,
+   "c(T)": 29,
+   "n_close": 5
+  },
+  "verdict": "FAILS (delta* > 0; integer witness verified)"
+ },
+ {
+  "n": 5,
+  "family": "trail2",
+  "metric": false,
+  "n_close": 5,
+  "n_far": 6,
+  "float_delta": 0.33333333333333337,
+  "far_tour": [
+   0,
+   1,
+   4,
+   2,
+   3
+  ],
+  "delta_star_rational": "1/3",
+  "metric_residual": "1/2",
+  "c": [
+   1,
+   2,
+   1,
+   1,
+   2,
+   2,
+   1,
+   1,
+   1,
+   1
+  ],
+  "verify": {
+   "all_neighbours_ge": true,
+   "min_neighbour_gain": 0,
+   "argmin": [
+    0,
+    1,
+    2,
+    4,
+    3
+   ],
+   "far_gain": -1,
+   "metric": true,
+   "c(T)": 6,
+   "n_close": 5
+  },
+  "verdict": "FAILS (delta* > 0; integer witness verified)"
+ },
+ {
+  "n": 5,
+  "family": "trail2",
+  "metric": true,
+  "n_close": 5,
+  "n_far": 6,
+  "float_delta": 0.11111111111111119,
+  "far_tour": [
+   0,
+   1,
+   4,
+   2,
+   3
+  ],
+  "delta_star_rational": "1/9",
+  "metric_residual": "0",
+  "c": [
+   4,
+   10,
+   7,
+   7,
+   7,
+   10,
+   4,
+   4,
+   4,
+   7
+  ],
+  "verify": {
+   "all_neighbours_ge": true,
+   "min_neighbour_gain": 0,
+   "argmin": [
+    0,
+    1,
+    2,
+    4,
+    3
+   ],
+   "far_gain": -6,
+   "metric": true,
+   "c(T)": 29,
+   "n_close": 5
+  },
+  "verdict": "FAILS (delta* > 0; integer witness verified)"
+ },
+ {
+  "n": 6,
+  "family": "dist2",
+  "metric": false,
+  "n_close": 9,
+  "n_far": 50,
+  "float_delta": 0.28571428571428575,
+  "far_tour": [
+   0,
+   1,
+   2,
+   5,
+   3,
+   4
+  ],
+  "delta_star_rational": "1/4",
+  "metric_residual": "1/3",
+  "c": [
+   1,
+   2,
+   2,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   2,
+   2,
+   1,
+   1,
+   1,
+   1
+  ],
+  "verify": {
+   "all_neighbours_ge": true,
+   "min_neighbour_gain": 0,
+   "argmin": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    4
+   ],
+   "far_gain": -1,
+   "metric": true,
+   "c(T)": 7,
+   "n_close": 9
+  },
+  "verdict": "FAILS (delta* > 0; integer witness verified)"
+ },
+ {
+  "n": 6,
+  "family": "dist2",
+  "metric": true,
+  "n_close": 9,
+  "n_far": 50,
+  "float_delta": 0.11764705882352956,
+  "far_tour": [
+   0,
+   1,
+   3,
+   2,
+   5,
+   4
+  ],
+  "delta_star_rational": "2/17",
+  "metric_residual": "0",
+  "c": [
+   3,
+   5,
+   3,
+   1,
+   3,
+   3,
+   1,
+   3,
+   5,
+   3,
+   5,
+   3,
+   3,
+   5,
+   3
+  ],
+  "verify": {
+   "all_neighbours_ge": true,
+   "min_neighbour_gain": 0,
+   "argmin": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    4
+   ],
+   "far_gain": -4,
+   "metric": true,
+   "c(T)": 18,
+   "n_close": 9
+  },
+  "verdict": "FAILS (delta* > 0; integer witness verified)"
+ },
+ {
+  "n": 6,
+  "family": "dist3",
+  "metric": false,
+  "n_close": 29,
+  "n_far": 30,
+  "float_delta": 0.16666666666666669,
+  "far_tour": [
+   0,
+   1,
+   3,
+   5,
+   4,
+   2
+  ],
+  "delta_star_rational": "1/6",
+  "metric_residual": "1/4",
+  "c": [
+   1,
+   1,
+   2,
+   2,
+   2,
+   1,
+   1,
+   2,
+   2,
+   1,
+   1,
+   2,
+   1,
+   1,
+   1
+  ],
+  "verify": {
+   "all_neighbours_ge": true,
+   "min_neighbour_gain": 0,
+   "argmin": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    4
+   ],
+   "far_gain": -1,
+   "metric": true,
+   "c(T)": 7,
+   "n_close": 29
+  },
+  "verdict": "FAILS (delta* > 0; integer witness verified)"
+ },
+ {
+  "n": 6,
+  "family": "dist3",
+  "metric": true,
+  "n_close": 29,
+  "n_far": 30,
+  "float_delta": 0.06250000000000015,
+  "far_tour": [
+   0,
+   1,
+   3,
+   5,
+   4,
+   2
+  ],
+  "delta_star_rational": "1/16",
+  "metric_residual": "0",
+  "c": [
+   5,
+   5,
+   13,
+   13,
+   9,
+   9,
+   9,
+   17,
+   13,
+   9,
+   9,
+   13,
+   9,
+   5,
+   5
+  ],
+  "verify": {
+   "all_neighbours_ge": true,
+   "min_neighbour_gain": 0,
+   "argmin": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    4
+   ],
+   "far_gain": -8,
+   "metric": true,
+   "c(T)": 46,
+   "n_close": 29
+  },
+  "verdict": "FAILS (delta* > 0; integer witness verified)"
+ },
+ {
+  "n": 6,
+  "family": "dist4",
+  "metric": false,
+  "n_close": 44,
+  "n_far": 15,
+  "float_delta": 0.0,
+  "far_tour": [
+   0,
+   1,
+   3,
+   5,
+   2,
+   4
+  ],
+  "delta_star": 0,
+  "verdict": "EXACT (delta* = 0)",
+  "certificates_all_ok": true,
+  "certificates": [
+   {
+    "far": [
+     0,
+     1,
+     3,
+     5,
+     2,
+     4
+    ],
+    "ok": true,
+    "den": 1,
+    "n_nonzero": 2,
+    "sum_lam": "2"
+   },
+   {
+    "far": [
+     0,
+     1,
+     4,
+     2,
+     5,
+     3
+    ],
+    "ok": true,
+    "den": 1,
+    "n_nonzero": 2,
+    "sum_lam": "2"
+   },
+   {
+    "far": [
+     0,
+     2,
+     3,
+     5,
+     1,
+     4
+    ],
+    "ok": true,
+    "den": 1,
+    "n_nonzero": 2,
+    "sum_lam": "2"
+   },
+   {
+    "far": [
+     0,
+     2,
+     4,
+     1,
+     3,
+     5
+    ],
+    "ok": true,
+    "den": 1,
+    "n_nonzero": 2,
+    "sum_lam": "2"
+   },
+   {
+    "far": [
+     0,
+     2,
+     4,
+     1,
+     5,
+     3
+    ],
+    "ok": true,
+    "den": 2,
+    "n_nonzero": 3,
+    "sum_lam": "3/2"
+   },
+   {
+    "far": [
+     0,
+     2,
+     4,
+     5,
+     1,
+     3
+    ],
+    "ok": true,
+    "den": 1,
+    "n_nonzero": 2,
+    "sum_lam": "2"
+   },
+   {
+    "far": [
+     0,
+     2,
+     5,
+     1,
+     3,
+     4
+    ],
+    "ok": true,
+    "den": 1,
+    "n_nonzero": 2,
+    "sum_lam": "2"
+   },
+   {
+    "far": [
+     0,
+     2,
+     5,
+     1,
+     4,
+     3
+    ],
+    "ok": true,
+    "den": 1,
+    "n_nonzero": 2,
+    "sum_lam": "2"
+   },
+   {
+    "far": [
+     0,
+     2,
+     5,
+     3,
+     1,
+     4
+    ],
+    "ok": true,
+    "den": 1,
+    "n_nonzero": 2,
+    "sum_lam": "2"
+   },
+   {
+    "far": [
+     0,
+     2,
+     5,
+     4,
+     1,
+     3
+    ],
+    "ok": true,
+    "den": 1,
+    "n_nonzero": 2,
+    "sum_lam": "2"
+   },
+   {
+    "far": [
+     0,
+     3,
+     1,
+     4,
+     2,
+     5
+    ],
+    "ok": true,
+    "den": 1,
+    "n_nonzero": 2,
+    "sum_lam": "2"
+   },
+   {
+    "far": [
+     0,
+     3,
+     1,
+     5,
+     2,
+     4
+    ],
+    "ok": true,
+    "den": 1,
+    "n_nonzero": 2,
+    "sum_lam": "2"
+   },
+   {
+    "far": [
+     0,
+     3,
+     2,
+     5,
+     1,
+     4
+    ],
+    "ok": true,
+    "den": 1,
+    "n_nonzero": 2,
+    "sum_lam": "2"
+   },
+   {
+    "far": [
+     0,
+     3,
+     5,
+     1,
+     2,
+     4
+    ],
+    "ok": true,
+    "den": 1,
+    "n_nonzero": 2,
+    "sum_lam": "2"
+   },
+   {
+    "far": [
+     0,
+     3,
+     5,
+     2,
+     1,
+     4
+    ],
+    "ok": true,
+    "den": 1,
+    "n_nonzero": 2,
+    "sum_lam": "2"
+   }
+  ]
+ },
+ {
+  "n": 6,
+  "family": "dist4",
+  "metric": true,
+  "n_close": 44,
+  "n_far": 15,
+  "float_delta": 1.3877787807814457e-15,
+  "far_tour": [
+   0,
+   1,
+   4,
+   2,
+   5,
+   3
+  ],
+  "delta_star": 0,
+  "verdict": "EXACT (delta* = 0)",
+  "certificates_all_ok": true,
+  "certificates": [
+   {
+    "far": [
+     0,
+     1,
+     3,
+     5,
+     2,
+     4
+    ],
+    "ok": true,
+    "den": 1,
+    "n_nonzero": 2,
+    "sum_lam": "2"
+   },
+   {
+    "far": [
+     0,
+     1,
+     4,
+     2,
+     5,
+     3
+    ],
+    "ok": true,
+    "den": 1,
+    "n_nonzero": 2,
+    "sum_lam": "2"
+   },
+   {
+    "far": [
+     0,
+     2,
+     3,
+     5,
+     1,
+     4
+    ],
+    "ok": true,
+    "den": 1,
+    "n_nonzero": 2,
+    "sum_lam": "2"
+   },
+   {
+    "far": [
+     0,
+     2,
+     4,
+     1,
+     3,
+     5
+    ],
+    "ok": true,
+    "den": 1,
+    "n_nonzero": 2,
+    "sum_lam": "2"
+   },
+   {
+    "far": [
+     0,
+     2,
+     4,
+     1,
+     5,
+     3
+    ],
+    "ok": true,
+    "den": 2,
+    "n_nonzero": 3,
+    "sum_lam": "3/2"
+   },
+   {
+    "far": [
+     0,
+     2,
+     4,
+     5,
+     1,
+     3
+    ],
+    "ok": true,
+    "den": 1,
+    "n_nonzero": 2,
+    "sum_lam": "2"
+   },
+   {
+    "far": [
+     0,
+     2,
+     5,
+     1,
+     3,
+     4
+    ],
+    "ok": true,
+    "den": 1,
+    "n_nonzero": 2,
+    "sum_lam": "2"
+   },
+   {
+    "far": [
+     0,
+     2,
+     5,
+     1,
+     4,
+     3
+    ],
+    "ok": true,
+    "den": 1,
+    "n_nonzero": 2,
+    "sum_lam": "2"
+   },
+   {
+    "far": [
+     0,
+     2,
+     5,
+     3,
+     1,
+     4
+    ],
+    "ok": true,
+    "den": 1,
+    "n_nonzero": 2,
+    "sum_lam": "2"
+   },
+   {
+    "far": [
+     0,
+     2,
+     5,
+     4,
+     1,
+     3
+    ],
+    "ok": true,
+    "den": 1,
+    "n_nonzero": 2,
+    "sum_lam": "2"
+   },
+   {
+    "far": [
+     0,
+     3,
+     1,
+     4,
+     2,
+     5
+    ],
+    "ok": true,
+    "den": 1,
+    "n_nonzero": 2,
+    "sum_lam": "2"
+   },
+   {
+    "far": [
+     0,
+     3,
+     1,
+     5,
+     2,
+     4
+    ],
+    "ok": true,
+    "den": 1,
+    "n_nonzero": 2,
+    "sum_lam": "2"
+   },
+   {
+    "far": [
+     0,
+     3,
+     2,
+     5,
+     1,
+     4
+    ],
+    "ok": true,
+    "den": 1,
+    "n_nonzero": 2,
+    "sum_lam": "2"
+   },
+   {
+    "far": [
+     0,
+     3,
+     5,
+     1,
+     2,
+     4
+    ],
+    "ok": true,
+    "den": 1,
+    "n_nonzero": 2,
+    "sum_lam": "2"
+   },
+   {
+    "far": [
+     0,
+     3,
+     5,
+     2,
+     1,
+     4
+    ],
+    "ok": true,
+    "den": 1,
+    "n_nonzero": 2,
+    "sum_lam": "2"
+   }
+  ]
+ },
+ {
+  "n": 6,
+  "family": "cycle",
+  "metric": false,
+  "n_close": 17,
+  "n_far": 42,
+  "float_delta": 0.2,
+  "far_tour": [
+   0,
+   1,
+   2,
+   4,
+   5,
+   3
+  ],
+  "delta_star_rational": "1/5",
+  "metric_residual": "1/3",
+  "c": [
+   1,
+   2,
+   1,
+   2,
+   2,
+   1,
+   1,
+   1,
+   2,
+   1,
+   1,
+   2,
+   1,
+   1,
+   1
+  ],
+  "verify": {
+   "all_neighbours_ge": true,
+   "min_neighbour_gain": 0,
+   "argmin": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    4
+   ],
+   "far_gain": -1,
+   "metric": true,
+   "c(T)": 7,
+   "n_close": 17
+  },
+  "verdict": "FAILS (delta* > 0; integer witness verified)"
+ },
+ {
+  "n": 6,
+  "family": "cycle",
+  "metric": true,
+  "n_close": 17,
+  "n_far": 42,
+  "float_delta": 0.09523809523809533,
+  "far_tour": [
+   0,
+   1,
+   2,
+   5,
+   3,
+   4
+  ],
+  "delta_star_rational": "2/21",
+  "metric_residual": "0",
+  "c": [
+   6,
+   11,
+   26,
+   16,
+   16,
+   6,
+   21,
+   21,
+   11,
+   16,
+   26,
+   6,
+   11,
+   11,
+   21
+  ],
+  "verify": {
+   "all_neighbours_ge": true,
+   "min_neighbour_gain": 0,
+   "argmin": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    4
+   ],
+   "far_gain": -20,
+   "metric": true,
+   "c(T)": 76,
+   "n_close": 17
+  },
+  "verdict": "FAILS (delta* > 0; integer witness verified)"
+ },
+ {
+  "n": 6,
+  "family": "trail",
+  "metric": false,
+  "n_close": 59,
+  "n_far": 0,
+  "verdict": "vacuous: every tour is a neighbour (no far tour)"
+ },
+ {
+  "n": 6,
+  "family": "trail",
+  "metric": true,
+  "n_close": 59,
+  "n_far": 0,
+  "verdict": "vacuous: every tour is a neighbour (no far tour)"
+ },
+ {
+  "n": 6,
+  "family": "good2",
+  "metric": false,
+  "n_close": 9,
+  "n_far": 50,
+  "float_delta": 0.28571428571428575,
+  "far_tour": [
+   0,
+   1,
+   2,
+   5,
+   3,
+   4
+  ],
+  "delta_star_rational": "1/4",
+  "metric_residual": "1/3",
+  "c": [
+   1,
+   2,
+   2,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   2,
+   2,
+   1,
+   1,
+   1,
+   1
+  ],
+  "verify": {
+   "all_neighbours_ge": true,
+   "min_neighbour_gain": 0,
+   "argmin": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    4
+   ],
+   "far_gain": -1,
+   "metric": true,
+   "c(T)": 7,
+   "n_close": 9
+  },
+  "verdict": "FAILS (delta* > 0; integer witness verified)"
+ },
+ {
+  "n": 6,
+  "family": "good2",
+  "metric": true,
+  "n_close": 9,
+  "n_far": 50,
+  "float_delta": 0.11764705882352956,
+  "far_tour": [
+   0,
+   1,
+   3,
+   2,
+   5,
+   4
+  ],
+  "delta_star_rational": "2/17",
+  "metric_residual": "0",
+  "c": [
+   3,
+   5,
+   3,
+   1,
+   3,
+   3,
+   1,
+   3,
+   5,
+   3,
+   5,
+   3,
+   3,
+   5,
+   3
+  ],
+  "verify": {
+   "all_neighbours_ge": true,
+   "min_neighbour_gain": 0,
+   "argmin": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    4
+   ],
+   "far_gain": -4,
+   "metric": true,
+   "c(T)": 18,
+   "n_close": 9
+  },
+  "verdict": "FAILS (delta* > 0; integer witness verified)"
+ },
+ {
+  "n": 6,
+  "family": "good3",
+  "metric": false,
+  "n_close": 8,
+  "n_far": 51,
+  "float_delta": 0.4,
+  "far_tour": [
+   0,
+   1,
+   2,
+   4,
+   5,
+   3
+  ],
+  "delta_star_rational": "2/5",
+  "metric_residual": "1/3",
+  "c": [
+   1,
+   1,
+   1,
+   2,
+   2,
+   1,
+   1,
+   2,
+   2,
+   2,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "verify": {
+   "all_neighbours_ge": true,
+   "min_neighbour_gain": 0,
+   "argmin": [
+    0,
+    1,
+    3,
+    2,
+    5,
+    4
+   ],
+   "far_gain": -2,
+   "metric": true,
+   "c(T)": 8,
+   "n_close": 8
+  },
+  "verdict": "FAILS (delta* > 0; integer witness verified)"
+ },
+ {
+  "n": 6,
+  "family": "good3",
+  "metric": true,
+  "n_close": 8,
+  "n_far": 51,
+  "float_delta": 0.1600000000000001,
+  "far_tour": [
+   0,
+   1,
+   2,
+   4,
+   5,
+   3
+  ],
+  "delta_star_rational": "4/25",
+  "metric_residual": "0",
+  "c": [
+   4,
+   7,
+   4,
+   4,
+   7,
+   4,
+   7,
+   7,
+   10,
+   10,
+   4,
+   7,
+   7,
+   4,
+   4
+  ],
+  "verify": {
+   "all_neighbours_ge": true,
+   "min_neighbour_gain": 0,
+   "argmin": [
+    0,
+    1,
+    3,
+    2,
+    5,
+    4
+   ],
+   "far_gain": -12,
+   "metric": true,
+   "c(T)": 36,
+   "n_close": 8
+  },
+  "verdict": "FAILS (delta* > 0; integer witness verified)"
+ },
+ {
+  "n": 6,
+  "family": "trail2",
+  "metric": false,
+  "n_close": 9,
+  "n_far": 50,
+  "float_delta": 0.28571428571428575,
+  "far_tour": [
+   0,
+   1,
+   2,
+   5,
+   3,
+   4
+  ],
+  "delta_star_rational": "1/4",
+  "metric_residual": "1/3",
+  "c": [
+   1,
+   2,
+   2,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   2,
+   2,
+   1,
+   1,
+   1,
+   1
+  ],
+  "verify": {
+   "all_neighbours_ge": true,
+   "min_neighbour_gain": 0,
+   "argmin": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    4
+   ],
+   "far_gain": -1,
+   "metric": true,
+   "c(T)": 7,
+   "n_close": 9
+  },
+  "verdict": "FAILS (delta* > 0; integer witness verified)"
+ },
+ {
+  "n": 6,
+  "family": "trail2",
+  "metric": true,
+  "n_close": 9,
+  "n_far": 50,
+  "float_delta": 0.11764705882352956,
+  "far_tour": [
+   0,
+   1,
+   3,
+   2,
+   5,
+   4
+  ],
+  "delta_star_rational": "2/17",
+  "metric_residual": "0",
+  "c": [
+   3,
+   5,
+   3,
+   1,
+   3,
+   3,
+   1,
+   3,
+   5,
+   3,
+   5,
+   3,
+   3,
+   5,
+   3
+  ],
+  "verify": {
+   "all_neighbours_ge": true,
+   "min_neighbour_gain": 0,
+   "argmin": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    4
+   ],
+   "far_gain": -4,
+   "metric": true,
+   "c(T)": 18,
+   "n_close": 9
+  },
+  "verdict": "FAILS (delta* > 0; integer witness verified)"
+ },
+ {
+  "n": 6,
+  "family": "trail3",
+  "metric": false,
+  "n_close": 29,
+  "n_far": 30,
+  "float_delta": 0.16666666666666669,
+  "far_tour": [
+   0,
+   1,
+   3,
+   5,
+   4,
+   2
+  ],
+  "delta_star_rational": "1/6",
+  "metric_residual": "1/4",
+  "c": [
+   1,
+   1,
+   2,
+   2,
+   2,
+   1,
+   1,
+   2,
+   2,
+   1,
+   1,
+   2,
+   1,
+   1,
+   1
+  ],
+  "verify": {
+   "all_neighbours_ge": true,
+   "min_neighbour_gain": 0,
+   "argmin": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    4
+   ],
+   "far_gain": -1,
+   "metric": true,
+   "c(T)": 7,
+   "n_close": 29
+  },
+  "verdict": "FAILS (delta* > 0; integer witness verified)"
+ },
+ {
+  "n": 6,
+  "family": "trail3",
+  "metric": true,
+  "n_close": 29,
+  "n_far": 30,
+  "float_delta": 0.06250000000000015,
+  "far_tour": [
+   0,
+   1,
+   3,
+   5,
+   4,
+   2
+  ],
+  "delta_star_rational": "1/16",
+  "metric_residual": "0",
+  "c": [
+   5,
+   5,
+   13,
+   13,
+   9,
+   9,
+   9,
+   17,
+   13,
+   9,
+   9,
+   13,
+   9,
+   5,
+   5
+  ],
+  "verify": {
+   "all_neighbours_ge": true,
+   "min_neighbour_gain": 0,
+   "argmin": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    4
+   ],
+   "far_gain": -8,
+   "metric": true,
+   "c(T)": 46,
+   "n_close": 29
+  },
+  "verdict": "FAILS (delta* > 0; integer witness verified)"
+ }
+]

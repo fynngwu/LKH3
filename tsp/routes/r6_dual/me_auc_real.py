@@ -86,19 +86,26 @@ def one(name: str):
     assert inst.tour_length(tour) == published_opt(name), \
         f"{name}: reference tour is not optimal"
     opt = inst.tour_length(tour)
-    opt_edges = {(min(a, b) + 1, max(a, b) + 1)
-                 for a, b in zip(tour, tour[1:] + tour[:1])}
-    opt_edges = {tuple(sorted(e)) for e in opt_edges}
+    # TSPLIB .tour files are 1-based; our edge keys are 1-based too
+    opt_edges = {tuple(sorted(e)) for e in
+                 zip(tour, tour[1:] + tour[:1])}
     R = D1 + pi[:, None] + pi[None, :]
     allp = [(a, b) for a in range(1, n + 1) for b in range(a + 1, n + 1)]
-    deltas, _ = ME.forcing_gain_rooted(D0, pi0, 0, allp)
+    d0, _ = ME.forcing_gain_rooted(D0, pi0, 0,
+                                   [(a - 1, b - 1) for a, b in allp])
+    deltas = {(a + 1, b + 1): v for (a, b), v in d0.items()}
 
-    def build(get):
-        return {p: get(p) for p in allp if get(p) is not None}
+    def build(fn):
+        out = {}
+        for p in allp:
+            v = fn(p)
+            if v is not None:
+                out[p] = v
+        return out
 
     S = {
-        "alpha_LKH": build(lambda p: -alpha.get(p)),
-        "gamma_MST": build(lambda p: -gamma.get(p)),
+        "alpha_LKH": build(lambda p: -alpha[p] if p in alpha else None),
+        "gamma_MST": build(lambda p: -gamma[p] if p in gamma else None),
         "delta_1tree": build(lambda p: -float(deltas[p])),
         "redcost": build(lambda p: -float(R[p])),
         "length": build(lambda p: -float(D1[p])),
@@ -115,6 +122,7 @@ def one(name: str):
                auc={k: auc({p: v for p, v in S[k].items()}, opt_edges)
                     for k in S})
     # optimal edges under alpha>0 (the X-ME-001 naive rule) using the REAL alpha
+    res["opt_edges_missing_alpha"] = sum(1 for p in opt_edges if p not in alpha)
     res["opt_edges_with_alpha_pos"] = sum(
         1 for p in opt_edges if alpha.get(p, 0) > 0)
     res["opt_edges_with_gamma_pos"] = sum(

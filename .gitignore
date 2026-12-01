@@ -20,3 +20,6 @@ tsp/**/build/
 tsp/routes/*/data/logs/
 tsp/routes/*/data/tours/
 vendor/builds/
+
+# Regenerable per-instance sweep arrays (106 MB); the summary CSVs/JSONs are kept.
+tsp/routes/*/data/raw/
