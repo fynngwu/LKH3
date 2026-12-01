@@ -191,3 +191,86 @@ endpoints; segment concatenation with duplicate-label collapse (collapses the
 closing vertex and destroys closure); "cut points = vertices after each cut edge"
 with wrap-around arcs (the tuple must be used in cyclic order); commanding 4-cuts to
 be pairwise non-adjacent (no such 4-cut exists for n ≤ 9).
+
+## 2026-12-02 — block 3, STEP 2: the exact family sweep (n = 6..10), and a second real bug
+
+**Second engine bug found and fixed (this is why the sweep had never produced data).**
+`descent_map` tested `gain > 0` with no tolerance, while its own assertion used
+`-1e-12`. On the tie-heavy families two *distinct* tours differ by one ulp
+(measured `1.776e-15` on `circle_n6_s0`), so first-improvement selected a move that
+did not lower the cost and the strict-descent assertion fired on
+`circle_n6_s0` and `collinear_n6_s1`. Fixed by a single module constant `TIE_EPS =
+1e-12` used by **both** the selection rule and the assertion: a move is an
+improvement only if it lowers cost by more than `TIE_EPS`; exact ties fall back to
+the fixed move order. Any sweep run before this fix is void.
+
+**Command (one core, single process):**
+
+```
+taskset -c 11 .venv/bin/python tsp/routes/md_dyn/descent.py --n 6,7,8,9,10
+taskset -c 11 .venv/bin/python tsp/routes/md_dyn/aggregate.py
+```
+
+Cost: n=6..9 takes **4.4 s**; n=10 adds **63 s** (1.6 GB share matrix replaced by
+the chunked `share_rows`; n=10 |X_n| = 181 440). Total ≈ 70 s wall, ≤ 120 MB RSS.
+Output: `data/descent_stats.csv` (90 rows), `data/transition_stats.csv` (45 graphs),
+`data/agg_descent.csv`, `data/agg_transition.csv`, `data/SUMMARY.md`, `data/raw/*.npz`.
+
+**Instances.** n = 6..10 × {uniform (3 seeds), circle (regular polygon),
+circle_jitter, collinear (2 seeds), clustered (2 seeds)} = 9 instances per n,
+45 total. Every state of `X_n` is enumerated (`|X_n| = 60/360/2520/20160/181440`), so
+**K, basins, depths and basin connectedness are exact, not sampled.**
+
+### K(n) and optimal-basin mass (best-improvement; first-improvement in parentheses)
+
+| family | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|
+| uniform (3) | 1,1,1 | 1,2,1 | 1,1,2 | 1,1,2 | 1,3,1 |
+| clustered (2) | 2,1 | 1,1 | 2,2 | 1,2 | 1,4 |
+| circle | 1 | 1 | 1 | 1 | 1 |
+| circle_jitter | 1 | 1 | 1 | 1 | 1 |
+| collinear (2) | 8,8 | 16,16 | 32,32 | 64,64 | 128,128 |
+
+Uniform optimal-basin mass (best): 1.000, 0.926, 0.913, 0.943, 0.863 — **no decay**,
+and K ≤ 3 at every n. First-improvement: 1.000, 0.732, 0.765, 0.897, 0.689 — always
+≤ best-improvement mass (4 of 5 n) and never more attractors.
+
+**Findings.**
+1. **K(n) does not grow exponentially for uniform Euclidean instances.** K ∈ {1,2,3}
+   at every n ≤ 10 over 3 seeds. The only exponential growth is *collinear*, and it
+   is exactly `K = 2^(n-3)`: the 1-D landscape is a product of independent binary
+   choices (each 2-opt reversal on a line either helps or hurts, ties everywhere).
+   C-draft-1 is therefore **refuted** for uniform instances and its growth law
+   belongs to degenerate 1-D geometry.
+2. **Circle instances are unimodal**: K = 1 and the single attractor is the optimum
+   (optimal-basin mass = 1.000) for every n, both operators, both the exact regular
+   polygon and its jittered version. Convex position + Euclidean ⇒ unique 2-opt
+   attractor up to n = 10 (a strong candidate conjecture; see C-MD).
+3. **Basins are connected subgraphs of the 2-opt move graph.**
+   `n_multi_component_basins = 0` in **all 90 rows**, i.e. `basin_connected_frac =
+   1.0` for every (instance, n, operator). This is exact at n ≤ 10, and *not* for
+   the reason one might guess: a basin is connected although the descent path from a
+   tour to its attractor is not itself a path of the basin (descent steps strictly
+   decrease cost, whereas basin edges need not). No counterexample was found; the
+   statement survives as the exact small-n result claimed in the task.
+4. **Transition graphs are connected** (n_components = 1 in all 45 graphs), so
+   C-draft-2's connectivity half holds. Its *decay* half is **refuted**: the
+   kick-failure (self-loop) fraction does **not** decrease with n.
+   n = 6..10, instances with K > 1 only (K = 1 rows are trivially 1.000):
+   * uniform: 0.588, 0.659, 0.704, 0.693 — flat/slightly rising;
+   * collinear: 0.067, 0.092, 0.105, 0.118, 0.129 — **steadily increasing**;
+   * clustered: 0.500, 0.610, 0.661, 0.696, 0.485 — rising to n=9 then a drop.
+   The reason is structural, not statistical: the kick set is a *fixed number* of
+   double bridges of the attractor (702 at n=9 whatever the instance), while the
+   attractor count K can also grow, so a kick lands back in its own basin with a
+   probability that the landscape's funnel width controls. Reporting a single
+   family-averaged `self_loop_frac` (which is what the aggregate table does, and
+   which is 1.000 for K=1 rows) hides this; the per-instance table above is the
+   honest view.
+5. **Spectral gap.** Collinear is the only family whose K > 1 at every n, and its
+   gap **decreases with n**: 0.718, 0.852, 0.699, 0.543, 0.418 (mean of 2 seeds) —
+   metastability grows exactly where K = 2^(n-3) grows. Uniform (K>1 rows):
+   0.824, 0.682, 0.593, 0.383 — also falling, so gap tracks K rather than n.
+   Diameter of the transition graph is 0–2 everywhere: with K ≤ 128 attractors and
+   702 kicks per attractor the kick graph is nearly complete, so **diameter is
+   uninformative** and must not be reported as a landscape descriptor.

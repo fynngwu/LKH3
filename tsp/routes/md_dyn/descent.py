@@ -152,17 +152,32 @@ def edge_costs(flat_tours, D):
 
 
 # ------------------------------------------------------------------ descent --
+TIE_EPS = 1e-12
+
+
 def descent_map(cost, Ncost, Nidx, op: str):
-    """Best- or first-improvement strictly-descending map (fixed points at opt)."""
+    """Best- or first-improvement strictly-descending map (fixed points at opt).
+
+    A move counts as an *improvement* only if it lowers the cost by more than
+    TIE_EPS.  This tolerance is not cosmetic: on tie-heavy families (regular
+    polygon, collinear points) two distinct tours can have costs differing by
+    one ulp (measured: 1.78e-15 on `circle_n6_s0`), and a bare `gain > 0` test
+    then selects a "move" that does not decrease the cost at all.  That made
+    the strict-descent assertion below fail on `circle_n6_s0` /
+    `collinear_n6_s1` (first-improvement) and would have silently produced
+    non-terminating or cost-nonmonotone descents had the assertion been
+    relaxed instead.  With the tolerance, ties are broken by the fixed move
+    order (deterministic) and no equal-cost step is ever taken.
+    """
     m, M = Ncost.shape
     gain = cost[:, None] - Ncost
     ar = np.arange(m)
     if op == "best":
         kmax = gain.argmax(axis=1)
         gmax = gain[ar, kmax]
-        target = np.where(gmax > 0, Nidx[ar, kmax], ar)
+        target = np.where(gmax > TIE_EPS, Nidx[ar, kmax], ar)
     elif op == "first":
-        mask = gain > 0
+        mask = gain > TIE_EPS
         has = mask.any(axis=1)
         first = mask.argmax(axis=1)
         target = np.where(has, Nidx[ar, first], ar)
@@ -170,7 +185,7 @@ def descent_map(cost, Ncost, Nidx, op: str):
         raise ValueError(op)
     # assert strict descent where not fixed
     nonfix = target != ar
-    assert np.all(cost[target[nonfix]] < cost[nonfix] - 1e-12)
+    assert np.all(cost[target[nonfix]] < cost[nonfix] - TIE_EPS)
     return target.astype(np.int32)
 
 
