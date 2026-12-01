@@ -405,3 +405,46 @@ Committed through 1fbb2e5. Route state:
 5. Threads still open: M-E's α work unwritten; M-A's superposition obstruction;
    M-B's β*=√2 splice gap; M-G's dhk_exact (invalid, unused); the m≫20 testbed for the
    joint-entropy question; route V has never run a formal audit.
+
+## 2026-12-02 — M-E resolved: the reviewer was right, and the sign reverses
+
+External review EXT1-03 asked whether the "α" used in E-ME-001 was the real LKH
+α. Answer, from an instrumented LKH dump (vendor untouched):
+
+- The α the search uses comes from the **last dense post-ascent 1-tree**
+  (`Sparse=0` at berlin52 call 240, eil51 284, eil101 293, pr1002 1845),
+  consistent with FreeCandidateSets + the dense recompute before
+  CreateCandidateSet. Those trees are generally NOT tours (Norm 0/8/24/120).
+- On every non-leaf pair, **α = γ (MST forcing sensitivity) exactly**:
+  2550/2550, 2450/2450, 9900/9900, and 1001000/1001000 on pr1002 — 1,006,900
+  pairs, zero exceptions, integer equality. The only deviation is the O(n) star
+  around the special leaf, where LKH uses the extra-edge cost.
+- **L-ME-001 is therefore conditional, not refuted**: correct on non-leaf pairs,
+  with an explicit O(n) leaf-star exception. The unconditional 2026-12-01 claim
+  is withdrawn.
+- Re-measured AUC (optimal vs non-optimal edges): α 0.9927 / 1.0000 / 0.9974 /
+  0.9998 vs Δ 0.9913 / 0.9996 / 0.9968 / 0.9997 vs length ≈0.98 vs reduced cost
+  0.48–0.56. **α ≥ Δ on 4/4**: the original "AUC 0.980 (Δ) > 0.964 (α)" does not
+  survive and the sign reverses; but all three duals sit within 0.002 AUC, so
+  the honest reading is "interchangeable", not "new score wins". E-ME-001's
+  F3 conclusion is retracted; the new F6 table replaces it.
+- T-ME-001's proof is repaired (e ∈ H ⇒ H feasible for the constrained minimum).
+- T-ME-002 now states query costs honestly: binary lifting O(n log n) build /
+  O(log n) query, HLD O(1) query, but the full per-edge sweep is **O(n²)** in
+  query count and never O(n) overall; LKH's own O(n²)/O(n)-space propagation is
+  the better engineering choice.
+
+Self-caught error worth keeping: the first Δ run fed LKH's UNROOTED π into the
+ROOTED forcing formulas, producing a false Δ ≈ 0.48. **Each score must use its
+own native dual.** This is the fourth "same quantity, different convention"
+trap this round (after slack vs equality LP normalisation, directed vs
+undirected counting, and marginal vs joint entropy), and it is now the single
+most common error mode in the programme.
+
+Consequence for fusion F1/F2: the "certified edge filtering" and "membership
+score" directions cannot be justified by "our score beats α". A dual-derived
+score is interchangeable with LKH's α at these sizes; any real gain must come
+from somewhere else (geometry, ensemble statistics, or joint constraints).
+
+Not done: STEP 5 (subtour-LP / C-ME-001), and measuring α on the same 32
+n=9–12 instances as Δ. Both are the M-E successor's first items.
