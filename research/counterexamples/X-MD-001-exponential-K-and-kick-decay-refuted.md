@@ -50,12 +50,13 @@ identical `K`, C-MD-002 Part B):
 | 7 | 17 | 7 | — | — | 1.29 |
 | 8 | 12 | 7 | 4 | 1 | 1.75 |
 | 9 | 14 | 6 | 4 | — | 1.58 |
+| 10 | 11 | 8 | 2 | 2 (K=5), 1 (K=6) | 2.04 |
 
-`K(9) = 1.58 < K(8) = 1.83` as a seed-mean, so even the *mean* ordering
-`K(9) > K(8)` fails, and per seed the counts are small integers (1..4) at every `n`, so
-"at least exponential" (which would require `K` to grow multiplicatively) is decisively
-false. Optimal-basin mass on the same instances: 0.967, 0.947, 0.835, 0.886 for
-n = 6..9 — **no decay**, and in particular `optimal_basin_mass(9) > optimal_basin_mass(7)`
+`K(9) = 1.58 < K(8) = 1.75` as a seed-mean, so even the *mean* ordering
+`K(9) > K(8)` fails; the counts are small integers (1..6) at every `n` with a majority
+of instances unimodal, so "at least exponential" (which would require `K` to grow
+multiplicatively) is decisively false. Optimal-basin mass on the same instances: 0.967,
+0.947, 0.835, 0.886, 0.838 for n = 6..10 — **no decay**, and in particular `optimal_basin_mass(9) > optimal_basin_mass(7)`
 is false but the required `(9) < (7)` is also not established in any monotone sense:
 both are above 0.83.
 
@@ -69,11 +70,11 @@ operators; E-MD-001 F5). So the draft conflated a *1-D degenerate-geometry* law 
 
 | n | uniform | clustered | collinear |
 |---|---|---|---|
-| 6 | 0.588 | 0.500 | 0.067 |
-| 7 | 0.659 | 0.610 | 0.092 |
-| 8 | 0.704 | 0.661 | 0.105 |
-| 9 | 0.693 | 0.696 | 0.118 |
-| 10 | — | 0.485 | 0.129 |
+| 6 | 0.445 | 0.500 | 0.067 |
+| 7 | 0.566 | 0.610 | 0.092 |
+| 8 | 0.567 | 0.636 | 0.106 |
+| 9 | 0.644 | 0.696 | 0.118 |
+| 10 | 0.677 | 0.485 | 0.129 |
 
 Collinear **increases monotonically**; uniform is flat-to-rising. The structural
 reason: `|Kick(t)|` is the same fixed number for every tour at fixed `n`

@@ -74,3 +74,27 @@ Non-uniqueness needs z(D) >= 2 (two degree-4 vertices), which needs n >= 6.
 Note z(D)=1 does NOT give 2^{z(D)}=2 decompositions: the single degree-4 vertex's two pairings
 give two walks of the SAME edge sequence in reverse, i.e. one decomposition.
 D-MA-001(C) must be restated; X-MA-001 item 5 and C-MA-001/older text are affected.
+
+## STEP 3 — honest status: NOT completed this block
+Q: can two negative-gain alternating exchanges coexist while every single connected exchange
+is non-negative? (superposition obstruction)
+What IS settled:
+1. **Arithmetic barrier.** If pieces P1,P2 with disjoint support are each legal and P1∪P2 is
+   legal, then g(P1∪P2) = g(P1)+g(P2) >= 0. So superposition needs a union that is NOT legal.
+   At z(D)>=2 the SAME D has several decompositions; the legal unions are exactly the piece
+   sets of SOME decomposition.
+2. **z(D)=1 gives no superposition** (one decomposition; X-MA-001's D is one trail).
+3. **First genuine multi-decomposition instance: n=6, T=(0,1,2,3,4,5), T*=(0,1,3,5,4,2)**
+   (z=2, 4 transition systems, 2 decompositions: one 8-trail; a 4-gon pair P1(disconn)+P2).
+   LP check (`superpose` block in STATE, reproduced in altstruct): with the 2-opt neighbourhood,
+   with strict N_cyc, and with N_trail(k<=3), the value delta*(T->T*) is 0 — **no superposition
+   at this instance**. So this candidate does NOT realise the obstruction.
+4. The all-far-tour 2-opt scan at n=6 found delta*=0 for every far tour (best=None) —
+   consistent with L-MA-003's (6, N_2) value being attained only at the EXTREMAL matrix, which
+   here has 2-opt slack, i.e. the obstruction there is NOT a superposition of two pieces.
+NEXT: the superposition question needs the LP over D-costs with the constraint set = legal
+single moves of ALL decompositions of D simultaneously (not just one), which requires a correct
+implementation of the alternative graph at z(D)>=2 — `altstruct.py` now provides the exact
+decompositions; the LP is the next step.
+WARNING: `superpose.py` was written, found buggy (decomposition walk, LP signs), and DELETED.
+Do not cite it. `altstruct.py` supersedes its decomposition logic and passes its selftest.

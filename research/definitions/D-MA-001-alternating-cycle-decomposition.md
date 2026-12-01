@@ -57,8 +57,9 @@ and does route through one vertex twice.
 `Σ_i g(C_i) = c(T') − c(T)` (L-MA-001).
 
 The **alternating substructure of (T, T')** is the pair `(D, colour)` together with the set of
-its `2^{z(D)}` decompositions. Statements about "the alternating cycles" of a pair must name the
-decomposition they use.
+its transition systems and (fewer) decompositions. Statements about "the alternating cycles"
+of a pair must name the decomposition they use, and a pair admits a *unique* decomposition
+only when there is a single transition system up to direction reversal (e.g. `z(D) ≤ 1`).
 
 ## Assumptions
 
@@ -118,7 +119,8 @@ a single trail can carry many `T`-edges. ∎
 All structural claims (A)–(D) are verified exhaustively/randomly by
 `taskset -c 8 .venv/bin/python tsp/routes/ma_graph/altcycle.py --selftest`
 (**8717 checks, 0 failures**, 2026-12-02): degree formula on random tour pairs for `n = 4..8`
-and 200 random pairs at `n = 8`; colour balance; `|D| = 2|T\T'|`; `#decompositions = 2^{z(D)}`;
+and 200 random pairs at `n = 8`; colour balance; `|D| = 2|T\T'|`; `#transition systems = 2^{z(D)}`
+(see the correction below: `altcycle`'s `#decompositions` count is not the same quantity);
 every trail alternates, has even length, and the trails partition `D`; `k ≤ 3 ⇒ one trail` for
 all tour pairs with `n = 4..8`. The degree-4 phenomenon is realised already at `n = 5` by
 X-MA-001 (`deg_D = (2,2,4,2,2)`, two decompositions of one 6-edge `D`).
@@ -182,12 +184,41 @@ L-MA-001 (the word "cycle decomposition"), L-MA-002 (both counting clauses), DR-
 C-MA-001 / C-MA-002 (which inherit the n=8 conclusion) — all corrected or superseded on
 2026-12-02.
 
+## Correction history 2 (2026-12-02, second pass — `2^{z(D)}` is the transition-system count)
+
+**Wrong sentences, quoted verbatim from the corrected 2026-12-02 (first-pass) version:**
+
+> (C) Non-uniqueness. The number of distinct decompositions into alternating closed trails is
+> exactly `2^{z(D)}` (different transition systems give different decompositions).
+
+> `2^{z(D)}` transition systems, hence `2^{z(D)}` decompositions (they are distinct as trail
+> multisets — verified exhaustively in `tsp/routes/ma_graph/altcycle.py --selftest`, which
+> enumerates all transition systems and compares the resulting decompositions).
+
+**Why it is wrong.** Reversing the traversal of a closed trail gives the *same* trail. So the two
+pairings at a single degree-4 vertex (`{02,24}&{12,23}` versus `{02,12}&{24,23}` at `v=2` in
+X-MA-001's `D`) produce the same decomposition, not two. `altcycle.decompositions` reports `2`
+for that `D` only because `canonical_trail` rotates about the *minimum* vertex, which does not
+identify the direction-reversed pair. Direct transition-system enumeration (pairing the four
+incident `D`-edges at each degree-4 vertex in all opposite-colour ways, walking out, and
+comparing the resulting *edge-set multisets*) gives **1** decomposition for X-MA-001's `D`, and
+the general table recorded in (C).
+
+**Consequence for X-MA-001.** The statement "`D` admits exactly two decompositions" is wrong;
+`D` admits **one**. Non-uniqueness of the decomposition therefore is **not** witnessed at
+`n = 5`; the smallest witness is at `n = 6` (`T = (0,1,2,3,4,5)`, `T* = (0,1,3,5,4,2)`,
+`k = 4`, `z(D) = 2`: two decompositions, one 8-trail and one pair of 4-gons). Every other claim
+of X-MA-001 (metric, cost 60 vs 50, `T` 2-opt-local and strict-`N_cyc`-local, `deg_D`, `|D|`)
+stands.
+
 ## Open Questions
 
-- Is the number of *distinct trail multisets* (= `2^{z(D)}`) ever smaller than `2^{z(D)}` because
-  two transition systems give the same trail list? (Selftest says no for random pairs up to
-  `n=8`; a proof would need the pairing to be recoverable from a trail multiset — it is, since a
-  trail passing through `v` twice names its pairing at `v`.)
+- Closed form for the number of distinct decompositions as a function of `(z(D), geometry)`:
+  the data `n ≤ 7` give `z=1: 1` (or 2 when two degree-4 vertices coalesce onto one trail
+  pair), `z=2: 2 or 3`, `z=3: 2 or 3`, `z=4: 4`, `z=5: 6,7,8,10`, `z=7: 20,22`. A formula in
+  terms of the number of degree-4 vertices on each trail is open.
+- Which of these decompositions can be realised *as moves* (i.e. which pieces, and which
+  unions of pieces, are tours)? That is the X-MA-002 / L-MA-004 question.
 - Which `(z, t)` pairs are realisable for given `n` and `k`?
 
 ## Review Notes

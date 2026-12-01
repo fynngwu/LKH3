@@ -167,3 +167,57 @@ Re-run counterexamples: `.venv/bin/python tsp/analysis/struct/counterexamples.py
 3. Open math: m=2 overlap law (E|T1∩T2| = Σp_e² − |D|/4) is fitted on 6
    instances, NOT proved; m≥3 closure unknown.
 4. No background jobs running.
+
+---
+
+## Session 2026-12-02 (second block, Lead-directed follow-ups)
+
+### 1. TOOLKIT BUG AUDIT — all pre-2026-12-02 `m` from `enumtours.c` are VOID
+The binary printed the **directed** count (2m) in the `m` field. Audit result:
+**no other published M-C number used it.** `allopt.c` prints `n_directed_optima`
+by its own documented contract, and the only driver that consumed it
+(`optensemble.py`) never produced output (`/tmp/r3/optensemble.json` absent);
+`hk.c` (used by X-MC-001) returns cost only. Recorded in **D-MC-001** and
+**E-MC-003** Correction histories. Action for anyone reviving optensemble.py:
+divide by 2.
+
+### 2. L-MC-001 WRITTEN (proved) — and it RETRACTS E-MC-003 statement 4
+`research/lemmas/L-MC-001-two-optimum-overlap.md`.
+- **Lemma 1:** E|T1∩T2| = Σp_e² for independent T1,T2 ~ (A), **every m**
+  (linearity + independence; no edge independence needed). So **(A) can never
+  violate the identity**; any measured deviation is an instrument bug.
+- **Lemma 2 (m=2):** with c = |T1∩T2|, d = |T1△T2|: c + d/2 = n,
+  Σp_e² = c + d/4 = n − d/4, Cov(1_e,1_f) = **+1/4** for e≠f both in D (all one
+  sign), 0 otherwise, Σ Cov = 0.
+- **RETRACTED:** the Lead's draft (Σp² = n − d/2, overlap = n − d) and my
+  published E-MC-003 statement 4 ("overlap = Σp² − |D|/4"). Both are false.
+- Verified 8/8 m=2 instances.
+
+### 3. E-MC-006 (m ≥ 3, inclusion–exclusion) + THE BIG CORRECTION
+- **`att532` family was COLLINEAR.** `family_coords` built 38×14 and truncated
+  with `P[:n]` → for all n ≤ 12 only column 0 survived: n points ON A LINE.
+  **21 E-MC-003 rows + 12 E-MC-005 rows are VOID**, quarantined in
+  `artifacts/void/`. The "m = 2^(n−3)" law was collinear degeneracy.
+  Family replaced by `tie_rich` (square/(d+1)×d/brick patches); verified
+  n=6 m=1, n=9 m=8, n=11 m=9, n=12 m∈{1,2}, n=16 m=6.
+- **m ≥ 3 answers:** first moment closes trivially (Lemma 1). Second moment
+  closes with **pair** co-occurrence: **E[O²] = Σ_{e,f} p_ef²**,
+  Var(O) = Σ(p_ef² − p_e² p_f²). p_ef does **not** factor through p_e
+  (max |p_ef − p_e p_f| = 0.19–0.22 on every m ≥ 3 instance). m=2 is
+  degenerate (one bit), not representative.
+- Testbeds: 3×3 grid (n=9, m=8), brick 4×3 (n=12, m=4), 4×4 grid (n=16, m=6).
+  **5×5 lattice exceeds enumeration reach — do not retry blindly.**
+
+### 4. E-MC-007 — (A)-support under-sampling, own record, headline REVERSED
+The "up to 96 % of (A)-support never sampled" figure is **VOID** (collinear
+bug). Corrected 2-D measurement: 20 LKH seeds cover **8/8 (3×3) and 5/6 (4×4)**
+= **83–100 %**, with **0** edges having q_e=0 while p_e>0. The real, usable
+finding is the *mechanism*: (B) is deterministic per seed (one tour per seed,
+identical across instance seeds), so D has only min(k, |supp B|) atoms and
+coverage plateaus — the shape of the claim survives, the magnitude does not.
+
+### Next
+1. E-MC-006 open item 1: a genuinely 2-D family with m ≫ 20 at enumerable n —
+   this is the blocker for both m≥3 statistics and the E-MC-007 plateau test.
+2. `mc_avsb.py` should report support size |supp(B)| directly.
+3. No background jobs running.

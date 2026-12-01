@@ -21,15 +21,15 @@
 statement below is exact for the stated instance set — not a sample.
 
 *F1 (attractor count).* For **uniform random** Euclidean instances,
-`K` stays in `{1, 2, 3, 4}` for every `n <= 10`, with means
+`K` stays in `{1, 2, 3, 4, 5, 6}` for every `n <= 10`, with means
 
 | n | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|
-| mean K (uniform, 24 seeds) | 1.13 | 1.29 | 1.75 | 1.58 | (n=10) |
-| K distribution (best-imp.) | 1:21, 2:3 | 1:17, 2:7 | 1:12, 2:7, 3:4, 4:1 | 1:14, 2:6, 3:4 | (n=10) |
+| mean K (uniform, 24 seeds) | 1.13 | 1.29 | 1.75 | 1.58 | 2.04 |
+| K distribution (best-imp.) | 1:21, 2:3 | 1:17, 2:7 | 1:12, 2:7, 3:4, 4:1 | 1:14, 2:6, 3:4 | 1:11, 2:8, 3:2, 5:2, 6:1 |
 
-`K` grows far more slowly than exponentially; 58 % of uniform instances at n = 9 have
-`K = 1` (a single 2-opt attractor).
+`K` grows far more slowly than exponentially; 58 % of uniform instances at n = 9 and
+46 % at n = 10 have `K = 1` (a single 2-opt attractor), and `K` never exceeds 6.
 
 *F2 (operator invariance of the attractor set).* For **every** instance and every
 `n <= 10`, the best-improvement and first-improvement maps have the **same attractors**
@@ -38,8 +38,8 @@ where the `best` and `first` rows of each instance always report identical
 `K_attractors`, `n_opt_attractors` and `n_multi_component_basins`. Basin *sizes* differ.
 
 *F3 (optimal-basin mass).* On uniform instances the mass of the optimal basin never
-drops below 0.83 at any `n <= 10`: means 0.967, 0.947, 0.835, 0.886, (n=10). There is
-no monotone decay.
+drops below 0.83 at any `n <= 10`: means 0.967, 0.947, 0.835, 0.886, 0.838 for n = 6..10.
+There is no monotone decay.
 
 *F4 (convex position ⇒ unimodal).* For regular polygons and jittered polygons
 (convex position, Euclidean), `K = 1` and the unique attractor is the optimum
@@ -51,12 +51,12 @@ for both seeds and both operators, and **all** attractors have the optimal cost
 (`optimal_basin_mass = 1.000`).
 
 *F6 (basins are connected).* `n_multi_component_basins = 0` and
-`basin_connected_frac = 1.0` in **all 240 rows** of the sweep (every instance, every
+`basin_connected_frac = 1.0` in **all 300 rows** of the sweep (every instance, every
 `n <= 10`, both operators): every basin is a **connected** induced subgraph of the
 2-opt move graph `G_n`.
 
 *F7 (transition graph).* The double-bridge attractor transition graph (D-MD-003) is
-**connected** in all 120 instances with `K > 1`; its diameter is 0–2 and therefore
+**connected** in all 150 instances; its diameter is 0–2 and therefore
 uninformative. The self-loop (kick-failure) fraction does not decrease with `n`.
 
 ## Assumptions
@@ -97,16 +97,16 @@ taskset -c 11 .venv/bin/python tsp/routes/md_dyn/descent.py --n 6,7,8,9,10   # +
 taskset -c 11 .venv/bin/python tsp/routes/md_dyn/aggregate.py
 ```
 
-Cost (single core, single process, pinned): n = 6..9 = **39 s**; n = 10 adds ≈ 4 min.
-Peak RSS ≤ 300 MB. No hidden sampling: the state space is generated, not searched.
+Cost (single core, single process, pinned): n = 6..9 = **39 s**; the full n = 6..10
+run took **19 min 37 s** (uniform has 24 seeds/n and `|X_10| = 181 440`). Peak RSS ≤ 300 MB. No hidden sampling: the state space is generated, not searched.
 
 **Instances.** `gen_instances(n)`: `uniform` × 24 seeds (`default_rng(10_000n + s)`),
 `circle` (regular polygon, angle offset 0.123456789), `circle_jitter` (radius jitter
 `0.02*N(0,1)`), `collinear` × 2 seeds (`default_rng(30_000n + s)`), `clustered` × 2
 seeds (`default_rng(40_000n + s)`). Full coordinates: `data/instances.json`.
 
-**Artifacts.** `data/descent_stats.csv` (240 rows = 60 instance/operator cells at
-n ≤ 9), `data/transition_stats.csv` (120 rows), `data/barrier_stats.csv`,
+**Artifacts.** `data/descent_stats.csv` (300 rows = 150 instance/operator cells at
+n ≤ 10), `data/transition_stats.csv` (150 rows), `data/barrier_stats.csv`,
 `data/agg_descent.csv`, `data/agg_transition.csv`, `data/SUMMARY.md`,
 `data/raw/<instance>_<op>.npz` (per-tour root, cost, depth), `data/raw/*_barrier.npy`.
 
@@ -126,7 +126,7 @@ consequence of the definitions.
 
 Refuted in the course of this work (recorded as X-MD-001):
 * **C-draft-1** ("uniform `K(n)` grows at least exponentially; optimal-basin mass
-  decays to 0") — refuted by F1/F3: `K <= 4` and mass `>= 0.83` at every `n <= 10`.
+  decays to 0") — refuted by F1/F3: `K <= 6` and mass `>= 0.83` at every `n <= 10`.
   Exponential growth *is* real, but only on collinear geometry (F5).
 * **C-draft-2, decay half** ("`self_loop_frac` decreases with `n`") — refuted by F7:
   on collinear it increases monotonically (0.067 → 0.092 → 0.105 → 0.118 → 0.129),

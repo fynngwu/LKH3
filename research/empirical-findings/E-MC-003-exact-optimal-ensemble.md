@@ -91,6 +91,7 @@ ensemble misrank an edge" quantity):
 | grid | 8 | 8 | 0.00 | 0.00 |
 | convex | 1 | 1 | 0.00 (band = {OPT} at 1 %, 2 %) | 0.00 |
 | circle | 1 | 1 | 0.00 | 0.00 |
+| tie-rich lattice patches (corrected) | 1 (median) | 1–9 | 0.00 (median; max 0 %) at 1 % | 0.00 at 2 % |
 | ~~att532 lattice~~ **VOID (collinear)** | — | — | — | — |
 
 Reading (details and the (A)/ε/(B) comparison in E-MC-004): on **clustered**
@@ -160,8 +161,10 @@ D-MC-001 (A); D-MF-002 (H_marg convention); E-MC-004 (ε-band analysis);
   *single* optimal tour is measuring (C); at n = 12, att532 lattice, (C) assigns
   1 to 12 edges, (A) has 2 edges with p_e = 1 and 20 with p_e ∈ {1/4, 1/2, 3/4},
   and the overlap inference is off by |D|/4 in the m = 2 case.
-- For benchmark design: the att532-like lattice is the cheapest reproducible
-  many-optimum instance family (exact m, exact p_e, n ≤ 12).
+- For benchmark design: **the corrected** tie-rich lattice patches are the
+  cheapest reproducible many-optimum family — n = 9 gives m = 8, n = 11 gives
+  m = 9, n = 12 gives m ∈ {1, 2}, n = 16 gives m = 6 (E-MC-006). The retracted
+  "att532" family made m look exponential by being collinear.
 - The entropy gap Δ is large (≈ n), so *first-order* edge statistics are a poor
   proxy for the joint solution set; M-F's marginal-entropy proxy inherits this
   and must be reported with Δ.

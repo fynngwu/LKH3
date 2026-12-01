@@ -13,7 +13,9 @@
 ## Statement
 
 Let `c` be symmetric costs on `K_n` and `T ≠ T'` tours. Let `(C_1, …, C_t)` be **any** one of the
-`2^{z(D)}` decompositions of `D = T△T'` into alternating closed trails (D-MA-001(B),(C)) and let
+decompositions of `D = T△T'` into alternating closed trails (D-MA-001(B),(C); there are at most
+`2^{z(D)}` of them, exactly `2^{z(D)}` transition systems, and for `z(D) ≤ 1` just one
+decomposition) and let
 
     g(C_i) := Σ_{e ∈ C_i ∩ T'} c_e − Σ_{e ∈ C_i ∩ T} c_e.
 
@@ -52,19 +54,22 @@ the common edges `T ∩ T'` appear on both sides of the subtraction. No metric a
 (c) `T \ T' = ⊔_i (C_i ∩ T)` (partition), so `|T\T'| = Σ_i |C_i|/2`; and
 `|D| = |T\T'| + |T'\T| = 2|T\T'|` by (D-MA-001(D)).
 
-(d) X-MA-001: `T \ T* = {04, 12, 23}`, `T* \ T = {02, 13, 24}`, all six edges on the cost
-pattern `10` except `04 = 20`. The two decompositions are
-`C^(1) = (0-4-2-1-3-2-0)` with `C^(1)∩T = {04,12,23}`, `C^(1)∩T* = {24,13,02}` and
-`C^(2) = (0-4-2-3-1-2-0)` with `C^(2)∩T = {04,12,23}`, `C^(2)∩T* = {24,13,02}`.
-Here both decompositions have the same pair of edge sets (the trails differ only in the order of
-the two `T`-edges visited), and each has gain `g = (10+10+10) − (20+10+10) = −10 = c(T*) − c(T)`.
-So at `z(D) = 1` the *edge sets* of the pieces are already forced and only the traversal order
-changes. A genuine per-decomposition change of the **partition** of the gain needs `z(D) ≥ 2`;
-the smallest case is computed in L-MA-004 (`z = 2`: transition systems `(01;23)` and `(03;21)`
-split `D` into two 4-gons with gains `(−1,−3)` and `(−3,−1)`, while `(03;01)` and `(21;23)`
-leave `D` a single 8-trail with gain `−4`). The non-fact noted in the original record — a
-decomposition whose gains are `(−3, +1)` summing to `−2` — is realisable on two disjoint pieces
-and is covered by `altcycle.py --selftest` group 2 (trails partition `D`).
+(d) **At `z(D) = 1` the partition of `D` is forced**, so every decomposition gives the same
+piecewise gains and (d) is vacuous there — it becomes non-trivial only from `z(D) = 2`.
+X-MA-001 is the `z(D) = 1` case: `T \ T* = {04, 12, 23}`, `T* \ T = {02, 13, 24}`, with
+`c = 10` on every `D`-edge except `c(04) = 20`. `D` has **one** decomposition, the trail
+`0-4-2-1-3-2-0` with `C∩T = {04,12,23}` and `C∩T* = {24,13,02}`, gain
+`(10+10+10) − (20+10+10) = −10 = c(T*) − c(T)`. (The vertex sequence `0-4-2-3-1-2-0` is the
+same trail in the other direction, *not* a second decomposition — this is the correction
+recorded in D-MA-001, Correction history 2.)
+
+The smallest case where the **partition** changes with the decomposition is `z(D) = 2`:
+`T = (0,1,2,3,4,5)`, `T* = (0,1,3,5,4,2)` has 4 transition systems and **2** decompositions —
+the single 8-trail, and a pair of 4-gons (`tsp/routes/ma_graph/altstruct.py --selftest`). The
+piecewise gains then differ between the two decompositions while the sum is fixed: that is the
+content of L-MA-001(d), and it is the object of X-MA-002 / L-MA-004. The non-fact noted in the
+original record — a decomposition whose gains are `(−3, +1)` summing to `−2` — is realisable on
+two disjoint pieces (`altcycle.py --selftest` group 2 confirms trails partition `D`).
 
 ## Evidence
 

@@ -30,7 +30,7 @@ A **tour** is a Hamiltonian cycle on `V = {0,…,n−1}`, identified with its ed
 | `N^k(T)`, k ≥ 3 | genuine k-opt | `{T' : T△T' a single simple (2k)-cycle}` | the "textbook" k-opt move |
 | `N_3(T)` | 3-opt distance | `{T' : k(T,T') ≤ 3}` | `= N_2 ∪ {k=3 tours}` |
 | `N_cyc(T)` | **strict** cycle exchange | `{T' : T△T' a single *simple* alternating cycle}` | `= ⋃_{k} N^k`, k ≥ 2 |
-| `N_trail(T)` | **single-trail** exchange | `{T' : some decomposition of D (D-MA-001(C)) is a single alternating closed trail}` | the union over the `2^{z(D)}` transition systems |
+| `N_trail(T)` | **single-trail** exchange | `{T' : some decomposition of D (D-MA-001(C)) is a single alternating closed trail}` | the union over all `2^{z(D)}` transition systems (≤ that many decompositions) |
 
 Relations (D-MA-002 corrected): `N_2 = N^2 ⊂ N^k ⊆ N_cyc ⊆ N_trail`, `N^k ⊆ N_3` for `k ≤ 3`,
 `N_3 ⊆ N_trail`, and **`N_3 ⊄ N_cyc`** (X-MA-001's `T*`). `N_cyc` is *not* monotone in `k`: it
@@ -76,7 +76,7 @@ exist). `n ≤ 3` has one tour. ✔
   without a single-trail decomposition. Hence **`N_trail(5)` = all tours**, and
   `N_trail(6)` = all tours as well (0 multi-trail pairs among the 59 checked at `n = 6`;
   `exactlp.py` row `n=6 trail` = "vacuous"), and so is `N_trail(7)` (0 among the 359 pairs at
-  `n = 7`, direct enumeration of all `2^{z(D)}` transition systems). So `N_trail ≠` all tours only
+  `n = 7`, direct enumeration of all transition systems: `altstruct.py --table 7`). So `N_trail ≠` all tours only
   from `n ≥ 8`, and every "single-trail CE" threshold question is vacuous below that.
 * Therefore **"CE-local ⇒ optimal at n = 5" is false under the strict reading, and vacuous under
   the single-trail reading**. Both statements are recorded; neither implies the other.

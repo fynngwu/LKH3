@@ -83,11 +83,16 @@ Independent-draw overlap by exact integer counting over sampled pairs: 6 ✓.
 
 ## Verification
 
-`/tmp/mc/py/m2_lemma.py` and the E-MC-003 harness: all clauses on the 6 m = 2
-instances (checked); |D| ∈ {4, 6} there.
-General m: Lemma 1 checked on m = 4, 8, 32, 128, 512 instances by 2·10⁵
-independent random pairs (Σp² vs sampled overlap agree to < 7·10⁻³, sampling
-error). Example: att532 n=12, m=512: Σp² = 5.55556, sampled overlap 5.56159.
+All clauses verified on **8 m = 2 instances** (6 from E-MC-003 clustered + 2 from
+the corrected `tie_rich` family): 8/8 satisfy c + d/2 = n, Σp² = c + d/4 =
+n − d/4, and overlap = c. d ∈ {4, 6} there.
+General m: Lemma 1 checked on m = 4, 6, 8 by 2·10⁵ independent random pairs
+(Σp² vs sampled overlap agree to < 0.02 = sampling error).
+Example (3×3 grid, m = 8): Σp² = 6.6250, sampled overlap 6.6267.
+**Note:** an earlier version of this section cited `att532 n=12, m=512` — that
+family was **collinear** (generator bug, see E-MC-006 §Correction history); the
+numbers are not wrong as arithmetic but do not describe a lattice, and the
+citation is replaced.
 
 ## What this does NOT say
 

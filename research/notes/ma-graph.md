@@ -64,3 +64,43 @@ around the *same* correction cycle, so their sum (−20) double-counts the true 
 single *connected* exchange non-negative, because the union exchange is itself a single
 alternating structure and the LP dual (L-MA-003 style) has no such certificate — this is the
 precise object the successor should attack with the LP machinery once `certificate()` is fixed.
+
+## 2026-12-02 round 3 (`route-ma`) — results
+
+**Records written / corrected:** D-MA-001 (twice), D-MA-002, L-MA-001 (re-audit), L-MA-002
+(refuted), L-MA-003 (new, thresholds), DR-MA-001 (void), C-MA-001, C-MA-002 (superseded),
+O-MA-001 (rewritten), X-MA-001 (repaired). HANDOFF and STATE updated.
+
+**The threshold table (L-MA-003), normalisation `Σ_e c_e = 1`:**
+
+| n | family | δ* non-metric | δ* metric |
+|---|---:|---:|---:|
+| 5 | `N_2 = N^2 = N_cyc` | 1/3 | 1/9 |
+| 5 | `N_k, k ≥ 3` | 0 (certified) | 0 (certified) |
+| 6 | `N_2` | 1/4 | 2/17 |
+| 6 | `N_3` | 1/6 | 1/16 |
+| 6 | `N^3` genuine | 2/5 | 4/25 |
+| 6 | `N_cyc` | 1/5 | 2/21 |
+| 6 | `N_4`, `k ≥ 4` | 0 (certified) | 0 (certified) |
+| 4 | all | vacuous | vacuous |
+| 5,6,7 | `N_trail` | vacuous (all tours) | vacuous |
+
+**Headline: 3-opt-local ⇒ optimal for `n ≤ 5`, any symmetric costs (no metric assumption);
+3-opt first fails at `n = 6`; 4-opt is exact at `n = 6`.**
+
+**Second-pass correction (important):** `2^{z(D)}` is the number of *transition systems*, not
+of *decompositions*. `z(D) = 1` gives **one** decomposition (a trail read in two directions is
+one trail). The Lead's `ext1-five-point.py` hardcodes the two "decompositions" at line 124;
+`altcycle.canonical_trail` fails to identify reversal. Smallest true non-uniqueness: `n = 6`,
+`T = (0,1,2,3,4,5)`, `T* = (0,1,3,5,4,2)` → 4 transition systems, **2** decompositions
+(one 8-trail; two 4-gons). Verified by `altstruct.py --table 7`:
+`z = 0: (1,1)`, `z = 1: (2,1),(2,2)`, `z = 2: (4,2),(4,3)`, `z = 3: (8,2),(8,3)`,
+`z = 4: (16,4)`, `z = 5: (32,6),(32,7),(32,8),(32,10)`, `z = 7: (128,20),(128,22)`.
+
+**Normalisation warning:** `lpthresh.py` used a slack normalisation; its fractions are not
+comparable with the table above. Use `exactlp.py`.
+
+**Step 3 (superposition) — open.** Positive pieces whose union is legal add up, so an
+obstruction needs a non-legal union; the first multi-decomposition instance (`n=6` above) gives
+δ* = 0 under `N_2`, strict `N_cyc` and `N_trail(k ≤ 3)`, so it is *not* a witness. The LP over
+`|D|` costs with the union of all legal singles as constraints is the next step.

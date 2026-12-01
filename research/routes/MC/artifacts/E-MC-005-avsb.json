@@ -22,7 +22,7 @@
 "frac_P0_edges": 0.0,
 "n_A_edges_with_q0": 0,
 "edge_marginal_corr": 0.9999999999999998,
-"wall_s": 0.06
+"wall_s": 0.05
 },
 {
 "family": "uniform",
@@ -382,7 +382,7 @@
 "frac_P0_edges": 0.0,
 "n_A_edges_with_q0": 0,
 "edge_marginal_corr": 1.0,
-"wall_s": 0.05
+"wall_s": 0.06
 },
 {
 "family": "clustered",
@@ -478,7 +478,7 @@
 "frac_P0_edges": 0.0,
 "n_A_edges_with_q0": 0,
 "edge_marginal_corr": 0.9965563318429557,
-"wall_s": 0.2
+"wall_s": 0.19
 },
 {
 "family": "clustered",
@@ -502,7 +502,7 @@
 "frac_P0_edges": 0.0,
 "n_A_edges_with_q0": 0,
 "edge_marginal_corr": 0.999263110392417,
-"wall_s": 0.17
+"wall_s": 0.16
 },
 {
 "family": "clustered",
@@ -526,7 +526,7 @@
 "frac_P0_edges": 0.0,
 "n_A_edges_with_q0": 0,
 "edge_marginal_corr": 1.0,
-"wall_s": 0.17
+"wall_s": 0.16
 },
 {
 "family": "clustered",
@@ -550,7 +550,7 @@
 "frac_P0_edges": 0.0,
 "n_A_edges_with_q0": 0,
 "edge_marginal_corr": 1.0,
-"wall_s": 0.09
+"wall_s": 0.06
 },
 {
 "family": "clustered",
@@ -577,16 +577,16 @@
 "wall_s": 0.18
 },
 {
-"family": "att532",
+"family": "tie_rich",
 "n": 6,
 "seed": 1,
 "m": 1,
-"A_opt": 700,
+"A_opt": 600,
 "solver_runs": 20,
 "runs_requested": 20,
 "all_optimal": true,
-"cost_min": 700,
-"cost_max": 700,
+"cost_min": 600,
+"cost_max": 600,
 "frac_runs_optimal": 1.0,
 "distinct_tours_B": 1,
 "optima_hit": 1,
@@ -598,10 +598,10 @@
 "frac_P0_edges": 0.0,
 "n_A_edges_with_q0": 0,
 "edge_marginal_corr": 0.9999999999999998,
-"wall_s": 0.06
+"wall_s": 0.05
 },
 {
-"family": "att532",
+"family": "tie_rich",
 "n": 6,
 "seed": 2,
 "m": 1,
@@ -622,19 +622,19 @@
 "frac_P0_edges": 0.0,
 "n_A_edges_with_q0": 0,
 "edge_marginal_corr": 0.9999999999999998,
-"wall_s": 0.07
+"wall_s": 0.05
 },
 {
-"family": "att532",
+"family": "tie_rich",
 "n": 6,
 "seed": 3,
 "m": 1,
-"A_opt": 700,
+"A_opt": 600,
 "solver_runs": 20,
 "runs_requested": 20,
 "all_optimal": true,
-"cost_min": 700,
-"cost_max": 700,
+"cost_min": 600,
+"cost_max": 600,
 "frac_runs_optimal": 1.0,
 "distinct_tours_B": 1,
 "optima_hit": 1,
@@ -646,19 +646,19 @@
 "frac_P0_edges": 0.0,
 "n_A_edges_with_q0": 0,
 "edge_marginal_corr": 0.9999999999999998,
-"wall_s": 0.11
+"wall_s": 0.05
 },
 {
-"family": "att532",
+"family": "tie_rich",
 "n": 8,
 "seed": 1,
 "m": 1,
-"A_opt": 900,
+"A_opt": 800,
 "solver_runs": 20,
 "runs_requested": 20,
 "all_optimal": true,
-"cost_min": 900,
-"cost_max": 900,
+"cost_min": 800,
+"cost_max": 800,
 "frac_runs_optimal": 1.0,
 "distinct_tours_B": 1,
 "optima_hit": 1,
@@ -670,19 +670,19 @@
 "frac_P0_edges": 0.0,
 "n_A_edges_with_q0": 0,
 "edge_marginal_corr": 1.0,
-"wall_s": 0.06
+"wall_s": 0.05
 },
 {
-"family": "att532",
+"family": "tie_rich",
 "n": 8,
 "seed": 2,
 "m": 1,
-"A_opt": 900,
+"A_opt": 800,
 "solver_runs": 20,
 "runs_requested": 20,
 "all_optimal": true,
-"cost_min": 900,
-"cost_max": 900,
+"cost_min": 800,
+"cost_max": 800,
 "frac_runs_optimal": 1.0,
 "distinct_tours_B": 1,
 "optima_hit": 1,
@@ -697,16 +697,16 @@
 "wall_s": 0.05
 },
 {
-"family": "att532",
+"family": "tie_rich",
 "n": 8,
 "seed": 3,
 "m": 1,
-"A_opt": 900,
+"A_opt": 800,
 "solver_runs": 20,
 "runs_requested": 20,
 "all_optimal": true,
-"cost_min": 900,
-"cost_max": 900,
+"cost_min": 800,
+"cost_max": 800,
 "frac_runs_optimal": 1.0,
 "distinct_tours_B": 1,
 "optima_hit": 1,
@@ -721,7 +721,7 @@
 "wall_s": 0.05
 },
 {
-"family": "att532",
+"family": "tie_rich",
 "n": 10,
 "seed": 1,
 "m": 1,
@@ -742,10 +742,10 @@
 "frac_P0_edges": 0.0,
 "n_A_edges_with_q0": 0,
 "edge_marginal_corr": 1.0,
-"wall_s": 0.06
+"wall_s": 0.05
 },
 {
-"family": "att532",
+"family": "tie_rich",
 "n": 10,
 "seed": 2,
 "m": 1,
@@ -766,10 +766,10 @@
 "frac_P0_edges": 0.0,
 "n_A_edges_with_q0": 0,
 "edge_marginal_corr": 1.0,
-"wall_s": 0.06
+"wall_s": 0.05
 },
 {
-"family": "att532",
+"family": "tie_rich",
 "n": 10,
 "seed": 3,
 "m": 1,
@@ -790,34 +790,34 @@
 "frac_P0_edges": 0.0,
 "n_A_edges_with_q0": 0,
 "edge_marginal_corr": 1.0,
-"wall_s": 0.06
+"wall_s": 0.05
 },
 {
-"family": "att532",
+"family": "tie_rich",
 "n": 12,
 "seed": 1,
-"m": 1,
-"A_opt": 1100,
+"m": 2,
+"A_opt": 1200,
 "solver_runs": 20,
 "runs_requested": 20,
 "all_optimal": true,
-"cost_min": 1100,
-"cost_max": 1100,
+"cost_min": 1200,
+"cost_max": 1200,
 "frac_runs_optimal": 1.0,
-"distinct_tours_B": 1,
-"optima_hit": 1,
-"optima_total": 1,
+"distinct_tours_B": 2,
+"optima_hit": 2,
+"optima_total": 2,
 "optima_missed": 0,
-"mean_abs_q_minus_p": 0.0,
-"max_abs_q_minus_p": 0.0,
+"mean_abs_q_minus_p": 0.009090909090909089,
+"max_abs_q_minus_p": 0.09999999999999998,
 "n_P0_edges_vs_A": 0,
 "frac_P0_edges": 0.0,
 "n_A_edges_with_q0": 0,
-"edge_marginal_corr": 1.0,
+"edge_marginal_corr": 0.9964128369640098,
 "wall_s": 0.06
 },
 {
-"family": "att532",
+"family": "tie_rich",
 "n": 12,
 "seed": 2,
 "m": 1,
@@ -841,28 +841,28 @@
 "wall_s": 0.05
 },
 {
-"family": "att532",
+"family": "tie_rich",
 "n": 12,
 "seed": 3,
-"m": 1,
-"A_opt": 1100,
+"m": 2,
+"A_opt": 1200,
 "solver_runs": 20,
 "runs_requested": 20,
 "all_optimal": true,
-"cost_min": 1100,
-"cost_max": 1100,
+"cost_min": 1200,
+"cost_max": 1200,
 "frac_runs_optimal": 1.0,
-"distinct_tours_B": 1,
-"optima_hit": 1,
-"optima_total": 1,
+"distinct_tours_B": 2,
+"optima_hit": 2,
+"optima_total": 2,
 "optima_missed": 0,
-"mean_abs_q_minus_p": 0.0,
-"max_abs_q_minus_p": 0.0,
+"mean_abs_q_minus_p": 0.009090909090909089,
+"max_abs_q_minus_p": 0.09999999999999998,
 "n_P0_edges_vs_A": 0,
 "frac_P0_edges": 0.0,
 "n_A_edges_with_q0": 0,
-"edge_marginal_corr": 1.0,
-"wall_s": 0.05
+"edge_marginal_corr": 0.9964128369640098,
+"wall_s": 0.06
 }
 ],
 "S": 20,

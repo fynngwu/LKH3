@@ -1,8 +1,8 @@
-# X-MA-001 — A 5-point metric instance whose 2-opt-local tour is non-optimal (and whose T△T* has a degree-4 vertex and two decompositions)
+# X-MA-001 — A 5-point metric instance whose 2-opt-local tour is non-optimal (and whose T△T* has a degree-4 vertex)
 
 - **Type:** Counterexample
 - **Route:** M-A
-- **Owner:** math-graph; repaired by `route-ma` (2026-12-02): truncated metric sentence, wrong superposition claim, δ* restated in the Σc_e = 1 normalisation — see `## Correction history`
+- **Owner:** math-graph; repaired by `route-ma` (2026-12-02): truncated metric sentence, wrong superposition claim, δ* restated in the Σc_e = 1 normalisation, and the "two decompositions" claim withdrawn (it is one decomposition) — see `## Correction history` (items 1–4)
 - **Date:** 2026-12-02
 - **Status:** proved
 - **Strength:** proved
@@ -42,9 +42,12 @@ Let `T = (0,1,2,3,4)` and `T* = (0,1,3,4,2)`. Then:
 3. **Every 2-opt neighbour of `T` costs at least 60** (list below), i.e. `T` is 2-opt-local.
 4. `c(T*) = c01+c13+c34+c42+c20 = 10+10+10+10+10 = 50 < 60`, so `T` is **not optimal**;
    `T*` is the unique optimal tour.
-5. `D := T△T*` has `|D| = 6` edges, `deg_D = (2,2,4,2,2)` — vertex 2 has degree 4 — and
-   `D` admits **exactly two** decompositions into alternating closed trails,
-   `0-4-2-1-3-2-0` and `0-4-2-3-1-2-0`.
+5. `D := T△T*` has `|D| = 6` edges, `deg_D = (2,2,4,2,2)` — vertex 2 has degree 4, so
+   `z(D) = 1`. `D` has **exactly 2 transition systems** but **exactly ONE decomposition** into
+   alternating closed trails (the single trail through all six edges of `D`). **[CORRECTED
+   2026-12-02 — see `## Correction history`, item 4. The earlier "exactly two decompositions,
+   `0-4-2-1-3-2-0` and `0-4-2-3-1-2-0`" was wrong: those two vertex sequences are the *same*
+   trail read in different directions, i.e. one decomposition.]**
 6. `T*` is a 3-opt neighbour of `T` (`|T\T*| = 3`) but `T△T*` is **not** a simple
    alternating cycle, so `T* ∉ N_cyc(T)` in the strict D-MA-002 sense.
 7. At `n = 5` a simple alternating cycle has length 4 (a 6-cycle needs 6 distinct
@@ -129,15 +132,25 @@ matrix iff the matrix `d²` satisfies the classical-scaling PSD condition, which
 `deg_D = (2,2,4,2,2)`; `m(v) = |E(T) ∩ E(T') at v| = (1,1,0,1,1)`, and indeed
 `deg_D(v) = 4 - 2 m(v)` for all `v`. `|T\T*| = 3 = |D|/2`.
 
-**The two decompositions.** With `E(T)` as the "T-side" labels:
+**The (unique) decomposition.** With `E(T)` as the "T-side" labels, `D` admits **one**
+decomposition into alternating closed trails — a single trail through all six edges:
 
-`0-4-2-1-3-2-0`: edges `04 (T), 42 (T*), 21 (T), 13 (T*), 32 (T), 20 (T*)` — T / T*
-alternating, closed at vertex 2, visits vertex 2 twice. Uses T-edges `{04, 12, 23}` and
-T*-edges `{24, 13, 02}`.
-`0-4-2-3-1-2-0`: edges `04 (T), 42 (T*), 23 (T), 31 (T*), 12 (T), 20 (T*)` — also
-alternating and closed, same edge set, different transition system at vertex 2.
-Both are single closed trails (`z(D) = |{v : deg_D(v) = 4}| = 1`, and the count is
-`2^{z(D)} = 2`). Each has `|T-side| = |T*-side| = 3 = |T\T*|`.
+`0-4-2-1-3-2-0`: edges `04 (T), 42 (T*), 21 (T), 13 (T*), 32 (T), 20 (T*)` — alternating,
+closed at vertex 2, and it visits the degree-4 vertex `2` twice. Its `T`-edges are
+`{04, 12, 23}` and its `T*`-edges `{24, 13, 02}`.
+
+The **transition systems** (pairings of the four `D`-edges at vertex 2 into opposite-colour
+pairs) number `2`: `{02,24} & {12,23}` and `{02,12} & {24,23}`. Walking the second one out
+gives the vertex sequence `0-4-2-3-1-2-0`, which is the *same* closed trail traversed
+differently — a closed trail has no distinguished direction, so the two transition systems
+give **one** decomposition. This is the general law (D-MA-001(C), corrected): `#transition
+systems = 2^{z(D)}`, `#decompositions ≤ 2^{z(D)}`, with equality only from `z(D) = 0`
+(and `z(D) = 1` gives 1, not 2). Verified exhaustively for all tour pairs at `n ≤ 7` by
+`tsp/routes/ma_graph/altstruct.py --table 7` (`altstruct.json`).
+
+*The original version of this record quoted this pair as "exactly two decompositions". That
+was an artefact of `altcycle.canonical_trail`, which canonicalises a closed trail only up to
+rotation, not up to direction reversal — see `## Correction history`, item 4.*
 
 **Why `T* ∉ N_cyc(T)`.** `T△T*` has a vertex of degree 4, so it is not a simple cycle.
 The strict D-MA-002 neighbourhood `N_cyc` is `{T' : T△T' a single *simple* alternating
@@ -181,8 +194,8 @@ tours and 10 edges; the optimality of `T*` comes from the complete cost table.
 
 * **D-MA-001** (corrected) — supplies the degree formula, the induced edge colouring and the
   trail-decomposition notion used in items 5 and 6; also `|T\T'| = |D|/2`.
-* **L-MA-001** — the gain identity; its strong form (d) is exactly the observation that the two
-  decompositions here carry the same gain although they are different trails.
+* **L-MA-001** — the gain identity; here `D` has a single decomposition, so the example does
+  *not* exercise L-MA-001(d) (that needs `z(D) ≥ 2`, see X-MA-002).
 * **L-MA-003** — states the sharp LP thresholds. This instance witnesses
   `delta*_metric(5, N_cyc) > 0` (its ratio is `1/14`; the LP maximum `1/9` is attained at a
   different matrix, listed in `L-MA-003` §4).
@@ -201,10 +214,12 @@ tours and 10 edges; the optimality of `T*` comes from the complete cost table.
 2. Any future proposition "CE-local ⇒ optimal" must be stated for a *named* family; for strict
    `N_cyc` it is false from `n = 5`, for `N_trail` the question only becomes non-vacuous at
    `n = 7`.
-3. **Superposition here is of the *decompositions*, not of the edge sets.** Corrected
-   computation (`repro_ext1.py --repro`, `repro_ext1.json`): the **two** *decompositions*
-   (transition systems at vertex 2) are `0-4-2-1-3-2-0` and `0-4-2-3-1-2-0`; both are single
-   trails using all of `D`, and each has gain `+10+10+10 − 20−10−10 = −10 = c(T*) − c(T)`.
+3. **No superposition occurs in this example at all** (corrected 2026-12-02). `D` has **one**
+   decomposition, a single trail through all of `D`, whose gain is
+   `+10+10+10 − 20−10−10 = −10 = c(T*) − c(T)`. The trail *is* a legal single move (a 3-opt
+   move in the D-MA-002 trail sense), so nothing is hidden at the level of gains: what hides it
+   from `T` is only that `D` is **not a simple cycle**, i.e. `T* ∉ N_cyc`. The two vertex
+   sequences once quoted as "two decompositions" are one trail in two directions.
    Seven *partial* alternating closed walks use all of `D` as their edge set (5-cycles and the
    two 6-trails); the 5-cycles have gain `+20` (`0-1-3-2-4-0`, `0-2-1-2-4-0`, `0-2-3-2-4-0`) or
    `−10` (`0-2-1-3-2-0`, `0-2-3-1-4-0`, `0-3-1-2-4-0`). A 5-cycle is **not a move**: exchanging
@@ -260,6 +275,14 @@ is spliced onto it. (The eigenvalues quoted are correct for `B = -½ J c² J`.)
 >   `c(T) - c(T*) = c(T)` exactly, in the strict single-trail sense? (No — L-MA-003 proves
 >   `delta* = 0` there.)
 
+> 5. `D := T△T*` has ... `D` admits **exactly two** decompositions into alternating closed trails,
+>    `0-4-2-1-3-2-0` and `0-4-2-3-1-2-0`.
+
+> **The two decompositions.** With `E(T)` as the "T-side" labels: ...
+
+> Both are single closed trails (`z(D) = |{v : deg_D(v) = 4}| = 1`, and the count is
+> `2^{z(D)} = 2`).
+
 **Verdict (route-ma, 2026-12-02).** Three repairs, none of which changes the counterexample
 itself (items 2–7 of `## Statement` are re-verified by `repro_ext1.py --repro`):
 1. the truncated metric sentence is restored and the Euclidean argument stated correctly
@@ -270,4 +293,17 @@ itself (items 2–7 of `## Statement` are re-verified by `repro_ext1.py --repro`
    "partial trails" are not moves;
 3. the `δ*` numbers are restated in the `Σ_e c_e = 1` normalisation of L-MA-003: strict
    `N_cyc = N_2` at `n=5` has `δ* = 1/3` (non-metric) / `1/9` (metric); the `(5,3)` row is
-   δ* = 0 *and vacuous* (all tours are neighbours), so "attained/not attained" does not apply.
+   δ* = 0 *and vacuous* (all tours are neighbours), so "attained/not attained" does not apply;
+4. **the "two decompositions" claim is withdrawn.** `0-4-2-1-3-2-0` and `0-4-2-3-1-2-0` are the
+   same closed trail traversed in different directions, i.e. **one** decomposition; the
+   `2^{z(D)} = 2` there counts *transition systems*, not decompositions. Root cause:
+   `altcycle.canonical_trail` canonicalises up to rotation but not up to reversal, and the
+   Lead's artifact hardcodes the two strings rather than computing them
+   (`research/audits/artifacts-v2/ext1-five-point.py`, line 124). **The smallest
+   non-uniqueness witness is at `n = 6`**: `T = (0,1,2,3,4,5)`, `T* = (0,1,3,5,4,2)`, `z(D) = 2`,
+   4 transition systems and **2** decompositions — one 8-trail, one pair of 4-gons
+   (`altstruct.py --selftest`). The counterexample's other claims are unaffected: it is still
+   the minimal 2-opt-local and strict-`N_cyc`-local non-optimal instance, in a metric space.
+
+**Status after repair:** every numbered claim of `## Statement` now matches
+`repro_ext1.py --repro` and `altstruct.py --selftest`. The record remains **proved**.

@@ -160,3 +160,17 @@ invalid as a fixed-T cell.
   produces real, spread-out improvement times (9 events up to t=175 out of
   2383 trials) while u1k/g1k/c1k saturate at their known value within the
   first trials of the 2000-trial budget.
+
+### F2: hazard estimator — five estimator bugs found by simulation before any claim
+1-based age array (events at w=1) -> 1-based gap is not the hazard clock;
+`np.power(B, -0.0)` returned 1.0 where the scalar expression gave B (signed-zero
+branch) -> `_powx` with explicit alpha==0 branch; p-floor 1e-5 interacted with
+the defensive mixture -> floor 2e-6; 1-start Newton on the power-law fit
+converged to a boundary (slope=2) on real traces -> profile likelihood with a
+global 11-point slope grid + golden refinement; `exp` timing wired to the wrong
+parameter (`tau` vs `b0`). Selftest now: memoryless -> w adds ~nothing;
+power-law aging -> w beats t. **Known limitation:** selftest cannot calibrate
+the *ratio* Δ(w)/Δ(plaw-W) because its generator is itself a power law in age.
+
+### F3: held-out hazard results (E-MF-003, C-MF-003) — see the records
+Age is not a state variable; p ∝ t^-1.46; exponential worse than constant.

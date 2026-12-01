@@ -4,7 +4,10 @@
 - **Route:** M-C
 - **Owner:** struct-stats (route-mc)
 - **Date:** 2026-12-02
-- **Status:** numerically-supported — (A) exact, (B)/(D) measured with LKH-3
+- **Status:** numerically-supported — (A) exact, (B)/(D) measured with LKH-3.
+  **2026-12-02: the att532 rows and the "96 %" headline are VOID** — that family
+  was collinear (generator bug). See E-MC-007 for the corrected measurement and
+  the surviving conclusion.
 - **Strength:** exact (A) + numerical (B), 36 rows
 - **Provenance:** [ORIGINAL] measurement
 - **Review:** addresses EXT1-04 core requirement ("(A) vs (B) at small n; which
@@ -32,14 +35,23 @@ support), and whether every returned tour is optimal (B ⊆ OPT(I)).
 
 ## Result
 
+> **RETRACTION (2026-12-02, entry (d)):** every "att532 lattice" row below is
+> **VOID**. `family_coords("att532", n, ·)` returned **n collinear points** (a
+> 38×14 lattice truncated with `P[:n]` keeps only column 0 for n ≤ 12), so the
+> m = 8…512 values are the multiplicity of a 1-D point set, not a lattice. The
+> "13/32, 16/128, 19/512 optima hit" and the "96 % of (A)-support never
+> sampled" headline are **withdrawn**. The corrected measurement is in
+> **E-MC-007**: on genuine 2-D instances (3×3 lattice m=8, 4×4 lattice m=6)
+> 20 seeds cover **83–100 %** of OPT(I), and no edge ever had q_e = 0 with
+> p_e > 0. The rows for uniform / clustered / grid are unaffected.
+
 | family | n | m = \|OPT\| | optima hit by 20 seeds | mean \|q−p\| | p_e>0 but q_e=0 | q_e>0 but p_e=0 |
 |---|---|---|---|---|---|---|
 | uniform | 6–12 | 1 | 1/1 (always) | 0.0000 | 0 | 0 |
 | clustered | 6–12 | 1–4 | **all m** (m/m every row) | 0.000–0.030 | 0 | 0 |
-| att532 lattice | 6 | 8 | 8/8 | 0.090 | 0 | 0 |
-| att532 lattice | 8 | 32 | **13/32** | 0.086 | 7 | 0 |
-| att532 lattice | 10 | 128 | **16/128** | 0.071 | 13 | 0 |
-| att532 lattice | 12 | 512 | **19/512** | 0.057 | 24 | 0 |
+| grid 3×3 | 9 | 8 | 8/8 (6/6 instance seeds) | 0.0347 | 0 | 0 |
+| grid 4×4 | 16 | 6 | 5/6 (6/6 instance seeds) | 0.0200 | 0 | 0 |
+| ~~att532 lattice~~ | ~~6–12~~ | ~~8–512~~ | **VOID — collinear family** | — | — | — |
 
 1. **(B) ⊆ OPT(I) in every row.** All 720 LKH runs (36 rows × 20) returned an
    optimal tour (`allopt = True`). At n ≤ 12 with a 3 s budget LKH does not
