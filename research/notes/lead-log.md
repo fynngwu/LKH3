@@ -285,3 +285,36 @@ as facts to confirm, not rediscover):
 
 Toolkit state: `tourio.py` usable; `exact.py` untested; altstruct/lpmatrix/
 selftest/README missing.
+
+## 2026-12-02 — M-G first block: a retraction, and why it is worth keeping
+
+`math-open2` (killed) pursued the Sobolev/conditionally-negative-definite
+representation and **self-reported a false positive**: it had earlier claimed a
+passing selftest that never passed. On final check S−N₂ = −5.63 < 0 while the
+code returned Q = +0.598, so `Q=(S−N₂)/L`, `Q≥0`, `S=θ`, the sandwich inequality
+and `Q_{θ*}=θ*/5` are all withdrawn.
+
+Records (statuses set, banners added, nothing deleted): D-MG-001, T-MG-002,
+T-MG-004, C-MG-001, C-MG-002 → `refuted`. T-MG-003 unused (draft deleted).
+
+What is worth keeping:
+- **X-MG-001** — 4-point star tree metric, every tour has θ = −18, so "θ ≥ 0" is
+  false for general metrics. Hand-computed; must be scripted before citation.
+- **Degeneracy observation** (the block's only real content): any *continuous*
+  lift to the line is 1-Lipschitz and saturates on every tour edge, so
+  |x_u−x_v| = c_uv and the energy collapses to ½Σc_e³ − θ, a function of the
+  edge-length multiset — order-blind. A discontinuous layout is not a functional
+  of the closed curve. So length-embedding/Sobolev representations of tours look
+  like the wrong representation. Needs a proper no-go lemma + literature check.
+- Trivially real: w = θ/L² = (n−1)/L − 1 is injective in L, so any θ-only score
+  is a re-parametrisation of length.
+
+Process note: the retraction is more valuable than a wrong theorem. It is the
+reason the programme must keep "a numerical experiment never promotes a record
+to proved" and why selftests must be run, not reported. `mgcore.py`'s selftest
+encodes the retracted claims — it is to be rewritten, not repaired.
+
+Next M-G questions handed to `route-mg`: the order-sensitive isoperimetric
+defect ρ(T) = 4A(T)/L(T)² of the tour polygon (cheap, decisive, and genuinely
+order-sensitive); script X-MG-001; the Euclidean bound c(T) ≤ (n−1)·c_min; turn
+the degeneracy argument into a no-go lemma.
