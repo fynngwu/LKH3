@@ -24,6 +24,12 @@ at least one line carrying a *trial ordinal* `r`:
 | `  r: Cost = c, …` (LKH does not emit the two spaces for non-improving trials; the ordinal is printed directly after `* `/without prefix) | non-improving trial | ordinal |
 | `Cost = c, …, Time = s sec.` | mid-run print (TRACE_LEVEL ≥ 3, and in trial 1 of the first run) | cost only, **no ordinal** |
 
+**Correction (trace-level dependence, measured on R1's logs).** The table above is for
+`TRACE_LEVEL = 2`. At `TRACE_LEVEL = 1` the ordinal is printed **only for improving
+trials** (R1 u5k cells: 17–51 ordinal lines vs `Trials.avg` 414–1385), i.e. the number of
+ordinal lines at level 1 is the *improvement* count; the `T == Trials.min` acceptance test
+is only valid at level ≥ 2.
+
 `r = D + 1` where `D` counts the previously **terminated** trials whose final
 cost was below the current "best so far" (`FindTour.c:84-90`,
 `StatusReport(...)`); hence `r = 1` **iff** the trial is an improvement.
@@ -42,7 +48,8 @@ Consequently:
 i.e. `traces.csv` contains T ≈ 4–7 rows per 1000-trial run, all of them
 improvements, and the stored "trial index" is the *ordinal* `r` (1..6), not the
 trial number. Measured: u1k seed 1 → 4 rows for `Trials.min = 1000`; c1k seed 1
-→ 7 rows for 1000. **Every hazard, at-risk count, log-loss and waiting-time
+→ 7 rows for 1000 (the row count equals the number of ordinal lines, i.e. the
+improvement count — at `TRACE_LEVEL=2` that is what the regexes reach). **Every hazard, at-risk count, log-loss and waiting-time
 statistic computed from those files — and therefore E-MF-001 items 1–2,
 C-MF-001(a),(b), and the block-2 "verified facts" on decline and on
 `t=1` — is unsupported and must be recomputed from the raw logs with a

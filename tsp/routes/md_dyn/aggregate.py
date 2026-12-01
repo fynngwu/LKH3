@@ -73,10 +73,20 @@ def main():
         w = csv.DictWriter(f, fieldnames=list(tout[0].keys()))
         w.writeheader(); w.writerows(tout)
 
+    # family/seed inventory straight from the data, so the header cannot go stale
+    fam_seeds = collections.defaultdict(set)
+    ns = set()
+    for r in d:
+        fam_seeds[r["family"]].add(r["seed"])
+        ns.add(int(r["n"]))
+    inv = ", ".join(f"{f} ({len(fam_seeds[f])} seed"
+                    f"{'s' if len(fam_seeds[f]) != 1 else ''})"
+                    for f in sorted(fam_seeds))
+    n_inst = len({(r["family"], r["n"], r["seed"]) for r in d})
     lines = ["# M-D exact sweep — aggregate tables", "",
-             f"Instances: {len({(r['family'],r['n'],r['seed']) for r in dg and d})} instance/n pairs, "
-             f"n = 6..10, families: uniform (3 seeds), circle, circle_jitter, collinear (2 seeds), "
-             f"clustered (2 seeds); |X_n| = (n-1)!/2 exhaustive in every case.", "",
+             f"Instances: {n_inst} instance/n pairs, n = {min(ns)}..{max(ns)}, families: {inv}; "
+             f"|X_n| = (n-1)!/2 exhaustive in every case (all states enumerated, no sampling). "
+             f"Rows below = {len(d)} (instance x operator) cells.", "",
              "## Descent / basins (best and first improvement)", "",
              "| family | n | op | K | opt-basin mass | H/Hmax | mean depth | #inst |",
              "|---|---|---|---|---|---|---|---|"]

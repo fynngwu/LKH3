@@ -83,6 +83,71 @@ Ts = canon((0, 1, 3, 4, 2))
 E_T, E_Ts = edges(T), edges(Ts)
 Dsym = E_T ^ E_Ts
 
+z = sum(1 for v in range(n) if sum(1 for e in Dsym if v in e) == 4)
+
+
+def decompositions_of(edge_set):
+    """All decompositions of an Eulerian max-degree-4 graph into alternating closed
+    trails, as canonical cycle-sets. A decomposition = a transition system: at a
+    degree-4 vertex choose a pairing of the 4 incident edges; degree-2 vertices go
+    straight. Closed walks are equivalent up to rotation AND reversal."""
+    from itertools import combinations, product
+    adj = {}
+    for e in edge_set:
+        a, b = tuple(e)
+        adj.setdefault(a, set()).add(b)
+        adj.setdefault(b, set()).add(a)
+    deg = {v: len(adj[v]) for v in adj}
+    four = sorted(v for v in deg if deg[v] == 4)
+
+    def matchings(v):
+        nb = sorted(adj[v]); out = set()
+        for a, b in combinations(nb, 2):
+            rest = tuple(x for x in nb if x not in (a, b))
+            out.add(frozenset([frozenset((a, b)), frozenset(rest)]))
+        return sorted(out, key=lambda m: sorted(tuple(sorted(e)) for e in m))
+
+    def canon(w):
+        seq = list(w)
+        if seq[0] == seq[-1]:
+            seq = seq[:-1]
+        m = len(seq); best = None
+        for sq in (seq, seq[::-1]):
+            for k in range(m):
+                t = tuple(sq[k:] + sq[:k])
+                if best is None or t < best:
+                    best = t
+        return best
+
+    def cycles(pairing):
+        nxt = {}
+        for v in adj:
+            if deg[v] == 2:
+                a, b = sorted(adj[v]); nxt[(v, a)] = b; nxt[(v, b)] = a
+            else:
+                for e in pairing[v]:
+                    a, b = tuple(e); nxt[(v, a)] = b; nxt[(v, b)] = a
+        seen = set(); out = []
+        for (v, w) in [(v, w) for v in adj for w in adj[v]]:
+            if (v, w) in seen:
+                continue
+            start = (v, w); walk = [v]; cur = start
+            while True:
+                seen.add(cur); u, x = cur; walk.append(x)
+                cur = (x, nxt[(x, u)])
+                if cur == start:
+                    break
+            out.append(tuple(walk))
+        return frozenset(canon(w) for w in out)
+
+    opts = [matchings(v) for v in four] if four else [()]
+    seen = set()
+    for combo in product(*opts):
+        pairing = dict(zip(four, combo)) if four else {}
+        seen.add(cycles(pairing))
+    return sorted([list(map(list, sorted(c))) for c in seen])
+
+
 res = {
     "matrix": D,
     "n_tours": len(tours),
@@ -120,8 +185,14 @@ res["cyc_neighbour_costs"] = sorted(cost(t) for t in cyc)
 res["T_is_CE_local_strict_definition"] = all(cost(t) >= cost(T) for t in cyc)
 res["T_star_in_Ncyc"] = Ts in cyc
 
-# two distinct alternating closed-trail decompositions of D (as vertex sequences)
-res["alt_trail_decompositions"] = ["0-4-2-1-3-2-0", "0-4-2-3-1-2-0"]
+# CORRECTED 2026-12-02 (route-ma): an earlier version of this artifact HARDCODED
+# ["0-4-2-1-3-2-0", "0-4-2-3-1-2-0"] as "two decompositions". They are the SAME trail
+# in two directions. A decomposition into alternating closed trails is a TRANSITION
+# SYSTEM (a pairing at each degree-4 vertex); closed walks are equivalent up to
+# rotation AND reversal. Recomputed below from the transition systems; see
+# decompositions_of(D) which returns the distinct cycle-sets.
+res["n_transition_systems"] = 2 ** z
+res["alt_trail_decompositions"] = decompositions_of(Dsym)
 
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ext1-five-point.json")
 with open(out, "w") as f:
