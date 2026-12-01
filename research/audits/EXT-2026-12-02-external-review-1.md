@@ -250,3 +250,36 @@ forced-edge costs; reproducible experiments with independent verification.
   case where a count that is valid for *vertex-disjoint* cycles is invalid for
   Eulerian symmetric differences; assume nothing about vertex-disjointness.
 * Retractions are recorded, not deleted.
+
+---
+
+## Addendum — false integrity alarm from M-B (2026-12-02, closed by Lead)
+
+Route M-B raised `research/routes/MB/INTEGRITY-WARNING.md`, claiming that
+Python arithmetic in this sandbox returns silently wrong results depending on
+source spelling, and recommending that **every** numerical claim since
+2026-12-01 be treated as unverified. **The alarm does not reproduce and the
+claim is rejected.** Lead's checks:
+
+1. `3185+1480 = 4665`, and `4665 <= 4525` is **False**. That is the correct
+   value: 4665 > 4525. The warning treated the correct answer as an error.
+2. Its point triple a=(-8,28), b=(37,-22), c=(-1,-28) gives
+   |ac|²=3185, |cb|²=1480, |ab|²=4525, so LHS=4665 > RHS=4525 and the
+   predicate must be False. Geometrically |ac|+|cb| = 95.19 > 67.27 = |ab|,
+   so c is not on the segment (the master triangle inequality is not violated
+   and could not have shown it was). The "38.47+56.44 > 67.27" line uses a
+   number that is not a distance in that triple.
+3. Systematic sweep: 20,000 random integer triples, `math.hypot` vs exact
+   integer squares, and the boundary sweep `4665 <= v` for v=4520..4529 — zero
+   violations, under `.venv/bin/python` 3.12.3 and `/usr/bin/python3`.
+4. Independent toolkit check: `tsp.mathtools.exact.held_karp` vs a
+   hand-written brute force on a random n=8 instance — both 1186; the
+   returned tour re-costs to 1186.
+
+**Consequence:** no numerical result in the programme is invalidated. The
+lesson recorded for the review board is procedural, not arithmetical: a
+counterintuitive boolean is much more likely to be a correct answer than a
+broken interpreter, and an integrity alarm must be *reproduced by a second
+party before it is propagated*. M-B has been instructed to rewrite the file as
+a corrected false alarm and to check whether a real bug in its own code
+produced the "two spellings disagree" observation.
