@@ -1,0 +1,919 @@
+{
+  "sha": "775541365dc3f7f3cd6faa8d0e206036d2c45e0e",
+  "url": "https://api.github.com/repos/mastqe/tsplib/git/trees/775541365dc3f7f3cd6faa8d0e206036d2c45e0e",
+  "tree": [
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dfbc7404c30f72bad810140bdad474a6acb8f7d1",
+      "size": 363,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/dfbc7404c30f72bad810140bdad474a6acb8f7d1"
+    },
+    {
+      "path": "a280.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "40e506c8e72dd23cb3d2698fd864ee0137bd06f4",
+      "size": 3483,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/40e506c8e72dd23cb3d2698fd864ee0137bd06f4"
+    },
+    {
+      "path": "ali535.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0a4942cdf91504723c28d56f32f088dc8aedf858",
+      "size": 9548,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/0a4942cdf91504723c28d56f32f088dc8aedf858"
+    },
+    {
+      "path": "att48.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a1cf11e244b1aa4c2e386d2d0ae3e46ec2c194e2",
+      "size": 738,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/a1cf11e244b1aa4c2e386d2d0ae3e46ec2c194e2"
+    },
+    {
+      "path": "att532.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c7449f5e18d838698df9dc8165720415d50db69b",
+      "size": 7391,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/c7449f5e18d838698df9dc8165720415d50db69b"
+    },
+    {
+      "path": "bayg29.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "82112b5acf58dda4f7f5988b11e18bb7999fd433",
+      "size": 2546,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/82112b5acf58dda4f7f5988b11e18bb7999fd433"
+    },
+    {
+      "path": "bays29.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "451a4ddb9f0a8883dec94882556c63d7a4a91247",
+      "size": 4311,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/451a4ddb9f0a8883dec94882556c63d7a4a91247"
+    },
+    {
+      "path": "berlin52.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6f35791803ec9ecb9d9c8ead3123dbc272816881",
+      "size": 916,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/6f35791803ec9ecb9d9c8ead3123dbc272816881"
+    },
+    {
+      "path": "bier127.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "60523813e9b14e7de2fdcd5bd8ebbf6f07ac96fa",
+      "size": 2560,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/60523813e9b14e7de2fdcd5bd8ebbf6f07ac96fa"
+    },
+    {
+      "path": "brazil58.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "92a3128c03ea1c7dd332a2ea37ae29b91d6b0080",
+      "size": 8041,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/92a3128c03ea1c7dd332a2ea37ae29b91d6b0080"
+    },
+    {
+      "path": "brd14051.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b2a713e368c960b484f630816f41e4e013500068",
+      "size": 309282,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/b2a713e368c960b484f630816f41e4e013500068"
+    },
+    {
+      "path": "brg180.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9f657753c5348f567b93525d0cb551b1fef3f46e",
+      "size": 98436,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/9f657753c5348f567b93525d0cb551b1fef3f46e"
+    },
+    {
+      "path": "burma14.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f088a48352e0f3decc554b4ae5cc9816a13cc251",
+      "size": 524,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/f088a48352e0f3decc554b4ae5cc9816a13cc251"
+    },
+    {
+      "path": "ch130.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "29bd5f835fd2139f54726e2e1e727c911f871453",
+      "size": 4386,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/29bd5f835fd2139f54726e2e1e727c911f871453"
+    },
+    {
+      "path": "ch150.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b21eb0a9ce64061f19434a8672dc07df976f1072",
+      "size": 5070,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/b21eb0a9ce64061f19434a8672dc07df976f1072"
+    },
+    {
+      "path": "d1291.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "da8c26cbba4375385c9ae27ae148b110a6ae8226",
+      "size": 36459,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/da8c26cbba4375385c9ae27ae148b110a6ae8226"
+    },
+    {
+      "path": "d15112.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a8aaf9e319c2b5ed2539ab070f450aaf8bdaaee6",
+      "size": 247044,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/a8aaf9e319c2b5ed2539ab070f450aaf8bdaaee6"
+    },
+    {
+      "path": "d1655.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9076969c716df005a70e726e07ae227e6b82b20a",
+      "size": 47015,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/9076969c716df005a70e726e07ae227e6b82b20a"
+    },
+    {
+      "path": "d18512.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "08fd73190dd371dce62d8326fed6e246bcff4945",
+      "size": 407423,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/08fd73190dd371dce62d8326fed6e246bcff4945"
+    },
+    {
+      "path": "d198.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2762791e2b63e81c16813d23e41b5d30bebaec43",
+      "size": 5561,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/2762791e2b63e81c16813d23e41b5d30bebaec43"
+    },
+    {
+      "path": "d2103.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "067116a9e4a8173fbdd7c83ba4bb3776670d7905",
+      "size": 60007,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/067116a9e4a8173fbdd7c83ba4bb3776670d7905"
+    },
+    {
+      "path": "d493.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d3795227836d1f499b4ffde0b68cf9a8db9fb488",
+      "size": 13821,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/d3795227836d1f499b4ffde0b68cf9a8db9fb488"
+    },
+    {
+      "path": "d657.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "09e012334d35de9b50285cf5019b37373647f63a",
+      "size": 18413,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/09e012334d35de9b50285cf5019b37373647f63a"
+    },
+    {
+      "path": "dantzig42.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a58a1beacb572d798ffe50f8206a4e46f0afa272",
+      "size": 4739,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/a58a1beacb572d798ffe50f8206a4e46f0afa272"
+    },
+    {
+      "path": "dsj1000.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "41943c9732e4a314a5e76ad86077eb3f2e307b8b",
+      "size": 18972,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/41943c9732e4a314a5e76ad86077eb3f2e307b8b"
+    },
+    {
+      "path": "eil101.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9672f849e2b50f8f78731d0bc19c85c8080bbe4d",
+      "size": 1026,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/9672f849e2b50f8f78731d0bc19c85c8080bbe4d"
+    },
+    {
+      "path": "eil51.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "543d1013c14cb0865794b7a2f80163c4e8a413f0",
+      "size": 579,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/543d1013c14cb0865794b7a2f80163c4e8a413f0"
+    },
+    {
+      "path": "eil76.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "80ae9b96fa806a5555c2dab4c96cbb74d478fd25",
+      "size": 801,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/80ae9b96fa806a5555c2dab4c96cbb74d478fd25"
+    },
+    {
+      "path": "fl1400.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e4234ee19706f45ef2445ab3e3bc64be85d5c3d2",
+      "size": 39621,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/e4234ee19706f45ef2445ab3e3bc64be85d5c3d2"
+    },
+    {
+      "path": "fl1577.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "299d8aa9f109a08fee2712632d4675526b361ae9",
+      "size": 44754,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/299d8aa9f109a08fee2712632d4675526b361ae9"
+    },
+    {
+      "path": "fl3795.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5de4a79b0b3ad43f239526f1408e0b9a32afb20a",
+      "size": 109076,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/5de4a79b0b3ad43f239526f1408e0b9a32afb20a"
+    },
+    {
+      "path": "fl417.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ccdd451000893ce4025ad8407db91b109c47722f",
+      "size": 11694,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/ccdd451000893ce4025ad8407db91b109c47722f"
+    },
+    {
+      "path": "fnl4461.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "60beb6deb8ef9c1408ba63ee0c436c25c7cca480",
+      "size": 98303,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/60beb6deb8ef9c1408ba63ee0c436c25c7cca480"
+    },
+    {
+      "path": "fri26.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c824e852cec486a9cab720599e9be5379588f923",
+      "size": 1325,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/c824e852cec486a9cab720599e9be5379588f923"
+    },
+    {
+      "path": "gil262.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cfcb15c3b785b51c5d1957916958971e0540e5ac",
+      "size": 2841,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/cfcb15c3b785b51c5d1957916958971e0540e5ac"
+    },
+    {
+      "path": "gr120.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e1e0b27f6a2eb8afbe85258d31511e0731923715",
+      "size": 30909,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/e1e0b27f6a2eb8afbe85258d31511e0731923715"
+    },
+    {
+      "path": "gr137.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "398587c31eb04a95b6938bc8695ddec93964d6e4",
+      "size": 2579,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/398587c31eb04a95b6938bc8695ddec93964d6e4"
+    },
+    {
+      "path": "gr17.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c0c849666dce2e09f6b20b9932e5cc6713079e11",
+      "size": 730,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/c0c849666dce2e09f6b20b9932e5cc6713079e11"
+    },
+    {
+      "path": "gr202.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ae588448ccebb224981d298de0b3c29476457988",
+      "size": 3439,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/ae588448ccebb224981d298de0b3c29476457988"
+    },
+    {
+      "path": "gr21.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b062b9e6b0d5633119096aad5d2b25609bb7e450",
+      "size": 1912,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/b062b9e6b0d5633119096aad5d2b25609bb7e450"
+    },
+    {
+      "path": "gr229.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e2ee178593ec0eb68182bdf63f9e44d12e6e3dee",
+      "size": 4091,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/e2ee178593ec0eb68182bdf63f9e44d12e6e3dee"
+    },
+    {
+      "path": "gr24.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d855c9b784318e3f02092d2b0e6dc2fd60fd452c",
+      "size": 1250,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/d855c9b784318e3f02092d2b0e6dc2fd60fd452c"
+    },
+    {
+      "path": "gr431.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1fa603f561831e2d11dca94d595d3ad8e2885a3b",
+      "size": 7504,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/1fa603f561831e2d11dca94d595d3ad8e2885a3b"
+    },
+    {
+      "path": "gr48.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "482522cfd09d2714116f7b7bab6d661e842d8741",
+      "size": 4849,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/482522cfd09d2714116f7b7bab6d661e842d8741"
+    },
+    {
+      "path": "gr666.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "59e4e5a68b0f21e3d8915a500219d77492d692a6",
+      "size": 11746,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/59e4e5a68b0f21e3d8915a500219d77492d692a6"
+    },
+    {
+      "path": "gr96.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d40ca22f6057cc88dff6a4a31ed657451174df01",
+      "size": 1701,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/d40ca22f6057cc88dff6a4a31ed657451174df01"
+    },
+    {
+      "path": "hk48.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "88937bf74b054c9159b413cfdef87d6a89ab133a",
+      "size": 6123,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/88937bf74b054c9159b413cfdef87d6a89ab133a"
+    },
+    {
+      "path": "kroA100.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "05ebae994acd0e1425ad5bd289fa92bc7abf444c",
+      "size": 1345,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/05ebae994acd0e1425ad5bd289fa92bc7abf444c"
+    },
+    {
+      "path": "kroA150.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7cb1012056e947f817d428ada71596b767d43323",
+      "size": 2001,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/7cb1012056e947f817d428ada71596b767d43323"
+    },
+    {
+      "path": "kroA200.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2c0aa52107a19279aad9cfcd7f0282108326bd01",
+      "size": 2656,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/2c0aa52107a19279aad9cfcd7f0282108326bd01"
+    },
+    {
+      "path": "kroB100.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3a557f940e69c4e3ff519ab4c52c210b6a592d4c",
+      "size": 1352,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/3a557f940e69c4e3ff519ab4c52c210b6a592d4c"
+    },
+    {
+      "path": "kroB150.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0a7735e93e3cb68b06a0fb155693a9d2d431497d",
+      "size": 1997,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/0a7735e93e3cb68b06a0fb155693a9d2d431497d"
+    },
+    {
+      "path": "kroB200.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "73b23c1890d1c1ee7fff38c88978298a40b730a2",
+      "size": 2663,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/73b23c1890d1c1ee7fff38c88978298a40b730a2"
+    },
+    {
+      "path": "kroC100.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f7ea39a35e6e93d521abce93afbe932040edf403",
+      "size": 1341,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/f7ea39a35e6e93d521abce93afbe932040edf403"
+    },
+    {
+      "path": "kroD100.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "109e877a88565100e8941c2c4772f5d5c930a0ea",
+      "size": 1341,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/109e877a88565100e8941c2c4772f5d5c930a0ea"
+    },
+    {
+      "path": "kroE100.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d8b739cb169634a4bfd1f910e835f04bc46a8ab4",
+      "size": 1342,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/d8b739cb169634a4bfd1f910e835f04bc46a8ab4"
+    },
+    {
+      "path": "lin105.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8396c664e5d667152546b3ef703b1ab4fdf4e759",
+      "size": 1358,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/8396c664e5d667152546b3ef703b1ab4fdf4e759"
+    },
+    {
+      "path": "lin318.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2f4fd2d8e433c995a48a3749948222b44f462668",
+      "size": 4253,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/2f4fd2d8e433c995a48a3749948222b44f462668"
+    },
+    {
+      "path": "linhp318.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c91bfd1cd7f1b7329cbaf57cef53626c9ce5fc04",
+      "size": 4291,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/c91bfd1cd7f1b7329cbaf57cef53626c9ce5fc04"
+    },
+    {
+      "path": "nrw1379.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4aa3b6b54370c45b648e586b67a51c8d037e834b",
+      "size": 30490,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/4aa3b6b54370c45b648e586b67a51c8d037e834b"
+    },
+    {
+      "path": "p654.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7da3aa39513b0768b2a7ea8e4865e80fd0ab48e0",
+      "size": 18329,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/7da3aa39513b0768b2a7ea8e4865e80fd0ab48e0"
+    },
+    {
+      "path": "pa561.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "744da240ff682050f07019b0df5cfbe0116f65da",
+      "size": 501721,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/744da240ff682050f07019b0df5cfbe0116f65da"
+    },
+    {
+      "path": "pcb1173.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ccae8fb450151f3c9193ddcfd07083ca108f4b7d",
+      "size": 33047,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/ccae8fb450151f3c9193ddcfd07083ca108f4b7d"
+    },
+    {
+      "path": "pcb3038.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ad61287b380fde7c7ef217155170eab39fc01503",
+      "size": 87139,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/ad61287b380fde7c7ef217155170eab39fc01503"
+    },
+    {
+      "path": "pcb442.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2b74de77ffaadc5b56401a631852772d9b3743ae",
+      "size": 12414,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/2b74de77ffaadc5b56401a631852772d9b3743ae"
+    },
+    {
+      "path": "pla33810.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fc944312b0652f9fee3605dab7a28597918ce4fc",
+      "size": 660340,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/fc944312b0652f9fee3605dab7a28597918ce4fc"
+    },
+    {
+      "path": "pla7397.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "21cc6c78a8610d585fe2ef021db8e940cc86e308",
+      "size": 133699,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/21cc6c78a8610d585fe2ef021db8e940cc86e308"
+    },
+    {
+      "path": "pla85900.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6a545efe1e525aecb80293c8d2d8f8bea048629f",
+      "size": 1789674,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/6a545efe1e525aecb80293c8d2d8f8bea048629f"
+    },
+    {
+      "path": "pr1002.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bc4ad06a0ce247c8ffeb41f1d85cca37840e0976",
+      "size": 14744,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/bc4ad06a0ce247c8ffeb41f1d85cca37840e0976"
+    },
+    {
+      "path": "pr107.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b03feb6500fc6e47fd489a6f7bcb4aba985d4b38",
+      "size": 1600,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/b03feb6500fc6e47fd489a6f7bcb4aba985d4b38"
+    },
+    {
+      "path": "pr124.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "37dd6ce4735e6a99134bf6d2bf7c08da4b355d5b",
+      "size": 1851,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/37dd6ce4735e6a99134bf6d2bf7c08da4b355d5b"
+    },
+    {
+      "path": "pr136.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "34e4b8440d2f0d13052d255c8ed834df7211d9f5",
+      "size": 2020,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/34e4b8440d2f0d13052d255c8ed834df7211d9f5"
+    },
+    {
+      "path": "pr144.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "272a97d99deec12e11baa649c165718bf14473d7",
+      "size": 2128,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/272a97d99deec12e11baa649c165718bf14473d7"
+    },
+    {
+      "path": "pr152.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9ebda45a3063c5f1b1f34580b61cb7469747c1da",
+      "size": 2206,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/9ebda45a3063c5f1b1f34580b61cb7469747c1da"
+    },
+    {
+      "path": "pr226.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d25bcd43f4fa1fa0ac64dd570e00c1dc0a0a59b2",
+      "size": 3367,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/d25bcd43f4fa1fa0ac64dd570e00c1dc0a0a59b2"
+    },
+    {
+      "path": "pr2392.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2017b4ee7d3a765fe5bdcadf99217be4f7fcfaaf",
+      "size": 68398,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/2017b4ee7d3a765fe5bdcadf99217be4f7fcfaaf"
+    },
+    {
+      "path": "pr264.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b806ed18358bfa2ed8761d55cb47c6cb4ad50630",
+      "size": 3787,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/b806ed18358bfa2ed8761d55cb47c6cb4ad50630"
+    },
+    {
+      "path": "pr299.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5d1465fca401f23d27b0ac5ffca6aa81a3b6c65f",
+      "size": 4212,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/5d1465fca401f23d27b0ac5ffca6aa81a3b6c65f"
+    },
+    {
+      "path": "pr439.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f8de5444c6257b2da32d57c75ca5192817185c8f",
+      "size": 6540,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/f8de5444c6257b2da32d57c75ca5192817185c8f"
+    },
+    {
+      "path": "pr76.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ec1e7d4f55fa535174b6cbd59f7133ad4c29af24",
+      "size": 1172,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/ec1e7d4f55fa535174b6cbd59f7133ad4c29af24"
+    },
+    {
+      "path": "rat195.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1ebe172f76285c24eb07a522ce3a94cffeab32e2",
+      "size": 2319,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/1ebe172f76285c24eb07a522ce3a94cffeab32e2"
+    },
+    {
+      "path": "rat575.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b3ebc05339bbc12161c2a0ecfee3fa8b3507d8db",
+      "size": 7097,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/b3ebc05339bbc12161c2a0ecfee3fa8b3507d8db"
+    },
+    {
+      "path": "rat783.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "54acdc8a6291918b4c4a659bea0ab0f072e5de17",
+      "size": 9739,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/54acdc8a6291918b4c4a659bea0ab0f072e5de17"
+    },
+    {
+      "path": "rat99.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2a6bcce386ca85f21baec846628cd8907a98a785",
+      "size": 1169,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/2a6bcce386ca85f21baec846628cd8907a98a785"
+    },
+    {
+      "path": "rd100.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "95a004ec816b373260f8cb374778e23de759882c",
+      "size": 2821,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/95a004ec816b373260f8cb374778e23de759882c"
+    },
+    {
+      "path": "rd400.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2ee965dccec4f5fd7b65c72be2b18f9c7b5d35a8",
+      "size": 11221,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/2ee965dccec4f5fd7b65c72be2b18f9c7b5d35a8"
+    },
+    {
+      "path": "rl11849.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e4f592bc762d608692b2e827194b7afbd3f2bc67",
+      "size": 344492,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/e4f592bc762d608692b2e827194b7afbd3f2bc67"
+    },
+    {
+      "path": "rl1304.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "50889720437e907ec49ccd1ed5c6aa32733658a1",
+      "size": 36834,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/50889720437e907ec49ccd1ed5c6aa32733658a1"
+    },
+    {
+      "path": "rl1323.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3f370dd772a5f42f70b2af23d9858af2a7c67a1f",
+      "size": 37385,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/3f370dd772a5f42f70b2af23d9858af2a7c67a1f"
+    },
+    {
+      "path": "rl1889.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7c2fc00b62dfd4a1f20e0f9c4ada078c9c0d6a45",
+      "size": 53799,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/7c2fc00b62dfd4a1f20e0f9c4ada078c9c0d6a45"
+    },
+    {
+      "path": "rl5915.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b2c5156778f9bafab3e8b99d136df3551ae2ccd5",
+      "size": 170553,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/b2c5156778f9bafab3e8b99d136df3551ae2ccd5"
+    },
+    {
+      "path": "rl5934.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "04f25d0da2e2d2dcbb82f0b814d6b7e88f4788a6",
+      "size": 171104,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/04f25d0da2e2d2dcbb82f0b814d6b7e88f4788a6"
+    },
+    {
+      "path": "si1032.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5c5b13ccaec0af9ffd0b05f65896fa0d5069f31b",
+      "size": 2162350,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/5c5b13ccaec0af9ffd0b05f65896fa0d5069f31b"
+    },
+    {
+      "path": "si175.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3b5d89f3162bd268fab7e89e7d0a428223820e2d",
+      "size": 62351,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/3b5d89f3162bd268fab7e89e7d0a428223820e2d"
+    },
+    {
+      "path": "si535.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4693e653eeadb15f2b32a47536b54045e4702d79",
+      "size": 579782,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/4693e653eeadb15f2b32a47536b54045e4702d79"
+    },
+    {
+      "path": "solutions",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "22c0e930eafbead0b0e774ba6d6a4e8b32bee2c0",
+      "size": 1655,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/22c0e930eafbead0b0e774ba6d6a4e8b32bee2c0"
+    },
+    {
+      "path": "st70.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e3abfde7cdc0299906703673a91465b0d3d1c567",
+      "size": 734,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/e3abfde7cdc0299906703673a91465b0d3d1c567"
+    },
+    {
+      "path": "swiss42.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dc210c5e87a952724a9f4970e09b5144265b3905",
+      "size": 7258,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/dc210c5e87a952724a9f4970e09b5144265b3905"
+    },
+    {
+      "path": "ts225.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e48e1bbfe6fd195c717950fc98bd31fbba3e7bcb",
+      "size": 3485,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/e48e1bbfe6fd195c717950fc98bd31fbba3e7bcb"
+    },
+    {
+      "path": "tsp225.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "76340cd655e09a5cca74e02829ebfbea9d6af33a",
+      "size": 4174,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/76340cd655e09a5cca74e02829ebfbea9d6af33a"
+    },
+    {
+      "path": "u1060.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "785cd1dbafc46bf6a7889e013843a6706f406030",
+      "size": 29768,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/785cd1dbafc46bf6a7889e013843a6706f406030"
+    },
+    {
+      "path": "u1432.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "48d253a82a62c1aca7b0bb9f165c4e4a12e1b29b",
+      "size": 40548,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/48d253a82a62c1aca7b0bb9f165c4e4a12e1b29b"
+    },
+    {
+      "path": "u159.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c4de956d7839a4c25367556ca5cc5dfadb2edbf3",
+      "size": 4469,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/c4de956d7839a4c25367556ca5cc5dfadb2edbf3"
+    },
+    {
+      "path": "u1817.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c0892831774bb20265fcd745a83a133dfb67ccce",
+      "size": 51713,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/c0892831774bb20265fcd745a83a133dfb67ccce"
+    },
+    {
+      "path": "u2152.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c35faec0828cf1502d6031295cf7eb2600e9bd6c",
+      "size": 61428,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/c35faec0828cf1502d6031295cf7eb2600e9bd6c"
+    },
+    {
+      "path": "u2319.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "352e5ae5cc4845254827258e486c7a56328c380e",
+      "size": 66271,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/352e5ae5cc4845254827258e486c7a56328c380e"
+    },
+    {
+      "path": "u574.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "97eec691e990751bb194e89d00f81f4775db5260",
+      "size": 16089,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/97eec691e990751bb194e89d00f81f4775db5260"
+    },
+    {
+      "path": "u724.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "98493b273b5dbc28286feea8023a8fc6c5911e4c",
+      "size": 20289,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/98493b273b5dbc28286feea8023a8fc6c5911e4c"
+    },
+    {
+      "path": "ulysses16.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f6ad82f078942fb73dcadc1079e8e712e70ac27b",
+      "size": 419,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/f6ad82f078942fb73dcadc1079e8e712e70ac27b"
+    },
+    {
+      "path": "ulysses22.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a878c4c4c316f0060fa756d91e3d6e6b1587f657",
+      "size": 514,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/a878c4c4c316f0060fa756d91e3d6e6b1587f657"
+    },
+    {
+      "path": "usa13509.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f81309d24200f54c05b95f4d6377302d0bce12a0",
+      "size": 369592,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/f81309d24200f54c05b95f4d6377302d0bce12a0"
+    },
+    {
+      "path": "vm1084.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "41e7eb108115be1c64cbbab2592a29ec3c11d604",
+      "size": 30458,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/41e7eb108115be1c64cbbab2592a29ec3c11d604"
+    },
+    {
+      "path": "vm1748.tsp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a8f9da68da8316a6aeacfae9acc2ac352c182f7d",
+      "size": 49714,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/a8f9da68da8316a6aeacfae9acc2ac352c182f7d"
+    },
+    {
+      "path": "xray.problems",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "db987c28816fe6a42dee6ae6c94fc2dc0d84608c",
+      "size": 30368,
+      "url": "https://api.github.com/repos/mastqe/tsplib/git/blobs/db987c28816fe6a42dee6ae6c94fc2dc0d84608c"
+    }
+  ],
+  "truncated": false
+}

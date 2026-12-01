@@ -1,0 +1,351 @@
+{
+ "source_primary": {
+  "url": "https://web.archive.org/web/20120121114754id_/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html",
+  "display_url": "https://web.archive.org/web/20120121114754/http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/STSP.html",
+  "title": "TSPLIB95 Symmetric TSPs - Optimal solutions (G. Reinelt)",
+  "snapshot_timestamp": "20120121114754",
+  "retrieved_utc": "2026-12-01T09:11Z",
+  "note": "Heidelberg TSPLIB95 host is dead; this Wayback snapshot of Reinelt's own STSP page carries the published optimal-value table."
+ },
+ "source_corroboration": {
+  "url": "https://raw.githubusercontent.com/mastqe/tsplib/master/solutions",
+  "title": "mastqe/tsplib 'solutions' file (copy of the TSPLIB95 solved-instance table)",
+  "retrieved_utc": "2026-12-01T09:12Z"
+ },
+ "values": {
+  "a280": {
+   "_plain": 2579
+  },
+  "ali535": {
+   "_plain": 202339
+  },
+  "att48": {
+   "_plain": 10628
+  },
+  "att532": {
+   "_plain": 27686
+  },
+  "bayg29": {
+   "_plain": 1610
+  },
+  "bays29": {
+   "_plain": 2020
+  },
+  "berlin52": {
+   "_plain": 7542
+  },
+  "bier127": {
+   "_plain": 118282
+  },
+  "brazil58": {
+   "_plain": 25395
+  },
+  "brd14051": {
+   "_plain": 469385
+  },
+  "brg180": {
+   "_plain": 1950
+  },
+  "burma14": {
+   "_plain": 3323
+  },
+  "ch130": {
+   "_plain": 6110
+  },
+  "ch150": {
+   "_plain": 6528
+  },
+  "d1291": {
+   "_plain": 50801
+  },
+  "d15112": {
+   "_plain": 1573084
+  },
+  "d1655": {
+   "_plain": 62128
+  },
+  "d18512": {
+   "_plain": 645238
+  },
+  "d198": {
+   "_plain": 15780
+  },
+  "d2103": {
+   "_plain": 80450
+  },
+  "d493": {
+   "_plain": 35002
+  },
+  "d657": {
+   "_plain": 48912
+  },
+  "dantzig42": {
+   "_plain": 699
+  },
+  "dsj1000": {
+   "EUC_2D": 18659688,
+   "CEIL_2D": 18660188
+  },
+  "eil101": {
+   "_plain": 629
+  },
+  "eil51": {
+   "_plain": 426
+  },
+  "eil76": {
+   "_plain": 538
+  },
+  "fl1400": {
+   "_plain": 20127
+  },
+  "fl1577": {
+   "_plain": 22249
+  },
+  "fl3795": {
+   "_plain": 28772
+  },
+  "fl417": {
+   "_plain": 11861
+  },
+  "fnl4461": {
+   "_plain": 182566
+  },
+  "fri26": {
+   "_plain": 937
+  },
+  "gil262": {
+   "_plain": 2378
+  },
+  "gr120": {
+   "_plain": 6942
+  },
+  "gr137": {
+   "_plain": 69853
+  },
+  "gr17": {
+   "_plain": 2085
+  },
+  "gr202": {
+   "_plain": 40160
+  },
+  "gr21": {
+   "_plain": 2707
+  },
+  "gr229": {
+   "_plain": 134602
+  },
+  "gr24": {
+   "_plain": 1272
+  },
+  "gr431": {
+   "_plain": 171414
+  },
+  "gr48": {
+   "_plain": 5046
+  },
+  "gr666": {
+   "_plain": 294358
+  },
+  "gr96": {
+   "_plain": 55209
+  },
+  "hk48": {
+   "_plain": 11461
+  },
+  "kroA100": {
+   "_plain": 21282
+  },
+  "kroA150": {
+   "_plain": 26524
+  },
+  "kroA200": {
+   "_plain": 29368
+  },
+  "kroB100": {
+   "_plain": 22141
+  },
+  "kroB150": {
+   "_plain": 26130
+  },
+  "kroB200": {
+   "_plain": 29437
+  },
+  "kroC100": {
+   "_plain": 20749
+  },
+  "kroD100": {
+   "_plain": 21294
+  },
+  "kroE100": {
+   "_plain": 22068
+  },
+  "lin105": {
+   "_plain": 14379
+  },
+  "lin318": {
+   "_plain": 42029
+  },
+  "linhp318": {
+   "_plain": 41345
+  },
+  "nrw1379": {
+   "_plain": 56638
+  },
+  "p654": {
+   "_plain": 34643
+  },
+  "pa561": {
+   "_plain": 2763
+  },
+  "pcb1173": {
+   "_plain": 56892
+  },
+  "pcb3038": {
+   "_plain": 137694
+  },
+  "pcb442": {
+   "_plain": 50778
+  },
+  "pla33810": {
+   "_plain": 66048945
+  },
+  "pla7397": {
+   "_plain": 23260728
+  },
+  "pla85900": {
+   "_plain": 142382641
+  },
+  "pr1002": {
+   "_plain": 259045
+  },
+  "pr107": {
+   "_plain": 44303
+  },
+  "pr124": {
+   "_plain": 59030
+  },
+  "pr136": {
+   "_plain": 96772
+  },
+  "pr144": {
+   "_plain": 58537
+  },
+  "pr152": {
+   "_plain": 73682
+  },
+  "pr226": {
+   "_plain": 80369
+  },
+  "pr2392": {
+   "_plain": 378032
+  },
+  "pr264": {
+   "_plain": 49135
+  },
+  "pr299": {
+   "_plain": 48191
+  },
+  "pr439": {
+   "_plain": 107217
+  },
+  "pr76": {
+   "_plain": 108159
+  },
+  "rat195": {
+   "_plain": 2323
+  },
+  "rat575": {
+   "_plain": 6773
+  },
+  "rat783": {
+   "_plain": 8806
+  },
+  "rat99": {
+   "_plain": 1211
+  },
+  "rd100": {
+   "_plain": 7910
+  },
+  "rd400": {
+   "_plain": 15281
+  },
+  "rl11849": {
+   "_plain": 923288
+  },
+  "rl1304": {
+   "_plain": 252948
+  },
+  "rl1323": {
+   "_plain": 270199
+  },
+  "rl1889": {
+   "_plain": 316536
+  },
+  "rl5915": {
+   "_plain": 565530
+  },
+  "rl5934": {
+   "_plain": 556045
+  },
+  "si1032": {
+   "_plain": 92650
+  },
+  "si175": {
+   "_plain": 21407
+  },
+  "si535": {
+   "_plain": 48450
+  },
+  "st70": {
+   "_plain": 675
+  },
+  "swiss42": {
+   "_plain": 1273
+  },
+  "ts225": {
+   "_plain": 126643
+  },
+  "tsp225": {
+   "_plain": 3916
+  },
+  "u1060": {
+   "_plain": 224094
+  },
+  "u1432": {
+   "_plain": 152970
+  },
+  "u159": {
+   "_plain": 42080
+  },
+  "u1817": {
+   "_plain": 57201
+  },
+  "u2152": {
+   "_plain": 64253
+  },
+  "u2319": {
+   "_plain": 234256
+  },
+  "u574": {
+   "_plain": 36905
+  },
+  "u724": {
+   "_plain": 41910
+  },
+  "ulysses16": {
+   "_plain": 6859
+  },
+  "ulysses22": {
+   "_plain": 7013
+  },
+  "usa13509": {
+   "_plain": 19982859
+  },
+  "vm1084": {
+   "_plain": 239297
+  },
+  "vm1748": {
+   "_plain": 336556
+  }
+ }
+}

@@ -1,0 +1,172 @@
+# Lead log — TSP research programme
+
+Append-only. Verified facts, decisions, open questions. Times are local (Asia/Shanghai).
+
+## 2026-12-01 16:42 — programme start
+
+Workspace inherits a prior LKH-acceleration project (Phases 1-2: CVRP/VRPTW
+constraint checking, ascent profiling). That work is retained as prior knowledge
+(`reports/phase2-report.md`), but the programme goal is new: original TSP
+mechanisms that beat LKH-3.0.6 and GA-EAX under equal wall clock.
+
+Infrastructure built:
+* `tsp/PROGRAM.md` — charter + fairness protocol + harness contract.
+* `tsp/harness.py` — instance parse/verify/generate (EUC_2D, CEIL_2D, ATT),
+  benchmark suite (dev/val/test; TSPLIB + uniform/clustered/grid/mixed
+  generated), run-directory-per-cell runner for LKH / EAX / our solvers,
+  atomic meta writes, `sweep`, `report`, `compare` (paired bootstrap + sign test),
+  `audit` (independent tour verification).
+* `research/registry.md` — routes R1 (anytime scheduling), R2 (exact block LNS),
+  R3 (structural laws), R4 (large-n decomposition), R5 (backbone recombination),
+  R6 (dual-guided candidates), V (adversarial audit).
+
+Verified facts (Lead-run, single process, this host):
+* LKH-3 default `INITIAL_PERIOD = max(100, n/2)` (ReadProblem.c:497-500); the
+  ascent does up to ~2*InitialPeriod minimum-1-tree computations.
+* u5k (n=5000, uniform): LKH default `TIME_LIMIT=10` spends **22.1 s in
+  preprocessing and completes 0 trials**; wall 22.1 s; no tour written.
+  GA-EAX at 10 s: 5,315,548; at 60 s: 5,088,764; LKH at 60 s: 5,089,384 (EAX
+  marginally better). So the short-budget regime is dominated by LKH's
+  preprocessing, not by search quality.
+* eil101 (n=101): both LKH and EAX find the optimum 629 in well under 1 s.
+* u1k (n=1000 generated, seed 11): LKH 10 s = 2,309,333 (calibration seed-7 u1000
+  instance); harness u1k 10 s EAX = 2,282,108. LKH does up to n trials quickly.
+* EAX facts (from eax-baseline lab): never writes bestSolution.txt (stdout only);
+  CPU-clock cutoff sampled every 50 generations; precompute (O(50n^2)) happens
+  before its clock starts; O(n^2) memory.
+* LKH hooks usable for original mechanisms without patching: CANDIDATE_FILE
+  (write if absent / read as candidate source if present, carries alpha values),
+  INITIAL_TOUR_FILE (+FRACTION), INPUT_TOUR_FILE, EDGE_FILE, EXTRA_CANDIDATES,
+  KICK_TYPE/KICKS, MOVE_TYPE, PATCHING_A/C, TRACE_LEVEL=2 prints ascent BestW.
+
+Open questions:
+* Does exact block LNS (R2) close any of the remaining gap on LKH tours, or is
+  LKH's 5-opt already locally optimal at m<=16? (If no, R2 is a valuable negative.)
+* Is LKH-3's candidate/quadrant heuristic systematically weak on grid/degenerate
+  instances (R3/R6)?
+* Can a decomposition incumbent (R4) beat default LKH/EAX at n>=20k, B<=60 s?
+* What is the best allocation policy as a function of (n, B) (R1), and does it
+  extrapolate to val/tuned-LKH comparisons?
+* Fusion: warm-start LKH from improved incumbents (INITIAL_TOUR_FILE) — does it
+  compound gains or is it erased by trials?
+
+## 2026-12-01 17:00 — user request: TSPLIB case library
+
+User asked to download TSPLIB instances + good solutions as research cases.
+Dedicated lab `tsplib-cases` (task-7) downloading ~113 instances from the
+mastqe/tsplib GitHub mirror (official Heidelberg/ZIB hosts are dead), reference
+tours from mirrors/Wayback where possible, LKH-generated references otherwise,
+all independently verified, into `data/raw/tsplib/` + `INDEX.json`.
+
+## Decisions
+
+* Equal-budget comparison protocol (final): fresh process per cell; wall budget
+  B; grace max(2 s, 30% B) with hard kill; cost_at_budget from solver's anytime
+  trace; final verified tour cost recorded separately; DNF cells reported, never
+  dropped; EAX cells labelled CPU-clock-cutoff. Final measurements run
+  single-process, pinned, with no other programme load, interleaved across
+  solvers per (instance, budget, seed).
+* Our final solver may orchestrate LKH-3 as a search engine, but every mechanism
+  claimed as ours must be (a) implemented by us, (b) ablated against the
+  identical LKH configuration without the mechanism, and (c) attributed
+  honestly. LKH default AND best-fixed-config LKH are both baselines.
+* Fused solver must also be compared against a "tuned-LKH" baseline and a
+  best-of-{LKH,EAX} portfolio oracle, so the report separates "parameter
+  scheduling gain" from "new mechanism gain".
+
+## 2026-12-01 17:05 — REDIRECT: mathematics-driven programme
+
+User redirected the programme from engineering/performance to mathematics-driven
+TSP discovery. Actions: `research/MATHEMATICS_PROGRAM.md` (charter), KB dirs
+`research/{definitions,conjectures,lemmas,theorems,empirical-findings,
+counterexamples,open-problems,derivations,algorithms}`, record template with
+mandatory sections, ID namespacing `<TYPE>-<ROUTE>-<NNN>`, registry rewritten.
+Routes M-A..M-G + TOOL + V; engineering routes R0/R1/R2/R4/R6 demoted to
+auxiliary/instruments. New labs: math-graph (M-A), math-geom (M-B), math-dyn
+(M-D pivot of large-n), math-inf (M-F pivot of sched-lab), math-open (M-G),
+toolsmith (TOOL pivot of block-lns); struct-stats -> M-C, dual-lab -> M-E,
+verifier -> math review board V; tsplib-cases continues data curation.
+
+## 2026-12-01 17:20 — verifier audit of the (auxiliary) measurement stack
+
+Verifier found critical protocol bugs before the pivot: LKH anytime parser used
+search-local trial times as cumulative (wrong cost_at_budget), EAX cutoff/protocol
+asymmetry, load-sensitive preprocessing, audit/report glob+coverage bugs, nint
+vs np.rint mismatch, and some lead-log numbers without run-dir artifacts.
+Fixes applied to tsp/harness.py: streaming timestamped logs (`read_timestamped`,
+stdbuf line buffering) used for all anytime curves (LKH and EAX), rglob-based
+result loading and audit with verified/skipped counts, floor(x+0.5) nint, and
+full GEO/EXPLICIT distance support (verified against LKH on 10 instances).
+Deferred as auxiliary until the mathematics phase settles: EAX labelling, serial
+interleaved re-measurement, serial-load control. IMPORTANT: no performance table
+may be reported until re-measured under the fixed protocol, and EAX must be
+labelled "CPU-clock cutoff, startup excluded, wall measured".
+Lead-log calibration numbers below 17:05 came from informal /tmp runs; they are
+superseded by harness cells (`tsp/runs/**`) and must not be quoted as final.
+
+## 2026-12-01 17:20 — EAX baseline instrument finalised (aux)
+
+- Validity: passes independent verification (eil101 629, pr1002 259045,
+  pr2392 378032, all recomputed). Vendored source = upstream commit 1e4b2c5,
+  Apache-2.0, reproducible build.
+- Baseline (pop=100/off=30, CPU-cutoff): eil101/pr1002 hit optima within 5s;
+  pr2392 optima by 20-60s; u1000 2309333; u5000 5315548 (20s) / 5088764 (60s,
+  isolated) but DNF at 5s because initial population 2-opt alone needs 10.5-14s
+  CPU at this load. EAX therefore (a) cannot be compared at equal wall budgets
+  without grace covering its precompute, (b) is not applicable at n>=~13k
+  (RSS ~ 8.15*(n/1000)^2 + 52 MB; 1.5GB at n~13.3k; brd14051 ~1.7GB).
+- EAX never writes bestSolution.txt (stdout only); stops on CPU clock; wall
+  overshoot up to 2x under load; fixed-seed runs are not bit-reproducible
+  (generation count depends on machine state). These caveats are permanent
+  properties of this baseline and must be stated in any performance table.
+- Consequence for final deliverable: fair comparisons vs EAX are only possible
+  at n<=~10k and need explicit grace + both CPU and wall reported; at larger n
+  the honest statement is "EAX not applicable/not measured".
+
+## 2026-12-01 17:30 — harness protocol fixes (post verifier audit)
+
+See the audit entry above. Fixed: streaming timestamped stdout (stdbuf -oL) is
+now the sole source of anytime events for LKH and EAX; rglob result loading;
+audit reports verified/skipped counts; exact TSPLIB nint rounding; GEO and
+EXPLICIT distance support validated against LKH on ulysses16/22, gr17/21/24,
+fri26, hk48, brazil58, si175, brg180. Performance measurement remains AUXILIARY
+until the mathematics phase yields mechanisms worth evaluating; any final
+performance section will be re-measured serially interleaved under this protocol.
+
+## 2026-12-01 17:40 — R1 auxiliary result (important negative + durable laws)
+
+sched-lab wrap-up (dev, seed-1 mostly, single process; ambient load noted):
+1. Time-to-first-trial (LKH preprocessing, deterministic, before any trial):
+   0.65-0.71s @n=1k, 0.87 @1002, 3.81 @2392, 6.44 @3038, 17.22 @4461,
+   24.6-26.7 @5000. Fit T_prep ~ 2.4e-7 * n^2.16 (n=1k-5k, residual -17..+23%).
+   Consistent with the 20k cell where default LKH never finished preprocessing in
+   562s CPU (large-n lab, loaded host).
+2. O(n^2) alpha-candidate-generation floor (4.08s @n=5k, independent of
+   INITIAL_PERIOD) + ascent cost proportional to INITIAL_PERIOD; DELAUNAY
+   candidate type removes the floor (0.10s at IP=0, 13.1s full-ascent vs 24.6s)
+   and matches the ALPHA dual bound to <=0.001% on u5k/fnl/pcb/pr2392.
+3. DNF boundary confirmed: if B < T_prep(n), default LKH writes no tour at all
+   (TIME_LIMIT checked between trials), e.g. (u5k,10s),(c5k,10s),(fnl4461,10s).
+4. NEGATIVE/LIMITING: at u5k B=60s, 10 configurations spanning preprocessing
+   0.03-32.9s all land in 5,077,322-5,084,851 (0.15% spread); default 5,077,931.
+   2-3x more trials do NOT buy cost at B=60 (sparse-improvement slow tail).
+   => The original "cut preprocessing to win anytime quality" premise is NOT
+   supported except at the DNF boundary. Recorded as an honest refutation; the
+   question "why does the improvement tail flatten" is now in the fusion question
+   bank (M-C/M-D/M-F).
+5. Harness cost_at_budget bug it flags was already fixed by the timestamped-stream
+   change (Lead, 17:30); old r1sched cells keep both wall-strict and legacy
+   fields, so no re-run is needed for the math phase.
+
+## 2026-12-01 17:25 — session closed by user (handoff state)
+
+All labs instructed to STOP new work and write file-first handoffs. State:
+ROOT_HANDOFF.md (repo root) + research/routes/*/{REPORT,HANDOFF}.md +
+reports/session-2026-12-01-summary.md + this log. Verifier finished with two
+independent PASSes (non-Delaunay counterexample; n=8-12 rate statistics) and one
+FAIL (R6 §1.4 budget model). Route status at close: M-A first block in progress,
+M-C partial records, M-D definitions only, M-E partial, M-F one definition record
+(D-MF-001), M-B and M-G not launched, TOOL not built, DATA checkpointed (111
+instances, tours partial). Aux routes R1/R2/R4/R6 closed with kept negative
+results. Next session: read ROOT_HANDOFF.md §7 and follow the plan; first fix
+tsp/mathtools, consolidate KB records, then launch M-B/M-G and fusion.

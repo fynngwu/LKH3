@@ -8,3 +8,15 @@ data/runs/
 data/cache/
 !data/raw/instances/
 pytest.ini
+
+# Phase-1 research snapshot: do not archive heavy or regenerable artefacts.
+# (TSPLIB instance payloads and reference tours ARE archived; see data/raw/tsplib/.)
+.pytest_cache/
+tsp/**/__pycache__/
+tsp/runs/
+tsp/instances/generated/
+tsp/**/bin/
+tsp/**/build/
+tsp/routes/*/data/logs/
+tsp/routes/*/data/tours/
+vendor/builds/
