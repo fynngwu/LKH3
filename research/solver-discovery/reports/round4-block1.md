@@ -1,0 +1,124 @@
+# Round 4 interim report — block 1 (2026-12-02 17:45 → 18:35)
+
+Ten routes dispatched; this reports what is *established*, what is *falsified*,
+and where the remaining headroom is. Every number below has an artifact path.
+Nothing here is yet an EV-verified benchmark; EV's interleaved grid is the
+authority and was still running at close.
+
+## 1. The measurement layer (EV)
+
+- Suites frozen by instance (dev 9, val 14, test 18) in
+  `research/solver-discovery/evaluation/suites.json`, with a budget policy and a
+  "beat the best baseline, not the default baseline" rule.
+- Reference data verified; baseline family measured with the instrumented build:
+  `ref` (ALPHA), `ref_quad` (QUADRANT), `ref_delaunay` (DELAUNAY), `ref_nn`
+  (NEAREST_NEIGHBOUR as a cheap-construction control).
+- EV corrected the Lead's claim about the DNF cliff: LKH's `TIME_LIMIT` counts
+  from process start (`LKHmain.c:20`); what is un-interruptible is the ascent
+  (`LKHmain.c:46`) and any single orbit (`FindTour.c:52` gates only the *next*
+  trial). The cliff is therefore "budget < preprocessing + one full orbit".
+- Driver, verifier and DNF taxonomy (`DNF_preprocessing`, killed, no-event) are
+  in `tsp/routes/r4_ev/`.
+
+## 2. What block 1 established
+
+### 2.1 The candidate-construction cliff is the dominant cost at short budgets
+
+| n | ascent + candidates (ALPHA) | candidates only (QUADRANT) |
+|---:|---:|---:|
+| 1002 | 0.87 s | 0.01 s |
+| 1291 | 1.10 s | 0.01 s |
+| 1400 | 1.47 s | 0.01 s |
+| 2392 | 3.5–4.1 s | 0.02 s |
+| 5000 | **23.5–24.9 s** | 0.06 s |
+
+At n=5000 and a 15 s budget the default pipeline produces **no tour**; the cheap
+construction produces 236 trials and a valid tour (5 079 884).
+
+### 2.2 At equal budget the cheap construction wins exactly where the ascent cannot pay
+
+fl1400, 2 s, 2 seeds, anytime cost: ALPHA 20 424 (14 731 ppm) vs QUADRANT
+20 128 (50 ppm) vs DELAUNAY 20 297 (8 446 ppm). d1291, 10 s: 50 868 vs 50 822
+ppm 1 329 → 423.
+
+### 2.3 The break-even model (why, not just that)
+
+At n=2392, α-ordering *halves per-trial cost* (8–13 ms vs 14–23 ms) without
+increasing trial count. Break-even trial count = ascent cost / per-trial saving
+≈ 440 trials ≈ 4 s at n=2392. Below ≈7–8 s total budget the cheap construction
+wins; above it α wins. This is a measurable, instance-specific rule and it is
+the first quantitative theory of "when are duals worth their cost".
+
+### 2.4 Two ceilings that close research directions
+
+- **Admission saturation (k ≥ 5).** Plain k-nearest-neighbour candidates already
+  attain 94–100 % of the achievable per-vertex ceiling and keep 96–100 % of
+  optimal-tour edges on five coordinate instances; per-node rank of a tour edge
+  is median 1 (E4-AUX-001, independently reproducing E4-RK-001). Learned
+  admission rules have no room. Only compressed sets (k = 1–2) retain slack
+  (pr1002 ceiling 0.715 at k=2).
+- **Ordering is inert.** A deliberately non-geometric candidate order changed a
+  100-trial pr2392 run by 42 (same order of magnitude as seed noise). Cause:
+  `ResetCandidateSet.c:22-33` re-sorts by (Alpha, Cost) every trial, and
+  LinKernighan's breadth bound examines most of a 5-edge list anyway.
+
+### 2.5 One proven impossibility, one surviving feature (GE)
+
+- **PROVEN** (X4-GE-001): no β ∈ [1,2] single-edge lune filter is sound; a
+  unique 8-point Euclidean optimum has a lune-blocked edge (cost 2448 verified).
+- **EMPIRICAL** (E4-GE-002): the RNG-lune-empty indicator (β=2) adds +0.258
+  conditional tour-rate within α-deciles, positive on 9/9 dev instances, AUC
+  0.57–0.93 — signal, but ~10² ns/edge, i.e. not deployable under the 50 ns bar.
+- **FALSIFIED**: visibility/vacuum and in-circle-ratio as positive signals; the
+  "α tail is mis-scored" hypothesis (retracted: tour edges sit at α rank ≤ 1 on
+  independently-solved instances).
+
+### 2.6 Learning loop works, deployment does not (RK)
+
+HistGB/ XGBoost rankers reach AUC 0.964 (LOIO) vs LKH's own rank order 0.856
+with ascent-free features; SHAP: `lens_empty` and `clock_ratio` dominate, with a
+`rank_min × lens_empty` interaction. Distilled linear score has τ = 0.714 vs the
+ranker — but 971 µs/edge in Python, ~10² ns even in C. Also recorded: within-
+instance rank normalisation is mandatory (without it XGBoost returns a constant),
+and `rank:ndcg` degenerates on all-positive groups.
+
+## 3. Falsified / withdrawn in block 1
+
+| claim | verdict | artifact |
+|---|---|---|
+| learned candidate admission helps at k ≥ 5 | FALSIFIED (saturated) | E4-RK-001, E4-AUX-001 |
+| reordering LKH's candidate array changes search materially | FALSIFIED at seed-noise level | Lead probe, notes/lead-round4-candidates.md |
+| single-edge lune filters are sound | FALSIFIED with counterexample | X4-GE-001 |
+| in-circle ratio / visibility predict tour edges | FALSIFIED | GE REPORT R3 |
+| the α-ordered candidate tail is mis-scored | RETRACTED (artefact of LKH-generated references) | GE REPORT |
+| "numpy is corrupted" (GE alarm) | RETRACTED by its author; two real traps recorded (print() sign loss, argsort ties at −0.0) | GE REPORT |
+
+## 4. Where the remaining headroom is
+
+1. **Per-trial cost.** At n≈2.4k, 90 % of a 60 s budget is ~5 000 full
+   Lin–Kernighan descents at 8–13 ms. Every trial re-descends from a kicked tour
+   instead of repairing the 4 changed edges. Perturbation-local repair with
+   persistent don't-look bits is the largest untested lever (5× cheaper trials ⇒
+   5× effective budget). **Not yet assigned.**
+2. **Large-n preprocessing.** Killing the ascent is worth 0.5–1.5 % gap at short
+   budgets; making cheap candidates *better* (not merely cheaper) is the only
+   way this becomes mathematics rather than a parameter: the compressed-set
+   (k = 1–2) regime is the one place a score can still beat distance ranking.
+3. **Hard instances.** fl1400 (clustered) is where α+LKH plateaus 1.9 % above
+   optimum at 10 s while cheap candidates reach it — clustered/circle instances
+   are where a mechanism can show a real gain.
+
+## 5. Honest status against the Round-4 objective
+
+- Objective (b) "shorter time to equal quality": **met in a restricted regime**
+  (n ≥ 3k, budgets ≤ 30 s, and any budget below preprocessing), by removing the
+  ascent. This is currently a *parameter* result; the accompanying break-even
+  model is the research content.
+- Objective (a) "better quality at equal budget": **met on clustered instances
+  at short budgets** (fl1400: 14 731 → 50 ppm at 2 s). Not yet shown on the
+  full dev suite, and not yet reproduced by EV under interleaving.
+- Objective (c) "aggregate across sizes/geometries": blocked on (1) and (2).
+
+No LKH3-beating *new mechanism* exists yet. The candidates for one are the
+per-trial repair (untested), compressed-set scoring (open, well-posed), and
+recombination under a bound (SD, running).
