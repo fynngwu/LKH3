@@ -85,3 +85,42 @@ and by end-to-end equal-budget runs.
 .venv/bin/python research/solver-discovery/experiments/probe_candidates.py "fl1400,d1291" "2,10" "1,2"
 # hybrid probe: /tmp/hybrid_probe.py (session-local); rerun under EV before citing
 ```
+
+## Finding 4 — the ascent's payback is *per-trial speed*, not only ordering quality
+
+pr2392 (n=2392), 10 s, seeds 1–3:
+
+| type | pre (s) | trials | best costs |
+|---|---:|---:|---|
+| ALPHA | 3.5–4.1 | 470–739 | 378032, 378054, **378032** |
+| QUADRANT | 0.01 | 437–693 | 378180, 378142, 378032 |
+
+α-ordering does **not** buy more trials here — it buys *cheaper* trials:
+α-ordered candidates give ≈8–13 ms/trial vs ≈14–23 ms/trial for quadrant
+(≈2× fewer candidate examinations per Lin–Kernighan descent). At n=2392 the
+ascent costs ≈3.5 s and saves ≈8 ms/trial, so break-even ≈ 440 trials ≈ 4 s of
+search; below a total budget of ≈7–8 s, quadrant wins, above it α wins.
+
+**This yields a testable model**, the *break-even rule*: choose the candidate
+construction by comparing the fixed ascent cost `A(n)` against
+`(predicted trials) × (per-trial saving)`, where both are measurable from the
+trial trace. At n=5000, `A ≈ 24 s` and no 30 s budget can repay it (u5k @30 s:
+ALPHA-truncated 356 trials 5 080 715 vs QUADRANT @15 s 230 trials **5 079 884**).
+
+## Finding 5 — truncating the ascent is possible and buys trials at a small quality cost
+
+Patch `0002-r4-ascent-truncation.diff` adds `R4_ASCENT_FRAC` (fraction of
+`TIME_LIMIT` the subgradient may use, default 1.0 = unchanged). Measured:
+
+| cell | frac | pre (s) | trials | best |
+|---|---:|---:|---:|---:|
+| pr2392 @10 s | 0.3 | 3.09 | 633 | 378032 (optimum) |
+| pr2392 @10 s | 1.0 | 3.78 | 593 | 378032 |
+| u5k @30 s | 0.3 | 10.48 | 356 | 5 080 715 |
+| u5k @30 s | 1.0 | 24.85 | 38 | 5 080 122 |
+
+Truncation is nearly free at n=2392 and is what makes u5k usable at all, but at
+u5k the *quality* still favours the full ascent by ≈120 ppm at equal budget —
+quadrant at half the budget was better than both. So truncation is an
+instrument, not yet a mechanism; the mechanism is the candidate *ordering* that
+replaces α.
