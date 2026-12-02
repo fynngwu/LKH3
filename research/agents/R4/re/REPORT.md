@@ -140,6 +140,31 @@ Context budget is nearly spent (~85 %). What is solid and on disk:
    move on a 60-vertex slice of d1291 while the same formula reproduces 464
    exactly on the stored matrix — not yet diagnosed. **Not used by any claim above.**
 
-NOT yet done: per-instance CIs on Q1, Q3 (repair path), the C1 lemma
-existence proof, KB records, the mechanism manifest. Next session (or the Lead
-if this session ends) should resume from this file and `data/raw/*.jsonl`.
+### 2026-12-02 19:30 — block closed (deliverables written)
+
+KB deliverables minted (after `ls research/{definitions,...}`):
+- `research/definitions/D4-RE-001-segment-stability-predicates.md`
+- `research/lemmas/L4-RE-001-segment-stability-vs-optimality.md` (PROVEN; the n=5 X-MA-001 metric
+  lifting is the exact falsification of "segment-stable ⇒ optimal" for k<n)
+- `research/empirical-findings/E4-RE-001-segment-stability-of-optimum-vs-lkh.md`
+- `research/empirical-findings/E4-RE-002-repair-path-decomposition-of-symmetric-differences.md`
+- `research/algorithms/ALG4-RE-001-free-boundary-window-polish-manifest.md` (pre-registered, not run)
+- `research/features/F4-RE-001-fb-bad-fraction.md`, `F4-RE-002-fo-bad-count.md`,
+  `F4-RE-003-cyc-gain-profile.md`
+- `research/agents/R4/re/HANDOFF.md`
+
+Aggregated Q1 table (pooled over k=8..16 for d1291 / k=8..14 otherwise, all n windows,
+fo_bad = 0 in every cell):
+
+| inst | tour | pooled fb-bad |
+|---|---|---|
+| d1291 | ref (opt) | 8.43 % |
+| d1291 | 60s_s2 (984 ppm) | 13.51 % |
+| d1291 | 10s_s2 (2657 ppm) | 13.31 % |
+| d1291 | 3s_s2 (2697 ppm) | 12.87 % |
+| d1291 | 1s_s1 (7756 ppm) | **16.87 %** |
+| pr1002 | ref (opt) | 39.80 % |
+| nrw1379 | 10s (88 ppm) | 34.66 % |
+| fl1400 | 3s / 10s | 40.50 % / 40.11 % |
+
+Not done: per-instance bootstrap CIs, Q3, ladder/backbone, climb.py bug (see HANDOFF §6).

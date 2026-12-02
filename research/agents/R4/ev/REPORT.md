@@ -87,13 +87,15 @@ driver now stores only tour-evidenced values (v2.1) and lists the others as
 `no-evidence` / `DNF`.
 
 **V-D-3 (DENY, DNF handling).** Any table that counts a baseline DNF as a
-"win" without stratifying it. The driver's statuses separate
-`DNF_preprocessing` (budget below `CreateCandidateSet`), `DNF_killed` (external
-kill during the first orbit, no tour) and `ok`. Under that split, `ref`'s DNFs
-on dev at 2 s are 6/of-8 `DNF_preprocessing`-class … **all 36 ref cells** →
-status counts in `table.md`. An anytime solver that returns a tour where `ref`
-DNFs wins the cell, but this is an *engineering* win and must be reported in
-its own column (eval README §2.3 as amended).
+"win" without stratifying it. `table.md` gives, per cell and per arm, the DNF
+kind counts; the classifications are `DNF_preprocessing` (budget below
+`CreateCandidateSet`, no search was possible), `DNF_killed` (external kill
+before the first tour existed) and `ok` (tour-evidenced value). Observed on dev:
+`ref` DNFs on 10 of 36 runs (6 preprocessing, 4 killed/no-event), `ref_quad`
+on 3, `ref_delaunay` on 9, `ref_nn` on 3 — the DNF exposure is *mostly* a
+construction cost, i.e. it is a property of the parameter, not noise. An
+anytime solver that returns a tour where `ref` DNFs wins the cell, but this is
+an *engineering/anytime* win and must be reported in its own column.
 
 **V-D-4 (DENY, provenance).** Any claim whose `meta.json` does not carry a
 binary sha256 *that still matches the binary now*, or whose trace did not come
