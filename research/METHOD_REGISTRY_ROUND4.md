@@ -23,9 +23,15 @@ PROVEN/FALSIFIED). Status = explore / active / stalled / merged / dead.
 Core idea: replace or re-order LKH's candidate list by a score f(edge, local geometry/duals/statistics). Mathematical object: a deterministic function on local point configurations.
 - Known literature: α-nearness (LKH), Delaunay/β-skeleton filters, NeuroLKH (dense GNN, inference cost large).
 - Key expression: `s(e) = f(δ, α, rank, q_ij, radial rank, hullness, …)`.
-- Current evidence: ____ (see the RK and GE families below and their records).
-- Main difficulty: candidate sets are near-saturated in uniform Euclidean — adding edges rarely helps; only *ordering* inside LKH's candidate traversal can change search.
-- Failed: R6 random augmentation gave no quality gain.
+- Current evidence: **CLOSED (block 1)**. Admission saturation at k≥5
+  (E4-RK-001, independently E4-AUX-001: 94-100 % of the ceiling, 96-100 % of
+  optimal-tour edges kept by plain kNN). Ordering inside LKH is at seed-noise
+  level (`ResetCandidateSet.c:22-33` re-sorts by (Alpha,Cost) every trial; the
+  Lead's `R4_CAND_ORDER` probe changes nothing measurable; DU's distance-order
+  probe likewise neutral).
+- Failed: R6 random augmentation; learned admission at k≥5; array reordering.
+- Survivor: compressed sets (k = 1-2), where the kNN ceiling drops to 0.715
+  (pr1002) — the only regime with slack.
 
 ## MF-02 — Geometric admissibility filters (pruning)
 
@@ -38,8 +44,19 @@ Core idea: rules that *prove* a pair of edges (or a sub-path) cannot be in the o
 
 Core idea: features from the Held–Karp Lagrangian/α-nearness, forced-edge penalties, and SEC/matching imagery exposed to the learning model and/or used as a direct score.
 - Known: α-nearness definition in `vendor/lkh3-official/SRC/CreateCandidateSet.c`; forced join/split predicates.
-- Research question: cheaper and better α proxies (truncated ascent, local α from a k-nearest subgraph), and whether α-increment features improve balance/perturbation decisions. In particular whether an *exact* α on a bounded neighbourhood is tractable and predictive.
-- Evidence: ____
+- Research question: cheaper and better α proxies.
+- Evidence: **CLOSED (block 1, DU)**. Restricted α on an 8-NN subgraph is the
+  *worst* proxy for LKH's own list (recall .849 vs distance .941) because it is
+  the dual of the wrong programme (L4-DU-001: α is a leaf weight of a
+  weight-preserving tree, α + pathmax = r^π); a sound local/price surrogate
+  cannot be α-shaped at all, since prices cancel on cycles (L4-DU-002). LKH's
+  α threshold never binds (100 % of pairs pass MaxAlpha): the list is decided by
+  MAX_CANDIDATES alone. Also measured: LKH's evaluated α is a *connected
+  sub-path* maximum via Dad pointers, not the textbook pair path maximum
+  (agreement ~1e-5).
+- Surviving lever: `R4_ASCENT_FRAC` (ascent budget), see the Lead's sweep:
+  plateau in [0.15,1.0] of the budget at n≈1.3-2.4k, cliff below 0.1 on
+  clustered geometry.
 
 ## MF-04 — Joint (multi-edge) exchange evaluation
 
@@ -57,8 +74,13 @@ Core idea: rank moves by expected future improvement Q_H(s,a), not immediate gai
 
 Core idea: state features that identify low-quality basins; redirect budget, kick size, or acceptance accordingly.
 - Known negative: stall detection + restart no gain at n=1k–2.4k, 60 s (M-F).
-- Research question: state features with *predictive* power beyond elapsed time (e.g. kick-loss trajectory, number of distinct basins visited). Must beat the frozen "no control" control implemented in the same code.
-- Evidence: ____
+- Evidence: **CLOSED (block 1, LS)**. Pre-registered falsifier fired: 5 causal
+  state features give AUC 0.847 vs 0.812 for elapsed trial fraction alone, paired
+  bootstrap Δ = +0.025 [−0.088, +0.120], worse on 4/6 instances. Also corrected
+  the inherited picture: the last-improvement fraction is heavy-tailed (median
+  0.08–0.38, max 0.94, 3/16 improve after 0.5T) — not "by T/2".
+- Survivor: repeat-detection (O4-LS-001) as the only state channel that survives
+  the exchangeability argument; unmeasured.
 
 ## MF-07 — Reference-solution reverse engineering (RE)
 

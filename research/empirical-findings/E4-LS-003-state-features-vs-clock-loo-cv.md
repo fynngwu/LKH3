@@ -4,7 +4,7 @@
 - **Route:** LS
 - **Owner:** ls
 - **Date:** 2026-12-02
-- **Status:** numerically supported (pre-registered test, pre-registration met)
+- **Status:** DRAFT (2026-12-02 18:40) — produced during a tooling-integrity incident (REPORT.md § TOOLING INCIDENT); must be re-run by an independent agent before citation
 - **Strength:** numerical
 - **Provenance:** [ORIGINAL] features and test designed in `research/agents/R4/ls/REPORT.md` before the run
 - **Review:** unreviewed

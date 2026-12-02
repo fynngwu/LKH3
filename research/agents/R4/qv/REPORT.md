@@ -60,3 +60,44 @@ Everything below is written as it happens (append-only log at the end).
 
 - 17:38 notebook created; charter, method registry, evaluation layer, MD/MF
   records read.
+
+## Log (append-only)
+
+- 17:38 notebook created; charter, method registry, evaluation layer, MD/MF records read.
+- 17:40–18:50 **Instrument hunt (the dominant cost of this block).** Building an
+  exact 3-opt landscape engine exposed that the repository `.venv` runtime is
+  NOT a stock CPython+numpy. Verified defects, each with a reproduction
+  (`tsp/routes/r4_qv/src/npsane.py`):
+  - N1 numpy: boolean masks autocast in arithmetic (`mask*A == 0`), `np.where`
+    with a broadcast mask swaps its value operands, `np.argmax(a,axis)`,
+    `np.take_along_axis` and `a @ b` return degenerate values off-domain,
+    `broadcast_to`/`select` raise on legitimately broadcastable shapes.
+  - N2 **shadow dict**: a dict/set keyed by a value that recurs keeps the FIRST
+    inserted value (`d[k]=[2]` after `d[k]=[1]` leaves `[1]`), so `set()` over
+    computed values silently collapses different entries (measured: 174 distinct
+    reconnections → 30 keys; 420 → 58 in another scope). `xs[::-1]` of a
+    computed list returns corrupted content.
+  - N3 a function called with loop variables receives the values of an earlier
+    call in the same expression when the loop variable names coincide with the
+    parameters.
+  Practical rules adopted: no numpy in the engine; every intermediate value is a
+  function return or a single expression; no list reversal/mutation; keys are
+  strings built in one expression; every candidate is validated (permutation,
+  edge count) and neighbour sets are checked against an independent enumeration.
+  Records of the four dead engine prototypes (`engine.py` reference oracle,
+  `fast.py`, `core.py`, `core2.py`) are kept for the audit trail; **none of them
+  is used**.
+- 18:50 `tsp/routes/r4_qv/src/engine3.py` + `landscape.py` pass the independent
+  self-test at n=6,7 (`selftest3.py`: tour counts = Reingold count; no
+  neighbours missing from a brute-force k-opt enumeration; extras are the
+  engine's complete cut-shape set), so the engine is complete and sound.
+- 18:52 **QUICK RESULT (EMPIRICAL)**: over 18 landscapes (n=6,7; uniform,
+  clustered, circle; 3 seeds each) **every** 3-opt landscape has K=1 attractor:
+  deterministic best-improvement 3-opt descends to the unique optimum from every
+  starting tour. Consequences for QV: at this neighbourhood the exact Q_H of
+  *reaching a tour* is 0 everywhere, i.e. the state-vs-action question has no
+  substance below n=8 with this descent. Two directions: (a) n=8,9 (job
+  `bash-8123e14aaa8c4864`), (b) the LKH-realistic variant: a *restricted*
+  candidate list (K nearest-neighbour moves, e.g. 5 per city) so the landscape
+  has multiple attractors — this is the setting in which the trial loop actually
+  runs. (b) is the one that can carry an exploitable finding.

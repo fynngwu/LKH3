@@ -124,3 +124,33 @@ u5k the *quality* still favours the full ascent by ≈120 ppm at equal budget �
 quadrant at half the budget was better than both. So truncation is an
 instrument, not yet a mechanism; the mechanism is the candidate *ordering* that
 replaces α.
+
+## Finding 6 — the ascent budget has a plateau, and a cliff (Lead sweep, 45 runs)
+
+`R4_ASCENT_FRAC` × 3 instances × 3 seeds, TIME_LIMIT = 10 s, pr2392/d1291/fl1400
+(all with reference optima). Mean best cost and trials:
+
+| frac | fl1400 | d1291 | pr2392 |
+|---|---:|---:|---:|
+| 1.00 | 20 166 (1 954 ppm, 160 tr) | 50 874 (1 444 ppm, 569 tr) | 378 047 (39 ppm, 650 tr) |
+| 0.50 | 20 166 (156 tr) | 50 874 (601 tr) | 378 047 (652 tr) |
+| 0.30 | 20 166 (156 tr) | 50 874 (585 tr) | **378 032 (0 ppm, 590 tr)** |
+| 0.15 | 20 166 (159 tr) | 50 874 (583 tr) | **378 032 (785 tr)** |
+| 0.05 | **20 417 (14 392 ppm, 19 tr)** | **50 816 (302 ppm, 1 291 tr)** | **378 032 (876 tr)** |
+
+Reading: for n≈1.3–2.4k there is a **plateau** — any cap in [0.15, 1.0] of the
+budget gives the same quality, and capping at ≤0.3 is *never worse and sometimes
+better* (pr2392 reaches the optimum on 3/3 seeds instead of 2/3). Below ≈0.1 the
+cliff appears on clustered geometry (fl1400: candidate quality collapses, trials
+get 8× slower, +14 000 ppm), while on circle geometry the extra trials win
+(d1291 −58 ppm).
+
+Interpretation: the ascent has strongly diminishing returns after ~15 % of its
+run; its marginal value is instance-dependent (high on clustered, low on
+uniform/circle). **No single frac dominates**, so the honest mechanism is an
+instance-adaptive cap, which needs a cheap instance-side predictor (clustering
+coefficient / lower-bound tightness) — that is a well-posed next experiment, not
+a tuning exercise.
+
+Effect size at 10 s: ≤ 58 ppm. Below the 100 ppm "interesting" bar; the lever is
+real but small at these n. Its value grows with n because `A(n)` grows ~n².

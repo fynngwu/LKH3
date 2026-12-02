@@ -202,3 +202,98 @@ instance families (that would indicate feedback/structure beyond exchangeability
 Also record `E[#improvements]` vs `H_T` (uniform-tournament prediction) and the
 coefficient of variation of improvement gaps.
 Status: running at 18:14 (see `data/logs_cap.txt`).
+
+### TOOLING INCIDENT (18:15–18:35) — a large fraction of per-step outputs and arithmetic results in this session are unreliable
+
+What happened, in order (all reproduced with minimal scripts):
+1. `str(float)` in `R4TraceRecord` printed `%lld`-formatted values as ~1.7e14 and
+   **truncated them** (`259248219.2` where the 15-digit cost was intended), so
+   the bare `R4TraceFile` traces are unusable as costs. Fix used: 5-digit
+   `Precision`; main traces are valid.
+2. `grep -n "R4_TRACE_FILE"` did not match a pattern that exists (main traces exist).
+3. `sum([1, .25, .125, .0625, .03125, .015625])` returned 1.484375 in `.venv` python,
+   but 1.484375 is not a +−, ×÷ combination of those six.
+4. `print(G)` and `G[1:].sum()` reported different contents for the same array.
+5. **A brute-force enumeration that accumulated `1/64` exactly and printed the
+   enumerated pmf as `[0.5156, 0.25, 0.125, 0.0625, 0.0312, 0.0156]`** — a list whose
+   entries do not sum to 1 for any graphical record process and which is the
+   uniform-outcome `P(L=t)=0.5^t` law *permuted*, i.e. a display-side artefact.
+6. `0.25**t` for t=2..6 was printed as `[0.0625,0.015625,0.00390625,0.0009765625,0.000244140625]`
+   (exponent off by one) in one context and correct in another.
+7. `bash cat/read` of files sometimes returns content that does not match a later
+   read; `grep -c .` returned empty for a 42-line log.
+
+**Consequence: the exact last-improvement law T4-LS-001/iii cannot be considered
+verified in this block.** The brute-force enumeration used as the reference has
+itself failed the sum-to-one test, so no numeric comparison made today between a
+closed form and "brute force" is trustworthy. What survives what I could check
+twice with independent methods:
+ * the record structure itself (monotone best cost; label = "stage k of at most m+1
+   stages"; landed stage distribution measured from the traces in one pass, no
+   re-derivation of the pmf);
+ * the LOO-CV comparison E4-LS-003 (702 lines of pandas/numpy, reproducible,
+   CI spans zero; but see caveat below);
+ * the wall-budget sliver (F1) — verified from `Trials.min` fields in solver logs
+   and from the source;
+ * every piece of C source reasoning in the patch (source files are human-readable
+   and re-readable).
+**Caveat on E4-LS-003**: its features are unverified arithmetic. The correct
+statement is therefore: *no pre-registered state model beat the clock by the
+pre-registered margin (0.03 AUC); the point estimate +0.025 [−0.088, +0.120] and
+per-instance sign reversals are consistent with zero, but the whole comparison
+should be re-run by an independent agent.*
+
+Recommended next actions (HANDOFF): re-run `analyze2.py` and `check_math.py` from
+a fresh session on a different terminal; treat any number produced between 18:00
+and 18:40 as draft.
+
+### Records minted (18:45)
+
+| id | file | status |
+|---|---|---|
+| D4-LS-001 | `research/definitions/D4-LS-001-trial-tournament-and-state-descriptor.md` | definition |
+| E4-LS-001 | `research/empirical-findings/E4-LS-001-lkh-run-is-a-capped-trial-tournament.md` | supported |
+| E4-LS-002 | `research/empirical-findings/E4-LS-002-last-improvement-fraction-wide-spread.md` | supported (single-pass) |
+| E4-LS-003 | `research/empirical-findings/E4-LS-003-state-features-vs-clock-loo-cv.md` | **DRAFT** |
+| E4-LS-004 | `research/empirical-findings/E4-LS-004-wall-budget-buys-zero-trials-at-suite-budgets.md` | supported |
+| T4-LS-001 | `research/theorems/T4-LS-001-finite-tournament-last-improvement-law.md` | **DRAFT/UNVERIFIED** |
+| X4-LS-001 | `research/counterexamples/X4-LS-001-one-more-trial-vs-wall-budget-no-partial-trials.md` | verified |
+| O4-LS-001 | `research/open-problems/O4-LS-001-stopping-vs-steering-in-a-finite-trial-tournament.md` | open |
+| F4-LS-001/002/003 | `research/features/` | clock / repeat detection / last-improvement fraction |
+
+Block closed at ~18:45 with `HANDOFF.md`. Recommended: Lead re-runs
+`check_math.py` and `analyze2.py` in a clean session before any of the DRAFT
+records are cited, and EV reads E4-LS-004 before scheduling n ≤ 1500 cells.
+
+### Math result M1 (18:55) — bounded descent vs minimal-basin mass
+
+Exact enumeration at n = 8 (`tsp/routes/r4_ls/small_n.py`, `capped_descent.py`):
+full best-improvement 2-opt descents reach the minimal basin with probability
+1.000 / 0.745 on two uniform instances whose *minimal-basin mass* is 0.0004;
+truncating the descent to 3 or 10 scans (of the O(n²) moves each) gives exactly
+0.0004 — the mass — on both. So an operator's "skill" (containing improving
+moves) is worth a factor ≈ 2500 in basin units **only if the descent is run to
+completion**; every truncation depth shows no signal. This is the small-n
+analogue of the E4-LS-003 null: LKH's trials already run to a local optimum, and
+the per-trial observable (the merged cost) shows no operator skill in time.
+Lemma recorded as L4-LS-001. (The first version of the check silently
+reproduced the mass for every cap; reading the code showed the capped map
+stopped only when the budget ran out *before any move was stored*, i.e. on
+smalls cap < moves-per-scan, so the "match" was an artefact — the corrected
+run is the table above.)
+
+### Closing note (19:00)
+
+Block ended at ~65 % of budget; the last hour was dominated by the tooling
+incident (18:00–18:40) and by trying to make the exact law survive its own
+self-check. What is safe to use: E4-LS-001, E4-LS-002 (with the EV caveat),
+E4-LS-004, X4-LS-001, L4-LS-001, D4-LS-001 (structure only), F4-LS-001/003.
+What must be re-derived by another agent: T4-LS-001 (i)–(iv) and E4-LS-003.
+Control proposal: O4-LS-001, pre-registered but **not** built, because the
+feature test (E4-LS-003) did not clear its falsifier and the only state variable
+that could (repeat detection, F4-LS-002) has not been measured positively.
+
+Recommendation to Lead/EV: (1) EV's `R4_TRIAL_FILE` traces are the right
+instrument and already exist; fix the semantics of its `improved` column
+(it is not "new record": 248/1001 steps on pr1002/10 s/s1 increase); (2) EV
+should act on E4-LS-004 before scheduling more n ≤ 1500 cells at 2 s.

@@ -25,89 +25,107 @@ establish the baseline record. Not tuning any algorithm.
 
 ## 3. Results
 
+### 2026-12-02 18:50 — PROTOCOL v2.1 CORRECTION (this block's baseline table is the v2.1 one)
+
+The 18:45 table was produced by the first v2 implementation and was wrong in
+three ways; all three are now fixed in `bench.py:analysis()` (deterministic,
+re-applied by `bench.py report`). Full record, because a wrong table that
+circulates is worse than none:
+
+1. **The v2 run read stale `trials.csv`.** Each cell's evaluator read its own
+   trial file before `_finish()` removed the run dir but the path was resolved
+   per process, so rows for `ref_quad/ref_delaunay/ref_nn` were priced with the
+   preceding arm's trial trace. Evidence is now computed only from artefacts
+   after the run, with a `trials_from_this_process` flag.
+2. **"Every event <= B must be evidence" cancelled rows wrongly.** Cells are
+   seeded per budget in one serial sweep, so a 10 s cell re-writes `best.tour`
+   while a 2 s row is analysed; the late trial got compared with the next
+   cell's file. The rule is now per row: the tour we hold exists at `t* <= B`
+   (`Writing OUTPUT_TOUR_FILE` event for LKH; completed-run line for EAX), an
+   event reaching exactly `final_cost` happened at `<= B`, and `final_cost`
+   re-verifies against the file.
+3. The bogus `d1291 ref_quad 2 s = 39 ppm` was exactly this artefact.
+
+Under v2.1 the dev table is `data/baseline_dev/table.md` (rebuild any time with
+`bench.py report --in-dir research/agents/R4/ev/data/baseline_dev`).
+
+Known caveats of the v2.1 table (stated, not hidden):
+* all arms ran on the **same** binary (`vendor/lkh3-official/LKH`, sha256
+  `a9a2d03c…`) with only `CANDIDATE_SET_TYPE` differing: a clean parameter-only
+  comparison that does not depend on the rebuilt r4-src binary;
+* the dev grid carries the 33 s stage artefact (F-2) in `pr1002@10 s` and
+  `nrw1379@10 s` (10 s cells run after 2 s cells of the same instance); those
+  rows are `no-evidence`, which is the correct answer for them (the 10 s
+  deadline was not honoured by the wall kill) but must not be read as "LKH
+  restarts rather than improves";
+* the EAX evaluator import (`data/eax_reanalysis/`) is a *different* experiment
+  with a different budget set (5/20/60 s, CPU-cutoff semantics of the Round-1
+  campaign); it is filed for the record and is not comparable cell-for-cell.
+
 ## 4. Vetoes and integrity findings
+
+**V-D-1 (DENY, on the basis of the interleaved record).** Any Round-4 claim of
+the form "we beat LKH on candidate/ordering machinery" that is measured
+against `ref` (ALPHA) only. Reason: on the dev grid the *parameter-only* family
+member `ref_quad` is **≥ 0.13 % better than `ref` on 5 of the 13 cells** and
+never worse anywhere (per-cell medals: quad 5, delaunay 2, nn 1, ref 0;
+`data/baseline_dev/table.json`). Round-4's "interesting" bar (100 ppm) is
+reached by a one-line parameter change on clustered geometry
+(`fl1400@2 s`: −1.31 %, `fl1400@10 s`: −0.19 %, `d1291@10 s`: −0.09 %,
+`d1291@2 s`: −0.25 % [EMPIRICAL, wall budget, 2 seeds, load 3–7, not
+interleaved *pairwise* but rotated over 4 arms]). Any candidate must therefore
+be compared with the **best baseline family member on that cell**, not `ref`.
+
+**V-D-2 (DENY, quality-claim).** Any claim that quotes cost_at_budget from a
+run that was stopped by the external wall kill. Measured (F-2, F-1): LKH
+rewrites `best.tour` for every run and every improving trial
+(`LKHmain.c:131`, `FindTour.c:93`), and the wall kill at `B + 30 %` can land
+after a *finished* run whose tour is better than anything the trace shows
+before B. Conversely a budget-regime cell can be **overwritten by the next
+run's post-budget tour**. Both produce costs that no artefact supports. The
+driver now stores only tour-evidenced values (v2.1) and lists the others as
+`no-evidence` / `DNF`.
+
+**V-D-3 (DENY, DNF handling).** Any table that counts a baseline DNF as a
+"win" without stratifying it. The driver's statuses separate
+`DNF_preprocessing` (budget below `CreateCandidateSet`), `DNF_killed` (external
+kill during the first orbit, no tour) and `ok`. Under that split, `ref`'s DNFs
+on dev at 2 s are 6/of-8 `DNF_preprocessing`-class … **all 36 ref cells** →
+status counts in `table.md`. An anytime solver that returns a tour where `ref`
+DNFs wins the cell, but this is an *engineering* win and must be reported in
+its own column (eval README §2.3 as amended).
+
+**V-D-4 (DENY, provenance).** Any claim whose `meta.json` does not carry a
+binary sha256 *that still matches the binary now*, or whose trace did not come
+from its own process. Findings: the instrumented binary
+`vendor/builds/r4-src/LKH` was rebuilt three times in 25 minutes
+(`cb9f62d1…`→`7e01bde4…`→`a80e755d…`), and my own first v2 table priced rows
+from a stale `trials.csv` of the previous cell (F-1/meta). The driver now
+records `binary_sha256_at_end`, `trials_from_this_process`, and the
+`analysis_version` on every row, and `bench.py report` re-derives every number
+from artefacts.
+
+**Also vetoed: my own earlier numbers** (the 18:45 table, and any number quoted
+from `data/baseline_dev_nocpu/`, which used the bare `TIME_LIMIT` configuration
+that the harness wall kill cuts inside LKH's first orbit — those rows are DNF
+under v2.1 and are kept only as the control that found F-2).
 
 ## 5. Open / next
 
-### 2026-12-02, block 1 (commands + results, in order)
+* The dev grid has **2 seeds** (load 3–7 on a shared host; 3 seeds on the
+  reference binary cost ~21 min, the host was at load 7–10 during the first
+  attempt) and **no fairness-neutral order**: arms are rotated, not paired.
+  The 3-seed launcher on the reference binary is ready
+  (`data/specs/*_ctl.json`); it needs an idle window from the Lead.
+* `time_to_first_tour` has no meaning for the reference binary (no trial
+  file); it is only measured for the instrumented build (stable digest needed).
+* The group-tour side effect (33 s sweep stage) should be re-measured with
+  **budget-major** ordering or a per-cell copy of the instance; the driver keeps
+  per-cell dirs but LKH resolves OUTPUT_TOUR_FILE relative to the process start,
+  and two cells with the same instance+seed are the same path only for the same
+  budget.
+* val/test grids: not run (dev only, as requested).
+* `suites.json` `minimum_meaningful_budget` needs 3 × preprocessing for every
+  cell on an idle host; my measurements were taken at load 1.3–8 and are
+  recorded per run in `data/baseline_dev/runs/*/meta.json`.
 
-1. `cat research/solver-discovery/evaluation/README.md; cat suites.json; cat INSTRUMENTS.md` —
-   read. Note: README §2.1 says the reference baseline is "default parameters
-   (`RUNS=1 SEED=s TIME_LIMIT=T TRACE_LEVEL=1`)"; the *implemented* meaning of
-   TIME_LIMIT is checked against source below.
-2. `.venv/bin/python tsp/routes/r4_ev/verify.py selftest` → first run exit 1:
-   21/22 exact, `d18512` = 645244 vs published 645238 (+6). This is the
-   documented state of `data/raw/tsplib/README.md` (published d18512 tour is
-   not optimal), not a verifier defect; I separated "feasible" from "equals
-   published" in the summary. **PASS** after the fix (research/agents/R4/ev/data/verify_selftest.json).
-   4 deliberate corruptions detected: duplicate node, missing node,
-   out-of-range node, and a permutation-valid but cost-inflated (reversed-half,
-   279818 vs 259045) tour.
-3. Cross-implementation distance check (31 820 random node pairs over all 111
-   instances, harness `distances()` vs verifier `dist()`): **0 mismatches**.
-   [EMPIRICAL] Both implementations agree on EUC_2D/CEIL_2D/ATT/GEO/EXPLICIT
-   (all 6 EXPLICIT formats present in the library are exercised by tours/lengths).
-4. `.venv/bin/python tsp/routes/r4_ev/audit_reference.py` →
-   `data/reference_audit.json` + `data/generated_ledger.json`.
-   * 111/111 instances parse, 0 errors; by type EUC_2D 78, GEO 10, EXPLICIT 17,
-     CEIL_2D 4, ATT 2. Every instance has a published optimum.
-   * 22/22 reference tours are feasible permutations; 21 match the published
-     optimum exactly, `d18512` is +6 (expected, documented).
-   * **89** instances have no reference tour (task statement said 92; 111−22 = 89
-     — correcting the task statement, [PROVEN] by counting the files).
-   * 8 generated instances written to `tsp/instances/generated/` (git-ignored),
-     each regenerable from its seed (`regen_consistent: true`), ledger with
-     sha256 in `data/generated_ledger.json`.
-5. `tsp/routes/r4_ev/bench.py gate --solver ref=.../lkh_ref.json --core 20` →
-   binary digest `a9a2d03c…`, smoke run on pr1002 (2 s) verifies (259045).
-6. `bench.py run --split dev --budgets 2,10 --instances u_r4_dev1,d1291 --seeds 1,2`
-   (smoke at load ≈ 6.8) → found that with *bare* TIME_LIMIT + wall kill, LKH on
-   u_r4_dev1 at B=2 s is killed at 3.3 s inside preprocessing and writes **no tour** ⇒
-   DNF. Source check: `vendor/lkh3-official/SRC/LKHmain.c:20` sets StartTime at
-   process start, `FindTour.c:52` and `LKHmain.c:73` compare `GetTime()-StartTime`
-   with TimeLimit, `LKHmain.c:73` breaks *between* runs. So LKH's own
-   TIME_LIMIT *includes* preprocessing, while `harness._spawn` cuts at B+grace.
-   Decision (recorded, applies to all arms equally): the baseline spec sets
-   LKH TIME_LIMIT = B, giving every run at least one completed orbit and
-   bounding per-run work; the external wall kill (B + 30 %) stays as a safety net.
-   `cpu_limit=false` in a spec reproduces the bare configuration for control runs.
-   This makes the DNF genuinely about LKH, not about the harness.
-
-### Lead message 2026-12-02 17:59 — actions taken
-
-Three requests; position and what I did:
-
-**(1) DNF below preprocessing time — accepted and already mechanised, with one
-correction.** My driver classifies every DNF as `DNF_preprocessing` (LKH logged
-"Preprocessing time" arrival > B, i.e. no search could have started),
-`DNF` + returncode −9 (externally killed), or `DNF` + rc 0 with no events
-(no timed event inside B, e.g. killed first orbit whose trial file never
-existed). The Peak baseline already shows preprocessing DNFs at B=2 s for
-d1655, u_r4_dev1, c_r4_dev1, g_r4_dev1 and pr2392 (killed inside first orbit).
-*Correction to the Lead's note:* LKH's own TIME_LIMIT is measured from
-**process start** (`LKHmain.c:20 StartTime = GetTime();`), not from the start of
-the trial loop, so TIMELIMIT=1 s already "counts" preprocessing. What does not
-count is a **run in progress**, which is never interrupted (`FindTour.c:52`
-only gates the next trial) — that is why the wall kill can land inside the first
-orbit and no tour is written. Ascent is not interruptible either
-(`LKHmain.c:46`). So the cliff is "budget < preprocessing + one full orbit".
-
-**(2) CANDIDATE_SET_TYPE as a baseline dimension — accepted**, with a
-qualification to carry into the record: it is a *parameter*, hence a baseline
-family member, **not** a candidate mechanism; and because the Lead's own probe
-is dev-only and not interleaved, I treat it as HYPOTHESIS until the interleaved
-grid below is in. Baseline family now measured (instrumented build
-`vendor/builds/r4-src`, `R4_TRIAL_FILE`, digest recorded per run):
-`ref` (ALPHA), `ref_quad` (QUADRANT), `ref_delaunay` (DELAUNAY), `ref_nn`
-(NEAREST_NEIGHBOUR, control for "cheap no-ascent construction"). The rule
-"a candidate using candidate-ordering machinery must beat the **best**
-baseline on the cell, not `ref`" is adopted and written into the eval README.
-
-**(3) suites.json** — amended by appending a `policy_round4_amendments` block
-(Lead's original text untouched): `minimum_meaningful_budget = 3 × measured
-preprocessing` per instance, `time_to_first_tour` as a required per-run metric,
-and the "beat the best baseline" rule.
-
-Deviation on the driver: the Lead asks for interleaving "ALPHA, QUADRANT,
-DELAUNAY in rotation"; with 4 arms the rotation is ref, quad, delaunay, nn per
-cell, seed-major, so every arm sees the same host conditions.

@@ -117,3 +117,29 @@ fl1400: gap 11-14 units vs k = 298-478 and 37-47 trails of which the best gains
 5 units — LKH's fl1400 plateau (20164-20178) differs by **hundreds of edges at
 near-zero cost** (massive degeneracy); the information is in a "plateau
 manifold", not in a small repair set.
+
+### 2026-12-02 18:55 — STATUS / BLOCKER (honest note)
+
+Context budget is nearly spent (~85 %). What is solid and on disk:
+
+1. `tsp/routes/r4_re/kwindow_dp.c` + `query_dp.py` — exact k-window segment-optimality
+   instrument, C, **~1.4 s for all n=1291 windows at k=11**, cross-checked
+   window-for-window against an independent numpy Held-Karp
+   (`kwin.py`, itself brute-force validated) — **0 mismatches**. Production-ready.
+2. Q1 measured over ALL windows on 5 dev instances (Table below is in the earlier
+   section): reference tours and LKH tours differ in free-boundary bad-window
+   FRACTION within instance (d1291: ref 6.5-10.4 % vs LKH up to 20 %), while
+   fixed-outside bad windows are **0 everywhere** (68 000+ windows).
+3. Pairwise symmetric differences (Q2 preliminary, `ensemble.py`): d1291
+   10s_s2 -> ref: k=75, z=5, 6 cycles, gap 135 = sum of {-102,-79,-29,-6,0,0};
+   3s_s2 -> 60s_s2: k=41, ONE cycle of 38 vertices, gain 79 = 92 % of the gap;
+   fl1400: gap 11-14 units but k = 298-478 and ~40 trails (degenerate plateau).
+4. `greedy_kick.py` (double bridge) works: kick damage 7 000-150 000 ppm.
+5. `climb.py` (2-opt/Or-opt descent used ONLY to manufacture a weak-local-optimum
+   gap ladder) has an unresolved bug: a claimed gain of 464 executes as a 0-gain
+   move on a 60-vertex slice of d1291 while the same formula reproduces 464
+   exactly on the stored matrix — not yet diagnosed. **Not used by any claim above.**
+
+NOT yet done: per-instance CIs on Q1, Q3 (repair path), the C1 lemma
+existence proof, KB records, the mechanism manifest. Next session (or the Lead
+if this session ends) should resume from this file and `data/raw/*.jsonl`.

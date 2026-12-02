@@ -4,7 +4,7 @@
 - **Route:** LS (Round 4, MF-06)
 - **Owner:** ls
 - **Date:** 2026-12-02
-- **Status:** proved (self-checked against Monte Carlo, not independently audited)
+- **Status:** DRAFT / UNVERIFIED (2026-12-02 18:40) — the closed form in (i)/(iii) failed its own self-check (`tsp/routes/r4_ls/check_math.py`); do not cite (i)–(iv). See `research/agents/R4/ls/REPORT.md` § TOOLING INCIDENT.
 - **Strength:** exact
 - **Provenance:** [ORIGINAL] derived for this route; the record-process background is L-MF-002 / D-MF-004.
 - **Review:** unreviewed (needs AUD-V4)
@@ -75,7 +75,7 @@ by telescoping. (iv) is the standard exchangeable-tournament identity with
 under M0 the past enters the future only through the record class and the
 number of trials.
 
-**Numeric check** (independent): `tsp/routes/r4_ls/theory.py`
+**[UNVERIFIED — see Status] Numeric check** (independent): `tsp/routes/r4_ls/theory.py`
 `p_last_improvement` and `summarize` compare (i)–(iii) against a 20,000-rep
 Monte Carlo of the same tournament for `m = 2,3,5,10,30` at `n = 1002`:
 `E[L]` exact vs MC = 10.1/10.1 (m=10), 30.05/30.05 (m=30), and
@@ -116,7 +116,9 @@ landscape event.
 
 ## Status
 
-Proved 2026-12-02 (self-checked). Scope: finite exchangeable tournaments,
+DRAFT 2026-12-02: (v) (the design consequence) is a qualitative
+argument from the record structure and the kick-off fact of E4-LS-001 and is
+what the control design relies on; (i)–(iv) are not verified in this block. Scope: finite exchangeable tournaments,
 LKH with kick off and `MaxTrials = n`.
 
 ## Dependencies
