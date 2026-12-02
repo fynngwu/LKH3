@@ -274,3 +274,64 @@ An earlier version of `me_auc_real.py` fed LKH's (unrooted) 1-tree π into
 (valid only for a v-rooted dual). That produced Δ AUC ≈ 0.48 — a false
 "inversion". Each score must use its own native dual. Recorded so the next
 session does not repeat it.
+
+## 2026-12-02 — Round 3 Core B (Asia/Shanghai)
+
+Independent M-E lab, base `eea38e6eabcbac2f37303d8b8da8bf82fc76e787`.
+Pre-existing IDs: D-ME-001, L-ME-001, T-ME-001/002, X-ME-001, E-ME-001.
+
+- [D-ME-002](../definitions/D-ME-002-joint-rooted-forcing.md): force `F` in a
+  fixed-root minimum 1-tree at `w=c+π_i+π_j`, subtract `2Σπ`. A nonroot
+  forest plus at most two root edges is admissible, not necessarily
+  tour-extendable. Empty relaxation means `+∞`; signed weights allowed.
+- [T-ME-003](../theorems/T-ME-003-fixed-price-joint-supermodularity.md):
+  greedy simultaneously fills low-weight rank layers with the expensive
+  forced edges carried along. Rank submodularity implies supermodular gain
+  and at least the same-price singleton sum. No subtraction of infinities.
+  [L-ME-002](../lemmas/L-ME-002-rollback-forced-one-tree.md): add the next
+  forced edge and drop the heaviest unforced path/root-pair edge. Undo the
+  one swap on LIFO pop. The exact sparsifier `B₀∪F` uses a full-graph base.
+- [X-ME-002](../counterexamples/X-ME-002-joint-forcing-boundary-witnesses.md):
+  metric `K4` joint 12 beats sum 11 at incumbent 11; both edges separately
+  appear in optima. Candidate omissions can false-prune. A transient bound
+  does not apply after a member of `F` is deleted. Reoptimizing penalties per
+  query breaks both modular directions; see Lead's checked
+  [X-AUX-001](../counterexamples/X-AUX-001-reoptimised-forcing-not-modular.md).
+  A max of whole-query bounds remains safe.
+- [E-ME-002](../empirical-findings/E-ME-002-exact-joint-forcing-controls.md):
+  20 synthetic instances (`n=3…7`, seeds 0–3); every set through `n=6`, size
+  ≤4 at `n=7`. 165,644 queries match exhaustive minima (47,672 admissible),
+  39,049 positive / 0 negative among 328,896 finite mixed differences;
+  26,758 strictly beat the sum, including 1,183 tour-extendable joint-only
+  cutoffs at a predetermined tour UB. No bound exceeds true forced cost
+  on 26,644 tour-extendable queries. Independent enumeration and both
+  insertion orders/rollback; [checker](../../tsp/routes/r6_dual/check_joint_one_tree.py),
+  [updater](../../tsp/routes/r6_dual/joint_one_tree.py),
+  [compact JSON](../routes/ME/artifacts/joint_one_tree.json).
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 taskset -c 14 python3 -B tsp/routes/r6_dual/check_joint_one_tree.py
+```
+
+Proofs are complete at stated scope, held at `proof-attempt` / `proof-sketch`
+until V. No quality benchmark, solver/reference input, or shared-tool edits.
+Next: independent V audit, quotient MST cross-check of rollback, official
+LKH replay without target inputs, and prior-technique comparison. Related
+M-A (committed edges), M-B (certified graph preservation), FUSION (branch
+representation); deterministic undirected bounds, not M-C probabilities.
+
+### Correction history (legacy α and root claims above)
+
+- “α_LKH = MST forcing sensitivity exactly” and “FirstNode..To tree path”:
+  replacement [L-ME-003](../lemmas/L-ME-003-dense-lkh-chosen-root-alpha.md).
+  In plain dense LKH, ordinary α is the singleton gain at its chosen leaf;
+  the correct path is From–To. γ cannot be negative. “max_v classic v-rooted
+  min 1-tree” fails on [X-ME-003](../counterexamples/X-ME-003-dense-lkh-not-best-root.md)
+  (5 vs 6). “Each score must use its own native dual” confuses validity and
+  comparison: any finite price works if the proper rooted minimum is recomputed.
+- “1,006,900 pairs” reused dumped `Beta`, not independent validation;
+  “alpha = 100*log2(1+a)” is not the official 3.0.6 write path. See
+  [source verification](me-round3-sources.md) (author archive and Concorde
+  exact reduced-cost fixing). No novelty or performance claim. “Δ 0.980 > α
+  0.964” and its apparent reversal are not controlled comparisons; see the
+  corrected [E-ME-001](../empirical-findings/E-ME-001.md).

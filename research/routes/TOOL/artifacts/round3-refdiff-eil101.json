@@ -1,0 +1,72 @@
+{
+  "purpose": "one offline paired structural smoke fixture; not a benchmark",
+  "binary": "vendor/lkh3-official/LKH",
+  "binary_sha256": "a9a2d03cd01af01241f1f607427a4b8a351c9192c8e582c8b78b8ff17f06f90c",
+  "parameters": {
+    "RUNS": 1,
+    "MAX_TRIALS": 1,
+    "SEED": 1,
+    "TIME_LIMIT": 1,
+    "STOP_AT_OPTIMUM": "NO",
+    "TRACE_LEVEL": 0
+  },
+  "instance": "data/raw/tsplib/instances/eil101.tsp",
+  "reference": "data/raw/tsplib/tours/eil101.tour",
+  "reference_check": {
+    "source": "explicit",
+    "published_optimum": 629,
+    "matches_published_optimum": true
+  },
+  "n": 101,
+  "move_k": 2,
+  "paths": {
+    "global": {
+      "cap": 4096,
+      "candidates_required": null,
+      "candidates_examined": 0,
+      "n_states": null,
+      "height": null,
+      "excess": null,
+      "status": "capped",
+      "reason": "global_n_limit",
+      "cost_profile": null
+    },
+    "support": {
+      "cap": 4096,
+      "candidates_required": 35,
+      "candidates_examined": 35,
+      "n_states": 3,
+      "height": 634,
+      "excess": 5,
+      "status": "exact_path",
+      "cost_profile": [
+        629,
+        634,
+        629
+      ]
+    },
+    "decomposition": {
+      "cap": 4096,
+      "candidates_required": 2,
+      "candidates_examined": 2,
+      "n_states": 2,
+      "height": null,
+      "excess": null,
+      "status": "exact_unreachable",
+      "cost_profile": null
+    }
+  },
+  "cost_solver": 629,
+  "cost_ref": 629,
+  "gap": 0,
+  "k": 3,
+  "n_transition_systems": 2,
+  "transition_status": "exhaustive",
+  "n_decompositions": 1,
+  "n_decompositions_observed": 1,
+  "n_trails": 1,
+  "trail_gains": [
+    0
+  ],
+  "consistent": true
+}

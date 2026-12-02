@@ -4,10 +4,10 @@
 - **Route:** M-E
 - **Owner:** dual-lab
 - **Date:** 2026-12-02
-- **Status:** proof-attempt
-- **Strength:** proof-sketch
+- **Status:** proved
+- **Strength:** proved
 - **Provenance:** [REDISCOVERED] elementary exchange in the contracted forest and remaining root slots; no priority claim. See [source note](../notes/me-round3-sources.md).
-- **Review:** unreviewed
+- **Review:** reviewed-by-AUD-V-002 (PASS, mathematical update and LIFO)
 - **Dependencies:** [D-ME-002](../definitions/D-ME-002-joint-rooted-forcing.md).
 
 ## Statement
@@ -85,8 +85,9 @@ sparsification is separate; see the same record.
 
 ## Status
 
-Complete elementary exchange and rollback proof submitted 2026-12-02;
-`proof-attempt` / `proof-sketch` pending independent V review.
+`proved` (2026-12-02): [AUD-V-002](../audits/AUD-V-002-round-3-exchange-and-forcing.md)
+independently accepted the exchange, rollback and same-base sparsifier proofs.
+This does not evaluate solver performance.
 
 ## Dependencies
 
@@ -111,5 +112,4 @@ the current update and independent contraction on bounded branch stacks.
 
 ## Review Notes
 
-Pending V: check cut witness with forced edges, root occupancy and the
-`B₀∪F` sparsifier independently of code.
+[AUD-V-002](../audits/AUD-V-002-round-3-exchange-and-forcing.md) independently passes the cut witness with forced edges, root occupancy, exact LIFO, and `B₀∪F` sparsification for a fixed full-graph base.

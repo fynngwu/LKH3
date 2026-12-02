@@ -4,10 +4,10 @@
 - **Route:** M-D
 - **Owner:** route-md (Round 3)
 - **Date:** 2026-12-02
-- **Status:** proof-attempt
-- **Strength:** proof-sketch
+- **Status:** proved
+- **Strength:** proved
 - **Provenance:** [REDISCOVERED] elementary bottleneck/sublevel identities, reapplied to the archived M-D convention; no novelty claim.
-- **Review:** unreviewed
+- **Review:** reviewed-by-AUD-V-003 (PASS, mathematical statement)
 - **Dependencies:** [L-MD-001](L-MD-001-deterministic-descent-basins.md). Reviews the prior interpretation of [D-MD-005](../definitions/D-MD-005-barrier-height.md).
 
 ## Statement
@@ -40,7 +40,7 @@ A negative `β` is impossible under the stated conventions; the old reported neg
 
 ## Status
 
-Proof-attempt / proof-sketch, 2026-12-02. Arguments are written in full, pending V. No theorem asserted for the shortest kick+descent round count.
+`proved` (2026-12-02), scoped by [AUD-V-003](../audits/AUD-V-003-round-3-geometry-ensembles-and-faces.md). Endpoint-including minimax, directional activation and exit; not directed kick distance.
 
 ## Dependencies
 
@@ -56,4 +56,4 @@ On exactly enumerated small instances, compare threshold-capped 2-opt walks and 
 
 ## Review Notes
 
-Awaiting V.
+[AUD-V-003](../audits/AUD-V-003-round-3-geometry-ensembles-and-faces.md) independently accepted: Endpoint-including minimax, directional activation and exit; not directed kick distance.

@@ -191,10 +191,10 @@ Source-level facts established (all now in code comments):
 
 ## Round 3
 
-**Status:** audit; no running work.  
-**Generation:** independent M-E lab (`agent-10`) → successor.  
-**Last updated:** 2026-12-02 14:55 Asia/Shanghai.  
-**Context trigger:** requested bounded Round 3 block complete; earlier sections are historical.
+- **Status:** audit; no running work.
+- **Generation:** independent M-E lab (`agent-10`) → successor.
+- **Last updated:** 2026-12-02 19:35 Asia/Shanghai.
+- **Context trigger:** requested bounded Round 3 block complete; earlier sections are historical.
 
 ### Current mathematical problem
 
@@ -275,7 +275,7 @@ no floating-point or sparse-ascent certification policy.
 ### Must-read / related routes
 
 [Source verification](../../notes/me-round3-sources.md) and
-[dated notebook](../../notes/me-dual.md#2026-12-02--round-3-core-b-as shanghai)
+[dated notebook](../../notes/me-dual.md#2026-12-02--round-3-core-b-asiashanghai)
 (the notebook entry is titled “2026-12-02 — Round 3 Core B (Asia/Shanghai)”).
 Relevance: M-A committed edge/exchange descriptions, M-B candidate restrictions
 only with proven preservation, M-C joint vs marginal statistics (the present
@@ -326,4 +326,3 @@ promotion. Do not restore the invalid singleton/LKH interpretations.
   “α ≥ Δ on 4/4 instances” is not a matched comparison or rerun of the
   earlier random sample. Use [L-ME-003](../../lemmas/L-ME-003-dense-lkh-chosen-root-alpha.md)
   and the corrected historical [E-ME-001](../../empirical-findings/E-ME-001.md).
-

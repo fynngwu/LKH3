@@ -1,6 +1,8 @@
-# MA — persistent state (context-reset safety)
+# MA — persistent state (historical predecessor snapshot)
 
-Updated: 2026-12-02 (round 3, holder `route-ma`)
+**Historical, not current evidence.** Use the [fresh Round 3 HANDOFF](HANDOFF.md) and the dated entry in the [MA notebook](../../notes/ma-graph.md). This snapshot predates the all-target audit, cone and trail theorems, and corrected padding; its proof, counts, reversal explanations and normalization claims must not be used.
+
+Original label: 2026-12-02 (round 3, holder `route-ma`)
 
 ## Plan (short steps, persist immediately)
 - [x] STEP 0: read/verify X-MA-001 (see CORRECTIONS.md), rerun altcycle + lpthresh quick.

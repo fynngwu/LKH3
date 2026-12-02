@@ -4,10 +4,10 @@
 - **Route:** M-D
 - **Owner:** route-md (Round 3)
 - **Date:** 2026-12-02
-- **Status:** proof-attempt
-- **Strength:** proof-sketch
+- **Status:** proved
+- **Strength:** proved
 - **Provenance:** [REDISCOVERED] elementary finite-graph consequences of deterministic neighbour descent; no novelty claim.
-- **Review:** unreviewed
+- **Review:** reviewed-by-AUD-V-003 (PASS, mathematical statement)
 - **Dependencies:** [D-MD-001](../definitions/D-MD-001-tour-state-space-and-2opt-move-graph.md), [D-MD-002](../definitions/D-MD-002-descent-maps-basins.md)
 
 ## Statement
@@ -40,7 +40,7 @@ Not claimed for a basin defined by a hidden-state or randomized terminal map on 
 
 ## Status
 
-Proof-attempt / proof-sketch, 2026-12-02. Argument is written in full; no known unresolved step for the stated hypotheses, awaiting V.
+`proved` (2026-12-02), scoped by [AUD-V-003](../audits/AUD-V-003-round-3-geometry-ensembles-and-faces.md). Induced basin/sublevel connectivity, fixed points and the full 2-opt graph; no audit of cached aggregates.
 
 ## Dependencies
 
@@ -56,4 +56,4 @@ For a precise memory-augmented selector, compare connectivity in the augmented m
 
 ## Review Notes
 
-Awaiting V.
+[AUD-V-003](../audits/AUD-V-003-round-3-geometry-ensembles-and-faces.md) independently accepted: Induced basin/sublevel connectivity, fixed points and the full 2-opt graph; no audit of cached aggregates.

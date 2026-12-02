@@ -4,7 +4,7 @@ Owner: dual-lab. Date: 2026-12-01. Status: **active, first block**. Read with
 `research/routes/ME/HANDOFF.md`, `research/notes/me-dual.md`, and KB records.
 
 **Historical snapshot only.** For current Round 3 scope, use the appended
-[handoff](HANDOFF.md#round-3--2026-12-02-asiasanghai) and the records below.
+[handoff](HANDOFF.md#round-3) and the records below.
 The original results are kept in place for provenance, not relied on as
 established lemmas or confirmed experiments.
 

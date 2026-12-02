@@ -4,10 +4,10 @@
 - **Route:** M-G
 - **Owner:** math-open (Round 3, agent-12)
 - **Date:** 2026-12-02
-- **Status:** proof-attempt
-- **Strength:** proof-sketch
+- **Status:** proved
+- **Strength:** proved
 - **Provenance:** [REDISCOVERED] LP face/strict-complementarity reasoning specialized to the degree-two models; not a novelty claim.
-- **Review:** unreviewed (complete written derivation, pending V)
+- **Review:** reviewed-by-AUD-V-003 (PASS, mathematical statement)
 - **Dependencies:** [T-MG2-002](T-MG2-002-degree-two-models-and-duals.md) for duality and slack signs; [X-MG2-001](../counterexamples/X-MG2-001-degree-two-separation-witnesses.md) for sharpness of the connectivity limitation.
 
 ## Statement
@@ -47,7 +47,7 @@ One optimal LP solution only shows one possible support. One optimal dual can de
 
 ## Status
 
-2026-12-02: proof-attempt / proof-sketch pending V. Complete argument as written using T-MG2-002, existence of vertices and LP attainment. Not an empirical convergence or performance claim.
+`proved` (2026-12-02), scoped by [AUD-V-003](../audits/AUD-V-003-round-3-geometry-ensembles-and-faces.md). Exact face recovery and connectivity limits; the generic auxiliary routine was not implemented or evaluated.
 
 ## Dependencies
 
@@ -63,4 +63,4 @@ Have V reproduce the perturbation sign and the two connectivity witnesses. Then 
 
 ## Review Notes
 
-Unreviewed. Check compactness/attainment, nonuniversality witnesses and the `a<T` boundary before using this as a pruning mechanism.
+[AUD-V-003](../audits/AUD-V-003-round-3-geometry-ensembles-and-faces.md) independently accepted: Exact face recovery and connectivity limits; the generic auxiliary routine was not implemented or evaluated.

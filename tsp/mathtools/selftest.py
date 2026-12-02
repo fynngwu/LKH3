@@ -194,9 +194,8 @@ def test_exact():
     ET, ETs = tourio.edges(T), tourio.edges(Ts)
     n2 = [tourio.tour_cost(D, p) for p in _all_tours(5)
           if 0 < len(ET - tourio.edges(p)) <= 2]
-    check(len(n2) == 10 and min(n2) >= 60,
-          "toy5: T is 2-opt-local (all 10 neighbours at 2-opt distance 2 cost >= 60)",
-          f"costs={sorted(n2)}")
+    check_eq(sorted(n2), [60, 60, 60, 60, 80],
+             "toy5: all five undirected 2-opt neighbours cost at least 60")
     check(all(tourio.tour_cost(D, p) >= 60 for p in _all_tours(5)
               if len(ET - tourio.edges(p)) <= 3) is False,
           "toy5: T is NOT 3-opt-local (a 3-edge exchange reaches cost 50)",
@@ -231,7 +230,7 @@ def test_exact():
 
 def _all_tours(n):
     import itertools
-    return [list((0,) + p) for p in itertools.permutations(range(1, n))]
+    return [list((0,) + p) for p in itertools.permutations(range(1, n)) if p[0] < p[-1]]
 
 
 # ---------------------------------------------------------------------------
@@ -257,8 +256,13 @@ def test_altstruct():
     check_eq(sorted(degs.values()), [2, 2, 2, 2, 4], "toy5: degree vector is {0:2,1:2,2:4,3:2,4:2}")
     check(all(d in (0, 2, 4) for d in degs.values()), "all degrees in {0,2,4}")
     check_eq(alt.degree_formula(T, Ts), degs, "deg_D(v) == 4-2m(v) on toy5")
-    check_eq(alt.count_decompositions(SD), 2,
-             "toy5: #decompositions == 2^z(D) == 2 (z=1)")
+    check_eq(alt.count_transition_systems(SD), 2, "toy5: two transition systems (z=1)")
+    partitions = {frozenset(frozenset(x.edges) for x in
+                            alt.decompose_alternating_trails(T, Ts, transition_mask=mask))
+                  for mask in (0, 1)}
+    # Independent count: |D|=6, and each cyclically alternating trail uses
+    # at least 4 distinct edges, so its sole piece must be the entire D.
+    check_eq(len(partitions), 1, "toy5: one edge-set partition of the six edges")
 
     # Single 4-cycle: D must be connected, so find a pair with a 2-opt move.
     tour6 = [0, 1, 2, 3, 4, 5]
@@ -268,12 +272,18 @@ def test_altstruct():
     check(alt.is_simple_cycle(SD2), "2-opt move: symmetric difference IS a single 4-cycle")
     check_eq(sorted(alt.degrees(SD2).values()), [2, 2, 2, 2],
              "2-opt move: all degrees 2 (no degree-4 vertex)")
-    check_eq(alt.count_decompositions(SD2), 1, "2-opt move: exactly one decomposition")
+    check_eq(alt.count_transition_systems(SD2), 1, "2-opt move: one transition system")
     tr2 = alt.decompose_alternating_trails(tour6, two)
     check_eq(len(tr2), 1, "2-opt move: one alternating trail")
     check(alt.verify_decomposition(tour6, SD2, tr2), "2-opt move: decomposition verifies")
     check(tr2[0].simple and tr2[0].closed_path is not False,
           "2-opt move: the trail is a simple closed cycle")
+    # Balanced colours are not sufficient for cyclic alternation (R R B B R B).
+    bad_walk = (0, 1, 2, 5, 3, 4, 0)
+    bad_edges = tuple(frozenset(e) for e in zip(bad_walk, bad_walk[1:]))
+    bad_trail = alt.Trail(bad_walk, bad_edges)
+    check(not alt.verify_decomposition(tour6, frozenset(bad_edges), [bad_trail]),
+          "balanced same-colour transitions are rejected")
 
     # |T\T'| = |D|/2
     check_eq(alt.symdiff_size(T, Ts), (3, 6), "|T \\ T'| = 3, |D| = 6")
@@ -613,16 +623,16 @@ def test_refdiff():
     check(rep["independent"][0]["is_tour"], "toy5: the trail flips alone to a tour")
     check(rd.verify_diff_report(rep, D), "toy5: diff report is self-consistent")
 
-    # The EXT1-09 composite case: two trails, each individually WORSE (+2, +3)
-    # and individually NOT a tour; flipped together they gain 5.
+    # EXT1-09 composite: two favourable arithmetic gains (+2, +3), but
+    # neither singleton is a tour. The simultaneous 4-edge jump gains 5.
     D = np.array(_COMPOSITE_D, dtype=np.int64)
     rep = rd.diff_report(D, _COMPOSITE_T, _COMPOSITE_R)
     check_eq(rep["gap"], 5, "composite: solver tour is 5 worse than the reference")
     check_eq(rep["n_trails"], 2, "composite: difference decomposes into 2 trails")
     check_eq(rep["trail_gains"], [2, 3],
-             "composite: each single trail raises the cost (+2, +3)")
-    check(all(not x["is_tour"] for x in rep["independent"]),
-          "composite: no single trail alone yields a tour")
+             "composite: arithmetic improvements +2 and +3 on infeasible singleton flips")
+    check(all(x["structure"] == "disconnected_2_factor" for x in rep["independent"]),
+          "composite: both singleton flips are disconnected cycle covers")
     check(len(rep["joint"]) == 1 and rep["joint"][0]["gain"] == 5,
           "composite: the two trails must be flipped jointly, for a gain of 5",
           f"{rep['joint']}")

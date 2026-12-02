@@ -1,5 +1,7 @@
 # M-F handoff — information theory & statistical physics of TSP search
 
+**Start with the [Round 3 handoff](<#round-3-handoff--2026-12-02-asiashanghai-supersedes-the-historical-entry-above>); the entry below is historical and includes withdrawn claims.**
+
 Session 2026-12-01, block 3, owner **route-mf** (permanent M-F owner). Block 2
 (`math-inf2`) was stopped mid-block; its work-in-progress estimator was **not**
 used. Fresh agent: read this, `REPORT.md`, `research/notes/mf-inf.md` (§block 3),

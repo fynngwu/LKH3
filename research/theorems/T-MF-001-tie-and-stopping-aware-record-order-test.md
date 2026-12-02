@@ -4,10 +4,10 @@
 - **Route:** M-F
 - **Owner:** MF (Round 3)
 - **Date:** 2026-12-02
-- **Status:** proof-attempt
-- **Strength:** proof-sketch
+- **Status:** proved
+- **Strength:** proved
 - **Provenance:** [REDISCOVERED] Conditional permutation principle and order statistics; application and stop example derived here, novelty not checked.
-- **Review:** unreviewed (V requested)
+- **Review:** reviewed-by-AUD-V-003 (PASS, mathematical statement)
 - **Dependencies:** L-MF-002 (strict-record clock, not needed for validity); E-MF-007 (trace gate for any LKH application); C-MC-001 (motivation).
 
 ## Statement
@@ -49,7 +49,7 @@ Every placement of the `k` minima is equally likely by permutation symmetry; exa
 
 ## Status
 
-2026-12-02 — proof-attempt; complete conditional argument as written, V and targeted literature review pending. Numerical archive results are development only.
+`proved` (2026-12-02), scoped by [AUD-V-003](../audits/AUD-V-003-round-3-geometry-ensembles-and-faces.md). Mathematical conditional test, including tie counts and replay; the exploratory archived pr2392 application was not reviewed.
 
 ## Dependencies
 
@@ -65,4 +65,4 @@ Concrete next split (not run): development = existing three archives; freeze the
 
 ## Review Notes
 
-V: independently enumerate the stopped counterexample; check replay assumptions, stopping at cap/threshold ties and Monte Carlo conditioning. MC: flag `1/k` inference in C-MC-001 as atomless-only.
+[AUD-V-003](../audits/AUD-V-003-round-3-geometry-ensembles-and-faces.md) independently accepted: Mathematical conditional test, including tie counts and replay; the exploratory archived pr2392 application was not reviewed.

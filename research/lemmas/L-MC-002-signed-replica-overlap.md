@@ -4,10 +4,10 @@
 - **Route:** M-C
 - **Owner:** agent-7 (MC Round 3)
 - **Date:** 2026-12-02
-- **Status:** proof-attempt
-- **Strength:** proof-sketch
+- **Status:** proved
+- **Strength:** proved
 - **Provenance:** [REDISCOVERED] elementary Bernoulli and independent-copy identities; no novelty claim
-- **Review:** unreviewed
+- **Review:** reviewed-by-AUD-V-003 (PASS, mathematical statement)
 - **Dependencies:** D-MC-001; supersedes L-MC-001 and the derivation in E-MC-006
 
 ## Statement
@@ -92,8 +92,7 @@ probability $1/2$ on the even support and $0$ on the odd support.
 
 ## Status
 
-2026-12-02: written-out elementary proof; no known algebraic gap, not V-audited.
-Programme label remains `proof-attempt` / `proof-sketch`.
+`proved` (2026-12-02), scoped by [AUD-V-003](../audits/AUD-V-003-round-3-geometry-ensembles-and-faces.md). Signed single-tour and iid replica covariance, moments, independence, and distinct-pair convention.
 
 ## Dependencies
 
@@ -113,4 +112,4 @@ then ask which low-order subset marginals identify structure under a stated fami
 
 ## Review Notes
 
-Pending V; request a direct four-ordered-pair table and review of the independence equivalence.
+[AUD-V-003](../audits/AUD-V-003-round-3-geometry-ensembles-and-faces.md) independently accepted: Signed single-tour and iid replica covariance, moments, independence, and distinct-pair convention.

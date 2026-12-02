@@ -21,6 +21,19 @@ irrevocable choices and keeping any prediction strictly as an ordering signal.
 This does not promise that the support contains a global optimum or that
 one-step search predicts long-run benefit.
 
+## Inventory
+
+107 filename-keyed mathematics files (base: 66), including two retained
+historical derivations/plans; the one legacy `X-MG-001` file-ID collision is
+disambiguated by slug. Counts: 20 definitions, 18 lemmas, 15 theorems, 13
+conjectures (including refuted/superseded records), 15 counterexamples,
+21 empirical findings, 4 derivations, 1 open problem, 0 promoted algorithm
+records. Four new formal audits are counted separately; 22 records received
+scoped proof/certificate promotions via AUD-V-002 through AUD-V-004. The
+[dependency graph](registry/graph.md) includes both the mathematics files
+and the formal audits; `?` denotes a missing/draft dependency, not a proved
+result. Ten research routes plus DATA have handoffs.
+
 ## Mathematical results by route
 
 | Route | Main result and scope | Handoff |
@@ -28,10 +41,13 @@ one-step search predicts long-run benefit.
 | MA | [Neighbour cone](theorems/T-MA-001-neighbour-cone-overlay.md): a universal local inequality for a target is equivalent to a fractional exact cover inside the two tours’ agreement constraints. This can exist without a disjoint partition. [Connected-trail threshold](lemmas/L-MA-005-cyclic-trail-threshold.md): connected active difference admits a single alternating closed trail; first strict-metric failure of unrestricted one-trail locality is at `n=8`. | [MA](routes/MA/HANDOFF.md) |
 | MB | [Exact uncrossing and contacts](theorems/T-MB-005-exact-uncrossing-and-contacts.md): a proper crossing, antipodal or not, strictly improves in the legal reconnection; collinear overlap can tie when only the neutral pairing is feasible. [Rounded margins](theorems/T-MB-006-rounded-uncrossing-margins.md): integer scoring can reverse the comparison; not a blanket rounded filter. | [MB](routes/MB/HANDOFF.md) |
 | MC | [Low-order identifiability](theorems/T-MC-001-low-order-ensemble-identifiability.md): finite Hamiltonian examples with the same low-order marginals but distinct overlap laws; the conclusion is scoped to general band-supported laws, not two genuine additive-threshold or Boltzmann laws. | [MC](routes/MC/HANDOFF.md) |
-| MD | Deterministic descent gives connected basins by suffix closure and a symmetric minimax barrier on the undirected move graph. An exact metric fixture separates the long-run returns of two equal-cost kicks. | [MD](routes/MD/HANDOFF.md) |
+| MD | Deterministic descent gives connected basins by suffix closure and a symmetric minimax barrier on the undirected move graph. An exact metric fixture separates the post-descent gains of two equal-cost kicks. | [MD](routes/MD/HANDOFF.md) |
 | ME | [Joint forcing](theorems/T-ME-003-fixed-price-joint-supermodularity.md): at fixed root/prices, the 1-tree forcing function has increasing differences on jointly admissible sets. A [K4 certificate](counterexamples/X-AUX-001-reoptimised-forcing-not-modular.md) shows reoptimising prices can destroy both increasing and decreasing differences. | [ME](routes/ME/HANDOFF.md) |
 | MF | [Tie- and stopping-aware records](theorems/T-MF-001-tie-and-stopping-aware-record-order-test.md): exact order-conditional null separates ties and stopping from evidence of nonexchangeable trial outcomes. The previous power-law and age verdicts are not dependable. | [MF](routes/MF/HANDOFF.md) |
 | MG | [Degree-two models and duals](theorems/T-MG2-002-degree-two-models-and-duals.md), [face recovery](theorems/T-MG2-003-optimal-face-recovery.md), and [exact gap witnesses](counterexamples/X-MG2-001-degree-two-separation-witnesses.md): dual sign fixings describe the LP face, but even 3-edge-connected SEC optimum support need not contain an optimal tour at the bound. | [MG](routes/MG/HANDOFF.md) |
+| TOOL | [Offline tour comparison](../tsp/mathtools/refdiff.py) separates transition systems from edge-set partitions, feasible joint switches from infeasible pieces, and the global bottleneck on the declared move graph from its parent-support and partition restrictions. Capped is not unreachable. | [TOOL](routes/TOOL/HANDOFF.md) |
+| FUSION | [Committed-overlay search](derivations/DR-FUSION-001-committed-overlay-search.md) combines all legal completions of a declared support, reversible joint forcing, and a numeric geometric lower bound. The geometric splice can leave the support and is not a categorical exclusion. | [FUSION](routes/FUSION/HANDOFF.md) |
+| V | [Formal claim-by-claim audits](audits/README.md) separate valid conclusions, refuted proofs and incomplete experiments. Re-derive before using the author instrument; promote only the accepted scope. | [V](routes/V/HANDOFF.md) |
 | AUX | [Planar product testbed](theorems/T-AUX-001-grid-chain-product-ensemble.md): `r` staggered 4×4 blocks, `16r` vertices and `6^r` exact optima; controlled cross-block independence for probability and entropy testing. | [Lead control note](notes/lead-round3-forced-dual.md) |
 
 The table names the results under submission; the per-record status and claim
@@ -46,10 +62,111 @@ rounded geometry, overlap moments, degree LP and source/cached-trace claims.
 It confirms the K5/K6 conclusions but not their original proofs. The audit's
 partial and unreproduced clauses remain so; it does not cover a later edit.
 
+- [AUD-V-002](audits/AUD-V-002-round-3-exchange-and-forcing.md) passed the
+  corrected MA cone, thresholds, padding and one-trail results; the fixed-price
+  ME theorem and rollback; and the optimised-price obstruction. It checked
+  800 exact fixed-target/cone certificates and 93/93 K7 far covers independently.
+- [AUD-V-003](audits/AUD-V-003-round-3-geometry-ensembles-and-faces.md) passed
+  the stated geometry/rounding proofs, signed overlap and identifiability,
+  degree-two duals and face recovery, basin/minimax results, matched-cost
+  kick witness, and the mathematical conditional order test. It reproduced
+  the planar construction with independent fixed-endpoint DP and passed the
+  K5 exchange/circulant note. It did **not** endorse the historical hazard fits
+  or rerun the large empirical landscapes.
+- [AUD-V-004](audits/AUD-V-004-round-3-fusion-and-tool.md) independently
+  verified the committed-overlay proof and finite joint/geometric checks, and
+  the scoped bottleneck definition and algorithm. Its status applies only to
+  the named support, move graph, cutoff, and audit fixtures, not deployment.
+
+## What failed, and why it matters
+
+- **Neighbourhood size is not coverage.** K5 has a disjoint complement. The
+  [five exact-three exchanges](notes/round3-orbit-certificates.md) average to
+  `(2/5)x_T+(3/5)x_complement`; an independent stronger certificate uses the
+  five 2-opt gains. K6 has 44 at-most-4 neighbours and 15 far tours, all with
+  exact certificates. For K6 at-most-3, 12 far distance-four directions are
+  missing. The [corrected finite table](lemmas/L-MA-003-exact-thresholds-delta-star.md)
+  also separates equality/slack normalisation from genuine metric restrictions;
+  old all-expensive-spoke padding failed when the removed edge cost was not fixed.
+- **Optimal value is not optimal-face integrality.** A blend of tied tours is
+  fractional yet attaining; the uncapped degree-2 LP can double an edge and
+  a binary 2-factor can be disconnected. A tight field certifies exactly all
+  optima by definition, not a new conjecture. A positive residual is forbidden,
+  a negative residual mandatory in the capped optimum face; that says nothing
+  about optimal tours when the bound is open.
+- **Geometry depends on the actual objective and the legal splice.** Distinct
+  antipodal diagonals do not neutralise exact proper uncrossing. The historical
+  eight-point tour had a contact; the [perturbed example](counterexamples/X-MB-001-noncrossing-not-two-opt.md)
+  really is simple but still 2-opt improvable. In [rounded scoring](counterexamples/X-MB-002-rounded-unique-crossing.md),
+  even a unique crossing optimum is possible.
+- **Different probabilities and entropies answer different questions.** For two
+  equiprobable optimum tours, within-tour indicators have covariance `+1/4`
+  on the same exclusive class and `−1/4` across classes; the iid replica-overlap
+  variance is `|T₁△T₂|²/16`, not zero. The three quantities joint entropy,
+  Bernoulli marginal sum and edge-occupation entropy are not interchangeable.
+  A finite elite pool is not the true uniform near-optimum law; old collinear
+  rows still do not describe a 2-D lattice. See [the overlap recheck](empirical-findings/E-MC-008-round3-overlap-recheck.md).
+- **Search cost and search state differ.** The old kick predicate measured
+  connected eight-edge differences, not standard disjoint-cut double bridges.
+  [Recounting](empirical-findings/E-MD-003-round3-cached-reconciliation.md) does
+  not establish the old distance or asymptotic statements; an exact metric
+  [equal-cost kick control](counterexamples/X-MD-002-equal-kick-cost-different-destination.md)
+  gives gains 0 and 3 after best 2-opt from the same start. The old MF trace
+  runner [omitted starred records](empirical-findings/E-MF-007-lkh-trace-contract-reaudit.md)
+  and the [score comparison](empirical-findings/E-MF-008-heldout-score-and-gain-reaudit.md)
+  used the wrong likelihood direction. Do not cite a universal `t^-1.46`,
+  absence of age effects, or a particular saturation mechanism as proved.
+
+## Algorithmic value and known prior work
+
+In the [same-support micro ablation](routes/FUSION/HANDOFF.md#mechanism-and-replay),
+without bridge `27` the eight-vertex search cannot see the better tour. Restoring
+it gives a two-piece completion at `104` from `108`, although all 2,509 one-trail
+neighbours cost at least `115`. With identical support, cutoff and branch order,
+structural-only and additive bounds visit 73 states; the joint certificate
+visits 47, preserving the strict improvement set. For one branch with a
+legal cost-115 completion, the singleton sum is 105, the best scoped 2-factor
+costs 106, and joint forcing certifies 109. This is **not** an observed LKH
+failure or a time saving. A bound cannot recover a missing bridge, and a
+candidate-supported basis is not, in general, a full-graph certificate.
+
+The [primary-source note](notes/me-round3-sources.md) distinguishes Held–Karp
+1-tree pricing/branch-and-bound, Concorde exact reduced-cost fixing, and LKH's
+chosen-root singleton α from the joint conditional bound. LKH already supports
+candidate-guided sequential moves, provisional moves, patching, nonsequential
+moves, and IPT/GPX2; EAX already combines several alternating pieces and repairs
+subtours. Exact parent-union optimisation is also prior work. The hypothesis
+worth isolating is whether *committed* joint cutoffs plus limited support
+augmentation can recover more useful completions at the same budget, not
+whether alternating cycles or reduced-cost fixes are new.
+
+## Unresolved questions and next block
+
+1. **Coverage versus work:** which instance-derived locks and extra edges keep
+   rare *joint* improving completions while leaving enough work for exact local
+   search? Compare identical support/order with bounds off, singleton and
+   joint; then separately vary support and compare equal-size random bridges.
+   Count feasible cuts and false exclusions on small complete ground truth
+   before timing. No global coverage or larger-instance accuracy guarantee.
+2. **Structure:** classify missing generators beyond K7 (start with all far
+   `K8, N_{≤6}` targets, using rational fractional feasibility, not failed
+   integer partitions). Test which geometry interfaces support certified
+   bridges without assuming Delaunay containment or rounded uncrossing.
+3. **Prediction:** use the same parent and matched immediate-cost kicks to
+   test if a feature predicts descent destination beyond raw gain. Validate
+   observability, ties and a replayable stopping rule before interpreting
+   records, and use disjoint held-out instances in addition to seed splits.
+4. **Stronger bounds:** measure whether a common field already provides the
+   useful joint increments before evaluating price banks or subtour LP.
+   Investigate exact certification with branch constraints, and quantify
+   interactions left after cheap degree/cut propagation. CVRP/VRPTW require
+   separate route/depot/resource proofs before a transfer claim.
+
 ## Reproduction and boundaries
 
 [Execution record](notes/round3-execution.md) gives CPU allocations, scope,
 and the staged rotation of ten routes. [Evaluation gates](notes/lead-round3-evaluation-gates.md)
 distinguish structural controls, dev ablation and the frozen test suite. Keep
 references offline. Neither beating LKH3 nor CVRP/VRPTW transfer is a measured
-Round 3 conclusion.
+Round 3 conclusion. Subsequent Round 4 experiments are outside this index's
+claims and audit scope.

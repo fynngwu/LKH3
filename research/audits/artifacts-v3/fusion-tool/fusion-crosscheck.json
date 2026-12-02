@@ -1,0 +1,84 @@
+{
+  "rollback_probes": [
+    {
+      "bounds_including_empty": [
+        104,
+        104,
+        104,
+        104,
+        109
+      ],
+      "order": [
+        "07",
+        "56",
+        "14",
+        "23"
+      ],
+      "root": 0
+    },
+    {
+      "bounds_including_empty": [
+        104,
+        104,
+        104,
+        105,
+        109
+      ],
+      "order": [
+        "07",
+        "56",
+        "23",
+        "14"
+      ],
+      "root": 0
+    },
+    {
+      "bounds_including_empty": [
+        13,
+        13,
+        25,
+        41,
+        41
+      ],
+      "order": [
+        "07",
+        "56",
+        "14",
+        "23"
+      ],
+      "root": 4
+    },
+    {
+      "bounds_including_empty": [
+        13,
+        13,
+        25,
+        25,
+        41
+      ],
+      "order": [
+        "07",
+        "56",
+        "23",
+        "14"
+      ],
+      "root": 4
+    }
+  ],
+  "sparse_K5_named_cutoff": [
+    [
+      "geometry",
+      15
+    ]
+  ],
+  "sparse_K5_support": [
+    "01",
+    "03",
+    "04",
+    "12",
+    "13",
+    "14",
+    "23",
+    "24"
+  ]
+}

@@ -1,5 +1,7 @@
 # C-MA-002 — Cycle-exchange-local non-optimal tours exist for every n >= 8
 
+**Round 3 archive note.** The earlier all-spokes padding is invalid. [L-MA-004](../lemmas/L-MA-004-padding-locality.md) replaces it with forced common-edge subdivision and a metric-leaf construction. Strict simple-cycle failure persists for `n≥5`; unrestricted cyclic-trail failure persists for `n≥8` by [L-MA-005](../lemmas/L-MA-005-cyclic-trail-threshold.md). Do not use this historical record for arbitrary at-most-`k` thresholds; the current scope is [L-MA-003](../lemmas/L-MA-003-exact-thresholds-delta-star.md).
+
 - **Type:** Conjecture
 - **Route:** M-A
 - **Owner:** math-graph
@@ -73,6 +75,11 @@ If false: there is an exactness regime beyond n=8, a sharper theorem than L-MA-0
 3. Same question restricted to Euclidean instances (M-B interaction).
 
 ## Correction history
+
+> add a vertex with huge incident costs; every move family is
+> preserved and the locally non-optimal core survives.
+
+Round 3 refutes this padding argument; the supported replacements are [L-MA-004](../lemmas/L-MA-004-padding-locality.md) and [L-MA-005](../lemmas/L-MA-005-cyclic-trail-threshold.md). The clauses below record the earlier correction.
 
 **Wrong sentence, quoted verbatim:**
 

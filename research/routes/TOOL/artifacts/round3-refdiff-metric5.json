@@ -1,0 +1,211 @@
+{
+ "k": 3,
+ "size_D": 6,
+ "degrees": {
+  "0": 2,
+  "1": 4,
+  "2": 2,
+  "3": 2,
+  "4": 2
+ },
+ "formula_ok": true,
+ "tour_solver": [
+  0,
+  2,
+  1,
+  4,
+  3
+ ],
+ "tour_ref": [
+  0,
+  1,
+  3,
+  4,
+  2
+ ],
+ "cost_solver": 70,
+ "cost_ref": 69,
+ "gap": 1,
+ "degree4_vertices": [
+  1
+ ],
+ "n_transition_systems": 2,
+ "n_decompositions": 1,
+ "n_decompositions_observed": 1,
+ "transition_cap": 64,
+ "transition_status": "exhaustive",
+ "per_transition": [
+  {
+   "mask": 0,
+   "partition_id": 0,
+   "choice": 0,
+   "n_trails": 1,
+   "trails": [
+    "0-1-2-4-1-3-0"
+   ],
+   "gains": [
+    1
+   ]
+  },
+  {
+   "mask": 1,
+   "partition_id": 0,
+   "choice": 1,
+   "n_trails": 1,
+   "trails": [
+    "0-1-4-2-1-3-0"
+   ],
+   "gains": [
+    1
+   ]
+  }
+ ],
+ "selected_transition_mask": 0,
+ "n_trails": 1,
+ "trails": [
+  "0-1-2-4-1-3-0"
+ ],
+ "trail_gains": [
+  1
+ ],
+ "total_trail_gain": 1,
+ "decomposition_ok": true,
+ "independent": [
+  {
+   "trail": "0-1-2-4-1-3-0",
+   "gain": 1,
+   "is_tour": true,
+   "flipped_cost": 69,
+   "structure": "tour"
+  }
+ ],
+ "independent_improving": [
+  {
+   "trail": "0-1-2-4-1-3-0",
+   "gain": 1
+  }
+ ],
+ "joint": [],
+ "joint_search": {
+  "max_subset_size": 4,
+  "cap": 4096,
+  "candidates_required": 0,
+  "candidates_examined": 0,
+  "status": "exhaustive_within_size_limit",
+  "all_sizes_exhaustive": true
+ },
+ "combining": [],
+ "move_k": 2,
+ "paths": {
+  "global": {
+   "cap": 4096,
+   "candidates_required": 12,
+   "candidates_examined": 12,
+   "n_states": 12,
+   "height": 71,
+   "excess": 1,
+   "profile": {
+    "tours": [
+     [
+      0,
+      2,
+      1,
+      4,
+      3
+     ],
+     [
+      0,
+      1,
+      4,
+      3,
+      2
+     ],
+     [
+      0,
+      1,
+      3,
+      4,
+      2
+     ]
+    ],
+    "costs": [
+     70,
+     71,
+     69
+    ],
+    "deltas": [
+     1,
+     -2
+    ],
+    "exchange_sizes": [
+     2,
+     2
+    ]
+   },
+   "status": "exact_path"
+  },
+  "support": {
+   "cap": 4096,
+   "candidates_required": 56,
+   "candidates_examined": 56,
+   "n_states": 4,
+   "height": 72,
+   "excess": 2,
+   "profile": {
+    "tours": [
+     [
+      0,
+      2,
+      1,
+      4,
+      3
+     ],
+     [
+      0,
+      2,
+      4,
+      1,
+      3
+     ],
+     [
+      0,
+      1,
+      3,
+      4,
+      2
+     ]
+    ],
+    "costs": [
+     70,
+     72,
+     69
+    ],
+    "deltas": [
+     2,
+     -3
+    ],
+    "exchange_sizes": [
+     2,
+     2
+    ]
+   },
+   "status": "exact_path"
+  },
+  "decomposition": {
+   "cap": 4096,
+   "candidates_required": 2,
+   "candidates_examined": 2,
+   "n_states": 2,
+   "height": null,
+   "excess": null,
+   "profile": null,
+   "status": "exact_unreachable"
+  }
+ },
+ "reference": {
+  "source": "explicit",
+  "published_optimum": null,
+  "matches_published_optimum": null
+ },
+ "consistent": true
+}

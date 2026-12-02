@@ -46,7 +46,7 @@ Indeed for `p>0`, `q=p̂`, `f(x)=−x log x`, the gap `f(p)−E f(q)` equals `E[
 
 The overlap sum follows by linearity applied to `1[e∈T]1[e∈T']`. Sampling indices with replacement has `K` diagonal overlap terms `n` among `K²` terms; deleting them proves the off-diagonal formula. For uniform on a distinct `m`-tour support it applies with `K=m`, and for `m=1` the conditional distinct-tour mean is undefined. For nonuniform weights the probability of identical replicas is `a=Σ_T P(T)²`; conditional distinct mean is `(Σ p_e²−na)/(1−a)` when `a<1`. Symmetry of the complete-graph uniform law gives `p_e=n/binom(n,2)=2/(n−1)`, which proves the null. For matched null conditioned on *different* uniform tours, set `a=2/(n−1)!` for `n≥4`.
 
-For `m=2` uniform and `d=|T₁△T₂|`, overlap equals `n−d/4`, not the mean conditioned on distinct sections (`n−d/2`). If `Z=1[T=T₁]`, centered exclusive edge indicators are `+(Z−1/2)` on `T₁\T₂`, `−(Z−1/2)` on `T₂\T₁`. Covariances are `+1/4` on the same side incl. diagonal, `−1/4` across, zero outside the difference. Their double sum vanishes since `Σ_e 1_e=n`. This corrects the all-positive covariance clause of L-MC-001, not its independent-draw overlap proof.
+For `m=2` uniform and `d=|T₁△T₂|`, overlap equals `n−d/4`, not the mean conditioned on distinct tours (`n−d/2`). If `Z=1[T=T₁]`, centered exclusive edge indicators are `+(Z−1/2)` on `T₁\T₂`, `−(Z−1/2)` on `T₂\T₁`. Covariances are `+1/4` on the same side incl. diagonal, `−1/4` across, zero outside the difference. Their double sum vanishes since `Σ_e 1_e=n`. This corrects the all-positive covariance clause of L-MC-001, not its independent-draw overlap proof.
 
 ## Evidence
 

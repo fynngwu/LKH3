@@ -5,10 +5,10 @@
 - **Route:** M-A
 - **Owner:** MA Round 3
 - **Date:** 2026-12-02
-- **Status:** proof-attempt
-- **Strength:** proof-sketch
+- **Status:** proved
+- **Strength:** proved
 - **Provenance:** [REDISCOVERED] (finite conic separation and a sign-compatible tour-incidence argument; no priority claim)
-- **Review:** unreviewed
+- **Review:** reviewed-by-AUD-V-002 (PASS)
 - **Dependencies:** finite-dimensional Farkas lemma; undirected tour/difference conventions in [D-MA-001](../definitions/D-MA-001-alternating-cycle-decomposition.md) and [D-MA-002](../definitions/D-MA-002-cycle-exchange-neighborhood.md)
 
 ## Statement
@@ -50,7 +50,7 @@ A decomposition into alternating pieces need not consist of legal moves. Even le
 
 ## Status
 
-`proof-attempt` (2026-12-02): complete argument as written, including both directions, pending V verification and literature positioning.
+`proved` (2026-12-02): [AUD-V-002](../audits/AUD-V-002-round-3-exchange-and-forcing.md) independently accepted the complete argument; literature priority was not reviewed.
 
 ## Dependencies
 
@@ -66,4 +66,4 @@ Does `N_{≤n−2}` force every target on `K_8`? Test all non-neighbours with th
 
 ## Review Notes
 
-V: rederive the dual signs, nonnegative slack collapse, support restriction and rationalisation; run the small distinguishing cases independently. No priority claim is made.
+[AUD-V-002](../audits/AUD-V-002-round-3-exchange-and-forcing.md) passes conic signs, slack collapse, the agreement face, rationalisation, and the metric separation construction. Its verdict does not address literature priority or LKH coverage.

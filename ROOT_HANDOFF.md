@@ -5,8 +5,9 @@
 > [Round-4 charter](research/RESEARCH_PROMPT_ROUND4.md), the
 > [method registry](research/METHOD_REGISTRY_ROUND4.md) and
 > [block-1 report](research/solver-discovery/reports/round4-block1.md).
-> Round 1–3 material below is historical; its mathematics is still valid input
-> but its *performance* conclusions were all negative.
+> For Round 3 mathematics, use the [closed-round index](research/INDEX-ROUND3.md)
+> and its scoped independent verdicts. Do not treat individual historical
+> proofs or experiments below as current evidence.
 
 ## Round 4 — state at 2026-12-02 18:45
 
@@ -49,9 +50,8 @@ driver `research/solver-discovery/experiments/run_trials.py`.
 from the Round-3 session as found; they were not re-verified in Round 4.
 
 ---
-# ROOT_HANDOFF — autonomous TSP mathematics research
 
-> **Current entry point:** the [Round 3 index](research/INDEX-ROUND3.md),
+> **Mathematics entry point:** the [Round 3 index](research/INDEX-ROUND3.md),
 > [registry](research/registry.md), and the latest dated section in each route's
 > HANDOFF. [AUD-V instructions](research/audits/README.md) govern promotions;
 > individual Round 1/2 status claims below are historical, not current evidence.

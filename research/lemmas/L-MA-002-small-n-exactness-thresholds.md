@@ -24,8 +24,8 @@
 | clause | as stated | true range | decisive witness |
 |---|---|---|---|
 | (i) 2-opt-local ⇒ optimal, `n ≤ 5` | **false at `n = 5`** | `n ≤ 4` (vacuous: there is no tour at distance `> 2` from T, L-MA-003 §1) | X-MA-001: `c(T)=60`, every 2-opt neighbour `≥ 60`, `c(T*)=50`, **metric** |
-| (ii) 3-opt-local ⇒ optimal, `n ≤ 7` | **false at `n = 6, 7`** | `n ≤ 5` | L-MA-003 §3: `(6,3)` exact-rational witness, `c(T) = 130 > c(T*) = 110`, metric version `δ* = 1/17` also exists; `(7,3)` fails too |
-| (iii) CE-local (strict `N_cyc`) ⇒ optimal, `n ≤ 7` | **false at `n = 5`** | only `n = 4` (vacuous) | X-MA-001 at `n=5` because `N_cyc(5) = N_2(5)`; L-MA-003 §2 gives `δ*(5,N_cyc) = 1/9 > 0` |
+| (ii) at-most-3-local ⇒ optimal, `n ≤ 7` | **false at `n = 6, 7`** | `n ≤ 5` | [L-MA-003](L-MA-003-exact-thresholds-delta-star.md): K6 has 12 separable at-most-3 far targets, with positive metric witnesses |
+| (iii) CE-local (strict `N_cyc`) ⇒ optimal, `n ≤ 7` | **false at `n = 5`** | through `n = 4` (vacuous) | [X-MA-001](../counterexamples/X-MA-001-n5-metric-2opt-local-nonoptimal.md) at `n=5` because `N_cyc(5) = N_{≤2}(5)` |
 
 For the *single-trail* reading `N_trail` (D-MA-002 corrected) the exactness threshold is larger;
 see L-MA-003 §2 for the exact `(n, N_trail)` table.
@@ -82,6 +82,8 @@ D-MA-001, D-MA-002 (both corrected), X-MA-001, L-MA-003 (successor).
 - The exact thresholds are in L-MA-003 and depend on the *reading* of the move family.
 
 ## Correction history
+
+Round 3 removes the intermediate claim “metric version `δ* = 1/17` also exists” as a purported table value; use the verified normalization, exact extrema and witness table in [L-MA-003](L-MA-003-exact-thresholds-delta-star.md). This historical refutation's headline thresholds remain false as originally stated.
 
 **Wrong sentences, quoted verbatim from the 2026-12-01 record:**
 

@@ -4,10 +4,10 @@
 - **Route:** M-D
 - **Owner:** route-md (Round 3)
 - **Date:** 2026-12-02
-- **Status:** proof-attempt
-- **Strength:** proof-sketch
+- **Status:** proved
+- **Strength:** proved
 - **Provenance:** [ORIGINAL] this finite Round 3 witness construction; no priority claim for the non-identifiability observation.
-- **Review:** unreviewed
+- **Review:** reviewed-by-AUD-V-003 (PASS, mathematical statement)
 - **Dependencies:** [D-MD-002](../definitions/D-MD-002-descent-maps-basins.md), [D-MD-006](../definitions/D-MD-006-kick-conventions.md), [D-MD-007](../definitions/D-MD-007-perturbation-destination-law.md)
 
 ## Statement
@@ -68,7 +68,7 @@ This is the counterexample. It also distinguishes two deterministic policies sup
 
 ## Status
 
-Proof-attempt / proof-sketch, 2026-12-02. Explicit finite certificate with no known gap for this instance; independent V review of metric, cut convention and trace needed.
+`proved` (2026-12-02), scoped by [AUD-V-003](../audits/AUD-V-003-round-3-geometry-ensembles-and-faces.md). Exact finite nine-ticket control and the matched-cost pair; no Euclidean claim or minimality.
 
 ## Dependencies
 
@@ -84,4 +84,4 @@ Seek a geometric analogue (exact Euclidean with analytically matched level), or 
 
 ## Review Notes
 
-Awaiting V.
+[AUD-V-003](../audits/AUD-V-003-round-3-geometry-ensembles-and-faces.md) independently accepted: Exact finite nine-ticket control and the matched-cost pair; no Euclidean claim or minimality.

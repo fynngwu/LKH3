@@ -78,9 +78,10 @@ smallest tours.
 
 ## `altstruct` — symmetric-difference structure (D-MA-001, corrected)
 
-`deg_D(v) = 4 − 2·m(v) ∈ {0, 2, 4}`. `m(v)=0` (degree 4) is the case the
-original theory dropped; such vertices make alternating trails **share vertices**
-and make the decomposition **non-unique** (`2^{z(D)}` decompositions).
+`deg_D(v) = 4 − 2·m(v) ∈ {0, 2, 4}`. At `z` degree-4 vertices there are
+exactly `2**z` opposite-colour transition systems. These determine **ordered**
+closed trails, up to rotation and reversal. Distinct systems can induce the
+same partition into trail **edge sets** (the convention used by `refdiff`).
 
 | function | returns | cost |
 |---|---|---|
@@ -88,10 +89,11 @@ and make the decomposition **non-unique** (`2^{z(D)}` decompositions).
 | `t_edges` / `tp_edges(T, Tp)` | edges only in T / T' | O(n) |
 | `degree_formula(T, Tp)` | `{v: 4-2m(v)}` | O(n) |
 | `degrees(E)` | `{v: deg}` (zeros omitted) | O(|E|) |
-| `decompose_alternating_trails(T, Tp, D=None, costs=None, transition_choice=0)` | `list[Trail]` | O(n log n) |
-| `verify_decomposition(T, SD, trails)` | `bool` | O(|SD| log) |
-| `count_decompositions(SD)` | `2^{z(D)}` | O(|SD|) |
-| `count_trails(SD)` | `z(D)` = #degree-4 vertices | O(|SD|) |
+| `decompose_alternating_trails(T, Tp, D=None, costs=None, *, sd_only=False, transition_choice=0, transition_mask=None)` | `list[Trail]` | O(n log n) |
+| `verify_decomposition(T, SD, trails)` | `bool` | O(n + \|SD\|) |
+| `count_transition_systems(SD)` | `2**z` | O(\|SD\|) |
+| `count_decompositions(SD)` | legacy alias for `count_transition_systems`, not edge-set partition count | O(\|SD\|) |
+| `count_trails(SD)` | legacy name for `z`, not actual trail count | O(\|SD\|) |
 | `is_simple_cycle(E, n=None)` | `bool` | O(|E|) |
 | `is_alternating_trail(T, walk)` | `bool` | O(k) |
 | `exchange(T, SD)` | tour or `None` | O(n) |
@@ -99,18 +101,17 @@ and make the decomposition **non-unique** (`2^{z(D)}` decompositions).
 | `k_opt_distance(T, Tp)` | `|T\T'|` | O(n) |
 | `verify_symmetric_difference(T, Tp)` | full report `dict` | O(n log n) |
 
-**`Trail`**: closed walk `v0,e1,v1,...,v0` with alternating `T`/`T'` edges;
-fields `vertices`, `edges`, `simple` (no repeated vertex), `gain`, `closed_path`.
-A trail may be **odd** (an even number of edges is not guaranteed — only
-vertex-simple cycles have it); the real invariant is colour balance
-`|C∩T| = |C∩T'|`, which `verify_decomposition` checks.
+**`Trail`**: closed, edge-simple walk with cyclically alternating `T`/`T'`
+colours. It has even length ≥4, even when it revisits a vertex. Equal colour
+counts alone do not imply alternation. `gain` is old minus new cost; `simple`
+means no repeated vertex except closure. `starts_in_t` marks the first colour.
 
-**Decomposition is a transition system**, not a greedy walk: at each degree-4
-vertex the 2 T-edges are paired with the 2 T′-edges (2 choices ⇔
-`transition_choice`), then Euler tours are traced. A trail closes when the
-pairing points back to its **starting edge**, not when the walk reaches the
-start vertex. `count_trails` (= z(D)) is *not* the number of trails in a
-decomposition; use `len(decompose_alternating_trails(...))`.
+`transition_mask` uses one bit per degree-4 vertex in increasing label order;
+0 pairs the two sorted edge lists elementwise, 1 swaps. When no mask is given,
+legacy `transition_choice=0`/`1` sets all bits to 0/1. A walk closes when the
+pairing points back to its starting edge **at the start vertex**, not after its
+first visit to that vertex. Use `len(decompose_alternating_trails(...))` for the
+number of trails in the selected system.
 
 ---
 
@@ -228,23 +229,89 @@ conservative condition documented in `sensitivity`.
 
 ---
 
-## `refdiff` — reference optimum vs solver tour (EXT1-09)
+## `refdiff` — offline comparison of completed tours (EXT1-09)
 
 **Research use only.** No evaluated algorithm may read reference tours or
-optimal values (`research/algorithm_eval_protocol.md`); never import this from a
-solver or a selection rule.
+optimal values; never import this from a solver or a selection rule. See the
+[evaluation protocol](../../research/algorithm_eval_protocol.md). A supplied
+reference endpoint need not be optimal. Matching a published length is a
+consistency check, not a new proof of optimality or uniqueness.
 
-`diff_report(D, T_solver, T_ref, max_subset=4)` returns `k = |T\T*|`,
-`gap`, the symmetric difference with degrees and `2^{z(D)}`, trails and their
-gains (sum of gains == gap, L-MA-001), and:
+`diff_report(D, T_solver, T_ref, max_subset=4, transition_choices=(0, 1), *,
+transition_mask=0, transition_cap=64, subset_cap=4096, paths=None,
+path_cap=4096, move_k=2)` takes two integer permutations of `0..n−1`, `n≥3`,
+and a square symmetric integer matrix with zero diagonal; it uses Python-integer
+cost sums. `k=|T\R|` counts removed *undirected edges*, not moves along a
+path. Trail gain is **old minus new**, so positive means a reduction; the sum
+of gains is the signed gap `c(T)−c(R)`. Path `deltas` use the opposite sign
+(`new−old`).
 
-* `independent` — each trail alone: `gain` and `is_tour`;
-* `joint` — minimal trail sets that must be flipped together to stay a tour;
-* `combining` — subsets whose members are individually non-improving but sum to a gain.
+* `n_transition_systems` is exact. When it fits `transition_cap` (1..256),
+  `per_transition` lists all masks in order and `n_decompositions` counts
+  distinct trail **edge-set** partitions. Above the cap, only the selected
+  mask and the available legacy uniform choices are sampled (at most three);
+  `n_decompositions=null`, `n_decompositions_observed` is a lower bound, and
+  `partition_id` groups only examined rows.
+* `independent` reports singleton flips. `disconnected_2_factor` means no
+  tour, even if `flipped_cost` (arithmetic cost of that cover) is lower.
+  `joint` contains inclusion-minimal feasible compound subsets for the selected
+  partition, not a guarantee of executable prefixes. Check `joint_search`:
+  at most `subset_cap` combinations (0..4096) are classified in increasing
+  sizes 2..`max_subset`; a capped prefix can miss groups but cannot invent
+  minimal ones. `all_sizes_exhaustive` also requires coverage of higher sizes.
+  The legacy list-only `joint_replacements` raises on cap. `combining` and
+  `gain_combinations` are always empty: nonpositive additive gains cannot sum
+  to a positive total. The n=9 selftest instead has two *infeasible* singleton
+  flips with gains +2 and +3 and a feasible simultaneous gain +5.
+* `paths` opts in to `global`, `support`, `decomposition`, or `all`. Every
+  graph uses the **same** adjacency, `2 ≤ |A\B| ≤ move_k`, and only Hamiltonian
+  states. `global`: all tours on the label set. `support`: tours contained in
+  `T∪R` (common edges may be dropped). `decomposition`: feasible XOR subsets
+  of the **selected** partition only (common edges fixed); toggles can reverse
+  prior toggles, not an add-only ordering. A multi-trail arc is atomic, not a
+  traversal through temporary covers and not an LKH execution trace.
+* For a scope with `exact_path`, `height` minimizes the maximum tour cost
+  on the walk, **including endpoints**; `excess = height − max(c(T),c(R))`.
+  `profile` gives canonical tours, costs, signed deltas and exchange sizes.
+  Ties are deterministic (lexicographic state order, strict label updates),
+  not a shortest-step promise. `exact_unreachable` proves disconnection only
+  in that scope; `capped` proves neither disconnection nor a bottleneck. If
+  uncapped, the state graph is fully enumerated; no heuristic fallback. A
+  restricted path is an upper bound, not a certificate of the global minimum.
+  `verify_diff_report` checks the reported witness, not minimality.
 
-Pinned case (selftest, n=9): two trails with gains **+2 and +3**, each not a
-tour alone, jointly a gain of **5** — "single moves raise the cost but combine to
-lower it". Cost O(2^t) with `t` trails; cap via `max_subset`.
+Per requested scope the path cap (1..4096) is on **candidates before filtering**:
+`(n−1)!/2` for `global` with `n≤8` (above 8 count is omitted and search capped),
+`binom(|T∪R|−f, n−f)` for `support` (`f` union edges incident to a union-degree-2
+vertex), `2^t` for `decomposition` with `t` trails. If over cap, none of that
+scope's candidates are examined. On `b` candidates and `s` feasible states,
+path work is `O(b n + s²)` graph operations (edge-set bit comparisons and heap
+updates add bit-width and log factors), `O(s n)` state storage plus a heap.
+Transition tracing takes O(n log n) per examined system; joint feasibility
+checks are O(n) per checked subset, in addition to minimal-mask comparisons.
+The underlying CLI distance matrix is dense and CLI dimension is capped at 1000.
+
+The CLI accepts the repo's symmetric TSPLIB instance formats with label-ordered
+2D coordinate lines or exact EXPLICIT integer tokens in `[-2^53,2^53]` (the
+shared parser converts weight tokens through a float). It accepts one
+`TOUR_SECTION` per tour file (`-1` or `EOF` terminator, one-based integer
+permutation; present `TYPE`/`DIMENSION` checked). It recomputes costs, never
+trusting comments, and emits JSON. Bad input exits 2; capped work is a valid
+report, not an error. Use `--ref-tour` to supply an explicit endpoint; otherwise
+the repository lookup must not contradict a known published length.
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 taskset -c 15 .venv/bin/python \
+  -m tsp.mathtools.refdiff tsp/mathtools/tests/data/refdiff-metric5.tsp \
+  --solver-tour tsp/mathtools/tests/data/refdiff-metric5-solver.tour \
+  --ref-tour tsp/mathtools/tests/data/refdiff-metric5-ref.tour --paths all
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 taskset -c 15 .venv/bin/python \
+  -m unittest discover -s tsp/mathtools/tests -v
+```
+
+See [L-TOOL-001](../../research/lemmas/L-TOOL-001-scoped-minmax.md) for the
+scope and proof, and [X-TOOL-001](../../research/counterexamples/X-TOOL-001-support-is-not-global.md)
+for the tiny metric counterexample with independent threshold enumeration.
 
 ---
 

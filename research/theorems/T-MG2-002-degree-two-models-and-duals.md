@@ -4,10 +4,10 @@
 - **Route:** M-G
 - **Owner:** math-open (Round 3, agent-12)
 - **Date:** 2026-12-02
-- **Status:** proof-attempt
-- **Strength:** proof-sketch
+- **Status:** proved
+- **Strength:** proved
 - **Provenance:** [REDISCOVERED] elementary degree-constrained polytopes and classical LP duality; specific sources for the vertex description to locate. No novelty claim.
-- **Review:** unreviewed (complete written derivation, pending V)
+- **Review:** reviewed-by-AUD-V-003 (PASS, mathematical statement)
 - **Dependencies:** finite-dimensional LP strong duality with attainment; replaces the LP assertions of [T-MG2-001](../theorems/T-MG2-001-segment-lp-first-order-optimality.md), [C-MG2-001](../conjectures/C-MG2-001-certification-by-tight-audit-field.md), and [C-MG2-001b](../conjectures/C-MG2-001b-once-tight-full-audit-field.md).
 
 ## Statement
@@ -65,7 +65,7 @@ Five deterministic integer metrics with exact rational primal/dual checks and in
 
 ## Status
 
-2026-12-02: proof-attempt / proof-sketch pending V. The derivation is complete as written modulo standard LP strong duality, not an empirical argument or an outstanding claimed proof step.
+`proved` (2026-12-02), scoped by [AUD-V-003](../audits/AUD-V-003-round-3-geometry-ensembles-and-faces.md). All five model scopes, hierarchy, vertex classes, dual signs and tied tours.
 
 ## Dependencies
 
@@ -81,4 +81,4 @@ Have V re-derive the vertex-support characterization and every dual sign, then i
 
 ## Review Notes
 
-Unreviewed; specifically check negative residuals and the distinction between a binary optimum and a connected one.
+[AUD-V-003](../audits/AUD-V-003-round-3-geometry-ensembles-and-faces.md) independently accepted: All five model scopes, hierarchy, vertex classes, dual signs and tied tours.

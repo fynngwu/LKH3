@@ -321,8 +321,8 @@ def padding_examples(spaces):
     forced_close = [u for u in s6.all if is_simple_cycle(tp ^ s6.edges[u])]
     assert min(s6.cost(c, u) for u in forced_close) >= s6.cost(c, tplus)
     assert s6.cost(c, tplus) - s6.cost(c, target) == 10
-    # Metric leaf clone on 01 of a K6 N<=3 witness whose target DOES contain 01;
-    # clone gains and k contraction checked for every 7-city tour.
+    # Metric leaf clone at vertex 1; the split base and target edges differ.
+    # Check clone gains and k contraction for every 7-city tour.
     s = tour("013542")
     c = hinge_metric(s6, s, {(0, 2)})
     tplus = splice(s6.t, 1, 2, 6)

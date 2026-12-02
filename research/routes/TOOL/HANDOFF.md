@@ -1,5 +1,8 @@
 # HANDOFF — TOOL route (R2 block-LNS instrument + mathtools successor work)
 
+> Current work: [Round 3 bounded offline refdiff](#round-3--bounded-offline-refdiff-2026-12-02).
+> Earlier notes are historical; see the notebook's correction history before quoting them.
+
 - **Route:** TOOL (auxiliary; successor of R2 exact block LNS)
 - **Owner:** block-lns → next session
 - **Date:** 2026-12-01
@@ -153,3 +156,109 @@ taskset -c 15 .venv/bin/python -m tsp.mathtools.selftest
 taskset -c 15 .venv/bin/python -m tsp.mathtools.lpmatrix --n 5 6 --k 2 3 --metric --verify
 taskset -c 15 .venv/bin/python -m tsp.mathtools.dual eil51 --iterations 300
 ```
+
+## Round 3 — bounded offline refdiff (2026-12-02)
+
+- **Status:** bounded instrument delivered. [AUD-V-004](../../audits/AUD-V-004-round-3-fusion-and-tool.md) passed the scoped proof, metric K5 and bounded controls; no universal toolkit or deployment claim.
+- **Generation:** toolsmith / agent-14 → successor or V.
+- **Last updated:** 2026-12-02 19:56 Asia/Shanghai.
+- **Context trigger:** matched requested Round 3 block; recovery after interrupted session.
+
+### Current mathematical problem
+
+When does a two-parent overlay or a selected alternating edge-set partition
+raise—or disconnect—the fixed-endpoint tour-to-tour cost bottleneck? Compare
+only named graphs with identical `2≤|A\B|≤K` undirected move adjacency and
+completed Hamiltonian states. A cap must not masquerade as disconnection.
+
+### Established definitions and results
+
+* [L-TOOL-001](../../lemmas/L-TOOL-001-scoped-minmax.md), proof-attempt / proof-sketch pending V:
+  `B_G` is min of max cost including endpoints, excess relative to the higher
+  endpoint. `B_all≤B_union≤B_P` under nested induced graphs. Overlay permits
+  dropping common edges, unlike a fixed-partition XOR mask. `2^z` counts
+  opposite-colour pairings, not necessarily distinct trail edge-set partitions.
+* [X-TOOL-001](../../counterexamples/X-TOOL-001-support-is-not-global.md), proof-attempt / proof-sketch
+  pending V. Metric `n=5`, 12 canonical tours: 70→71→69 global, 70→72→69 in
+  the four-tour union, two-state partition disconnected (`K=2`). At `K=3`
+  the jump is feasible in one arc. [Independent threshold check](../../../tsp/mathtools/tests/test_refdiff.py)
+  against the [report](artifacts/round3-refdiff-metric5.json).
+* [eil101 smoke](artifacts/round3-refdiff-eil101.json), single dev seed/trial
+  only: distinct completed length-629 tours (`d=3`); exact union profile
+  629→634→629 (three states), partition disconnected, global search capped.
+  This gives `629≤B_all≤634`, no claim about the global minimum or solver quality.
+
+### Unproven conjectures
+
+None promoted. Test whether strict finite overlay inflation still occurs for
+rounded Euclidean `n=5/6` costs; the named witness is only metric. No inference
+that the blockage persists in the real LKH move graph.
+
+### Exact position of current proof/derivation
+
+The elementary arguments are complete as written for the named graphs: trace
+opposite-colour pairings; balancing degrees gives 2-factors; keep exactly
+Hamiltonian masks; prove enumeration coverage and monotone minmax relaxation.
+The finite witness has a direct cost/distance table. V review and broad
+implementation validation are still owed; no theorem status from green tests.
+
+### Known counterexamples and failed methods
+
+See the notebook's [Correction history](../../notes/tool-mathtools.md#correction-history-2026-12-02-tool-baseline-instrument-no-pre-existing-tool-id):
+old test counted both tour directions and treated `2^z` as an edge-set count.
+Balanced colour totals do not validate cyclic alternation. The n=9 composite
+has two favourable but disconnected singleton arithmetic flips, and a feasible
+joint +5 atomic arc only with sufficient exchange budget. A cost profile is
+not a transcript through 2-factors, open paths, or LKH transient structures.
+
+### Main mathematical obstacle
+
+Exponential candidate enumeration (global `n≤8`, path cap 4096; structural
+masks and compounds separately capped). An exact supported answer justifies an
+upper bound, not equality with global. No reduced-cost or α heuristic has been
+converted to a certificate.
+
+### Next concrete mathematical questions
+
+1. V: re-enumerate the 12 tours and audit cap/disconnect logic and the exact
+   support candidate count. Confirm the two mask-3 singleton structures at n=6.
+2. Independence check on all ordered pairs of one tie-heavy n=6 matrix. Compare
+   threshold BFS and minimax heights; any asymmetric result is a falsifier.
+3. Test small predeclared rounded Euclidean instances for strict scope inflation
+   before proposing any statement or algorithm mechanism.
+
+### Must-read files and knowledge IDs
+
+[L-TOOL-001](../../lemmas/L-TOOL-001-scoped-minmax.md), [X-TOOL-001](../../counterexamples/X-TOOL-001-support-is-not-global.md),
+[refdiff contract](../../../tsp/mathtools/README.md#refdiff--offline-comparison-of-completed-tours-ext1-09),
+[AUD-V-001](../../audits/AUD-V-001-round-2-baseline.md) §A/E, and the [bounded
+notebook entry](../../notes/tool-mathtools.md#7-2026-12-02-asiashanghai--round-3-bounded-offline-refdiff-recovery).
+Compare MA's trail gain with opposite sign, MD's undirected 2-opt fixed-endpoint
+heights with raw excess not a kick count, and ME's rooted 1-tree/LP claims only
+with their own certified conventions (this block used no dual data).
+
+### Running experiments and how to resume
+
+None running. The synthetic CLI command and tests are listed in
+[X-TOOL-001](../../counterexamples/X-TOOL-001-support-is-not-global.md#evidence). The optional dev
+fixture requires the named LKH build; compare stdout to its compact report:
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+taskset -c 15 .venv/bin/python -m tsp.mathtools.selftest
+taskset -c 15 .venv/bin/python research/routes/TOOL/replay_eil101_refdiff.py
+```
+
+### Resource / coordination notes
+
+CPU 15, thread vars 1. Started at `eea38e6`, parser and base tests inherited on
+resume from `0ca96e3`; current `2026e75` compatibility only, no R4 paths edited.
+No shared edits, staging or commits; no solver received the reference/optimum.
+The [replay script](replay_eil101_refdiff.py) builds one ephemeral parameter file,
+then performs the comparison only after the solver returns. No benchmark.
+
+### Recommendation to successor
+
+Hand the named graphs, witness, and proof to V; continue only with an independent
+scope/cap check or the Euclidean falsifier. Do not broaden a restricted
+bottleneck into a landscape or performance conclusion.

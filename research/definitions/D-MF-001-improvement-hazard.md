@@ -18,7 +18,7 @@ Distinguish marginal record rate `P(I_t=1)` (latent fixed trial horizon), the hi
 
 ## Assumptions
 
-A well-defined scalar trial cost and ordered observations. For inferences about a fixed trial schedule, use a common verified fixed horizon or justify observation independent of the current outcome *conditional on the relevant history/covariates*, with sufficient at-risk support. Outcome-dependent entry, wall durations or caps, and fewer than T logged completions require separate treatment. If all risk sets are observed consistently, proportions estimate the corresponding mixture of observed risk sets; assume independent run units for run-resampling uncertainty, not independent within-run trials.
+A well-defined scalar trial cost and ordered observations. For inferences about a fixed trial schedule, use a common verified fixed horizon or justify observation independent of the current outcome *conditional on the relevant history/covariates*, with sufficient at-risk support and standardization to the target covariate law for marginal claims. Outcome-dependent entry, wall durations or caps, and fewer than T logged completions require separate treatment. If all risk sets are observed consistently, proportions estimate the corresponding mixture of observed risk sets; assume independent run units for run-resampling uncertainty, not independent within-run trials.
 
 ## Motivation
 

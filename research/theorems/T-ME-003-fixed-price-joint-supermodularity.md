@@ -4,10 +4,10 @@
 - **Route:** M-E
 - **Owner:** dual-lab
 - **Date:** 2026-12-02
-- **Status:** proof-attempt
-- **Strength:** proof-sketch
+- **Status:** proved
+- **Strength:** proved
 - **Provenance:** [REDISCOVERED] elementary rank-layer derivation for weighted rooted 1-trees; not a novelty claim. See [source note](../notes/me-round3-sources.md).
-- **Review:** unreviewed
+- **Review:** reviewed-by-AUD-V-002 (PASS, fixed root, price, and edge universe)
 - **Dependencies:** [D-ME-002](../definitions/D-ME-002-joint-rooted-forcing.md); elementary graph connectivity and linear algebra.
 
 ## Statement
@@ -117,9 +117,9 @@ cannot be silently reused. The `+∞` success convention asserts no rooted
 
 ## Status
 
-Complete derivation submitted 2026-12-02; `proof-attempt` / `proof-sketch`
-pending formal independent V review. No proof gap is known under the stated
-fixed-price assumptions; evidence is not a promotion.
+`proved` (2026-12-02): [AUD-V-002](../audits/AUD-V-002-round-3-exchange-and-forcing.md)
+independently accepted the rank-layer proof, extended-value inequality and
+scoped pruning semantics. The bounded empirical counts are not a proof.
 
 ## Dependencies
 
@@ -147,5 +147,4 @@ MST; compare work per state to recomputation, not solver quality.
 
 ## Review Notes
 
-Pending V: check simultaneous layer counts (including forced expensive edges),
-rank submodularity, the finite/extended inequality, and pruning quantifiers.
+[AUD-V-002](../audits/AUD-V-002-round-3-exchange-and-forcing.md) independently passes the simultaneous layer count, rank and extended-value inequality, and scoped pruning quantifiers.

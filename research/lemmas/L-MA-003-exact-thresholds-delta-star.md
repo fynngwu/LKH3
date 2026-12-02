@@ -5,10 +5,10 @@
 - **Route:** M-A
 - **Owner:** MA Round 3; preceding version route-ma
 - **Date:** 2026-12-02
-- **Status:** proof-attempt
-- **Strength:** proof-sketch
+- **Status:** proved
+- **Strength:** proved
 - **Provenance:** [REDISCOVERED] (EXT1-01 supplied the five-city starting witness; Round 3 uses fresh finite graph and rational primal–dual checks, no priority claim)
-- **Review:** unreviewed
+- **Review:** reviewed-by-AUD-V-002 (PASS, corrected proof and exact finite certificates only)
 - **Dependencies:** [D-MA-001](../definitions/D-MA-001-alternating-cycle-decomposition.md), [D-MA-002](../definitions/D-MA-002-cycle-exchange-neighborhood.md), [T-MA-001](../theorems/T-MA-001-neighbour-cone-overlay.md), [L-MA-004](L-MA-004-padding-locality.md), [L-MA-005](L-MA-005-cyclic-trail-threshold.md)
 
 ## Statement
@@ -99,7 +99,7 @@ Add `--certificates` to emit each primal and sparse dual (including positive dua
 
 ## Status
 
-`proof-attempt` (2026-12-02): K4/K5 argument, all K6 incidences and signs, K7 finite certificates, and normalization argument are complete as written/checkable; no independent V verdict yet. No all-`n` exactness rule for arbitrary `k` is advanced.
+`proved` (2026-12-02): [AUD-V-002](../audits/AUD-V-002-round-3-exchange-and-forcing.md) independently accepted K4/K5, all displayed K6 cases, the finite K7 thresholds, and the normalization/certificate checks. No all-`n` exactness rule for arbitrary `k` is advanced.
 
 ## Dependencies
 
@@ -135,4 +135,4 @@ Does each far target on `K_8` admit a compatible fractional cover for at-most-6?
 
 ## Review Notes
 
-V: independently enumerate every K6 far target, check a subset of ratios against sparse duals plus exact primal rows, and verify the two K5 interpretations and both padding cost offsets. Check the K7 finite certificates separately from the hand proof at smaller `n`.
+[AUD-V-002](../audits/AUD-V-002-round-3-exchange-and-forcing.md) independently passed the corrected scope, checking the 30 K6 rows, 93 K7 far overlays and 800 exact fixed-target/metric-cone certificates. This is not retroactive approval of the [baseline proof](../audits/AUD-V-001-round-2-baseline.md).

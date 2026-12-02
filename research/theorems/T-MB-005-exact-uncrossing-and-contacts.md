@@ -4,10 +4,10 @@
 - **Route:** M-B
 - **Owner:** math-geom (Round 3)
 - **Date:** 2026-12-02
-- **Status:** proof-attempt
-- **Strength:** proof-sketch
+- **Status:** proved
+- **Strength:** proved
 - **Provenance:** [REDISCOVERED] Classical proper uncrossing and 2-opt; no priority claim for the explicit equality classification. For the move see Brodowsky, Hougardy & Zhong, [*The Approximation Ratio of the k-Opt Heuristic for the Euclidean Traveling Salesman Problem*, §2](https://arxiv.org/html/2109.00069v2#S2).
-- **Review:** unreviewed
+- **Review:** reviewed-by-AUD-V-003 (PASS, mathematical statement)
 - **Dependencies:** [D-MB-002](../definitions/D-MB-002-embedded-tours-and-admissible-two-opt.md); replaces exact-distance parts of [T-MB-001](T-MB-001-uncrossing.md).
 
 ## Statement
@@ -59,7 +59,7 @@ The argument is analytic. The [Round 3 verifier](../../tsp/routes/mb_geom/verify
 
 ## Status
 
-2026-12-02: complete elementary derivation supplied, no known unresolved proof step; proof-attempt/proof-sketch solely pending independent V review.
+`proved` (2026-12-02), scoped by [AUD-V-003](../audits/AUD-V-003-round-3-geometry-ensembles-and-faces.md). Legal splice and all exact-distance contact cases; not rounded costs.
 
 ## Dependencies
 
@@ -75,4 +75,4 @@ Have V independently enumerate the two cyclic orientations for the collinear and
 
 ## Review Notes
 
-Pending V; verify degeneracies, and do not reinstate a neutral antipodal case or the second matching.
+[AUD-V-003](../audits/AUD-V-003-round-3-geometry-ensembles-and-faces.md) independently accepted: Legal splice and all exact-distance contact cases; not rounded costs.

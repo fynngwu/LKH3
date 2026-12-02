@@ -4,10 +4,10 @@
 - **Route:** M-C
 - **Owner:** agent-7 (MC Round 3)
 - **Date:** 2026-12-02
-- **Status:** proof-attempt
-- **Strength:** proof-sketch
+- **Status:** proved
+- **Strength:** proved
 - **Provenance:** [REDISCOVERED] standard parity and finite exponential-family arguments; the Hamiltonian realization is constructed here, with no claim of priority
-- **Review:** unreviewed
+- **Review:** reviewed-by-AUD-V-003 (PASS, mathematical statement)
 - **Dependencies:** D-MC-002; L-MC-002 for first/second overlap moments
 
 ## Statement
@@ -127,8 +127,7 @@ they have the same overlap distribution (sign of $t$ disappears under replicatio
 
 ## Status
 
-2026-12-02: complete written argument as far as checked; no identified mathematical
-gap under the assumptions. Programme status `proof-attempt` / `proof-sketch`, pending V.
+`proved` (2026-12-02), scoped by [AUD-V-003](../audits/AUD-V-003-round-3-geometry-ensembles-and-faces.md). Metric cube, parity tilt, overlap moments and both structured-law identification clauses. No solver-law claim.
 
 ## Dependencies
 
@@ -154,5 +153,4 @@ full-band identification under small marginal perturbations.
 
 ## Review Notes
 
-Pending V: check the $r=2$ cyclic boundary, exhaustive allowed-graph implication,
-ordered-pair law, and the cardinality ordering in the positive identification proof.
+[AUD-V-003](../audits/AUD-V-003-round-3-geometry-ensembles-and-faces.md) independently accepted: Metric cube, parity tilt, overlap moments and both structured-law identification clauses. No solver-law claim.

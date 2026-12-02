@@ -4,10 +4,10 @@
 - **Route:** M-B
 - **Owner:** math-geom (Round 3)
 - **Date:** 2026-12-02
-- **Status:** proof-attempt
-- **Strength:** proof-sketch
+- **Status:** proved
+- **Strength:** proved
 - **Provenance:** [REDISCOVERED] Elementary quantization and triangle-deficit bounds; integer-lattice sharpness construction derived in this block, no priority claim. Nearest rounding convention: [official TSPLIB FAQ](https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/TSPFAQ.html).
-- **Review:** unreviewed
+- **Review:** reviewed-by-AUD-V-003 (PASS, mathematical statement)
 - **Dependencies:** [D-MB-002](../definitions/D-MB-002-embedded-tours-and-admissible-two-opt.md) (rounding/2-opt), [T-MB-005](T-MB-005-exact-uncrossing-and-contacts.md) (deficit decomposition).
 
 ## Statement
@@ -68,7 +68,7 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 taskset -c 9 python3 -B tsp/routes/mb_g
 
 ## Status
 
-2026-12-02: complete derivations stated for error, angular certificate and lattice sharpness; no known missing step, proof-attempt/proof-sketch pending V.
+`proved` (2026-12-02), scoped by [AUD-V-003](../audits/AUD-V-003-round-3-geometry-ensembles-and-faces.md). Rounding endpoints, angular bound, and the lattice sharpness construction.
 
 ## Dependencies
 
@@ -84,4 +84,4 @@ V should check the parity in the sharpness construction and reproduce the two in
 
 ## Review Notes
 
-Pending V; separate the four-edge independent rounding bound, the angular bound, and the same-family integer sharpness proof.
+[AUD-V-003](../audits/AUD-V-003-round-3-geometry-ensembles-and-faces.md) independently accepted: Rounding endpoints, angular bound, and the lattice sharpness construction.

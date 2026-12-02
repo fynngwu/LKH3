@@ -34,7 +34,16 @@ without parallel duplicate writers. Fusion and independent post-submission
 review use fresh contexts after the needed files are written. Only reproducible
 completed portions, or explicitly marked provisional material, are archived.
 
-No fair LKH/EAX quality trial was undertaken during mathematics processing;
-serial, isolated timing and held-out test inputs are reserved for the later
-evaluation gate. Compact source and raw controls are archived; existing ignored
-sweep data, binaries, raw solver logs and tour directories are not force-added.
+During the session interruptions the branch advanced concurrently with
+Round 4 work. The initial Round 3 material was incorporated into the branch in
+that advance; `c6c3730` already contains the draft Round 3 index and
+`0ca96e3` adopted part of TOOL's then-incomplete work. The closing Round 3
+integration uses the latest shared history and stages only Round 3 paths;
+no history rewrite or staging of concurrent Round 4 results. Their
+experiments and claims are outside this round's review and tests.
+
+No fair LKH/EAX quality trial was undertaken during Round 3 mathematics
+processing; serial, isolated timing and held-out test inputs are reserved for
+the later evaluation gate. Compact source and raw controls are archived;
+existing ignored sweep data, binaries, raw solver logs and tour directories
+are not force-added.

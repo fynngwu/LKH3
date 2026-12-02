@@ -1,0 +1,346 @@
+{
+  "checked_author_api": true,
+  "composite9": {
+    "costs": [
+      66,
+      61
+    ],
+    "counts_before_filtering": {
+      "decomposition": 4,
+      "global": null,
+      "support": 126
+    },
+    "heights_at_K2_K4": [
+      {
+        "decomposition": null,
+        "support": 66
+      },
+      {
+        "decomposition": 66,
+        "support": 66
+      }
+    ],
+    "singleton_gain_and_components": [
+      [
+        2,
+        [
+          "012567",
+          "348"
+        ]
+      ],
+      [
+        3,
+        [
+          "012357",
+          "468"
+        ]
+      ]
+    ],
+    "state_counts": {
+      "decomposition": 2,
+      "support": 4
+    }
+  },
+  "metric5": {
+    "candidates": {
+      "decomposition": 2,
+      "global": 12,
+      "support": 56
+    },
+    "caps_checked_in_compare": [
+      1,
+      2,
+      11,
+      12,
+      55,
+      56
+    ],
+    "end": "01342",
+    "partitions": 1,
+    "paths": {
+      "2": {
+        "decomposition": [
+          null,
+          null
+        ],
+        "global": [
+          71,
+          [
+            "02143",
+            "01432",
+            "01342"
+          ]
+        ],
+        "support": [
+          72,
+          [
+            "02143",
+            "02413",
+            "01342"
+          ]
+        ]
+      },
+      "3": {
+        "decomposition": [
+          70,
+          [
+            "02143",
+            "01342"
+          ]
+        ],
+        "global": [
+          70,
+          [
+            "02143",
+            "01342"
+          ]
+        ],
+        "support": [
+          70,
+          [
+            "02143",
+            "01342"
+          ]
+        ]
+      },
+      "4": {
+        "decomposition": [
+          70,
+          [
+            "02143",
+            "01342"
+          ]
+        ],
+        "global": [
+          70,
+          [
+            "02143",
+            "01342"
+          ]
+        ],
+        "support": [
+          70,
+          [
+            "02143",
+            "01342"
+          ]
+        ]
+      }
+    },
+    "start": "02143",
+    "states": {
+      "decomposition": 2,
+      "global": 12,
+      "support": 4
+    },
+    "tour_table": [
+      [
+        "01234",
+        78,
+        3,
+        3,
+        false
+      ],
+      [
+        "01243",
+        74,
+        2,
+        2,
+        true
+      ],
+      [
+        "01324",
+        80,
+        5,
+        2,
+        false
+      ],
+      [
+        "01342",
+        69,
+        3,
+        0,
+        true
+      ],
+      [
+        "01423",
+        78,
+        3,
+        3,
+        false
+      ],
+      [
+        "01432",
+        71,
+        2,
+        2,
+        false
+      ],
+      [
+        "02134",
+        72,
+        2,
+        2,
+        false
+      ],
+      [
+        "02143",
+        70,
+        0,
+        3,
+        true
+      ],
+      [
+        "02314",
+        76,
+        3,
+        3,
+        false
+      ],
+      [
+        "02413",
+        72,
+        2,
+        2,
+        true
+      ],
+      [
+        "03124",
+        79,
+        3,
+        3,
+        false
+      ],
+      [
+        "03214",
+        81,
+        2,
+        5,
+        false
+      ]
+    ],
+    "transition_systems": 2
+  },
+  "ties6": {
+    "flat_selected_mask_control": {
+      "0": {
+        "height": null,
+        "pieces": [
+          [
+            "02",
+            "05",
+            "12",
+            "13",
+            "23",
+            "24",
+            "34",
+            "35"
+          ]
+        ],
+        "states": [
+          "012345",
+          "013542"
+        ]
+      },
+      "3": {
+        "height": 60,
+        "pieces": [
+          [
+            "02",
+            "05",
+            "23",
+            "35"
+          ],
+          [
+            "12",
+            "13",
+            "24",
+            "34"
+          ]
+        ],
+        "states": [
+          "012345",
+          "013245",
+          "013542"
+        ]
+      }
+    },
+    "matrix": [
+      [
+        0,
+        12,
+        13,
+        10,
+        11,
+        12
+      ],
+      [
+        12,
+        0,
+        12,
+        10,
+        12,
+        10
+      ],
+      [
+        13,
+        12,
+        0,
+        10,
+        13,
+        12
+      ],
+      [
+        10,
+        10,
+        10,
+        0,
+        10,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        10,
+        0,
+        12
+      ],
+      [
+        12,
+        10,
+        12,
+        10,
+        12,
+        0
+      ]
+    ],
+    "nonshortest_report_example": {
+      "bfs": [
+        "012345",
+        "012435",
+        "013425"
+      ],
+      "from_to": [
+        "012345",
+        "013425"
+      ],
+      "height": 69,
+      "scope": "global",
+      "tool": [
+        "012345",
+        "012354",
+        "012534",
+        "013524",
+        "013425"
+      ]
+    },
+    "ordered_distinct_pairs": 3540,
+    "tours": 60,
+    "unreachable_by_scope": {
+      "decomposition": 2682,
+      "global": 0,
+      "support": 360
+    }
+  }
+}

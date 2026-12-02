@@ -77,17 +77,18 @@ five-point witness and one-LP-per-size shortcut were incorrect. Use the
 
 ## ID namespaces in use (Lead, 2026-12-02)
 
-The base rule is `<TYPE>-<ROUTE>-<NNN>`. Two collisions occurred in practice and
-are resolved as follows; **do not renumber records after the fact** (IDs are
-permanent), disambiguate with the namespace:
+The base rule is `<TYPE>-<ROUTE>-<NNN>`. Before allocating an ID, enumerate
+filename IDs and check historical notes for claimed but unwritten slots.
+**Do not renumber records after the fact.** The audited Round 3 inventory
+uses filenames as durable keys, not inconsistent legacy headings.
 
 | namespace | used by | status |
 |---|---|---|
-| `MG` | the retracted Sobolev/arrival-position line (D-MG-001-sobolev-tour-form, X-MG-001-defect-negative-tree-metric, C-MG-001-sobolev-energy-predicts-quality, C-MG-002-squared-cost-nearest-neighbour, T-MG-002, T-MG-004) | all `refuted`, kept for history |
-| `MG2` | the current M-G line (tour-polytope algebra + degree-2 LP): D-MG2-001, L-MG2-001, T-MG2-001, C-MG2-001, C-MG2-001b, C-MG2-002, DR-MG2-001 | active |
-| `MA` | M-A; X-MA-001 has two file slugs (`n5-metric-...` and the earlier `cm08`) — cite by ID + slug | active |
-| `MC` | M-C; X-MC-001 `n8-...`/`5616` likewise | active |
-| `MD` | M-D; D-MD-004 WITHDRAWN (was kick-graph distance, not a barrier); D-MD-005 is barrier height | active |
+| `MG` | retracted Sobolev/arrival-position line; the two files with the basename prefix `X-MG-001` are a legacy collision and require full-slug citation | legacy, do not reuse |
+| `MG2` | current M-G line: tour algebra, capped/uncapped/SEC models, exact face recovery | active |
+| `MA`, `MB`, `MC`, `MD`, `ME`, `MF` | the six mathematical labs; old `cm08`/`5616` aliases are not extra files in the base. D-MD-004 remains withdrawn, D-MD-005 now points to the symmetric barrier correction | active |
+| `TOOL`, `FUSION`, `AUX` | scoped research instrument proofs and witnesses, cross-route derivations, and Lead mathematical controls | active |
+| `V` | claim-scoped independent `AUD-V-NNN` audits; infrastructure AUD-V-000 keeps its historical filename | active |
 
 **Cause (Lead's responsibility):** the M-G and M-C routes were re-launched in
 parallel with a still-running predecessor generation. Rule going forward: a

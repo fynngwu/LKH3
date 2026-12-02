@@ -5,10 +5,10 @@
 - **Route:** M-A
 - **Owner:** MA Round 3
 - **Date:** 2026-12-02
-- **Status:** proof-attempt
-- **Strength:** proof-sketch
+- **Status:** proved
+- **Strength:** proved
 - **Provenance:** [REDISCOVERED] (elementary constructions; no priority claim)
-- **Review:** unreviewed
+- **Review:** reviewed-by-AUD-V-002 (PASS)
 - **Dependencies:** [D-MA-002](../definitions/D-MA-002-cycle-exchange-neighborhood.md), uniform metric shift in [T-MA-001](../theorems/T-MA-001-neighbour-cone-overlay.md)
 
 ## Statement
@@ -46,7 +46,7 @@ The base lift and the target lift each have a neighbour `a` of `x`, giving equal
 
 ## Status
 
-`proof-attempt` (2026-12-02): both proofs and the counterexample are complete as written, awaiting V. Replaces the invalid padding in L-MA-003 §5 (prior version).
+`proved` (2026-12-02): [AUD-V-002](../audits/AUD-V-002-round-3-exchange-and-forcing.md) independently accepted both replacement proofs. The prior L-MA-003 §5 padding remains invalid.
 
 ## Dependencies
 
@@ -62,4 +62,4 @@ Find a metric-preserving extension of simple-cycle/trail locality under a useful
 
 ## Review Notes
 
-V: check the quantifier over every lifted neighbour, the old-edge recovery cases, and the cost offsets independently.
+[AUD-V-002](../audits/AUD-V-002-round-3-exchange-and-forcing.md) independently passes cost offsets, all lifted-neighbour cases, and the restriction of the metric leaf to the at-most family.

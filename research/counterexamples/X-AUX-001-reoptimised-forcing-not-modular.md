@@ -4,10 +4,10 @@
 - **Route:** AUX (Lead's independent check for M-E)
 - **Owner:** Lead
 - **Date:** 2026-12-02
-- **Status:** proof-attempt (complete finite certificate submitted for independent review)
-- **Strength:** proof-sketch
+- **Status:** proved
+- **Strength:** proved
 - **Provenance:** [REDISCOVERED] elementary set-function obstruction; no literature priority claimed for this instance
-- **Review:** unreviewed
+- **Review:** reviewed-by-AUD-V-002 (PASS, exact certificate and minimum size)
 - **Dependencies:** D-ME-001 (rooted 1-tree and prices only), T-ME-001 (weak bound with forcing)
 
 ## Statement
@@ -87,9 +87,10 @@ here, so neither failure is due to a dual gap.
 
 ## Status
 
-Proof-attempt, 2026-12-02; complete certificate table and integer enumeration,
-awaiting V. The finite bank is an existence counterexample, not a claim that
-all price banks lose the property.
+Proved, 2026-12-02; [AUD-V-002](../audits/AUD-V-002-round-3-exchange-and-forcing.md)
+independently checked the complete integer certificates, both mixed-difference
+signs, and minimal size. The finite bank is an existence counterexample,
+not a claim that all price banks lose the property.
 
 ## Dependencies
 
@@ -113,5 +114,4 @@ feeding reference values to a search run.
 
 ## Review Notes
 
-Independent V review requested; the script is the author's evidence, not an
-audit.
+[AUD-V-002](../audits/AUD-V-002-round-3-exchange-and-forcing.md) independently reconstructed the six bounds and checked that the two failures persist across the specified bank and root variants. The script above remains the author's test, not the audit.

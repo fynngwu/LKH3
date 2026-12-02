@@ -1,5 +1,7 @@
 # DR-MA-001 — Obstruction analysis for cycle-exchange local optima (**VOID — superseded**)
 
+**Round 3 archive note.** The prior version's assignment of “superposition” to `L-MA-004` and its purported `n=6` two-negative-piece result are withdrawn. [L-MA-004](../lemmas/L-MA-004-padding-locality.md) is the corrected padding lemma. The K6 [X-MA-002](../counterexamples/X-MA-002-neighbour-cone-distinguishers.md) witness has one negative subtour piece and one legal tie, and is not unrestricted-trail-local. For two individually infeasible negative pieces and the sharp **unrestricted cyclic-trail** first failure, use [L-MA-005](../lemmas/L-MA-005-cyclic-trail-threshold.md); strict simple cycles first fail at `n=5`, already with a single repeated-vertex trail.
+
 - **Type:** Derivation
 - **Route:** M-A
 - **Owner:** math-graph (original); route-ma (void-ing, 2026-12-02)
@@ -53,6 +55,10 @@ the strict-neighbourhood failure `(6,3)` of L-MA-003 is exactly such a two-piece
   as: the obstruction lives in `N_trail ∖ N_cyc` (L-MA-003 §2 gives `δ*(5,N_cyc) = 1/9 > 0`).
 
 ## Correction history
+
+> the strict-neighbourhood failure `(6,3)` of L-MA-003 is exactly such a two-piece superposition
+
+Round 3 withdraws this intermediate wording. The two-negative-piece obstruction to *unrestricted one-trail* search is [L-MA-005](../lemmas/L-MA-005-cyclic-trail-threshold.md). The K6 [X-MA-002](../counterexamples/X-MA-002-neighbour-cone-distinguishers.md) witness has a connected difference and only one negative piece in its two-piece support partition.
 
 **Wrong sentences, quoted verbatim:**
 

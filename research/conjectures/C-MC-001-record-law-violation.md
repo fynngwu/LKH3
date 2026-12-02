@@ -4,7 +4,7 @@
 - **Route:** M-C
 - **Owner:** struct-stats
 - **Date:** 2026-12-01
-- **Status:** conjecture (preliminary numerical support, unconfirmed)
+- **Status:** refuted (the proposed inference); empirical exchangeability remains open
 - **Strength:** speculative
 - **Provenance:** [ORIGINAL]
 - **Review:** unreviewed
@@ -13,7 +13,24 @@
   "new minimum at trial k" has probability 1/k and the number of records in m
   trials has mean H_m = Σ_{k≤m} 1/k).
 
-## Statement
+## Correction history
+
+Round 3 (2026-12-02). The historical inference “Observation of `R(m) ≪ H_m` or
+of record rates decaying faster than `1/k` refutes the i.i.d. hypothesis” is
+false without an atomless null. A finite-support iid cost model can have
+summably many strict records, as shown in [L-MF-002](../lemmas/L-MF-002-iid-strict-records-and-gains.md).
+Also, when trial 1 counts as a record (`Y_0=+∞`), the event “no improvement in
+trials 1..k−1” has probability zero for `k>1`; the quoted conditional hazard
+is not the record probability. Fixed candidates and independently drawn seeds
+are not a proof of iid trial outcomes within each run. The single historical
+cell is not valid evidence of rejection or confirmation. The replacement
+question is a prespecified exchangeability test with ties and replayable
+stopping: [T-MF-001](../theorems/T-MF-001-tie-and-stopping-aware-record-order-test.md),
+mathematical scope reviewed in [AUD-V-003](../audits/AUD-V-003-round-3-geometry-ensembles-and-faces.md).
+The next held-out test has not been run. The original statements below are
+preserved for history, not current conclusions.
+
+## Statement (historical)
 
 Consider the LKH-3 multistart trial sequence (RUNS=1, MAX_TRIALS = n default):
 trial k starts from an independently randomised initial tour, descends by
@@ -76,7 +93,7 @@ step; no claim of confirmation is made.
 
 ## Status
 
-conjecture; preliminary, single-trace numerical hint only. 2026-12-01.
+Refuted inference (2026-12-02); the genuine instrument-level exchangeability question remains open. See Correction history.
 
 ## Dependencies
 

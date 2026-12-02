@@ -167,3 +167,110 @@ the tour are non-negative, which is only true with a restricted bound on tours
 through `e`. The shipped function therefore brute-forces the answer for
 `n ≤ 9` and returns reduced-cost *candidates* (flagged, `is_certified(n)=False`)
 above that. Do not upgrade those candidates to proofs.
+
+---
+
+## 7. 2026-12-02 Asia/Shanghai — Round 3 bounded offline refdiff recovery
+
+**Scope.** Started from `eea38e6eabcbac2f37303d8b8da8bf82fc76e787`; after
+interruption the tour-file validation tracer test and fixture were carried by
+`0ca96e3`. Resumed with current HEAD `2026e75884a856a9525972d468dbd43615c647b5`
+for compatibility only. No prior handoff result or auditor arithmetic was used
+as fixture truth. No shared or R4 file edits. No commit or push by the lab.
+Before minting IDs, the `research/**/*-TOOL-*` inventory was empty; [L-TOOL-001](../lemmas/L-TOOL-001-scoped-minmax.md)
+and [X-TOOL-001](../counterexamples/X-TOOL-001-support-is-not-global.md) are recorded
+for V in the charter directories under route-scoped IDs (not the registry).
+
+**Working object.** Canonical undirected tours, `d(A,B)=|A\B|`; arcs require
+`2≤d≤K`. The endpoints are fixed, the cost profile includes them, and its
+excess is over the higher endpoint. The nested state sets are all tours,
+Hamiltonian tours in the two-parent union (common edges may drop), and feasible
+XOR masks from one chosen partition (common edges fixed; toggles may reverse).
+The finite state generator plus min-label relaxation gives an exact height
+or disconnection only once its scope passes the candidate gate. See the proof
+in [L-TOOL-001](../lemmas/L-TOOL-001-scoped-minmax.md), with no claimed
+literature novelty and no V promotion. Trail gain is old minus new; profile
+step delta and M-A's L-MA-001 use new minus old. M-D's audited 2-opt comparison
+is fixed-endpoint, not a kick count, and this tool uses unnormalised integer
+costs. No LP or dual surrogate enters the certificate.
+
+**Checked, with bounded evidence.**
+
+* Synthetic `n=5`, metric costs generated at seed 28 (search only seeds 0–28,
+  all 12 undirected tours per checked seed). From cost 70 to unique optimum 69,
+  `K=2`: `global` 12 states and 70→71→69; `support` 4 states (56 edge-set
+  candidates) and 70→72→69; `decomposition` two states, exact disconnection.
+  The full path uses `23` outside the union. `K=3` admits the direct arc.
+  Threshold-connectivity oracle and literal table are independent of the
+  search and support enumeration. See [test](../../tsp/mathtools/tests/test_refdiff.py),
+  [fixture report](../routes/TOOL/artifacts/round3-refdiff-metric5.json), and
+  [X-TOOL-001](../counterexamples/X-TOOL-001-support-is-not-global.md).
+* `n=6` pair `012345→013542`: four systems, two edge-set partitions; mask 3
+  leaves one disconnected singleton cover (`012` and `345`) and one feasible
+  singleton, hence three feasible subset states and a cost-neutral length-2
+  sequence in the constant-10 metric. Mask 0 gives one indivisible length-8
+  trail and is disconnected for `K=2`. This is not minimisation over masks.
+* Existing `n=9` composite: +2 and +3 are reductions in arithmetic cover
+  cost, not two completed-tour moves; both singleton covers are disconnected.
+  Joint +5 is a simultaneous `K=4` arc, not a legal singleton ordering.
+* One dev [eil101](../../data/raw/tsplib/instances/eil101.tsp) smoke fixture,
+  one [official LKH build](../../vendor/lkh3-official/LKH), seed 1, one trial,
+  `TIME_LIMIT=1`, five-second outer stop. No optimum / reference input in
+  its parameter file. The offline [reference tour](../../data/raw/tsplib/tours/eil101.tour)
+  was opened after the subprocess exited; both lengths recompute to 629,
+  `d=3`. The `K=2` support graph has 3 tours from 35 candidates: exact
+  629→634→629. Two fixed-partition states are disconnected. Global is capped
+  (`n>8`); only `629≤B_all≤634`, not a measured global barrier. No timing or
+  quality comparison; no retained per-trial logs or generated tours. Scoped
+  [smoke JSON](../routes/TOOL/artifacts/round3-refdiff-eil101.json) records the
+  binary hash and parameters; replay requires that build.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+taskset -c 15 .venv/bin/python -m unittest discover -s tsp/mathtools/tests -v
+taskset -c 15 .venv/bin/python -m tsp.mathtools.selftest
+taskset -c 15 .venv/bin/python -m tsp.mathtools.refdiff tsp/mathtools/tests/data/refdiff-metric5.tsp \
+  --solver-tour tsp/mathtools/tests/data/refdiff-metric5-solver.tour \
+  --ref-tour tsp/mathtools/tests/data/refdiff-metric5-ref.tour --paths all
+taskset -c 15 .venv/bin/python research/routes/TOOL/replay_eil101_refdiff.py
+```
+
+**Gaps and next falsifier.** The global search is limited to `n≤8`, each scope
+4096 candidates (even before rejecting invalid covers), transition enumeration
+64 default / 256 max, compound scans 4096 plus cardinality limit (4 default).
+No guarantee of shortest optimal-height path, minimum over all decompositions,
+Euclidean scope separation, or agreement with LKH transient states. No ranked
+reduced cost is a proof of absence. Ask V to independently reconstruct the
+synthetic threshold crossings and attempt all ordered pairs of one tied `n=6`
+matrix; first check any reported reverse-endpoint height discrepancy, false
+cap verdict, or violation of graph nesting. Ask MA to use the edge-set partition
+convention, MD to compare fixed-endpoint heights under the same move graph, and
+ME not to infer certified exclusions from restricted reachability.
+
+## Correction history (2026-12-02; TOOL baseline instrument, no pre-existing TOOL ID)
+
+> `toy5: #decompositions == 2^z(D) == 2 (z=1)`
+>
+> `toy5: T is 2-opt-local (all 10 neighbours at 2-opt distance 2 cost >= 60)`
+>
+> `composite: each single trail raises the cost (+2, +3)`
+
+The earlier selftest passed those statements by counting oriented permutations,
+conflating a walk with its edge-set partition, or confusing an infeasible cost
+sum with a move. Independently the audited bowtie has one edge-set partition
+(minimum trail length four) and five undirected neighbours with costs
+`60,60,60,60,80`. The two bowtie walks are not reversals. In the n=9 case +2
+and +3 are improvements in arithmetic cost but neither singleton is a tour.
+The [baseline altstruct docs](../../tsp/mathtools/altstruct.py) also said
+“Every decomposition has exactly ... `t = #4-degree vertices`” and allowed
+same-colour runs in the verifier. A non-simple closed alternating trail is
+still even, and a balanced closed walk need not alternate. `z=0` gives
+possibly multiple vertex-disjoint alternating cycles, not necessarily one.
+The legacy `count_decompositions(SD)` and `count_trails(SD)` call names retain
+their numerical behaviour, but mean the system count and `z`, respectively;
+new calls use `count_transition_systems` and an actual enumeration.
+
+Replacement: [L-TOOL-001](../lemmas/L-TOOL-001-scoped-minmax.md), checked
+with [X-TOOL-001](../counterexamples/X-TOOL-001-support-is-not-global.md). No edits to
+baseline KB IDs; see [AUD-V-001 §A](../audits/AUD-V-001-round-2-baseline.md#a-k5-complement-k6-certificates-targets-padding)
+for the audited reconciliation of contradictory EXT/MA statements.

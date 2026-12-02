@@ -69,7 +69,7 @@ from tsp.mathtools import tourio  # noqa: E402
 __all__ = [
     "Trail", "symmetric_difference", "degree_formula", "degrees", "t_edges",
     "tp_edges", "decompose_alternating_trails", "trails_as_strings",
-    "count_trails", "is_simple_cycle", "is_alternating_trail",
+    "count_trails", "count_transition_systems", "is_simple_cycle", "is_alternating_trail",
     "verify_decomposition", "exchange", "is_tour_after_exchange",
     "symdiff_size", "verify_symmetric_difference", "k_opt_distance",
 ]
@@ -80,16 +80,12 @@ class Trail:
     """Closed alternating walk through the symmetric difference.
 
     ``vertices`` has ``len = edges + 1`` with ``vertices[-1] == vertices[0]``;
-    ``edges[i]`` joins ``vertices[i]`` and ``vertices[i+1]`` and is an edge of
-    ``T`` for even ``i`` and of ``T'`` for odd ``i``.  ``closed`` trails in the
-    symmetric-difference sense have an even number of edges.
+    ``edges[i]`` joins ``vertices[i]`` and ``vertices[i+1]``. Colours alternate
+    cyclically, with either colour first. Even a non-simple trail has even length.
 
     ``simple`` is True iff no vertex repeats (other than the closing one).
-    A trail that visits a degree-4 vertex may be *odd* (an even number of edges
-    is guaranteed only for vertex-simple trails — the earlier theory's error).
-    ``gain`` is ``Σ c(even-index edges) − Σ c(odd-index edges)`` when ``costs``
-    were supplied, i.e. the cost change of flipping exactly this trail's edges.
-    ``starts_in_t`` says whether an even-index edge of ``edges`` is in ``T``.
+    ``gain`` is the T-only cost minus the T'-only cost when costs are supplied.
+    ``starts_in_t`` is True if the first edge is in T.
     """
     vertices: tuple[int, ...]
     edges: tuple[frozenset, ...]
@@ -168,7 +164,8 @@ def _check_both_tours(T, Tp):
 
 
 def decompose_alternating_trails(T, Tp, D=None, costs=None, *, sd_only=False,
-                                 transition_choice: int = 0) -> list[Trail]:
+                                 transition_choice: int = 0,
+                                 transition_mask: int | None = None) -> list[Trail]:
     """Decompose ``D = T △ T'`` into edge-disjoint alternating closed trails.
 
     Parameters
@@ -178,24 +175,24 @@ def decompose_alternating_trails(T, Tp, D=None, costs=None, *, sd_only=False,
         ``D ∩ (everything not in T)`` and no tour structure of ``T'`` is used).
     D : precomputed symmetric difference (optional, avoids recomputation).
     costs : optional ``(D_matrix or dict)``; when given each trail gets
-        ``gain = Σ_{T∖D} c - Σ_{T'∩D} c`` (positive = an improving exchange).
+        ``gain = Σ_{T∩trail} c - Σ_{trail∖T} c`` (positive = lower arithmetic cost).
 
-    Returns trails in a deterministic order.  Algorithm: Hierholzer walks over
-    the directed arcs ``(v, edge)`` where each edge may be traversed both ways;
-    at each vertex the smallest unused edge is taken.  O(n log n).
+    ``transition_mask``: one bit per degree-4 vertex in increasing vertex
+    order; bit 0 pairs sorted edges in order, bit 1 swaps. If omitted,
+    the legacy ``transition_choice`` parity selects the same bit at each vertex.
 
-    Guarantees (checked by :func:`verify_decomposition`): every edge of ``D``
-    is used exactly once, each trail is closed and alternating in ``T``/``T'``,
-    and the number of trails is exactly ``count_trails(D) = #4-degree vertices``.
+    The deterministic walk follows the selected pairing. Every edge of ``D``
+    is used once in a cyclically alternating closed trail. O(n log n).
     """
-    if sd_only or isinstance(Tp, (set, frozenset)):
+    use_difference = sd_only or isinstance(Tp, (set, frozenset))
+    if use_difference:
         if not tourio.is_tour(T):
             raise ValueError("T must be a tour")
     else:
         _check_both_tours(T, Tp)
     ET = tourio.edges(T)
     if D is None:
-        D = ET ^ (frozenset(Tp) if (sd_only or isinstance(Tp, (set, frozenset))) else tourio.edges(Tp))
+        D = frozenset(Tp) if use_difference else ET ^ tourio.edges(Tp)
     D = frozenset(D)
     # adjacency: vertex -> {edge: other endpoint}
     adj: dict[int, dict[frozenset, int]] = {}
@@ -218,22 +215,26 @@ def decompose_alternating_trails(T, Tp, D=None, costs=None, *, sd_only=False,
     def mate_key(u, e):
         return (u, e)
 
-    degree = {v: len(adj[v]) for v in adj}
+    four = [v for v in sorted(adj) if len(adj[v]) == 4]
+    bit = {v: i for i, v in enumerate(four)}
+    if transition_mask is not None:
+        transition_mask = operator.index(transition_mask)
+        if not 0 <= transition_mask < (1 << len(four)):
+            raise ValueError("transition_mask must be within the degree-4 mask range")
+
     for v in sorted(adj):
-        edges_v = sorted(adj[v], key=lambda e: (side[e], sorted(e)))
+        edges_v = sorted(adj[v], key=lambda e: sorted(e))
         te = [e for e in edges_v if side[e] == 1]
         pe = [e for e in edges_v if side[e] == -1]
-        if degree[v] == 2:
-            pair[mate_key(v, te[0])] = pe[0]
-            pair[mate_key(v, pe[0])] = te[0]
-        elif degree[v] == 4:
-            k = transition_choice % 2
-            for i in range(2):
-                j = i if k == 0 else 1 - i
-                pair[mate_key(v, te[i])] = pe[j]
-                pair[mate_key(v, pe[j])] = te[i]
-        else:                                  # degree 0: nothing to pair
-            continue
+        if len(te) != len(pe) or len(te) not in (1, 2):
+            raise ValueError(f"unbalanced or non-tour difference at vertex {v}")
+        k = 0
+        if len(te) == 2:
+            k = transition_choice % 2 if transition_mask is None else (transition_mask >> bit[v]) & 1
+        for i, e in enumerate(te):
+            p = pe[i ^ k]
+            pair[mate_key(v, e)] = p
+            pair[mate_key(v, p)] = e
 
     # --- Euler tours of D under the transition system ---------------------
     # From an edge e entering u, continue with pair[u, e].  Each pairing is an
@@ -271,7 +272,7 @@ def _mk(verts, edges, ET, costs) -> "Trail":
     body = verts[:-1] if closed else verts
     bumps = len(body) - len(set(body))
     return Trail(tuple(verts), tuple(edges), bumps == 0, _gain(edges, ET, costs),
-                 None, closed)
+                 edges[0] in ET, closed)
 
 
 def _gain(edges, ET, costs) -> int | None:
@@ -282,10 +283,10 @@ def _gain(edges, ET, costs) -> int | None:
     if costs is None:
         return None
     g = 0
-    for i, e in enumerate(edges):
+    for e in edges:
         a, b = sorted(e)
         c = costs[(a, b)] if isinstance(costs, dict) else costs[a][b]
-        g += int(c) if (i % 2 == 0) else -int(c)
+        g += int(c) if e in ET else -int(c)
     return g
 
 
@@ -295,11 +296,9 @@ def trails_as_strings(trails) -> list[str]:
 
 
 def count_trails(D) -> int:
-    """Number of trails in **any** decomposition of the (Eulerian) set ``D``.
+    """Legacy name for the degree-4 vertex count, NOT a trail count.
 
-    ``t = (1/2) Σ_v max(0, deg_D(v) − 2)`` = number of degree-4 vertices.
-    ``t = 0`` means ``D`` is one simple cycle.  Returns 0 for the empty set;
-    raises ``ValueError`` if some degree is not in ``{0, 2, 4}``.  O(|D|).
+    Use ``len(decompose_alternating_trails(...))`` for a chosen system.
     """
     d = degrees(D)
     if not all(x in (0, 2, 4) for x in d.values()):
@@ -321,72 +320,39 @@ def is_alternating_trail(T, walk) -> bool:
     """
     ET = tourio.edges(T)
     w = list(walk)
-    if len(w) < 3 or w[0] != w[-1]:
+    if len(w) < 5 or w[0] != w[-1] or (len(w) - 1) % 2:
         return False
-    k = len(w) - 1
-    if k % 2:
+    es = [frozenset((u, v)) for u, v in zip(w, w[1:])]
+    if len(set(es)) != len(es) or any(len(e) != 2 for e in es):
         return False
-    inT = [(frozenset((w[i], w[i + 1])) in ET) for i in range(k)]
-    # A closed walk of even length in a bipartite-by-side graph alternates
-    # iff consecutive edges are on opposite sides (no requirement on which
-    # side goes first: the walk may start on a T'-edge).
-    return all(inT[i] != inT[i + 1] for i in range(k - 1))
+    inT = [e in ET for e in es]
+    return all(side != inT[i - 1] for i, side in enumerate(inT))
 
 
 def verify_decomposition(T, SD, trails) -> bool:
-    """Independent re-check of a decomposition (does not trust its construction).
-
-    Checks the invariants of D-MA-001 (B)/(D), *not* any count hypothesis:
-
-    1. every trail is a closed walk whose consecutive edges alternate sides;
-    2. the trails are edge-disjoint and partition ``SD`` exactly (``Counter``);
-    3. each trail has even length and ``|C ∩ T| == |C ∩ T'|`` (L-MA-001 form);
-    4. ``Σ |C_i| / 2 == |T \\ T'|``, i.e. the T-sides add up to the 2-opt distance.
-
-    The number of trails is *not* fixed by ``SD`` (it is ``2^{z(D)}``-dependent,
-    see :func:`count_decompositions`).  O(|SD| log |SD|).
-    """
-    from collections import Counter
+    """Check cyclic alternation and an exact edge partition, not a count law."""
     ET = tourio.edges(T)
-    used: Counter = Counter()
-    t_side = 0
+    remaining = set(SD)
     for tr in trails:
-        w = list(tr.vertices)
-        e = list(tr.edges)
-        if len(w) < 3 or w[0] != w[-1] or len(e) != len(w) - 1:
+        w, e = tr.vertices, tr.edges
+        if len(w) < 5 or w[0] != w[-1] or len(e) != len(w) - 1 or len(e) % 2:
             return False
-        if any(frozenset((w[i], w[i + 1])) != e[i] for i in range(len(e))):
-            return False
-        sides = [(x in ET) for x in e]
-        if len(e) % 2 or sum(sides) * 2 != len(e):
-            return False
-        # cyclic alternation: T-P-T-P-... around the closed trail.  Consecutive
-        # edges may share a vertex where two D-edges meet, so equality of
-        # *colours* at a vertex is allowed (deg-4 pass-through); what matters
-        # is that a walk is a closed trail with balanced colour counts and
-        # every maximal straight run has length <= 2 (D-MA-001 (B)).
-        if any(sides[i] == sides[i + 1] == sides[i + 2]
-               for i in range(len(e) - 2)):
-            return False
-        t_side += sum(sides)
-        used.update(frozenset(x) for x in e)
-    if used != Counter(frozenset(x) for x in SD):
-        return False
-    # number of T-edges lost = |C ∩ T| summed = |T \\ T'|
-    return t_side == len(ET & frozenset(SD))
+        for i, edge in enumerate(e):
+            if (len(edge) != 2 or edge != frozenset((w[i], w[i + 1]))
+                    or edge not in remaining or (edge in ET) == (e[i - 1] in ET)):
+                return False
+            remaining.remove(edge)
+    return not remaining
+
+
+def count_transition_systems(SD) -> int:
+    """``2**z`` for a two-tour difference, including one for the empty set."""
+    return 1 << count_trails(SD)
 
 
 def count_decompositions(SD) -> int:
-    """Number of distinct alternating-trail decompositions of ``SD`` = ``2^{z(D)}``.
-
-    ``z(D)`` = number of degree-4 vertices (D-MA-001 (C)).  ``0`` for ``SD``
-    empty or with ``z=0`` (exactly one decomposition, a single simple cycle).
-    """
-    d = degrees(SD)
-    if any(x not in (0, 2, 4) for x in d.values()):
-        _degen(d)
-    z = sum(1 for x in d.values() if x == 4)
-    return 1 << z
+    """Legacy alias: counts transition systems, NOT distinct edge partitions."""
+    return count_transition_systems(SD)
 
 
 # ---------------------------------------------------------------------------

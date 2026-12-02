@@ -1,0 +1,53 @@
+{
+  "bridged_triangles6": {
+    "C": 6,
+    "I": 6,
+    "I_optima": 1,
+    "S": 7,
+    "T": 7,
+    "T_optima": 4,
+    "U": 6,
+    "exact_forbidden": 9,
+    "exact_mandatory": 6,
+    "weak_sign_forbidden": 8
+  },
+  "matching4": {
+    "C": 6,
+    "I": 6,
+    "I_optima": 2,
+    "S": 6,
+    "T": 6,
+    "T_optima": 2,
+    "U": 4
+  },
+  "petersen10": {
+    "C": 10,
+    "I": 10,
+    "I_optima": 6,
+    "S": 10,
+    "T": 11,
+    "T_optima": 120,
+    "U": 10,
+    "exact_forbidden": 30,
+    "exact_mandatory": 0,
+    "min_allowed_cut": 3
+  },
+  "prism6": {
+    "C": 9,
+    "I": 10,
+    "I_optima": 9,
+    "S": 9,
+    "T": 10,
+    "T_optima": 9,
+    "U": 6
+  },
+  "uniform4": {
+    "C": 4,
+    "I": 4,
+    "I_optima": 3,
+    "S": 4,
+    "T": 4,
+    "T_optima": 3,
+    "U": 4
+  }
+}

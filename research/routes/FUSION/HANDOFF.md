@@ -1,0 +1,29 @@
+# FUSION handoff — bounded Round 3 block (2026-12-02, Asia/Shanghai)
+
+Start at [DR-FUSION-001](../../derivations/DR-FUSION-001-committed-overlay-search.md) and its scoped independent [AUD-V-004](../../audits/AUD-V-004-round-3-fusion-and-tool.md). This is the Round 3 mechanism based on `eea38e6` and the Round 3 carry-over records; no Round 4 solver evidence is used. [Notebook](../../notes/fusion-round3.md) records the checked controls and sources. No ALG promotion or timing run.
+
+## Mechanism and replay
+
+Search all tours in a fixed support `H=T∪C∪B` with locks `A⊆T`; branch on genuine final membership. Check degree, proper forced cycles and available connectivity; maintain one *ambient* fixed-root/fixed-price 1-tree for committed edges by LIFO swaps. Accept strict improvement with `LB≥UB` cutoff, preserve cutoff ties with `LB>UB`. A proper crossing is never deleted categorically: two positive actual matching gains imply the branch floor `ambient L(∅) + min(gain₁,gain₂)`. This is valid even if the improving splice is not a completion in the scope. Neither support nor locked consensus carries a global preservation claim.
+
+```sh
+set -o pipefail
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 taskset -c 17 python3 -B -m tsp.routes.fusion.micro | \
+  cmp - research/routes/FUSION/artifacts/round3-micro.json
+```
+
+[Code](../../../tsp/routes/fusion/micro.py) and [data](artifacts/round3-micro.json) use only the declared toy matrices/coordinates and incumbents. Compare `off / additive / joint` at exactly the same support, order and threshold; geometry adds a fourth flag. After each search, the verifier checks complete accepted sets, every prune against undirected permutation enumeration, joint values by exhaustive Prüfer interior trees × root pairs, and restoration of the parent basis on pop. The installed [M-E updater](../../../tsp/routes/r6_dual/joint_one_tree.py) is a read-only dependency.
+
+- K8 original MA: 2,509 one-trail neighbours, min 115 vs incumbent 108. The double flip costs 104; without the designated conditional bridge `27`, only the incumbent remains in scope. With it there are three feasible tours. A real branch through `{14,23}` under locks `{07,56}` has a 115 completion; additive 105, exact degree-two 2-factor floor 106, joint 109 against 108. Visits `73 / 73 / 47` in this forced-first order. With **all** agreements locked, the same pair is infeasible, so do not confuse that case with the numerical separation.
+- Rounded K5: joint 13 on a feasible crossing-pair branch, geometry 15 at cutoff 14; joint / joint+geometry visits `103 / 85`. Locked `3×4` rectangle: ambient hull 14 violates diagonal locks; the improved scoped tour is crossing at 16 (incumbent 18). At cutoff 16 strict returns no improvement, inclusive keeps 16. The MB rounding reversal keeps its unique crossing cost-9 tour; the minimum matching gain is −1 so the geometry guard does not fire.
+
+## Independent tests and follow-on (no timings)
+
+The first control below was run as [AUD-V-004](../../audits/AUD-V-004-round-3-fusion-and-tool.md); the 84-case grid is the next bounded validation, not evidence already collected.
+
+1. Independently recreate the K8 matrix and rectangle/reversal from the stated coordinates/classes (not by importing [micro.py](../../../tsp/routes/fusion/micro.py)). Enumerate undirected permutations and recompute forced values by *contracted* dense Prim plus exact root slot pricing; check all four force-set values for K8 and both inclusion orders. On K5 reconstruct the actual legal splice separately for every tour through `{03,14}`. Attack any prune with a better scoped tour or a lost tie; distinguish exact domains from a cutoff with an out-of-domain UB.
+2. If these pass, exhaust the 84 six-point subsets of the integer `3×3` grid, lex-label each, start from `T=012345`, and use nearest-round half-up lengths. For each, use two fixed supports (T plus symmetrised two nearest neighbors by `(cost,id)`; then add the lex-first missing bridge if any), locks `∅` or `{01}`, and `(root,π)=(0,0)` or `(5,(-5,0,3,-2,4,-1))`. Exercise both cutoffs. Enumerate all 60 tours per matrix and independently price every joint cutoff. For each geometric cutoff explicitly build one admissible splice and check the gain in the rounded objective even if the splice drops a lock or leaves support. Fail on any loss from the desired level set; retain zero-extra-cutoff cells. This bounds the experiment apart from implementation bugs.
+
+## Only if graduating to an ALG later
+
+Precondition: pass V, freeze a generator and verify that some joint-only cutoffs remain after cheap degree/subtour propagation; then compare extra feasible prunes, support coverage and work/decision as separate metrics. At fixed pre-generated parents/support/order/cap, ablate off vs conditioned singletons vs joint, and joint vs joint+geometry; also match the number of full bound builds. For candidate/bridge changes use unchanged LKH candidate round-trip, equally many random extra edges and equal-size alternative construction, never a different support for the bound ablation. If ordering is added use fixed and random equal-count schedules; never let a ranking prune. Require independent feasibility and reference-free producers. A later preregistration may target clustered `c1k/c5k` + uniform `u1k/u5k` dev, check `m5k` val once (seeds 1–3 both), and freeze held-out `c10k/u10k/m10k` test (seeds 1–5; use the [harness budget ladder](../../../tsp/harness.py#L336-L374)). No such split was run. Follow the [protocol](../../algorithm_eval_protocol.md) and [Lead gates](../../notes/lead-round3-evaluation-gates.md); include stock and dev-tuned LKH, LKH patching settings, EAX only in verified scope, and a sparse exact fixing/solving control. The possible claim is lower decision work and then improved `cost_at_budget` at equal budget, not novelty, coverage, or dominance inferred from a micro tree.

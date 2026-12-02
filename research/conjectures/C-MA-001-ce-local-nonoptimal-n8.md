@@ -1,5 +1,7 @@
 # C-MA-001 — A cycle-exchange-local non-optimal tour exists at n = 8
 
+**Round 3 archive note.** Below, the old derivation and `L-MA-003 §5` reference are historical. For the strict simple-cycle reading, the existence statement is true at `n=8` because [X-MA-001](../counterexamples/X-MA-001-n5-metric-2opt-local-nonoptimal.md) pads on a shared edge using [L-MA-004](../lemmas/L-MA-004-padding-locality.md). For unrestricted cyclic trails, a different first failure is actually at `n=8`; see [L-MA-005](../lemmas/L-MA-005-cyclic-trail-threshold.md).
+
 - **Type:** Conjecture
 - **Route:** M-A
 - **Owner:** math-graph
@@ -93,6 +95,10 @@ N_cyc neighbourhood a mathematically clean (if expensive) local-search operator.
    geometric claim, M-B territory).
 
 ## Correction history
+
+> (a failing instance at n=8) is implied by the n=5 witness padded to n=8 (L-MA-003 §5)
+
+The existence conclusion under the simple-cycle reading still holds, but the cited old padding is false. Replace it with [L-MA-004](../lemmas/L-MA-004-padding-locality.md); the separate trail reading is handled by [L-MA-005](../lemmas/L-MA-005-cyclic-trail-threshold.md).
 
 **Wrong sentences, quoted verbatim:**
 

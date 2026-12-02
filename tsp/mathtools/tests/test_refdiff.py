@@ -34,6 +34,26 @@ class CliTests(unittest.TestCase):
         self.assertIn("DIMENSION", proc.stderr)
         self.assertNotIn("Traceback", proc.stderr)
 
+    def test_rejects_malformed_tour_bodies(self):
+        original = SOLVER.read_text()
+        malformed = (
+            original.replace("1 3 2 5 4", "1 3 2 5 3"),  # duplicate
+            original.replace("1 3 2 5 4", "0 3 2 5 4"),  # TSPLIB is one-based
+            original.replace("1 3 2 5 4", "1 3 2 5 4 1"),  # repeated start
+            original.replace("TOUR_SECTION", "WRONG_SECTION"),
+            original.replace("-1\nEOF\n", "-1\n7\nEOF\n"),
+            original.replace("-1\nEOF\n", ""),
+        )
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "bad.tour"
+            for body in malformed:
+                with self.subTest(body=body):
+                    path.write_text(body)
+                    proc = run_cli(reference=path)
+                    self.assertEqual(proc.returncode, 2)
+                    self.assertEqual(proc.stdout, "")
+                    self.assertNotIn("Traceback", proc.stderr)
+
     def test_valid_tours_give_recomputed_costs(self):
         proc = run_cli()
         self.assertEqual(proc.returncode, 0, proc.stderr)
@@ -50,7 +70,8 @@ class CliTests(unittest.TestCase):
         # Brute-force oracle: enumerate undirected tours, then sweep thresholds
         # using BFS. No toolkit IO, transition tracing, or minimax relaxations.
         lines = INSTANCE.read_text().splitlines()
-        matrix = [list(map(int, row.split())) for row in lines[7:12]]
+        section = lines.index("EDGE_WEIGHT_SECTION")
+        matrix = [list(map(int, row.split())) for row in lines[section + 1:section + 6]]
         start, target = (0, 2, 1, 4, 3), (0, 1, 3, 4, 2)
         tours = [(0,) + p for p in itertools.permutations(range(1, 5)) if p[0] < p[-1]]
         edges = {t: {tuple(sorted(e)) for e in zip(t, t[1:] + t[:1])} for t in tours}
@@ -98,3 +119,89 @@ class CliTests(unittest.TestCase):
                 self.assertEqual(result["profile"]["costs"], profile)
                 self.assertEqual(result["profile"]["deltas"], [v - u for u, v in zip(profile, profile[1:])])
                 self.assertEqual(max(profile), height)
+
+    def test_caps_are_not_nonexistence_and_three_edge_move_is_atomic(self):
+        proc = run_cli("--paths", "all", "--transition-cap", "1", "--path-cap", "2")
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        rep = json.loads(proc.stdout)
+        self.assertEqual(rep["transition_status"], "capped")
+        self.assertEqual(rep["n_transition_systems"], 2)
+        self.assertEqual(rep["n_decompositions_observed"], 1)
+        self.assertIsNone(rep["n_decompositions"])
+        for scope in ("global", "support"):
+            self.assertEqual(rep["paths"][scope]["status"], "capped")
+            self.assertEqual(rep["paths"][scope]["candidates_examined"], 0)
+            self.assertIsNone(rep["paths"][scope]["height"])
+        self.assertEqual(rep["paths"]["decomposition"]["status"], "exact_unreachable")
+        proc = run_cli("--paths", "decomposition", "--move-k", "3")
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        path = json.loads(proc.stdout)["paths"]["decomposition"]
+        self.assertEqual(path["status"], "exact_path")
+        self.assertEqual(path["profile"]["costs"], [70, 69])
+        self.assertEqual(path["profile"]["exchange_sizes"], [3])
+
+
+class ReportTests(unittest.TestCase):
+    def test_selected_mask_keeps_a_disconnected_cover_out_of_path_states(self):
+        from tsp.mathtools.refdiff import diff_report
+
+        start, target = list(range(6)), [0, 1, 3, 5, 4, 2]
+        matrix = [[0 if i == j else 10 for j in start] for i in start]
+        rep = diff_report(matrix, start, target, transition_mask=3, paths="decomposition")
+        self.assertEqual(rep["degree4_vertices"], [2, 3])
+        self.assertEqual([row["mask"] for row in rep["per_transition"]], [0, 1, 2, 3])
+        self.assertEqual(rep["n_decompositions"], 2)
+        # The only possible split is {02,05,23,35} and {12,13,24,34};
+        # the first singleton produces two triangles, 012 and 345.
+        self.assertEqual([row["structure"] for row in rep["independent"]],
+                         ["disconnected_2_factor", "tour"])
+        path = rep["paths"]["decomposition"]
+        self.assertEqual((path["candidates_examined"], path["n_states"]), (4, 3))
+        self.assertEqual(path["profile"]["costs"], [60, 60, 60])
+        self.assertEqual(path["profile"]["exchange_sizes"], [2, 2])
+        other = diff_report(matrix, start, target, transition_mask=0, paths="decomposition")
+        self.assertEqual(other["paths"]["decomposition"]["status"], "exact_unreachable")
+        rotated = diff_report(matrix, start[::-1], target[2:] + target[:2],
+                              transition_mask=3, paths="decomposition")
+        self.assertEqual(rep, rotated)
+
+    def test_joint_non_hamiltonian_parts_and_subset_cap(self):
+        from tsp.mathtools.refdiff import diff_report
+        from tsp.mathtools.selftest import _COMPOSITE_D, _COMPOSITE_R, _COMPOSITE_T
+
+        args = (_COMPOSITE_D, _COMPOSITE_T, _COMPOSITE_R)
+        rep = diff_report(*args, paths="all", move_k=4)
+        self.assertEqual(rep["joint"][0]["gain"], 5)
+        self.assertEqual([row["structure"] for row in rep["independent"]],
+                         ["disconnected_2_factor"] * 2)
+        self.assertTrue(rep["joint_search"]["all_sizes_exhaustive"])
+        self.assertEqual(rep["paths"]["global"]["reason"], "global_n_limit")
+        self.assertEqual(rep["paths"]["decomposition"]["profile"]["exchange_sizes"], [4])
+        capped = diff_report(*args, subset_cap=0, paths="decomposition")
+        self.assertEqual(capped["joint"], [])
+        self.assertEqual(capped["joint_search"]["status"], "capped")
+        self.assertEqual(capped["paths"]["decomposition"]["status"], "exact_unreachable")
+        self.assertEqual(rep["combining"], [])
+
+    def test_rejects_invalid_matrix_and_tour_and_keeps_large_costs_exact(self):
+        from tsp.mathtools.refdiff import diff_report, verify_diff_report
+
+        big = 1 << 62
+        matrix = [[0, big, big], [big, 0, big], [big, big, 0]]
+        t = [0, 1, 2]
+        for bad in ([0, 1, 1], [0.0, 1, 2], [False, 1, 2], [0, 1], [1, 2, 3]):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                diff_report(matrix, t, bad)
+        for bad in ([[0, 1, 2]], [[0, 1, 1], [0, 0, 1], [1, 1, 0]],
+                    [[0.0, 1., 1.], [1., 0., 1.], [1., 1., 0.]]):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                diff_report(bad, t, t)
+        rep = diff_report(matrix, t, [2, 1, 0], paths="all")
+        self.assertTrue(verify_diff_report(rep, matrix))
+        self.assertEqual(rep["cost_solver"], 3 * big)
+        self.assertEqual(rep["k"], 0)
+        self.assertEqual(rep["n_transition_systems"], 1)
+        self.assertEqual(rep["n_decompositions"], 1)
+        for p in rep["paths"].values():
+            self.assertEqual(p["profile"]["costs"], [3 * big])
+            self.assertEqual(p["excess"], 0)

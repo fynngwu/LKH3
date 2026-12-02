@@ -5,10 +5,10 @@
 - **Route:** M-A
 - **Owner:** MA Round 3
 - **Date:** 2026-12-02
-- **Status:** proof-attempt
-- **Strength:** proof-sketch
+- **Status:** proved
+- **Strength:** proved
 - **Provenance:** [REDISCOVERED] (alternating splicing and a double-bridge-type wiring, derived directly here; no priority claim)
-- **Review:** unreviewed
+- **Review:** reviewed-by-AUD-V-002 (PASS)
 - **Dependencies:** [D-MA-001](../definitions/D-MA-001-alternating-cycle-decomposition.md), [D-MA-002](../definitions/D-MA-002-cycle-exchange-neighborhood.md), [T-MA-001](../theorems/T-MA-001-neighbour-cone-overlay.md), [L-MA-004](L-MA-004-padding-locality.md)
 
 ## Statement
@@ -43,7 +43,7 @@ The `n=8` witness refutes one-trail-local ⇒ optimal in general. K6 [X-MA-002](
 
 ## Status
 
-`proof-attempt` (2026-12-02): complete argument as written, awaiting V verification. Replaces the unqualified two-piece/single-trail assertions in DR-MA-001 and O-MA-001.
+`proved` (2026-12-02): [AUD-V-002](../audits/AUD-V-002-round-3-exchange-and-forcing.md) independently accepted the argument with its stated cyclic-trail convention. Replaces the unqualified two-piece/single-trail assertions in DR-MA-001 and O-MA-001.
 
 ## Dependencies
 
@@ -59,4 +59,4 @@ Classify the disconnected `D` at `n=8` admitting any compatible Hamiltonian inte
 
 ## Review Notes
 
-V: recheck the merge switch, minimal non-isolated component argument, and the two subtours and all-other-tour inequality independently.
+[AUD-V-002](../audits/AUD-V-002-round-3-exchange-and-forcing.md) passes the switching proof, the strict-metric eight-vertex example, and the stated raw rotation criterion. It does not apply them to operational LKH reachability.

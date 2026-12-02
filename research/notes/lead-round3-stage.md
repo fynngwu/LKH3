@@ -4,12 +4,13 @@
 - Routing map and budgets: [execution record](round3-execution.md). The active
   ceiling is eight; V and TOOL/FUSION rotate. All historical prior-agent
   in-memory assertions are subordinate to their durable artifacts and [AUD-V](../audits/README.md).
-- Integration checks verified at the interim checkpoint: all three frozen V
-  JSON controls reproduced from the immutable base; Lead K4 and planar grid
-  JSONs matched; MB and MC JSONs reproduced; MG five-model exact fixtures matched;
-  MD cached counts, independent threshold BFS and strict integer kick witness
-  passed; the ME integer update checker passed. The final verification should
-  run the same checks plus TOOL and FUSION on the staged snapshot.
+- Integration checks: all four frozen V controls reproduce from the immutable
+  base. The Lead K4 and planar grid, MB, MC, MG and ME artifacts replay; MD's
+  census, threshold BFS and strict metric kick checks pass. MF's deterministic
+  controls and retained-archive/format audit reproduce. TOOL's offline smoke,
+  8 targeted tests and 114 toolkit checks pass; the FUSION prototype matches
+  its archived micro evidence. These author-tool integration checks are in
+  addition to, not substitutes for, the independent audit proofs.
 - The [base auditor](../audits/AUD-V-001-round-2-baseline.md) separated true
   conclusions with bad proofs from false conclusions. The original proof, old
   experiment, replacement proof and replacement algorithm are different review
@@ -20,9 +21,7 @@
   certificate with reversible updates, and non-identifiability of long-run
   perturbation value from immediate gain. Keep the standing no-leakage rule
   through offline controls and comparators.
-- Remaining archive checklist: finish V and FUSION claim-specific reviews,
-  reconcile [index](../INDEX-ROUND3.md) and generated [graph](../registry/graph.md),
-  confirm own and independent fixture reruns, stage an explicit working-tree
-  scope (no ignored raw logs, tours or binaries), check for secrets, commit and
-  verify `origin/master`, record the pushed **research** hash in the append-only
-  [Lead log](lead-log.md), push the archive receipt if writing it separately.
+- The closing [index](../INDEX-ROUND3.md) and generated [dependency graph](../registry/graph.md)
+  record the explicit audit scopes and open questions. The [Lead log](lead-log.md)
+  records the actual remote archive receipt; concurrent Round 4 local changes
+  are not part of the Round 3 staging scope.

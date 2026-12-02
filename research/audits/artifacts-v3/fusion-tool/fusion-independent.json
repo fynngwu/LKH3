@@ -1,0 +1,1644 @@
+{
+  "K8": {
+    "agreement": {
+      "accepted": [
+        [
+          104,
+          "05634127"
+        ]
+      ],
+      "ambient": 104,
+      "full_tour_count": 2520,
+      "modes": {
+        "additive": {
+          "named_cutoffs": [],
+          "prunes_with_tour_completions": 1,
+          "visited": 33
+        },
+        "joint": {
+          "named_cutoffs": [],
+          "prunes_with_tour_completions": 1,
+          "visited": 33
+        },
+        "off": {
+          "named_cutoffs": [],
+          "prunes_with_tour_completions": 0,
+          "visited": 33
+        }
+      },
+      "pi": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "root": 0,
+      "scoped_tours": [
+        [
+          104,
+          "05634127"
+        ],
+        [
+          108,
+          "01234567"
+        ]
+      ],
+      "ub": 108
+    },
+    "augmented": {
+      "accepted": [
+        [
+          104,
+          "05634127"
+        ]
+      ],
+      "ambient": 104,
+      "full_tour_count": 2520,
+      "modes": {
+        "additive": {
+          "named_cutoffs": [],
+          "prunes_with_tour_completions": 1,
+          "visited": 73
+        },
+        "joint": {
+          "named_cutoffs": [
+            [
+              "joint",
+              109
+            ]
+          ],
+          "prunes_with_tour_completions": 2,
+          "visited": 47
+        },
+        "off": {
+          "named_cutoffs": [],
+          "prunes_with_tour_completions": 0,
+          "visited": 73
+        }
+      },
+      "pi": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "probe": {
+        "additive": 105,
+        "completions": [
+          [
+            115,
+            "01456327"
+          ]
+        ],
+        "covers": [
+          [
+            106,
+            [
+              "0567",
+              "1234"
+            ]
+          ],
+          [
+            115,
+            [
+              "01234567"
+            ]
+          ]
+        ],
+        "force_values": [
+          {
+            "basis": [
+              "05",
+              "07",
+              "12",
+              "14",
+              "27",
+              "34",
+              "36",
+              "56"
+            ],
+            "bound": 104,
+            "forced": []
+          },
+          {
+            "basis": [
+              "05",
+              "07",
+              "12",
+              "14",
+              "27",
+              "34",
+              "36",
+              "56"
+            ],
+            "bound": 104,
+            "forced": [
+              "07",
+              "56"
+            ]
+          },
+          {
+            "basis": [
+              "05",
+              "07",
+              "12",
+              "14",
+              "27",
+              "34",
+              "36",
+              "56"
+            ],
+            "bound": 104,
+            "forced": [
+              "07",
+              "14",
+              "56"
+            ]
+          },
+          {
+            "basis": [
+              "05",
+              "07",
+              "12",
+              "23",
+              "27",
+              "34",
+              "36",
+              "56"
+            ],
+            "bound": 105,
+            "forced": [
+              "07",
+              "23",
+              "56"
+            ]
+          },
+          {
+            "basis": [
+              "05",
+              "07",
+              "12",
+              "14",
+              "23",
+              "27",
+              "36",
+              "56"
+            ],
+            "bound": 109,
+            "forced": [
+              "07",
+              "14",
+              "23",
+              "56"
+            ]
+          }
+        ]
+      },
+      "root": 0,
+      "scoped_tours": [
+        [
+          104,
+          "05634127"
+        ],
+        [
+          108,
+          "01234567"
+        ],
+        [
+          115,
+          "01456327"
+        ]
+      ],
+      "ub": 108
+    },
+    "flip_components": [
+      [
+        "0567",
+        "1234"
+      ],
+      [
+        "0127",
+        "3456"
+      ],
+      [
+        "01234567"
+      ]
+    ],
+    "no_bridge": {
+      "accepted": [],
+      "ambient": 104,
+      "full_tour_count": 2520,
+      "modes": {
+        "additive": {
+          "named_cutoffs": [],
+          "prunes_with_tour_completions": 1,
+          "visited": 37
+        },
+        "joint": {
+          "named_cutoffs": [],
+          "prunes_with_tour_completions": 1,
+          "visited": 21
+        },
+        "off": {
+          "named_cutoffs": [],
+          "prunes_with_tour_completions": 0,
+          "visited": 37
+        }
+      },
+      "pi": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "root": 0,
+      "scoped_tours": [
+        [
+          108,
+          "01234567"
+        ]
+      ],
+      "ub": 108
+    },
+    "one_trail": [
+      2509,
+      115
+    ],
+    "signed": {
+      "accepted": [
+        [
+          104,
+          "05634127"
+        ],
+        [
+          108,
+          "01234567"
+        ]
+      ],
+      "ambient": 13,
+      "full_tour_count": 2520,
+      "modes": {
+        "additive": {
+          "named_cutoffs": [],
+          "prunes_with_tour_completions": 0,
+          "visited": 73
+        },
+        "joint": {
+          "named_cutoffs": [],
+          "prunes_with_tour_completions": 1,
+          "visited": 73
+        },
+        "off": {
+          "named_cutoffs": [],
+          "prunes_with_tour_completions": 0,
+          "visited": 73
+        }
+      },
+      "pi": [
+        -16,
+        6,
+        4,
+        -21,
+        1,
+        6,
+        0,
+        7
+      ],
+      "root": 4,
+      "scoped_tours": [
+        [
+          104,
+          "05634127"
+        ],
+        [
+          108,
+          "01234567"
+        ],
+        [
+          115,
+          "01456327"
+        ]
+      ],
+      "ub": 108
+    },
+    "strict_improvers_full": [
+      [
+        104,
+        "05634127"
+      ]
+    ],
+    "triangle_margin": 5
+  },
+  "rectangle": {
+    "accepted": [
+      [
+        16,
+        "0132"
+      ]
+    ],
+    "ambient": 14,
+    "crossings": [
+      {
+        "matching_gains": [
+          4,
+          2
+        ],
+        "min_gain": 2,
+        "pair": [
+          "02",
+          "13"
+        ],
+        "splice_rows": [
+          {
+            "add": [
+              "03",
+              "12"
+            ],
+            "cost": 16,
+            "gain": 2,
+            "other_add": [
+              "01",
+              "23"
+            ],
+            "other_gain": 4,
+            "other_repeats_residual_edge": true,
+            "splice": "0123",
+            "splice_cost": 14,
+            "splice_in_scope": false,
+            "splice_respects_locks": false,
+            "splice_uses_only_support": true,
+            "tour": "0132"
+          },
+          {
+            "add": [
+              "01",
+              "23"
+            ],
+            "cost": 18,
+            "gain": 4,
+            "other_add": [
+              "03",
+              "12"
+            ],
+            "other_gain": 2,
+            "other_repeats_residual_edge": true,
+            "splice": "0123",
+            "splice_cost": 14,
+            "splice_in_scope": false,
+            "splice_respects_locks": false,
+            "splice_uses_only_support": true,
+            "tour": "0213"
+          }
+        ]
+      }
+    ],
+    "full_tour_count": 3,
+    "modes": {
+      "additive": {
+        "named_cutoffs": [],
+        "prunes_with_tour_completions": 1,
+        "visited": 13
+      },
+      "geometry": {
+        "named_cutoffs": [],
+        "prunes_with_tour_completions": 1,
+        "visited": 13
+      },
+      "joint": {
+        "named_cutoffs": [],
+        "prunes_with_tour_completions": 1,
+        "visited": 13
+      },
+      "off": {
+        "named_cutoffs": [],
+        "prunes_with_tour_completions": 0,
+        "visited": 13
+      }
+    },
+    "pi": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "root": 0,
+    "scoped_tours": [
+      [
+        16,
+        "0132"
+      ],
+      [
+        18,
+        "0213"
+      ]
+    ],
+    "ub": 18
+  },
+  "rectangle_inclusive_at_16": {
+    "accepted": [
+      [
+        16,
+        "0132"
+      ]
+    ],
+    "ambient": 14,
+    "crossings": [
+      {
+        "matching_gains": [
+          4,
+          2
+        ],
+        "min_gain": 2,
+        "pair": [
+          "02",
+          "13"
+        ],
+        "splice_rows": [
+          {
+            "add": [
+              "03",
+              "12"
+            ],
+            "cost": 16,
+            "gain": 2,
+            "other_add": [
+              "01",
+              "23"
+            ],
+            "other_gain": 4,
+            "other_repeats_residual_edge": true,
+            "splice": "0123",
+            "splice_cost": 14,
+            "splice_in_scope": false,
+            "splice_respects_locks": false,
+            "splice_uses_only_support": true,
+            "tour": "0132"
+          },
+          {
+            "add": [
+              "01",
+              "23"
+            ],
+            "cost": 18,
+            "gain": 4,
+            "other_add": [
+              "03",
+              "12"
+            ],
+            "other_gain": 2,
+            "other_repeats_residual_edge": true,
+            "splice": "0123",
+            "splice_cost": 14,
+            "splice_in_scope": false,
+            "splice_respects_locks": false,
+            "splice_uses_only_support": true,
+            "tour": "0213"
+          }
+        ]
+      }
+    ],
+    "full_tour_count": 3,
+    "modes": {
+      "additive": {
+        "named_cutoffs": [],
+        "prunes_with_tour_completions": 1,
+        "visited": 11
+      },
+      "geometry": {
+        "named_cutoffs": [],
+        "prunes_with_tour_completions": 1,
+        "visited": 11
+      },
+      "joint": {
+        "named_cutoffs": [],
+        "prunes_with_tour_completions": 1,
+        "visited": 11
+      },
+      "off": {
+        "named_cutoffs": [],
+        "prunes_with_tour_completions": 0,
+        "visited": 13
+      }
+    },
+    "pi": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "root": 0,
+    "scoped_tours": [
+      [
+        16,
+        "0132"
+      ],
+      [
+        18,
+        "0213"
+      ]
+    ],
+    "ub": 16
+  },
+  "rectangle_joint_at_diagonals": 16,
+  "rectangle_outside_support_inclusive": {
+    "accepted": [
+      [
+        16,
+        "0132"
+      ]
+    ],
+    "ambient": 14,
+    "crossings": [
+      {
+        "matching_gains": [
+          4,
+          2
+        ],
+        "min_gain": 2,
+        "pair": [
+          "02",
+          "13"
+        ],
+        "splice_rows": [
+          {
+            "add": [
+              "03",
+              "12"
+            ],
+            "cost": 16,
+            "gain": 2,
+            "other_add": [
+              "01",
+              "23"
+            ],
+            "other_gain": 4,
+            "other_repeats_residual_edge": true,
+            "splice": "0123",
+            "splice_cost": 14,
+            "splice_in_scope": false,
+            "splice_respects_locks": false,
+            "splice_uses_only_support": false,
+            "tour": "0132"
+          }
+        ]
+      }
+    ],
+    "full_tour_count": 3,
+    "modes": {
+      "additive": {
+        "named_cutoffs": [],
+        "prunes_with_tour_completions": 0,
+        "visited": 5
+      },
+      "geometry": {
+        "named_cutoffs": [],
+        "prunes_with_tour_completions": 0,
+        "visited": 5
+      },
+      "joint": {
+        "named_cutoffs": [],
+        "prunes_with_tour_completions": 0,
+        "visited": 5
+      },
+      "off": {
+        "named_cutoffs": [],
+        "prunes_with_tour_completions": 0,
+        "visited": 5
+      }
+    },
+    "pi": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "root": 0,
+    "scoped_tours": [
+      [
+        16,
+        "0132"
+      ]
+    ],
+    "ub": 16
+  },
+  "rectangle_strict_at_16": {
+    "accepted": [],
+    "ambient": 14,
+    "crossings": [
+      {
+        "matching_gains": [
+          4,
+          2
+        ],
+        "min_gain": 2,
+        "pair": [
+          "02",
+          "13"
+        ],
+        "splice_rows": [
+          {
+            "add": [
+              "03",
+              "12"
+            ],
+            "cost": 16,
+            "gain": 2,
+            "other_add": [
+              "01",
+              "23"
+            ],
+            "other_gain": 4,
+            "other_repeats_residual_edge": true,
+            "splice": "0123",
+            "splice_cost": 14,
+            "splice_in_scope": false,
+            "splice_respects_locks": false,
+            "splice_uses_only_support": true,
+            "tour": "0132"
+          },
+          {
+            "add": [
+              "01",
+              "23"
+            ],
+            "cost": 18,
+            "gain": 4,
+            "other_add": [
+              "03",
+              "12"
+            ],
+            "other_gain": 2,
+            "other_repeats_residual_edge": true,
+            "splice": "0123",
+            "splice_cost": 14,
+            "splice_in_scope": false,
+            "splice_respects_locks": false,
+            "splice_uses_only_support": true,
+            "tour": "0213"
+          }
+        ]
+      }
+    ],
+    "full_tour_count": 3,
+    "modes": {
+      "additive": {
+        "named_cutoffs": [],
+        "prunes_with_tour_completions": 1,
+        "visited": 1
+      },
+      "geometry": {
+        "named_cutoffs": [],
+        "prunes_with_tour_completions": 1,
+        "visited": 1
+      },
+      "joint": {
+        "named_cutoffs": [],
+        "prunes_with_tour_completions": 1,
+        "visited": 1
+      },
+      "off": {
+        "named_cutoffs": [],
+        "prunes_with_tour_completions": 0,
+        "visited": 13
+      }
+    },
+    "pi": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "root": 0,
+    "scoped_tours": [
+      [
+        16,
+        "0132"
+      ],
+      [
+        18,
+        "0213"
+      ]
+    ],
+    "ub": 16
+  },
+  "rounded_K5": {
+    "accepted": [
+      [
+        13,
+        "01234"
+      ]
+    ],
+    "ambient": 13,
+    "crossings": [
+      {
+        "matching_gains": [
+          2,
+          2
+        ],
+        "min_gain": 2,
+        "pair": [
+          "03",
+          "14"
+        ],
+        "splice_rows": [
+          {
+            "add": [
+              "04",
+              "13"
+            ],
+            "cost": 16,
+            "gain": 2,
+            "other_add": [
+              "01",
+              "34"
+            ],
+            "other_gain": 2,
+            "other_repeats_residual_edge": true,
+            "splice": "01324",
+            "splice_cost": 14,
+            "splice_in_scope": true,
+            "splice_respects_locks": true,
+            "splice_uses_only_support": true,
+            "tour": "01423"
+          },
+          {
+            "add": [
+              "04",
+              "13"
+            ],
+            "cost": 18,
+            "gain": 2,
+            "other_add": [
+              "01",
+              "34"
+            ],
+            "other_gain": 2,
+            "other_repeats_residual_edge": true,
+            "splice": "02134",
+            "splice_cost": 16,
+            "splice_in_scope": true,
+            "splice_respects_locks": true,
+            "splice_uses_only_support": true,
+            "tour": "02143"
+          },
+          {
+            "add": [
+              "01",
+              "34"
+            ],
+            "cost": 19,
+            "gain": 2,
+            "other_add": [
+              "04",
+              "13"
+            ],
+            "other_gain": 2,
+            "other_repeats_residual_edge": true,
+            "splice": "01342",
+            "splice_cost": 17,
+            "splice_in_scope": true,
+            "splice_respects_locks": true,
+            "splice_uses_only_support": true,
+            "tour": "02413"
+          },
+          {
+            "add": [
+              "01",
+              "34"
+            ],
+            "cost": 15,
+            "gain": 2,
+            "other_add": [
+              "04",
+              "13"
+            ],
+            "other_gain": 2,
+            "other_repeats_residual_edge": true,
+            "splice": "01234",
+            "splice_cost": 13,
+            "splice_in_scope": true,
+            "splice_respects_locks": true,
+            "splice_uses_only_support": true,
+            "tour": "03214"
+          }
+        ]
+      },
+      {
+        "matching_gains": [
+          1,
+          4
+        ],
+        "min_gain": 1,
+        "pair": [
+          "03",
+          "24"
+        ],
+        "splice_rows": [
+          {
+            "add": [
+              "04",
+              "23"
+            ],
+            "cost": 17,
+            "gain": 4,
+            "other_add": [
+              "02",
+              "34"
+            ],
+            "other_gain": 1,
+            "other_repeats_residual_edge": true,
+            "splice": "01234",
+            "splice_cost": 13,
+            "splice_in_scope": true,
+            "splice_respects_locks": true,
+            "splice_uses_only_support": true,
+            "tour": "01243"
+          },
+          {
+            "add": [
+              "02",
+              "34"
+            ],
+            "cost": 16,
+            "gain": 1,
+            "other_add": [
+              "04",
+              "23"
+            ],
+            "other_gain": 4,
+            "other_repeats_residual_edge": true,
+            "splice": "01432",
+            "splice_cost": 15,
+            "splice_in_scope": true,
+            "splice_respects_locks": true,
+            "splice_uses_only_support": true,
+            "tour": "01423"
+          },
+          {
+            "add": [
+              "04",
+              "23"
+            ],
+            "cost": 19,
+            "gain": 4,
+            "other_add": [
+              "02",
+              "34"
+            ],
+            "other_gain": 1,
+            "other_repeats_residual_edge": true,
+            "splice": "02314",
+            "splice_cost": 15,
+            "splice_in_scope": true,
+            "splice_respects_locks": true,
+            "splice_uses_only_support": true,
+            "tour": "02413"
+          },
+          {
+            "add": [
+              "02",
+              "34"
+            ],
+            "cost": 17,
+            "gain": 1,
+            "other_add": [
+              "04",
+              "23"
+            ],
+            "other_gain": 4,
+            "other_repeats_residual_edge": true,
+            "splice": "02134",
+            "splice_cost": 16,
+            "splice_in_scope": true,
+            "splice_respects_locks": true,
+            "splice_uses_only_support": true,
+            "tour": "03124"
+          }
+        ]
+      },
+      {
+        "matching_gains": [
+          1,
+          2
+        ],
+        "min_gain": 1,
+        "pair": [
+          "13",
+          "24"
+        ],
+        "splice_rows": [
+          {
+            "add": [
+              "12",
+              "34"
+            ],
+            "cost": 14,
+            "gain": 1,
+            "other_add": [
+              "14",
+              "23"
+            ],
+            "other_gain": 2,
+            "other_repeats_residual_edge": true,
+            "splice": "01234",
+            "splice_cost": 13,
+            "splice_in_scope": true,
+            "splice_respects_locks": true,
+            "splice_uses_only_support": true,
+            "tour": "01324"
+          },
+          {
+            "add": [
+              "14",
+              "23"
+            ],
+            "cost": 17,
+            "gain": 2,
+            "other_add": [
+              "12",
+              "34"
+            ],
+            "other_gain": 1,
+            "other_repeats_residual_edge": true,
+            "splice": "01432",
+            "splice_cost": 15,
+            "splice_in_scope": true,
+            "splice_respects_locks": true,
+            "splice_uses_only_support": true,
+            "tour": "01342"
+          },
+          {
+            "add": [
+              "12",
+              "34"
+            ],
+            "cost": 19,
+            "gain": 1,
+            "other_add": [
+              "14",
+              "23"
+            ],
+            "other_gain": 2,
+            "other_repeats_residual_edge": true,
+            "splice": "02143",
+            "splice_cost": 18,
+            "splice_in_scope": true,
+            "splice_respects_locks": true,
+            "splice_uses_only_support": true,
+            "tour": "02413"
+          },
+          {
+            "add": [
+              "14",
+              "23"
+            ],
+            "cost": 17,
+            "gain": 2,
+            "other_add": [
+              "12",
+              "34"
+            ],
+            "other_gain": 1,
+            "other_repeats_residual_edge": true,
+            "splice": "03214",
+            "splice_cost": 15,
+            "splice_in_scope": true,
+            "splice_respects_locks": true,
+            "splice_uses_only_support": true,
+            "tour": "03124"
+          }
+        ]
+      }
+    ],
+    "full_tour_count": 12,
+    "modes": {
+      "additive": {
+        "named_cutoffs": [],
+        "prunes_with_tour_completions": 6,
+        "visited": 163
+      },
+      "geometry": {
+        "named_cutoffs": [
+          [
+            "geometry",
+            15
+          ]
+        ],
+        "prunes_with_tour_completions": 8,
+        "visited": 85
+      },
+      "joint": {
+        "named_cutoffs": [],
+        "prunes_with_tour_completions": 10,
+        "visited": 103
+      },
+      "off": {
+        "named_cutoffs": [],
+        "prunes_with_tour_completions": 0,
+        "visited": 167
+      }
+    },
+    "pi": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "probe": {
+      "additive": 13,
+      "completions": [
+        [
+          15,
+          "03214"
+        ],
+        [
+          16,
+          "01423"
+        ],
+        [
+          18,
+          "02143"
+        ],
+        [
+          19,
+          "02413"
+        ]
+      ],
+      "covers": [
+        [
+          15,
+          [
+            "01234"
+          ]
+        ],
+        [
+          16,
+          [
+            "01234"
+          ]
+        ],
+        [
+          18,
+          [
+            "01234"
+          ]
+        ],
+        [
+          19,
+          [
+            "01234"
+          ]
+        ]
+      ],
+      "force_values": [
+        {
+          "basis": [
+            "01",
+            "02",
+            "12",
+            "14",
+            "23"
+          ],
+          "bound": 13,
+          "forced": []
+        },
+        {
+          "basis": [
+            "01",
+            "02",
+            "12",
+            "14",
+            "23"
+          ],
+          "bound": 13,
+          "forced": []
+        },
+        {
+          "basis": [
+            "01",
+            "03",
+            "12",
+            "14",
+            "23"
+          ],
+          "bound": 13,
+          "forced": [
+            "03"
+          ]
+        },
+        {
+          "basis": [
+            "01",
+            "02",
+            "12",
+            "14",
+            "23"
+          ],
+          "bound": 13,
+          "forced": [
+            "14"
+          ]
+        },
+        {
+          "basis": [
+            "01",
+            "03",
+            "12",
+            "14",
+            "23"
+          ],
+          "bound": 13,
+          "forced": [
+            "03",
+            "14"
+          ]
+        }
+      ]
+    },
+    "root": 0,
+    "scoped_tours": [
+      [
+        13,
+        "01234"
+      ],
+      [
+        14,
+        "01324"
+      ],
+      [
+        15,
+        "01432"
+      ],
+      [
+        15,
+        "02314"
+      ],
+      [
+        15,
+        "03214"
+      ],
+      [
+        16,
+        "01423"
+      ],
+      [
+        16,
+        "02134"
+      ],
+      [
+        17,
+        "01243"
+      ],
+      [
+        17,
+        "01342"
+      ],
+      [
+        17,
+        "03124"
+      ],
+      [
+        18,
+        "02143"
+      ],
+      [
+        19,
+        "02413"
+      ]
+    ],
+    "ub": 14
+  },
+  "rounded_K5_outside_support": {
+    "accepted": [],
+    "ambient": 13,
+    "crossings": [
+      {
+        "matching_gains": [
+          2,
+          2
+        ],
+        "min_gain": 2,
+        "pair": [
+          "03",
+          "14"
+        ],
+        "splice_rows": [
+          {
+            "add": [
+              "04",
+              "13"
+            ],
+            "cost": 16,
+            "gain": 2,
+            "other_add": [
+              "01",
+              "34"
+            ],
+            "other_gain": 2,
+            "other_repeats_residual_edge": true,
+            "splice": "01324",
+            "splice_cost": 14,
+            "splice_in_scope": true,
+            "splice_respects_locks": true,
+            "splice_uses_only_support": true,
+            "tour": "01423"
+          },
+          {
+            "add": [
+              "01",
+              "34"
+            ],
+            "cost": 15,
+            "gain": 2,
+            "other_add": [
+              "04",
+              "13"
+            ],
+            "other_gain": 2,
+            "other_repeats_residual_edge": true,
+            "splice": "01234",
+            "splice_cost": 13,
+            "splice_in_scope": false,
+            "splice_respects_locks": true,
+            "splice_uses_only_support": false,
+            "tour": "03214"
+          }
+        ]
+      },
+      {
+        "matching_gains": [
+          1,
+          4
+        ],
+        "min_gain": 1,
+        "pair": [
+          "03",
+          "24"
+        ],
+        "splice_rows": [
+          {
+            "add": [
+              "02",
+              "34"
+            ],
+            "cost": 16,
+            "gain": 1,
+            "other_add": [
+              "04",
+              "23"
+            ],
+            "other_gain": 4,
+            "other_repeats_residual_edge": true,
+            "splice": "01432",
+            "splice_cost": 15,
+            "splice_in_scope": false,
+            "splice_respects_locks": true,
+            "splice_uses_only_support": false,
+            "tour": "01423"
+          },
+          {
+            "add": [
+              "02",
+              "34"
+            ],
+            "cost": 17,
+            "gain": 1,
+            "other_add": [
+              "04",
+              "23"
+            ],
+            "other_gain": 4,
+            "other_repeats_residual_edge": true,
+            "splice": "02134",
+            "splice_cost": 16,
+            "splice_in_scope": false,
+            "splice_respects_locks": true,
+            "splice_uses_only_support": false,
+            "tour": "03124"
+          }
+        ]
+      },
+      {
+        "matching_gains": [
+          1,
+          2
+        ],
+        "min_gain": 1,
+        "pair": [
+          "13",
+          "24"
+        ],
+        "splice_rows": [
+          {
+            "add": [
+              "12",
+              "34"
+            ],
+            "cost": 14,
+            "gain": 1,
+            "other_add": [
+              "14",
+              "23"
+            ],
+            "other_gain": 2,
+            "other_repeats_residual_edge": true,
+            "splice": "01234",
+            "splice_cost": 13,
+            "splice_in_scope": false,
+            "splice_respects_locks": true,
+            "splice_uses_only_support": false,
+            "tour": "01324"
+          },
+          {
+            "add": [
+              "14",
+              "23"
+            ],
+            "cost": 17,
+            "gain": 2,
+            "other_add": [
+              "12",
+              "34"
+            ],
+            "other_gain": 1,
+            "other_repeats_residual_edge": true,
+            "splice": "03214",
+            "splice_cost": 15,
+            "splice_in_scope": true,
+            "splice_respects_locks": true,
+            "splice_uses_only_support": true,
+            "tour": "03124"
+          }
+        ]
+      }
+    ],
+    "full_tour_count": 12,
+    "modes": {
+      "additive": {
+        "named_cutoffs": [],
+        "prunes_with_tour_completions": 3,
+        "visited": 61
+      },
+      "geometry": {
+        "named_cutoffs": [
+          [
+            "geometry",
+            15
+          ]
+        ],
+        "prunes_with_tour_completions": 3,
+        "visited": 31
+      },
+      "joint": {
+        "named_cutoffs": [],
+        "prunes_with_tour_completions": 4,
+        "visited": 45
+      },
+      "off": {
+        "named_cutoffs": [],
+        "prunes_with_tour_completions": 0,
+        "visited": 61
+      }
+    },
+    "pi": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "probe": {
+      "additive": 13,
+      "completions": [
+        [
+          15,
+          "03214"
+        ],
+        [
+          16,
+          "01423"
+        ]
+      ],
+      "covers": [
+        [
+          15,
+          [
+            "01234"
+          ]
+        ],
+        [
+          16,
+          [
+            "01234"
+          ]
+        ]
+      ],
+      "force_values": [
+        {
+          "basis": [
+            "01",
+            "02",
+            "12",
+            "14",
+            "23"
+          ],
+          "bound": 13,
+          "forced": []
+        },
+        {
+          "basis": [
+            "01",
+            "02",
+            "12",
+            "14",
+            "23"
+          ],
+          "bound": 13,
+          "forced": []
+        },
+        {
+          "basis": [
+            "01",
+            "03",
+            "12",
+            "14",
+            "23"
+          ],
+          "bound": 13,
+          "forced": [
+            "03"
+          ]
+        },
+        {
+          "basis": [
+            "01",
+            "02",
+            "12",
+            "14",
+            "23"
+          ],
+          "bound": 13,
+          "forced": [
+            "14"
+          ]
+        },
+        {
+          "basis": [
+            "01",
+            "03",
+            "12",
+            "14",
+            "23"
+          ],
+          "bound": 13,
+          "forced": [
+            "03",
+            "14"
+          ]
+        }
+      ]
+    },
+    "root": 0,
+    "scoped_tours": [
+      [
+        14,
+        "01324"
+      ],
+      [
+        15,
+        "03214"
+      ],
+      [
+        16,
+        "01423"
+      ],
+      [
+        17,
+        "03124"
+      ]
+    ],
+    "ub": 14
+  },
+  "rounding_reversal_K4": {
+    "accepted": [
+      [
+        9,
+        "0123"
+      ]
+    ],
+    "ambient": 8,
+    "crossings": [
+      {
+        "matching_gains": [
+          3,
+          -1
+        ],
+        "min_gain": -1,
+        "pair": [
+          "03",
+          "12"
+        ],
+        "splice_rows": [
+          {
+            "add": [
+              "02",
+              "13"
+            ],
+            "cost": 9,
+            "gain": -1,
+            "other_add": [
+              "01",
+              "23"
+            ],
+            "other_gain": 3,
+            "other_repeats_residual_edge": true,
+            "splice": "0132",
+            "splice_cost": 10,
+            "splice_in_scope": true,
+            "splice_respects_locks": true,
+            "splice_uses_only_support": true,
+            "tour": "0123"
+          },
+          {
+            "add": [
+              "01",
+              "23"
+            ],
+            "cost": 13,
+            "gain": 3,
+            "other_add": [
+              "02",
+              "13"
+            ],
+            "other_gain": -1,
+            "other_repeats_residual_edge": true,
+            "splice": "0132",
+            "splice_cost": 10,
+            "splice_in_scope": true,
+            "splice_respects_locks": true,
+            "splice_uses_only_support": true,
+            "tour": "0213"
+          }
+        ]
+      }
+    ],
+    "full_tour_count": 3,
+    "modes": {
+      "additive": {
+        "named_cutoffs": [],
+        "prunes_with_tour_completions": 2,
+        "visited": 15
+      },
+      "geometry": {
+        "named_cutoffs": [],
+        "prunes_with_tour_completions": 2,
+        "visited": 15
+      },
+      "joint": {
+        "named_cutoffs": [],
+        "prunes_with_tour_completions": 2,
+        "visited": 15
+      },
+      "off": {
+        "named_cutoffs": [],
+        "prunes_with_tour_completions": 0,
+        "visited": 29
+      }
+    },
+    "pi": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "root": 0,
+    "scoped_tours": [
+      [
+        9,
+        "0123"
+      ],
+      [
+        10,
+        "0132"
+      ],
+      [
+        13,
+        "0213"
+      ]
+    ],
+    "ub": 10
+  }
+}

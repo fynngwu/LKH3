@@ -4,10 +4,10 @@
 - **Route:** M-D
 - **Owner:** route-md (Round 3)
 - **Date:** 2026-12-02
-- **Status:** proof-attempt
-- **Strength:** proof-sketch
+- **Status:** proved
+- **Strength:** proved
 - **Provenance:** [REDISCOVERED] elementary uncrossing and line-cut counting; scoped here to exact costs and tolerance, no priority claim.
-- **Review:** unreviewed
+- **Review:** reviewed-by-AUD-V-003 (PASS, mathematical statement)
 - **Dependencies:** [D-MD-001](../definitions/D-MD-001-tour-state-space-and-2opt-move-graph.md), [L-MD-001](L-MD-001-deterministic-descent-basins.md), [L-MD-002](L-MD-002-minimax-and-activation-barriers.md)
 
 ## Statement
@@ -40,7 +40,7 @@ Part (i) gives the thin strictly convex counterexample at every positive toleran
 
 ## Status
 
-Proof-attempt / proof-sketch, 2026-12-02. Arguments written in full; pending V. Uncrossing is justified directly, without relying on the old antipodal wording in M-B.
+`proved` (2026-12-02), scoped by [AUD-V-003](../audits/AUD-V-003-round-3-geometry-ensembles-and-faces.md). Strictly convex exact-scope statement and collinear count, tolerance and plateau clauses.
 
 ## Dependencies
 
@@ -56,4 +56,4 @@ What are the weakest exact boundary/collinearity assumptions that still force un
 
 ## Review Notes
 
-Awaiting V.
+[AUD-V-003](../audits/AUD-V-003-round-3-geometry-ensembles-and-faces.md) independently accepted: Strictly convex exact-scope statement and collinear count, tolerance and plateau clauses.

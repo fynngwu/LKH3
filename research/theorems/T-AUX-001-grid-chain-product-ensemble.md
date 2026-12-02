@@ -4,10 +4,10 @@
 - **Route:** AUX (Lead; testbed for M-B and M-C)
 - **Owner:** Lead
 - **Date:** 2026-12-02
-- **Status:** proof-attempt (complete seam argument; finite block count awaiting independent review)
-- **Strength:** proof-sketch
+- **Status:** proved
+- **Strength:** proved
 - **Provenance:** [REDISCOVERED] grid Hamilton cycles and two-edge splicing are standard; no literature priority claimed for this testbed
-- **Review:** unreviewed
+- **Review:** reviewed-by-AUD-V-003 (PASS, mathematical statement)
 - **Dependencies:** D-MC-001 (uniform optimum ensemble only), E-MC-006 (motivating missing testbed, not a proof premise)
 
 ## Statement
@@ -112,8 +112,7 @@ edges of rounded length 1 and invalidates the unit-grid enumeration argument.
 
 ## Status
 
-Proof-attempt, 2026-12-02: complete argument with finite exhaustive block
-count and direct two-block control; awaiting independent AUD-V.
+`proved` (2026-12-02), scoped by [AUD-V-003](../audits/AUD-V-003-round-3-geometry-ensembles-and-faces.md). Seam bijection and exact/rounded optimum sets; a fixed-endpoint subset DP independently reproduced all six block edge sets.
 
 ## Dependencies
 
@@ -138,4 +137,4 @@ alternate cheap bypass.
 
 ## Review Notes
 
-Awaiting V; author verification is not an independent audit.
+[AUD-V-003](../audits/AUD-V-003-round-3-geometry-ensembles-and-faces.md) independently accepted: Seam bijection and exact/rounded optimum sets; a fixed-endpoint subset DP independently reproduced all six block edge sets.
