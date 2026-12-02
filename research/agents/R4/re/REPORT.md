@@ -55,3 +55,23 @@ TIME_LIMIT=2 s on both seeds (and at 5,10,20,60 s) — LKH's first local optimum
 optimum on this instance. Hence pr1002 **cannot** answer (b)/(c) (no residual gap).
 Gap ladder must come from d1291, nrw1379, fl1400, d1655, pr2392 and from artificially
 handicapped LKH runs.
+
+### 2026-12-02 18:10 — instrument v2 (C DP) and the Q1 calibration correction
+
+- `kwin.py` numpy DP: 93 ms/window at k=12 (free-boundary 13 s/window: it DTMs
+  over all end pairs). Replaced for production by `kwindow_dp.c`
+  (`cc -O3 -march=native`), driver `query_dp.py`: **1.4 s for ALL n=1291 windows at k=11**
+  (~1 ms/window). Cross-checked window-for-window against the numpy DP
+  (/tmp/test3.py, 5 random windows x 3 predicates, 0 mismatches) and the first 6
+  windows against brute force.
+- `exp_q1.py`: Q1 = for every (instance, tour, k) over ALL n windows, count
+  fo_bad (fixed-outside improvable = the R2 predicate), fb_bad (free-boundary =
+  R2's complement; a violation CERTIFIES that the tour is not segment-local),
+  t2_bad (in-window improving 2-opt).
+
+**First Q1 numbers (d1291, k=11, 1 s seed 1 tour, cost 51195 = 7754 ppm above
+optimum):** fo_bad = 0, t2_bad = 981, fb_bad = 204. So LKH-3's *non-optimal*
+tour is fixed-outside segment optimal for every k<=11 window (R2's finding
+reproduced at 204/1291 = 15.8 % free-boundary-violating windows) — the R2
+predicate is nearly vacuous on LKH tours, while the free-boundary predicate is
+NOT. This is the core dichotomy Q1 must quantify across k and gap.

@@ -125,3 +125,56 @@ and, for the ordering experiment, the *ordering* of those 5 (plus the α-sorted
 tail if `MaxCandidates` were raised). NDCG@10/50 are reported as diagnostics,
 but precision/recall@5 is the metric the solver can actually use. Pre-registered
 metric headline for the loop: *positive rate inside each rank stratum at k=5*.
+
+### 2026-12-02 18:05 — INTEGRITY ALARM: `np.argsort` returns unsorted garbage in this .venv
+
+**Reproduction (30 s, no training):**
+
+```
+.venv/bin/python -c "
+import numpy as np, json
+v = np.array([0., 0., -4., -1., 2.5])
+print('argsort(v) :', json.dumps(np.argsort(v).tolist()))   # expect [2,3,0,1,4]
+print('unique     :', json.dumps(np.unique(np.array([3,1,1,2])).tolist()))  # expect [1,2,3]
+print('lexsort    :', json.dumps(np.lexsort((np.array([5,3,9,1]), np.array([10,10,4,10]))).tolist()))"
+```
+
+Measured: `np.argsort([0,0,-4,-1,2.5])` → `[650, 648, ...]`-style garbage from a
+larger array and wrong permutations on small ones; `np.unique([3,1,1,2])` → `[1 2 3]`
+but `np.unique(['pr1002', ...])` returns values whose `int()` fails; `np.lexsort`
+ignores its primary key. `np.sort`, `np.arange`, `np.where`, `np.flatnonzero`,
+fancy/scatter assignment and elementwise arithmetic are **correct**. Verified:
+`numpy/_core/_methods.py`, `_core/fromnumeric.py`, `__init__.py` match the
+wheel `RECORD` sha256 (files not tampered on disk). ⇒ corruption is at the
+compiled-kernel level (`argsort`/`unique`/`lexsort` live in `_multiarray_umath`).
+Host: `/usr/bin/python3` 3.12.3, numpy 2.5.5, joblib forced serial
+(`/dev/shm` permission denial).
+
+**Secondary trap, which cost me the most time:** `print(-4.0)` renders as `4.0`
+for some values (the sign is dropped in stdout formatting) while `str()`, `.hex()`,
+`json.dumps()` and comparison are all correct. **Never diagnose numerics from
+printed floats; use `json.dumps(x.tolist())`.** Several "bugs" I chased were
+printf artefacts, not real.
+
+**Consequence for this route:** all ordering must go through `np.sort` +
+`np.searchsorted` (or Python `sorted` on lists), never `argsort/unique/lexsort`.
+`rktrain._selftest_numpy()` now asserts each primitive against a hand-computed
+expectation; every result recorded in this report from before 18:05 that
+depended on `argsort`/`np.where`/scatter is **VOID and regenerated**.
+Quantities affected: NN ranks (feature `rank_min/max`), the negative sampling
+strata, NDCG/precision, and the `recall@5_cand` metric. Nothing had been
+published from them.
+
+### 2026-12-02 18:12 — pipeline validated against an independent record
+
+After the ordering rewrite, the rank statistics of the labels reproduce
+**E-MC-001** (a record produced by another route, from a different tour corpus):
+fraction of tour edges with minrank = 0 → 0.575 (g), 0.588 (pr1002), 0.582
+(pr2392), 0.595 (nrw1379), 0.592 (c), 0.601 (u) vs E-MC-001's band 0.564–0.591;
+frac(minrank ≤ 1) 0.817–0.876 vs 0.819–0.877. Two families depart and both are
+*predicted* by the source record: **d1291 (0.823) and d1655 (0.762)** are the
+`EUC_2D-circle` instances — points on a ring, where `min(rank_i, rank_j)` is
+inflated by the two ring directions; E-MC-001 found no circle instance, so
+this is a *new* extent of the law, [EMPIRICAL, scope extension]. fl1400
+(clustered, 0.502) is below the band, consistent with E-MC-001's remark that
+clustered instances have tail bridges.

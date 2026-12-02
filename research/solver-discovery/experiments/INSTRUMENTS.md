@@ -70,7 +70,7 @@ Large training jobs (> 2 min) go to the Lead's queue.
 
 ## 6. Ready-made instrument: instrumented LKH (Lead-built, 2026-12-02 17:45)
 
-`vendor/builds/r4-src/LKH` (sha256 `cb9f62d1e8c0db…`) is the reference tree plus
+`vendor/builds/r4-src/LKH` (sha256 starts `a80e755d515c…`; rebuilt after patch 0002) is the reference tree plus
 patch [0001-r4-instrumentation.diff](patches/0001-r4-instrumentation.diff),
 which adds three default-off parameters:
 
@@ -96,3 +96,24 @@ re-export the diff against `vendor/lkh3-official/SRC`. **Never edit
 `vendor/lkh3-official`.** If you need your own experimental patch, copy
 `vendor/builds/r4-src` to `vendor/builds/r4-<route>` and export your diff to
 `research/solver-discovery/experiments/patches/`.
+
+## 7. Patch 0002 — budget-aware ascent and learned candidate ordering (Lead, 18:08)
+
+Rebuilt binary: `vendor/builds/r4-src/LKH`, sha256 `a80e755d515c…`.
+Diff: [0002-r4-budget-aware-ascent-and-cand-order.diff](patches/0002-r4-budget-aware-ascent-and-cand-order.diff).
+Both parameters default to the reference behaviour (identity verified: same tour
+as the reference build on pr1002 seed 7, MAX_TRIALS fixed).
+
+| parameter | effect |
+|---|---|
+| `R4_ASCENT_FRAC = f` | the subgradient ascent stops once it has consumed `f * TIME_LIMIT` seconds (0 < f <= 1; default 1.0 = no cap). Best π found so far is kept. Prints `* R4: ascent truncated at period P, P = p`. |
+| `R4_CAND_ORDER = FILE` | re-orders each node's candidate array from a file: line 1 = `n`, then n lines `<from-id> <to-id> <to-id> …`. Implemented through the **Alpha field** (rank+1), because `ResetCandidateSet.c:22-33` re-sorts the array by `(Alpha, Cost)` at every trial, so a raw array permutation is discarded. `Alpha == 0` is preserved because `ChooseInitialTour.c:143-146` treats it specially. The multiset of candidates is unchanged. |
+
+**Warning for anyone measuring ordering effects:** with a deliberately reversed
+(non-geometric) order on pr2392, 100 trials gave 378032 vs 378074 for the
+default order — i.e. a single-seed difference of the same size as the noise
+between seeds. Ordering effects inside LKH's breadth-limited k-opt search look
+small; do not claim one from a single seed. If you plan an ordering mechanism,
+pre-register the effect size and use paired seeds on dev.
+
+Both patches were written to be additive; the reference tree is untouched.

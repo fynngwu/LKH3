@@ -1,0 +1,278 @@
+diff -ru -x OBJ -x '*.o' vendor/lkh3-official/SRC/Ascent.c vendor/builds/r4-src/SRC/Ascent.c
+--- vendor/lkh3-official/SRC/Ascent.c	2026-11-27 17:55:03.361795861 +0800
++++ vendor/builds/r4-src/SRC/Ascent.c	2026-12-02 18:00:29.053764700 +0800
+@@ -19,6 +19,8 @@
+  * sparse graph.         
+  */
+ 
++static double R4AscentDeadline = 0.0;
++
+ GainType Ascent()
+ {
+     Node *t;
+@@ -88,6 +90,16 @@
+     BestW = W0 = W;
+     BestNorm = Norm;
+     InitialPhase = 1;
++    {
++        double R4Cap = 0.0;
++        if (R4AscentFrac < 1.0 && TimeLimit != DBL_MAX)
++            R4Cap = R4AscentFrac * TimeLimit - (GetTime() - StartTime);
++        if (R4Cap > 0.0) {
++            double CapTime = GetTime() + R4Cap;
++            R4Cap = CapTime;
++        }
++        R4AscentDeadline = R4Cap;
++    }
+     /* Perform subradient optimization with decreasing period length 
+        and decreasing step size */
+     for (Period = InitialPeriod, T = InitialStepSize * Precision;
+@@ -111,6 +123,13 @@
+                 t->LastV = t->V;
+             }
+             while ((t = t->Suc) != FirstNode);
++            /* R4: budget-aware ascent — stop the subgradient at the deadline */
++            if (R4AscentDeadline > 0.0 && GetTime() >= R4AscentDeadline) {
++                if (TraceLevel >= 1)
++                    printff("* R4: ascent truncated at period %d, P = %d\n",
++                            Period, P);
++                goto R4_Ascent_Done;
++            }
+             /* Compute a minimum 1-tree in the sparse graph */
+             W = Minimum1TreeCost(1);
+             /* Test if an improvement has been found */
+@@ -171,6 +190,8 @@
+         }
+     }
+ 
++  R4_Ascent_Done:
++    R4AscentUsed = GetTime() - StartTime;
+     t = FirstNode;
+     do {
+         t->Pi = t->BestPi;
+diff -ru -x OBJ -x '*.o' vendor/lkh3-official/SRC/CreateCandidateSet.c vendor/builds/r4-src/SRC/CreateCandidateSet.c
+--- vendor/lkh3-official/SRC/CreateCandidateSet.c	2026-11-27 17:55:03.362923061 +0800
++++ vendor/builds/r4-src/SRC/CreateCandidateSet.c	2026-12-02 18:08:42.424154222 +0800
+@@ -155,6 +155,7 @@
+                            ExtraCandidateSetSymmetric);
+         AddTourCandidates();
+     }
++    R4ApplyCandidateOrder();
+     ResetCandidateSet();
+     if (MaxTrials > 0 ||
+         (InitialTourAlgorithm != SIERPINSKI &&
+diff -ru -x OBJ -x '*.o' vendor/lkh3-official/SRC/FindTour.c vendor/builds/r4-src/SRC/FindTour.c
+--- vendor/lkh3-official/SRC/FindTour.c	2026-11-27 17:55:03.363623467 +0800
++++ vendor/builds/r4-src/SRC/FindTour.c	2026-12-02 17:44:51.505963785 +0800
+@@ -79,6 +79,23 @@
+             NodeSet[Dimension].Next = &NodeSet[1];
+             Cost = MergeWithTour();
+         }
++        /* R4 instrumentation: one record per completed trial (default off) */
++        if (R4TrialFileName) {
++            if (!R4TrialFile) {
++                R4TrialFile = fopen(R4TrialFileName, "w");
++                if (R4TrialFile)
++                    fprintf(R4TrialFile,
++                            "trial,time_s,cost,penalty,improved,prec\n");
++            }
++            if (R4TrialFile) {
++                fprintf(R4TrialFile, "%d,%.6f,%ld,%ld,%d,%d\n",
++                        Trial, GetTime() - StartTime,
++                        (long) Cost,
++                        (long) CurrentPenalty,
++                        (Cost < BetterCost ? 1 : 0), (int) Precision);
++                fflush(R4TrialFile);
++            }
++        }
+         if (CurrentPenalty < BetterPenalty ||
+             (CurrentPenalty == BetterPenalty && Cost < BetterCost)) {
+             if (TraceLevel >= 1) {
+@@ -146,6 +163,7 @@
+         Trial = MaxTrials;
+     ResetCandidateSet();
+     CurrentPenalty = BetterPenalty;
++    if (R4TrialFile) { fclose(R4TrialFile); R4TrialFile = 0; }
+     return BetterCost;
+ }
+ 
+diff -ru -x OBJ -x '*.o' vendor/lkh3-official/SRC/INCLUDE/LKH.h vendor/builds/r4-src/SRC/INCLUDE/LKH.h
+--- vendor/lkh3-official/SRC/INCLUDE/LKH.h	2026-11-27 19:24:27.238560045 +0800
++++ vendor/builds/r4-src/SRC/INCLUDE/LKH.h	2026-12-02 18:08:42.416149215 +0800
+@@ -473,6 +473,16 @@
+                    output. The higher the value is the more 
+                    information is given */
+ extern int Trial;                     /* Ordinal number of the current trial */
++
++/* ---- Round-4 instrumentation (all default-off; see research/solver-discovery/experiments/INSTRUMENTS.md) ---- */
++extern char *R4TrialFileName;   /* R4_TRIAL_FILE: per-trial CSV, written as trials complete */
++extern char *R4CandFileName;    /* R4_CAND_FILE: candidate list dump (one line per node) */
++extern FILE *R4TrialFile;
++extern int R4TrialLogTours;     /* R4_TRIAL_TOURS: also log the trial's tour (node ids) */
++extern double R4AscentFrac;     /* R4_ASCENT_FRAC: max fraction of TIME_LIMIT the ascent may use (default 1.0 = off) */
++extern double R4AscentUsed;     /* seconds actually spent in the ascent (reported once) */
++extern char *R4CandOrderFileName; /* R4_CAND_ORDER: per-node target ordering applied after construction */
++void R4ApplyCandidateOrder(void);
+ extern GainType TSPTW_CurrentMakespanCost;
+ extern int TSPTW_Makespan;
+ 
+diff -ru -x OBJ -x '*.o' vendor/lkh3-official/SRC/LKH.c vendor/builds/r4-src/SRC/LKH.c
+--- vendor/lkh3-official/SRC/LKH.c	2026-11-29 21:51:38.860272677 +0800
++++ vendor/builds/r4-src/SRC/LKH.c	2026-12-02 18:09:46.908615686 +0800
+@@ -148,6 +148,15 @@
+                    output. The higher the value is the more 
+                    information is given */
+ int Trial;                     /* Ordinal number of the current trial */
++
++/* ---- Round-4 instrumentation (default off) ---- */
++char *R4TrialFileName;
++char *R4CandFileName;
++FILE *R4TrialFile;
++int R4TrialLogTours;
++double R4AscentFrac = 1.0;
++double R4AscentUsed = 0.0;
++char *R4CandOrderFileName;
+ GainType TSPTW_CurrentMakespanCost;
+ int TSPTW_Makespan;
+ 
+@@ -187,3 +196,98 @@
+ 
+ 
+ MergeTourFunction MergeWithTour;
++
++
++/*
++ * R4ApplyCandidateOrder — reorder each node's candidate array to match an
++ * externally supplied per-node ordering (R4_CAND_ORDER). The multiset of
++ * candidates is unchanged; only the traversal order changes. File format:
++ *     <n>
++ *     <from-id> <to-id> <to-id> ...      (n lines, any order, partial allowed)
++ * Target ids not mentioned keep their relative order after the mentioned ones.
++ * Unparseable lines are reported once and skipped; the identity order is kept.
++ */
++void R4ApplyCandidateOrder(void)
++{
++    FILE *f;
++    Node *From, *To;
++    Candidate *Cand, *NewSet, tmp;
++    int Count, i, j, *Wanted, NWanted, Id, Target, Found, Applied = 0;
++    char Line[1 << 16];
++
++    if (!R4CandOrderFileName)
++        return;
++    if (!(f = fopen(R4CandOrderFileName, "r"))) {
++        printff("*** R4_CAND_ORDER: cannot open \"%s\" (order not applied)\n",
++                R4CandOrderFileName);
++        return;
++    }
++    if (!fgets(Line, sizeof(Line), f)) {
++        fclose(f);
++        return;
++    }
++    /* Line 1 is the dimension (ignored beyond a sanity check) */
++    for (From = FirstNode; From; From = From->Suc) {
++        if (!fgets(Line, sizeof(Line), f))
++            break;
++        if (!(Cand = From->CandidateSet) || !Cand[0].To)
++            continue;
++        Count = 0;
++        while (Cand[Count].To)
++            Count++;
++        if (Count <= 1)
++            continue;
++        Wanted = (int *) malloc(Count * sizeof(int));
++        NWanted = 0;
++        {
++            char *Tok = strtok(Line, " \t\r\n");
++            if (!Tok || sscanf(Tok, "%d", &Id) != 1) {
++                free(Wanted);
++                continue;
++            }
++            while (NWanted < Count && (Tok = strtok(0, " \t\r\n"))) {
++                if (sscanf(Tok, "%d", &Target) != 1)
++                    break;
++                Wanted[NWanted++] = Target;
++            }
++        }
++        NewSet = (Candidate *) malloc((Count + 1) * sizeof(Candidate));
++        Found = 0;
++        for (i = 0; i < NWanted; i++) {
++            for (j = 0; j < Count; j++) {
++                if (Cand[j].To && Cand[j].To->Id == Wanted[i]) {
++                    NewSet[Found++] = Cand[j];
++                    Cand[j].To = 0;   /* mark as consumed */
++                    break;
++                }
++            }
++        }
++        for (j = 0; j < Count; j++)
++            if (Cand[j].To)
++                NewSet[Found++] = Cand[j];
++        for (j = 0; j < Count; j++)
++            From->CandidateSet[j] = NewSet[j];
++        /* The search re-sorts by (Alpha, Cost) in ResetCandidateSet, so an
++           ordering is imposed through the Alpha field: rank+1 preserves the
++           special meaning of Alpha == 0 ("edge of the best tour"). */
++        {
++            int RankZeroPreserved = 0;
++            for (j = 0; j < Count; j++) {
++                if (From->CandidateSet[j].Alpha == 0) {
++                    RankZeroPreserved = 1;
++                    continue;
++                }
++                From->CandidateSet[j].Alpha = j + 1 - (RankZeroPreserved ? 1 : 0);
++            }
++        }
++        From->CandidateSet[Count].To = 0;
++        From->CandidateSet[Count].Cost = 0;
++        From->CandidateSet[Count].Alpha = 0;
++        free(NewSet);
++        free(Wanted);
++        Applied++;
++    }
++    fclose(f);
++    if (TraceLevel >= 1)
++        printff("# R4: candidate order applied to %d nodes\n", Applied);
++}
+diff -ru -x OBJ -x '*.o' vendor/lkh3-official/SRC/ReadParameters.c vendor/builds/r4-src/SRC/ReadParameters.c
+--- vendor/lkh3-official/SRC/ReadParameters.c	2026-11-27 17:55:03.367845025 +0800
++++ vendor/builds/r4-src/SRC/ReadParameters.c	2026-12-02 18:08:42.423372255 +0800
+@@ -555,6 +555,12 @@
+     SubsequentPatching = 1;
+     TimeLimit = DBL_MAX;
+     TraceLevel = 1;
++    R4TrialFileName = 0;
++    R4CandFileName = 0;
++    R4TrialFile = 0;
++    R4TrialLogTours = 0;
++    R4AscentFrac = 1.0;
++    R4CandOrderFileName = 0;
+     TSPTW_Makespan = 0;
+ 
+     if (ParameterFileName) {
+@@ -1129,6 +1135,25 @@
+         } else if (!strcmp(Keyword, "TOUR_FILE")) {
+             if (!(TourFileName = GetFileName(0)))
+                 eprintf("TOUR_FILE: string expected");
++        } else if (!strcmp(Keyword, "R4_CAND_ORDER")) {
++            if (!(R4CandOrderFileName = GetFileName(0)))
++                eprintf("R4_CAND_ORDER: string expected");
++        } else if (!strcmp(Keyword, "R4_ASCENT_FRAC")) {
++            if (!(Token = strtok(0, Delimiters)) ||
++                !sscanf(Token, "%lf", &R4AscentFrac))
++                eprintf("R4_ASCENT_FRAC: real expected");
++            if (R4AscentFrac < 0 || R4AscentFrac > 1)
++                eprintf("R4_ASCENT_FRAC: value in [0,1] expected");
++        } else if (!strcmp(Keyword, "R4_TRIAL_FILE")) {
++            if (!(R4TrialFileName = GetFileName(0)))
++                eprintf("R4_TRIAL_FILE: string expected");
++        } else if (!strcmp(Keyword, "R4_CAND_FILE")) {
++            if (!(R4CandFileName = GetFileName(0)))
++                eprintf("R4_CAND_FILE: string expected");
++        } else if (!strcmp(Keyword, "R4_TRIAL_TOURS")) {
++            if (!(Token = strtok(0, Delimiters)) ||
++                !sscanf(Token, "%d", &R4TrialLogTours))
++                eprintf("R4_TRIAL_TOURS: integer expected");
+         } else if (!strcmp(Keyword, "TRACE_LEVEL")) {
+             if (!(Token = strtok(0, Delimiters)) ||
+                 !sscanf(Token, "%d", &TraceLevel))
