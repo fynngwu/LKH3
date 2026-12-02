@@ -1,0 +1,314 @@
+diff -ru vendor/lkh3-official/SRC/CreateCandidateSet.c vendor/builds/r4-du/SRC/CreateCandidateSet.c
+--- vendor/lkh3-official/SRC/CreateCandidateSet.c	2026-11-27 17:55:03.362923061 +0800
++++ vendor/builds/r4-du/SRC/CreateCandidateSet.c	2026-12-02 18:36:11.143880000 +0800
+@@ -1,3 +1,4 @@
++#include <stdlib.h>
+ #include "LKH.h"
+ 
+ /*
+@@ -147,6 +148,104 @@
+         OrderCandidateSet(MaxCandidates, MaxAlpha, CandidateSetSymmetric);
+     else
+         GenerateCandidates(MaxCandidates, MaxAlpha, CandidateSetSymmetric);
++    /* R4DU INSTRUMENT: dump the base 1-tree and the full-graph alpha. */
++    {
++        char *fn = getenv("R4DU_DUMP");
++        if (fn) {
++            FILE *fp = fopen(fn, "w");
++            if (fp) {
++                Node *Nn;
++                fprintf(fp, "# BASE n=%d root=%d q=%d W=%lld norm=%d FirstNode=%d"
++                        " MaxAlpha=%lld LowerBound=%0.4f MinOne=%lld\n", Dimension, FirstNode->Id,
++                        (int) FirstNode->NextCost, (long long) Cost,
++                        Norm, FirstNode->Id, (long long) MaxAlpha,
++                        (double) LowerBound, (long long) 42LL);
++                fprintf(fp, "# NODE id dad cost pi\n");
++                Nn = FirstNode;
++                do {
++                    fprintf(fp, "N %d %d %d %d\n", Nn->Id,
++                            Nn->Dad ? Nn->Dad->Id : 0, (int) Nn->Cost,
++                            (int) Nn->Pi);
++                } while ((Nn = Nn->Suc) != FirstNode);
++                fprintf(fp, "# IDC %d %d %d %d\n", NodeSet[1].Id,
++                        NodeSet[Dimension].Id, DimensionSaved, Precision);
++                {
++                    Node *Nz;
++                    long long sm = 0, smabs = 0;
++                    Nz = FirstNode;
++                    do { sm += (long long) Nz->Cost; smabs += (long long) Nz->Pi; }
++                    while ((Nz = Nz->Suc) != FirstNode);
++                    fprintf(fp, "# SUMCOST %lld SUMPI %lld\n", sm, smabs);
++                }
++                fprintf(fp, "# ALPHA from to d alpha\n");
++                for (Nn = FirstNode; ; Nn = Nn->Suc) {
++                    int k;
++                    int nadj = 0;
++                    /* Every node reached in GenerateCandidates' inner loop is
++                     * every other node, so we recompute the same expression
++                     * for all pairs using the dumped tree through a second
++                     * pass of GenerateCandidates' own code below. */
++                    (void) k; (void) nadj;
++                    if (Nn->Suc == FirstNode) break;
++                }
++                /* Recompute alpha with GenerateCandidates' code on a scratch
++                 * candidate array of size Dimension. */
++                {
++                    Node *From2;
++                    Candidate *buf = (Candidate *) malloc((Dimension + 1) * sizeof(Candidate));
++                    int nrows = 0;
++                    From2 = FirstNode;
++                    do {
++                        Node *To2;
++                        int Count2 = 0;
++                        if (From2 != FirstNode) {
++                            From2->Beta = INT_MIN;
++                            Node *T2;
++                            for (T2 = From2; T2->Dad != 0; T2 = T2->Dad) {
++                                T2->Dad->Beta = !FixedOrCommon(T2, T2->Dad) ?
++                                    (T2->Beta > T2->Cost ? T2->Beta : T2->Cost) : T2->Beta;
++                                T2->Dad->Mark = From2;
++                            }
++                        }
++                        To2 = FirstNode;
++                        do {
++                            int a2, d2;
++                            if (To2 == From2) continue;
++                            d2 = c && !FixedOrCommon(From2, To2) ? c(From2, To2) : D(From2, To2);
++                            if (From2 == FirstNode)
++                                a2 = To2 == From2->Dad ? 0 : d2 - From2->NextCost;
++                            else if (To2 == FirstNode) {
++                                if (To2->Mark != From2)
++                                    To2->Beta = !FixedOrCommon(To2, To2->Dad) ?
++                                        (To2->Dad->Beta > To2->Cost ? To2->Dad->Beta : To2->Cost)
++                                        : To2->Dad->Beta;
++                                a2 = d2 - To2->Beta;
++                            } else {
++                                if (To2->Mark != From2)
++                                    To2->Beta = !FixedOrCommon(To2, To2->Dad) ?
++                                        (To2->Dad->Beta > To2->Cost ? To2->Dad->Beta : To2->Cost)
++                                        : To2->Dad->Beta;
++                                a2 = d2 - To2->Beta;
++                            }
++                            if (FixedOrCommon(From2, To2))
++                                a2 = INT_MIN;
++                            else if (From2->FixedTo2 || To2->FixedTo2 || Forbidden(From2, To2))
++                                continue;
++                            fprintf(fp, "A %d %d %ld %d\n", From2->Id, To2->Id,
++                                    (long) d2, a2);
++                        } while ((To2 = To2->Suc) != FirstNode);
++                        nrows++;
++                        (void) Count2;
++                    } while ((From2 = From2->Suc) != FirstNode);
++                    free(buf);
++                    fprintf(fp, "# NOROWS %d\n", nrows);
++                }
++                fclose(fp);
++                if (TraceLevel >= 1)
++                    printff("R4DU_DUMP written to %s\n", fn);
++            }
++        }
++    }
+ 
+   End_CreateCandidateSet:
+     if (ExtraCandidates > 0) {
+diff -ru vendor/lkh3-official/SRC/Minimum1TreeCost.c vendor/builds/r4-du/SRC/Minimum1TreeCost.c
+--- vendor/lkh3-official/SRC/Minimum1TreeCost.c	2026-11-27 17:55:03.366094536 +0800
++++ vendor/builds/r4-du/SRC/Minimum1TreeCost.c	2026-12-02 18:36:11.124362479 +0800
+@@ -1,3 +1,4 @@
++#include <stdlib.h>
+ #include "LKH.h"
+ 
+ /*
+@@ -14,12 +15,23 @@
+  * tour, and an optimal tour has been found.
+  */
+ 
++FILE *R4duTrace = 0;
++
+ GainType Minimum1TreeCost(int Sparse)
+ {
+     Node *N, *N1 = 0;
+     GainType Sum = 0;
+     int Max = INT_MIN;
++    extern FILE *R4duTrace;
++    int r4call = 0;
+ 
++    if (!R4duTrace) { char *fn = getenv("R4DU_TRACE"); if (fn) R4duTrace = fopen(fn, "a"); }
++    if (R4duTrace) {
++        Node *Sn; long long ssum = 0;
++        Sn = FirstNode; do { ssum += (long long) Sn->Pi; } while ((Sn = Sn->Suc) != FirstNode);
++        fprintf(R4duTrace, "CALL Sparse=%d FirstNode=%d SumPi=%lld\n", Sparse, FirstNode->Id, ssum);
++        fflush(R4duTrace);
++    }
+     MinimumSpanningTree(Sparse);
+     N = FirstNode;
+     do {
+@@ -70,5 +82,14 @@
+         }
+         FirstNode->Suc->Dad = 0;
+     }
++    if (R4duTrace) {
++        fprintf(R4duTrace, "  RET W=%lld Norm=%d N1=%d\n", (long long) Sum, Norm, N1->Id);
++        { Node *Nk = FirstNode; int nc = 0; long long ssumc = 0;
++          do { ssumc += (long long) Nk->Cost; nc++; } while ((Nk = Nk->Suc) != FirstNode);
++          fprintf(R4duTrace, "    NODES %d SUMCOST %lld\n", nc, ssumc);
++          if (getenv("R4DU_DAD")) { Node *Nq = FirstNode;
++            do { fprintf(R4duTrace, "    D %d %d %d %d\n", Nq->Id, Nq->Dad ? Nq->Dad->Id : 0, (int) Nq->Cost, (int) Nq->Pi); } while ((Nq = Nq->Suc) != FirstNode); } }
++        fflush(R4duTrace);
++    }
+     return Sum;
+ }
+Binary files vendor/lkh3-official/SRC/OBJ/Activate.o and vendor/builds/r4-du/SRC/OBJ/Activate.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/AddCandidate.o and vendor/builds/r4-du/SRC/OBJ/AddCandidate.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/AddExtraCandidates.o and vendor/builds/r4-du/SRC/OBJ/AddExtraCandidates.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/AddTourCandidates.o and vendor/builds/r4-du/SRC/OBJ/AddTourCandidates.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/AdjustCandidateSet.o and vendor/builds/r4-du/SRC/OBJ/AdjustCandidateSet.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/AdjustClusters.o and vendor/builds/r4-du/SRC/OBJ/AdjustClusters.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/AllocateStructures.o and vendor/builds/r4-du/SRC/OBJ/AllocateStructures.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/Ascent.o and vendor/builds/r4-du/SRC/OBJ/Ascent.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/Best2OptMove.o and vendor/builds/r4-du/SRC/OBJ/Best2OptMove.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/Best3OptMove.o and vendor/builds/r4-du/SRC/OBJ/Best3OptMove.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/Best4OptMove.o and vendor/builds/r4-du/SRC/OBJ/Best4OptMove.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/Best5OptMove.o and vendor/builds/r4-du/SRC/OBJ/Best5OptMove.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/BestKOptMove.o and vendor/builds/r4-du/SRC/OBJ/BestKOptMove.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/BestSpecialOptMove.o and vendor/builds/r4-du/SRC/OBJ/BestSpecialOptMove.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/Between.o and vendor/builds/r4-du/SRC/OBJ/Between.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/Between_SL.o and vendor/builds/r4-du/SRC/OBJ/Between_SL.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/Between_SSL.o and vendor/builds/r4-du/SRC/OBJ/Between_SSL.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/BIT.o and vendor/builds/r4-du/SRC/OBJ/BIT.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/BridgeGain.o and vendor/builds/r4-du/SRC/OBJ/BridgeGain.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/BuildKDTree.o and vendor/builds/r4-du/SRC/OBJ/BuildKDTree.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/CandidateReport.o and vendor/builds/r4-du/SRC/OBJ/CandidateReport.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/ChooseInitialTour.o and vendor/builds/r4-du/SRC/OBJ/ChooseInitialTour.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/C.o and vendor/builds/r4-du/SRC/OBJ/C.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/Connect.o and vendor/builds/r4-du/SRC/OBJ/Connect.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/CreateCandidateSet.o and vendor/builds/r4-du/SRC/OBJ/CreateCandidateSet.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/CreateDelaunayCandidateSet.o and vendor/builds/r4-du/SRC/OBJ/CreateDelaunayCandidateSet.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/CreateNNCandidateSet.o and vendor/builds/r4-du/SRC/OBJ/CreateNNCandidateSet.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/Create_POPMUSIC_CandidateSet.o and vendor/builds/r4-du/SRC/OBJ/Create_POPMUSIC_CandidateSet.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/CreateQuadrantCandidateSet.o and vendor/builds/r4-du/SRC/OBJ/CreateQuadrantCandidateSet.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/CTSP_InitialTour.o and vendor/builds/r4-du/SRC/OBJ/CTSP_InitialTour.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/CVRP_InitialTour.o and vendor/builds/r4-du/SRC/OBJ/CVRP_InitialTour.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/Delaunay.o and vendor/builds/r4-du/SRC/OBJ/Delaunay.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/Distance_MTSP.o and vendor/builds/r4-du/SRC/OBJ/Distance_MTSP.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/Distance.o and vendor/builds/r4-du/SRC/OBJ/Distance.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/Distance_SOP.o and vendor/builds/r4-du/SRC/OBJ/Distance_SOP.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/Distance_SPECIAL.o and vendor/builds/r4-du/SRC/OBJ/Distance_SPECIAL.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/eprintf.o and vendor/builds/r4-du/SRC/OBJ/eprintf.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/ERXT.o and vendor/builds/r4-du/SRC/OBJ/ERXT.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/Excludable.o and vendor/builds/r4-du/SRC/OBJ/Excludable.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/Exclude.o and vendor/builds/r4-du/SRC/OBJ/Exclude.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/FindTour.o and vendor/builds/r4-du/SRC/OBJ/FindTour.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/FixedOrCommonCandidates.o and vendor/builds/r4-du/SRC/OBJ/FixedOrCommonCandidates.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/Flip.o and vendor/builds/r4-du/SRC/OBJ/Flip.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/Flip_SL.o and vendor/builds/r4-du/SRC/OBJ/Flip_SL.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/Flip_SSL.o and vendor/builds/r4-du/SRC/OBJ/Flip_SSL.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/Forbidden.o and vendor/builds/r4-du/SRC/OBJ/Forbidden.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/FreeStructures.o and vendor/builds/r4-du/SRC/OBJ/FreeStructures.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/fscanint.o and vendor/builds/r4-du/SRC/OBJ/fscanint.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/Gain23.o and vendor/builds/r4-du/SRC/OBJ/Gain23.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/GenerateCandidates.o and vendor/builds/r4-du/SRC/OBJ/GenerateCandidates.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/Genetic.o and vendor/builds/r4-du/SRC/OBJ/Genetic.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/GeoConversion.o and vendor/builds/r4-du/SRC/OBJ/GeoConversion.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/GetTime.o and vendor/builds/r4-du/SRC/OBJ/GetTime.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/gpx.o and vendor/builds/r4-du/SRC/OBJ/gpx.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/GreedyTour.o and vendor/builds/r4-du/SRC/OBJ/GreedyTour.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/Hashing.o and vendor/builds/r4-du/SRC/OBJ/Hashing.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/Heap.o and vendor/builds/r4-du/SRC/OBJ/Heap.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/Improvement.o and vendor/builds/r4-du/SRC/OBJ/Improvement.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/IsBackboneCandidate.o and vendor/builds/r4-du/SRC/OBJ/IsBackboneCandidate.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/IsCandidate.o and vendor/builds/r4-du/SRC/OBJ/IsCandidate.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/IsCommonEdge.o and vendor/builds/r4-du/SRC/OBJ/IsCommonEdge.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/IsPossibleCandidate.o and vendor/builds/r4-du/SRC/OBJ/IsPossibleCandidate.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/KSwapKick.o and vendor/builds/r4-du/SRC/OBJ/KSwapKick.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/LinKernighan.o and vendor/builds/r4-du/SRC/OBJ/LinKernighan.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/LKHmain.o and vendor/builds/r4-du/SRC/OBJ/LKHmain.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/LKH.o and vendor/builds/r4-du/SRC/OBJ/LKH.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/Make2OptMove.o and vendor/builds/r4-du/SRC/OBJ/Make2OptMove.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/Make3OptMove.o and vendor/builds/r4-du/SRC/OBJ/Make3OptMove.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/Make4OptMove.o and vendor/builds/r4-du/SRC/OBJ/Make4OptMove.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/Make5OptMove.o and vendor/builds/r4-du/SRC/OBJ/Make5OptMove.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/MakeKOptMove.o and vendor/builds/r4-du/SRC/OBJ/MakeKOptMove.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/MergeTourWithBestTour.o and vendor/builds/r4-du/SRC/OBJ/MergeTourWithBestTour.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/MergeWithTourGPX2.o and vendor/builds/r4-du/SRC/OBJ/MergeWithTourGPX2.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/MergeWithTourIPT.o and vendor/builds/r4-du/SRC/OBJ/MergeWithTourIPT.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/Minimum1TreeCost.o and vendor/builds/r4-du/SRC/OBJ/Minimum1TreeCost.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/MinimumSpanningTree.o and vendor/builds/r4-du/SRC/OBJ/MinimumSpanningTree.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/MTSP2TSP.o and vendor/builds/r4-du/SRC/OBJ/MTSP2TSP.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/MTSP_InitialTour.o and vendor/builds/r4-du/SRC/OBJ/MTSP_InitialTour.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/MTSP_Report.o and vendor/builds/r4-du/SRC/OBJ/MTSP_Report.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/MTSP_WriteSolution.o and vendor/builds/r4-du/SRC/OBJ/MTSP_WriteSolution.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/NormalizeNodeList.o and vendor/builds/r4-du/SRC/OBJ/NormalizeNodeList.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/NormalizeSegmentList.o and vendor/builds/r4-du/SRC/OBJ/NormalizeSegmentList.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/OrderCandidateSet.o and vendor/builds/r4-du/SRC/OBJ/OrderCandidateSet.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/PatchCycles.o and vendor/builds/r4-du/SRC/OBJ/PatchCycles.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/PDPTW_Reduce.o and vendor/builds/r4-du/SRC/OBJ/PDPTW_Reduce.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/Penalty_1_PDTSP.o and vendor/builds/r4-du/SRC/OBJ/Penalty_1_PDTSP.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/Penalty_ACVRP.o and vendor/builds/r4-du/SRC/OBJ/Penalty_ACVRP.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/Penalty_BWTSP.o and vendor/builds/r4-du/SRC/OBJ/Penalty_BWTSP.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/Penalty_CCVRP.o and vendor/builds/r4-du/SRC/OBJ/Penalty_CCVRP.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/Penalty_CTSP.o and vendor/builds/r4-du/SRC/OBJ/Penalty_CTSP.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/Penalty_CVRP.o and vendor/builds/r4-du/SRC/OBJ/Penalty_CVRP.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/Penalty_CVRPTW.o and vendor/builds/r4-du/SRC/OBJ/Penalty_CVRPTW.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/Penalty_M1_PDTSP.o and vendor/builds/r4-du/SRC/OBJ/Penalty_M1_PDTSP.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/Penalty_MLP.o and vendor/builds/r4-du/SRC/OBJ/Penalty_MLP.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/Penalty_M_PDTSP.o and vendor/builds/r4-du/SRC/OBJ/Penalty_M_PDTSP.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/Penalty_MTSP.o and vendor/builds/r4-du/SRC/OBJ/Penalty_MTSP.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/Penalty_OVRP.o and vendor/builds/r4-du/SRC/OBJ/Penalty_OVRP.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/Penalty_PDPTW.o and vendor/builds/r4-du/SRC/OBJ/Penalty_PDPTW.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/Penalty_PDTSPF.o and vendor/builds/r4-du/SRC/OBJ/Penalty_PDTSPF.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/Penalty_PDTSPL.o and vendor/builds/r4-du/SRC/OBJ/Penalty_PDTSPL.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/Penalty_PDTSP.o and vendor/builds/r4-du/SRC/OBJ/Penalty_PDTSP.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/Penalty_RCTVRP.o and vendor/builds/r4-du/SRC/OBJ/Penalty_RCTVRP.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/Penalty_SOP.o and vendor/builds/r4-du/SRC/OBJ/Penalty_SOP.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/Penalty_TRP.o and vendor/builds/r4-du/SRC/OBJ/Penalty_TRP.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/Penalty_TSPDL.o and vendor/builds/r4-du/SRC/OBJ/Penalty_TSPDL.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/Penalty_TSPPD.o and vendor/builds/r4-du/SRC/OBJ/Penalty_TSPPD.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/Penalty_TSPTW.o and vendor/builds/r4-du/SRC/OBJ/Penalty_TSPTW.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/Penalty_VRPB.o and vendor/builds/r4-du/SRC/OBJ/Penalty_VRPB.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/Penalty_VRPBTW.o and vendor/builds/r4-du/SRC/OBJ/Penalty_VRPBTW.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/Penalty_VRPPD.o and vendor/builds/r4-du/SRC/OBJ/Penalty_VRPPD.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/printff.o and vendor/builds/r4-du/SRC/OBJ/printff.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/PrintParameters.o and vendor/builds/r4-du/SRC/OBJ/PrintParameters.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/Random.o and vendor/builds/r4-du/SRC/OBJ/Random.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/ReadCandidates.o and vendor/builds/r4-du/SRC/OBJ/ReadCandidates.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/ReadEdges.o and vendor/builds/r4-du/SRC/OBJ/ReadEdges.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/ReadLine.o and vendor/builds/r4-du/SRC/OBJ/ReadLine.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/ReadParameters.o and vendor/builds/r4-du/SRC/OBJ/ReadParameters.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/ReadPenalties.o and vendor/builds/r4-du/SRC/OBJ/ReadPenalties.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/ReadProblem.o and vendor/builds/r4-du/SRC/OBJ/ReadProblem.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/RecordBestTour.o and vendor/builds/r4-du/SRC/OBJ/RecordBestTour.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/RecordBetterTour.o and vendor/builds/r4-du/SRC/OBJ/RecordBetterTour.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/RemoveFirstActive.o and vendor/builds/r4-du/SRC/OBJ/RemoveFirstActive.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/ResetCandidateSet.o and vendor/builds/r4-du/SRC/OBJ/ResetCandidateSet.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/RestoreTour.o and vendor/builds/r4-du/SRC/OBJ/RestoreTour.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/SegmentSize.o and vendor/builds/r4-du/SRC/OBJ/SegmentSize.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/Sequence.o and vendor/builds/r4-du/SRC/OBJ/Sequence.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/SFCTour.o and vendor/builds/r4-du/SRC/OBJ/SFCTour.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/SINTEF_WriteSolution.o and vendor/builds/r4-du/SRC/OBJ/SINTEF_WriteSolution.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/SolveCompressedSubproblem.o and vendor/builds/r4-du/SRC/OBJ/SolveCompressedSubproblem.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/SolveDelaunaySubproblems.o and vendor/builds/r4-du/SRC/OBJ/SolveDelaunaySubproblems.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/SolveKarpSubproblems.o and vendor/builds/r4-du/SRC/OBJ/SolveKarpSubproblems.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/SolveKCenterSubproblems.o and vendor/builds/r4-du/SRC/OBJ/SolveKCenterSubproblems.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/SolveKMeansSubproblems.o and vendor/builds/r4-du/SRC/OBJ/SolveKMeansSubproblems.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/SolveRoheSubproblems.o and vendor/builds/r4-du/SRC/OBJ/SolveRoheSubproblems.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/SolveSFCSubproblems.o and vendor/builds/r4-du/SRC/OBJ/SolveSFCSubproblems.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/SolveSubproblemBorderProblems.o and vendor/builds/r4-du/SRC/OBJ/SolveSubproblemBorderProblems.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/SolveSubproblem.o and vendor/builds/r4-du/SRC/OBJ/SolveSubproblem.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/SolveTourSegmentSubproblems.o and vendor/builds/r4-du/SRC/OBJ/SolveTourSegmentSubproblems.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/SOP_InitialTour.o and vendor/builds/r4-du/SRC/OBJ/SOP_InitialTour.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/SOP_RepairTour.o and vendor/builds/r4-du/SRC/OBJ/SOP_RepairTour.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/SOP_Report.o and vendor/builds/r4-du/SRC/OBJ/SOP_Report.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/Statistics.o and vendor/builds/r4-du/SRC/OBJ/Statistics.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/StatusReport.o and vendor/builds/r4-du/SRC/OBJ/StatusReport.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/StoreTour.o and vendor/builds/r4-du/SRC/OBJ/StoreTour.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/STTSP2TSP.o and vendor/builds/r4-du/SRC/OBJ/STTSP2TSP.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/SymmetrizeCandidateSet.o and vendor/builds/r4-du/SRC/OBJ/SymmetrizeCandidateSet.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/TrimCandidateSet.o and vendor/builds/r4-du/SRC/OBJ/TrimCandidateSet.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/TSPDL_InitialTour.o and vendor/builds/r4-du/SRC/OBJ/TSPDL_InitialTour.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/TSPTW_MakespanCost.o and vendor/builds/r4-du/SRC/OBJ/TSPTW_MakespanCost.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/TSPTW_Reduce.o and vendor/builds/r4-du/SRC/OBJ/TSPTW_Reduce.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/VRPB_Reduce.o and vendor/builds/r4-du/SRC/OBJ/VRPB_Reduce.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/WriteCandidates.o and vendor/builds/r4-du/SRC/OBJ/WriteCandidates.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/WritePenalties.o and vendor/builds/r4-du/SRC/OBJ/WritePenalties.o differ
+Binary files vendor/lkh3-official/SRC/OBJ/WriteTour.o and vendor/builds/r4-du/SRC/OBJ/WriteTour.o differ

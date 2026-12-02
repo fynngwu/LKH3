@@ -152,6 +152,28 @@ pre-inserted neighbours (the annular sweep for `From == FirstNode`) blocks
 better α entries.  This is why the ordering beyond rank ~9 is invisible *and*
 why a proxy can only be judged on top-k membership over the pool.
 
+### D3: probe cells (single seed, shared host, NOT a published benchmark)
+
+`tsp/routes/r4_du/probe_du_cells.py` → `data/probe_du_cells.json`.  Arms: ALPHA
+(default), DIST (same candidate multiset, re-ordered by distance, via the Lead's
+`R4_CAND_ORDER` in `vendor/builds/r4-src`), QUADRANT.
+
+| inst | budget | ALPHA | DIST-order | QUADRANT |
+|---|---:|---:|---:|---:|
+| d1291 | 2 s | 50943 | 50936 | **50801** |
+| d1291 | 10 s | **50801** | 50936 | **50801** |
+| fl1400 | 2 s | 20190 | 20167 | 20466 |
+| fl1400 | 10 s | 20175 | 20165 | 20167 |
+
+Readings (single seed, ±noise ~50–100): DIST-order never loses badly to ALPHA
+(≤ 135 on d1291 10 s), and on fl1400 it recovers the costs QUADRANT reaches with
+1.5–2× the trial count — but it does **not** remove the fl1400 2 s cliff because
+the ascent still runs (the ascent is the cost, not the sorting).  The arm that
+matters for the cliff is therefore R4_ASCENT_FRAC (Lead's), not the ordering.
+**Conclusion of the probe: the ordering question is nearly neutral at these
+budgets; do not spend the Round-4 budget on it.**  A proper test would need the
+Lead's queue (3 seeds, interleaved).
+
 ### D2: proxy agreement with LKH's list (4 instances so far, pool = 8-NN symmetric)
 
 | inst | LKH entries inside 8-NN | P4 distance rank | P0 textbook α at LKH π | P3 α at π=0 | P5 anti-1-tree dual |
