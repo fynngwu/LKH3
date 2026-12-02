@@ -545,3 +545,26 @@ the heavy paths excluded → commit naming the round and headline results →
 in this log.
 
 Round 2 was pushed as `f1fb19c` (4919eed..f1fb19c) on 2026-12-02, 27 commits.
+
+## 2026-12-03 — Round 3 archive receipt (Asia/Shanghai)
+
+The closing research commit `095ddb81e9f82e9e4ce17fccdd0bed4f5e561b0e`
+was pushed to `origin/master`. The actual advertised GitHub ref (`git
+ls-remote`), remote-tracking ref and local HEAD all agreed after the push;
+the branch was not ahead. This receipt is separate so it records the actual
+research hash, not a self-referential placeholder. Round 3 started at
+`eea38e6`; its initial files were incorporated during the concurrent branch
+advance, including `c6c3730` and the `0ca96e3` partial TOOL carry-over. The
+closing commit isolates the remaining Round 3 research and did not stage or
+rewrite any concurrent Round 4 outputs.
+
+The [Round 3 index](../INDEX-ROUND3.md) leads to the 10 route handoffs, four
+scoped audits, and dependency registry. Main results: fractional exact covers
+characterise which remote-tour comparisons local inequalities imply;
+fixed-field joint 1-tree forcing is supermodular with exact rollback, but
+reoptimising prices can lose that property; equal-cost kicks can descend to
+different attractors. A guarded overlay example has a 104 completion from
+108 and joint-only branch certification, with the visited count falling from
+73 to 47 on matched tiny controls. Exact artifacts, independent reruns and
+114 toolkit checks plus 8 targeted tests passed. No equal-budget superiority
+to LKH3/EAX, timing speedup, or VRP transfer is established by Round 3.
