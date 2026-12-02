@@ -101,3 +101,60 @@ Everything below is written as it happens (append-only log at the end).
   candidate list (K nearest-neighbour moves, e.g. 5 per city) so the landscape
   has multiple attractors — this is the setting in which the trial loop actually
   runs. (b) is the one that can carry an exploitable finding.
+- 19:05 **EMPIRICAL (n=8,9, complete 3-opt descent, 3 families x 3 seeds where
+  computed)**: K=1 again — see `data/e1_*.json`; every tour descends to the
+  unique optimum. So on *complete* 3-opt descent the per-state future value of
+  reaching a tour is identically 0 for n<=9: the Q-vs-g question needs
+  multi-attractor landscapes.
+- 19:10 Multi-attractor instances do exist for **complete 2-opt descent**:
+  generated 12 x n=7 and 16 x n=8 instances with 2-4 attractors
+  (`gen_instances.py`, saved in `data/inst_*.json`, 2-6 suboptimal 2-opt optima).
+- 19:15 **E2 (EMPIRICAL, 12 x n=7 instances, `e2.py` -> `data/e2_summary.json`,
+  `e2b.py` -> `data/e2b_inst_*_n7_all.json`)**:
+  - per-source Spearman(Q, immediate gain) over 2-opt neighbours = **-0.94..-1.0**
+    (mean -0.99): the larger the immediate gain, the *smaller* the residual
+    future value — mechanically, because from a one-2-opt neighbour of s the
+    descent ends at c*(s) unless it escapes. Immediate gain does predict future
+    value here, with a NEGATIVE sign.
+  - blind (gain-only) choice is never worse than Q-aware choice for 2-opt
+    neighbours: **blind_bad = 0.00** on all 12 instances (best-gain neighbour's
+    root is always the best root reachable in one 2-opt move). The action space a
+    solver actually chooses from (its own move set) admits no Q arbitrage.
+  - **exact separation**: with the complete 3-opt descent, the amplitude NOT
+    realised in the first H steps is sep(1) = 0.06-0.36 (mean ~0.17 cost units),
+    sep(2) = 0.0002-0.03, sep(3) ~ 0.0000-0.0002. So Q beyond the realised path
+    is concentrated in the FIRST step, decay factor ~ 15-30 per step.
+  - constant-cost strata (different tours with the *same* cost) always have the
+    same root cost (A3 spread = 0 in all 12), i.e. cost-equivalent tours are
+    basin-equivalent whenever two 2-opt optima exist in these instances.
+- 19:20 Instrument note for the Lead: the runtime here is not stock. Rules now
+  used everywhere in `tsp/routes/r4_qv/src/`: no numpy in any numeric path, no
+  list reversal/slicing of computed lists, no dict/set keyed by tuples, no
+  closure over loop variables; every candidate object is re-validated
+  (`selftest3.py`). Dead prototypes kept for the audit trail: `engine.py`
+  (Python oracle, sound), `fast.py`, `core.py`, `core2.py`, `npsane.py`.
+  **My PROTOTYPE outputs produced before 18:45 are not used in any claim.**
+- 19:30 **E2c (n=8, 8 instances, one process)** `data/e2c_n8.json`:
+  blind_bad = 0.00; sep(1)=0.295, sep(2)=0.040, sep(3)=0.003.
+- 19:35 KB records minted: D4-QV-001, T4-QV-001, L4-QV-001, E4-QV-001,
+  E4-QV-002, X4-QV-001, O4-QV-001, F4-QV-001, F4-QV-002.
+- 19:40 **Job ids**: `bash-8123e14aaa8c4864` (n=8,9 complete-3-opt landscapes,
+  collected: K=1), `bash-1afc4da164ce4588` (candidate-restricted 3-opt, n=7,8,
+  k=3,4,5, collected: K=1 in 18/18 cells), `bash-58770c51e14147b4` (e2c n=8,
+  collected). No job still running.
+- 19:45 Decision: **do not propose a patched-LKH Q control.** The precondition of
+  plan item 3 ("if and only if the signal is real") is not met: Q does not beat
+  gain on the solver's own action set (E4-QV-002), and the only Q-form that
+  survives (X4-QV-001, O4-QV-001) is a *wasted-trial predicate*, which needs a
+  measurement at n>=300 that this route did not make. Handing it to the Lead as
+  an open problem with a pre-registered experiment design instead.
+- 19:50 **Lessons from this block (engineering, for the Lead)**: the dominant cost
+  was *instrument validation*, not research.  A 2x2 check — "the engine's
+  neighbour set equals a brute-force enumeration" — was run at every step and
+  caught five different failure modes in my own code (an unordered-set collapse,
+  an off-by-one arc reversal, an edge-key collision, argument binding, output
+  freezing).  Rule adopted: **every numeric claim needs a second measurement path
+  computed differently**, and the "unexpected constant answer" (K=1 everywhere,
+  `blind_bad = 0` everywhere) must be treated as suspicious until the second path
+  reproduces it — in this case the second path (complete 2-opt landscape, 20
+  instances) did reproduce it, so the constant answers are findings, not bugs.

@@ -164,3 +164,34 @@ generator (Best5OptMove 25 %), not bookkeeping. So the live bets are:
 1. PR's quadratic turn price as an O(1) path filter inside the k-opt traversal.
 2. Instance-adaptive ascent budget (needs a cheap clustering/tightness predictor).
 3. RE's plateau/segment structure and SD's bounded recombination.
+
+## 7. QV closes MF-05, and a second retracted instrument alarm
+
+**QV (block 1).** Future value is *not* a usable ranking signal:
+- Identity `g + Q = c(s) − c*(a)` (T4-QV-001): a trial's realised gain is exactly
+  the gap between the current tour and the best reachable one. Over the moves a
+  2-opt solver chooses between, Spearman(Q,g) = −0.94…−1.00 (12/12 n=7), and
+  max-gain choice equals min-root choice in 20/20 multi-attractor instances.
+- The genuine residual (value not realised within H steps) decays 7–14× per step
+  (sep(1)=0.17–0.295, sep(2)=0.011–0.040, sep(3)=0.0002–0.003).
+- Complete 3-opt best-improvement descent has **one attractor (the optimum) in
+  29/29 exhaustive n=6,7 landscapes** (and all sampled n=8), so multi-attractor
+  landscapes — the premise of "basin quality" controls — exist only under the
+  weaker complete 2-opt descent.
+
+**Instrument alarm (retracted, not propagated).** QV reported that the runtime is
+"not stock CPython/numpy" (mask autocast, np.where/argmax degeneracy, dict/set key
+corruption). The Lead reproduced none of it on this host:
+
+    numpy 2.5.5, python 3.12.3
+    argmax([3,1,2,1]) = 0        np.where(a==1) = [1, 3]
+    b[mask] = [0, 9]             x@x = [[7,10],[15,22]]
+    {1.0:'a', 1:'b'} = {1.0:'b'} (correct: 1.0 == 1)   set/reverse normal
+
+This is the second such alarm this round (GE raised and retracted one). Per
+AGENTS.md §3 an integrity alarm must be reproduced by a second party before it is
+propagated; it was not. The *practical* rule that has actually caught bugs this
+round is different and should be kept: never index a tour array by vertex id —
+map positions first (the Lead's own kNN error), and re-derive every number by a
+second independent path (GE, DU, QV and RE all did this and each caught a real
+bug in their own first attempt).
