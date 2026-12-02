@@ -9,7 +9,7 @@
 - **Provenance:** [ORIGINAL] implementation of the mechanism assigned to route PF
 - **Review:** unreviewed
 - **Dependencies:** `vendor/builds/r4-pf` (copy of `vendor/builds/r4-src`),
-  [0003-r4-pf-turn-filter.diff](../../solver-discovery/experiments/patches/0003-r4-pf-turn-filter.diff),
+  [0003-r4-pf-turn-filter.diff](../solver-discovery/experiments/patches/0003-r4-pf-turn-filter.diff),
   [L4-PF-001](../lemmas/L4-PF-001-turn-price-collapse-and-angle-convention.md),
   [T4-PF-002](../theorems/T4-PF-002-sound-turn-filters-are-inert.md),
   [E4-PF-001](../empirical-findings/E4-PF-001-turn-filter-instrumentation-and-rates.md)

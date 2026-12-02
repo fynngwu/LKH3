@@ -2,10 +2,10 @@
 
 Route: PF (R4). Parent: Lead. Opened 2026-12-02 18:55 Asia/Shanghai.
 Notebook, not a paper: the paper-shaped records are
-[L4-PF-001](../../lemmas/L4-PF-001-turn-price-collapse-and-angle-convention.md),
-[T4-PF-002](../../theorems/T4-PF-002-sound-turn-filters-are-inert.md),
-[E4-PF-001](../../empirical-findings/E4-PF-001-turn-filter-instrumentation-and-rates.md),
-[ALG4-PF-001](../../algorithms/ALG4-PF-001-path-turn-filter.md).
+[L4-PF-001](../../../lemmas/L4-PF-001-turn-price-collapse-and-angle-convention.md),
+[T4-PF-002](../../../theorems/T4-PF-002-sound-turn-filters-are-inert.md),
+[E4-PF-001](../../../empirical-findings/E4-PF-001-turn-filter-instrumentation-and-rates.md),
+[ALG4-PF-001](../../../algorithms/ALG4-PF-001-path-turn-filter.md).
 
 ## 1. The check I was told to run first — and what it actually found
 
