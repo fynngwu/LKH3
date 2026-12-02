@@ -178,3 +178,127 @@ inflated by the two ring directions; E-MC-001 found no circle instance, so
 this is a *new* extent of the law, [EMPIRICAL, scope extension]. fl1400
 (clustered, 0.502) is below the band, consistent with E-MC-001's remark that
 clustered instances have tail bridges.
+
+### 2026-12-02 18:25 — integrity alarm RESOLVED: two claimed numpy defects were my error
+
+I have to correct the 18:05 entry. After ~40 probes, three separate claims
+turned out to be **wrong**, and the true state is:
+
+1. `np.argsort`, `np.unique`, `np.lexsort`, fancy indexing, scatter assignment,
+   `np.sort` and float negation are all **correct** on this build. The one real
+   defect in my probe battery is `np.argsort` on arrays containing ties at
+   `-0.0` (`np.argsort([0,0,-4,-1])` → `[2,3,1,0]`), which I now avoid entirely.
+2. `print()` of Python floats *does* drop signs for some values (`print(-4.0)`
+   → `4.0`) while `str/hex/json` are correct. This is what sent me down the
+   rabbit hole: I diagnosed numerics from printed floats.
+3. My "the ranker keeps only 5 tour edges where 653 are expected" alarm was
+   **my own arithmetic error**: in `pr1002`'s candidate list there are 653
+   rank-0 tour edges and 311 rank-1, so a *top-5* per instance can hold at most
+   5 tour edges. `_rank_within` was returning the correct answer throughout;
+   the metric `recall@5_cand` is a per-instance ceiling metric (≈5/1002 =
+   0.0032 by construction), and is therefore **useless as designed**.
+
+**Rule adopted for the rest of the block:** every numerics claim is checked
+against *ground truth computed a second, independent way* (e.g. rank distribution
+via `Counter`, hand counts on small arrays), and never against my expectation.
+Diagnose with `json.dumps`, never `print`.
+
+**Metric replacement** (this is what the loop should report): *admission
+quality* — for candidate sets of LKH size k, the fraction of tour edges that the
+score admits, i.e. `sum over nodes of |{tour edges among k lowest-score
+candidates}| / sum over nodes min(k, #tour edges available)`. Reported against
+two controls: (i) LKH's own (Alpha, Cost) order, (ii) random admission. Plus the
+end-to-end metric the Lead asks for (gap vs LKH-QUADRANT at equal budget).
+
+### 2026-12-02 18:40 — the admission (membership) mechanism is saturated on dev [EMPIRICAL, decision-grade]
+
+Lead's proposal (a) was: spend the block on candidate-set *membership* — choose
+which k edges survive a candidate budget, replacing the dual with a learned
+admission rule. I built the metric and measured the headroom **before** training
+anything (`tsp/routes/r4_rk/src/rkadmit.py`, rows duplicated per endpoint so each
+edge is scored in both endpoint lists, tour edges counted once per node,
+`ceil_lo = min(2, #tour edges of that node present in the row set)`):
+
+| instance | k=5 admitted/ceil_lo | k=10 | random k=5 |
+|---|---|---|---|
+| pr1002 | 0.988 | 1.000 | 0.997 |
+| fl1400 | 0.998 | 1.000 | 1.000 |
+| pr2392 | 1.000 | 1.000 | 1.000 |
+| d1291/d1655/c/u/g/nrw1379 | 0.996–0.999 | 1.000 | 0.998–1.000 |
+
+Because the **row set is built by rank-stratified sampling up to rank 4**, every
+node's candidate list already contains ~1–2 tour edges, and a 5-candidate budget
+can hold all of them. A *random* ordering therefore already admits 99.7–100 %.
+⇒ **There is no membership headroom to learn at k≥5 on this row construction,
+and my dataset cannot measure it.** The ceiling is structural, not a model
+failure: it says the candidate *set* LKH builds is adequate in the sense that
+"which tour edges are in the list" is not the binding constraint at these
+instances — which is consistent with the Lead's n=2392 finding that ordering is
+near-inert and with Round-6's "candidate injection gives no gain".
+
+What would make membership non-trivial: sets with **< 2 candidates per node on
+average** (k=1,2 — i.e. a *compressed* candidate set), which is the only regime
+where admission can drop a tour edge. That is a different experiment (build a
+1–2 edge/node set from quadrant k-NN and measure end-to-end), and it is a
+candidate-set *reduction* mechanism, not an ordering one.
+
+**Verdict on the loop's output type:** the deliverable of this route cannot be
+an admission score on top of LKH's own candidate construction, because that
+construction is already saturated. It can be (i) a *compressed* candidate set
+(1–2 edges/node) whose admission rule must preserve tour edges better than
+alpha does at the same size, or (ii) the ordering ablation the Lead already
+measured as near-inert. Both are cheap to state and both are honest.
+
+### 2026-12-02 18:45 — KB records minted
+
+- `research/empirical-findings/E4-RK-001-candidate-admission-saturation.md`
+- `research/counterexamples/X4-RK-001-ranked-metrics-saturated-by-construction.md`
+(checked `ls research/{definitions,lemmas,theorems,counterexamples,empirical-findings,algorithms}`
+first: the `RK` namespace was empty; `F4-GE-*` and `D4-GE-*` exist under a
+different route code, no collision.)
+
+### 2026-12-02 18:55 — loop run: ranker, SHAP, distillation [EMPIRICAL, intermediate only]
+
+**Generator trace (what the loop actually did):**
+- gen 0 (10 features): rank, d/R, d/nn, lune beta, clock ratio, north count,
+  angle-fan density, rank sum/asym, eccen.
+- gen 1 (+4): knn_overlap, ring_count, eccen, straddle — proposed after reading
+  gen-0 single-feature AUCs (knn_overlap 0.733 was the strongest).
+- gens 2+ not run: see the saturation finding; a further generation cannot move
+  an admission metric that is already 1.000.
+
+**Ranker (leave-one-instance-out, train 8 dev instances → test pr2392):**
+| model | AUC (test) | AP |
+|---|---|---|
+| LKH rank ordering (control) | 0.856 | 0.937 |
+| sklearn HistGB | **0.964** | 0.992 |
+| XGBoost rank:ndcg | 0.962 | — |
+All features are within-instance rank-normalised first (`rank_norm`). Without
+that transform XGBoost returns a constant (AUC 0.500): a GBM sees absolute
+feature values, and the decision is an instance-invariant ordering. **That is the
+single most transferable finding of this loop.**
+
+**XGBoost pitfall (recorded for the round):** with `rank:ndcg`, groups that are
+all-positive make the objective degenerate to a constant. Grouping by
+(instance, rank-bucket) — never by instance alone — fixes it.
+
+**SHAP, dev (rank:ndcg, 200 trees, 800-row sample):** contributions in order
+`lens_empty` 1.325, `clock_ratio` 1.049, `d_over_nn` 0.395, `north_count` 0.375,
+`ring_count` 0.330, `rank_min` 0.200, `rank_max` 0.078. Interactions (300-row
+sample, mean |phi_ij|): **rank_min x lens_empty 0.120**, lens_empty x
+clock_ratio 0.094, lens_empty x north_count 0.053, rank_asym x clock_ratio
+0.046, d_over_nn x lens_empty 0.039.
+⇒ The geometry that matters is *empty-lune + directional density*, and it is
+used **conditioned on the rank** (the top interaction), not alone.
+
+**Distillation** (least squares on 5 interpretable features, fitted to the ranker):
+```
+score = 5.744 - 4.194*d_over_nn - 3.600*lens_empty - 1.703*clock_ratio
+              - 1.378*north_count + 0.417*knn_overlap      (all rank-normalised in [0,1])
+```
+Ordering agreement with the ranker: **Spearman 0.899, Kendall tau 0.714.**
+The formula needs 2 k-d-tree radius counts + 1 k-NN-list overlap per edge; the
+reference Python implementation costs 971 us/edge, so a C version is mandatory
+before any solver claim — the <=50 ns target of charter §7 is **not yet met and
+is not met by construction**: the features require k-d-tree queries, which are
+hundreds of ns per edge even in C. **This is the route's main obstacle.**
