@@ -44,7 +44,7 @@ def edge_stats(P: np.ndarray) -> dict:
       edge never has an empty disk, so it is an edge of the nearest-neighbour-
       disk cover / minimum-spanning-tree style graph (this is Delaunay's
       classical necessary condition).
-    Delaunay(a,b): "pit-" form, some point c sees ab under angle <= 90deg.
+    free(a,b) = not cover(a,b): the disk is empty (the edge is "empty-disk").
     depth(a,b): for covered edges, min over diameter-witnesses c of
       (d(a,c)^2+d(b,c)^2-d(a,b)^2)/d(a,b)^2 (positive; 0 at equality).
     """
@@ -60,20 +60,18 @@ def edge_stats(P: np.ndarray) -> dict:
         rank[u, order[u]] = np.arange(n)
     nn1 = dm.min(axis=1)
     cover = np.zeros((n, n), dtype=bool)   # disk with diameter ab has a point
-    pit = np.zeros((n, n), dtype=bool)     # some c sees ab under angle <= 90
     depth = np.full((n, n), np.nan)
     for a in range(n):
         for b in range(a + 1, n):
             dot = ((Pf[a] - Pf) * (Pf[b] - Pf)).sum(axis=1)
             idx = np.arange(n)
             ok = (idx != a) & (idx != b)
-            cover[a, b] = cover[b, a] = bool((dot > 0)[ok].any())
-            pit[a, b] = pit[b, a] = bool((dot <= 0)[ok].any())
+            cover[a, b] = cover[b, a] = bool((dot < 0)[ok].any())
             s = (dm[a, :].astype(float) ** 2 + dm[b, :].astype(float) ** 2
                  - float(dm[a, b]) ** 2) / float(dm[a, b]) ** 2
             s[~ok] = np.inf
             depth[a, b] = depth[b, a] = float(s.min())
-    return dict(d=dm, rank=rank, nn1=nn1, cover=cover, pit=pit, depth=depth)
+    return dict(d=dm, rank=rank, nn1=nn1, cover=cover, depth=depth)
 
 
 def one(kind: str, n: int, seed: int) -> dict:
@@ -90,7 +88,6 @@ def one(kind: str, n: int, seed: int) -> dict:
             r = min(st["rank"][(a, c)], st["rank"][(c, a)])
             edges.append(dict(a=a, b=c, f=f, p=f / m if m else 0.0,
                               rank=r, cover=bool(st["cover"][(a, c)]),
-                              pit=bool(st["pit"][(a, c)]),
                               depth=float(st["depth"][(a, c)]),
                               dn1=float(st["d"][a, c] / min(st["nn1"][a], st["nn1"][c])),
                               dn=int(st["d"][a, c]),

@@ -58,3 +58,48 @@ while `D()` read the global `N`; the "bit0 = vertex 0" convention vs masks over
 {1..n-1}; a silent `-Wimplicit-function-declaration` from renaming a function;
 and `W[S][0]` holding 0-initialised garbage. Lesson for AGENTS.md: always build
 with `-Wall` and treat any implicit-declaration warning as an error.
+
+## 18:45 — RESULTS (route PR)
+
+### Instruments (validated)
+- `hkdp.c` (exact Held-Karp + W table), `inst.enumerate_band` (DFS with the
+  exact completion bound), `validate.py`: **bad 0 of 180** brute-force, **bad 0 of
+  90** vs enumtours.c.
+- `ensemble.py`: 150 exact instances (5 processes x n in {8,10,11,12,13,14} x 5
+  seeds); m=1 in 139, m=2 in 10, m=3 in 1.
+- **Bug found and recorded:** the diameter-disk ("covered") test had an inverted
+  sign (`dot > 0`), which made every edge "covered"; corrected to `dot < 0`, data
+  regenerated. Pretest lesson: my own pretest used the same wrong formula.
+
+### E1 (E4-PR-001) — the rank law survives at (A) level
+P(edge in opt | rank): 0.873 [0.851,0.892] r=0; 0.499 r=1; 0.140 r=2; 0.082 r=3;
+0.026 r=4 (n>=10, pooled). Optimal-tour rank-0 share 0.553-0.658 across all five
+processes — the same band as E-MC-001's 0.564-0.591 for LKH near-optima
+(its open question 2). 5-NN misses 12.4 % (cluster) / 9.5 % (gmm) of optimal-tour
+edges vs 0.0 % (uniform, circle).
+
+### E2 (E4-PR-002) — filters measured in tour-edge mass
+rank>3: 3.9 % of optimal mass, 14.3 % of edges. covered: 9.9 % / 26.7 %.
+rank>1: 15.8 %. rank>0: 40.2 %. Concentration C (max leg / mean leg): circle 1.00,
+grid 1.66, uniform 2.05, gmm 3.2, cluster 3.6; deficiency D: 0.085 ... 0.506.
+Family-level corr(C, covered loss) = 0.972 (n=5, indicative).
+
+### E3 (E4-PR-003) — search-side probability: candidate recall CEILING
+5-NN recall of reference tours 0.976-0.997; the best score is plain
+NN-normalised distance; the small-n "P(edge optimal)" algebra does NOT transfer
+(alpha=1 form drops recall to 0.62 at att532); a covered-edge term recovers +0.7 pp
+on att532 and 0 on a280; adding rank (what LKH already does) is the only real
+mover; the turn prior of L4-PR-001 re-ranked 0 of 532/1002/150/280 edges inside
+the 5-NN set. **Conclusion: a static probability score has no headroom; the
+probability mechanism must live in the SEARCH (which moves get tried), not in the
+candidate list.**
+
+### MATH
+L4-PR-001 (turn-deficit identity, 3 withdrawals recorded), T4-PR-002
+(deficiency identity `2L = Sum g + 2 Sum delta`: proven). O4-PR-003 open.
+
+### Next (not done)
+- V review of L4-PR-001 (three withdrawals), T4-PR-002.
+- Turn-aware FILTER (forbid path i-j-k when |v_i v_k| + delta > Lambda) needs an
+  LKH-side experiment: Lead's queue.
+- (c) search-side hazard: deferred to MF (E-MF-003/005 cover it).

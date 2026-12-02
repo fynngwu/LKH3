@@ -1,106 +1,85 @@
-"""R4-PR: laws of the exact optimal-tour ensemble.
+"""R4-PR E-analyses: rank law, filter economics, concentration.
 
-E1  P(e in opt | rank) across point processes; log-log slope of the
-    decay; the rank-0 fraction; controls (Delaunay, d/nn1).
-E2  overlap law of near-optimal tours at eps>0:
-    Sigma p_e^2 vs n  (L-MC-002 says E|T∩U| = Sigma p_e^2 always);
-    is the near-optimal edge set closer to a "recombination" model
-    E O = n - (n - Sigma p^2) * rho  with rho an effective mixing ratio < 1
-    (the (A) prediction is rho = 1)?
-E3  Does pair co-occurrence p_ef factor as p_e p_f?  (T-MC-001 says singles
-    do not determine pairs, but this measures the *sign and size* of the
-    departure on our instances.)
+Prints the tables reported in the KB records (E4-PR-001/002).  All inputs are
+the exact optimal-tour ensembles in data/ensembles/.
 """
-from __future__ import annotations
-
-import glob
-import json
-import math
-import os
-import sys
+import glob, json, math, os
 from collections import defaultdict
-
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE)
-import gen  # noqa: E402
-import inst  # noqa: E402
-
-DATA = os.path.join(HERE, "data", "ensembles")
+KINDS = ['uniform', 'cluster', 'grid', 'gmm', 'circle']
 
 
-def load():
-    out = []
-    for f in sorted(glob.glob(os.path.join(DATA, "*.json"))):
-        out.append(json.load(open(f)))
-    return out
+def rows():
+    for f in sorted(glob.glob(os.path.join(HERE, 'data', 'ensembles', '*.json'))):
+        yield json.load(open(f))
 
 
-def e1(rows, sizes=(8, 10, 12)):
-    tab = defaultdict(lambda: defaultdict(lambda: [0, 0]))  # kind -> rank -> [hits, n]
-    delau = defaultdict(lambda: [0, 0])
-    for r in rows:
-        if r["n"] not in sizes:
-            continue
-        k = r["kind"]
-        for e in r["edges"]:
-            rk = min(e["rank"], 30)
-            tab[k][rk][0] += 1 if e["f"] > 0 else 0
-            tab[k][rk][1] += 1
-            delau[k][0] += 1 if (e["delaunay"] and e["f"] > 0) else 0
-            delau[k][1] += 1 if e["delaunay"] else 0
-    print("E1  P(edge in opt | rank)   [n in", sizes, "]")
-    print("kind      " + "".join(f" r={i:<5d}" for i in range(8)))
-    for k in ["uniform", "cluster", "grid", "gmm", "circle"]:
-        row = []
-        for rk in range(8):
-            h, t = tab[k][rk]
-            row.append(f"{h/t:.3f} " if t else "  --  ")
-        print(f"{k:10s}" + "".join(f"{x:>8s}" for x in row))
-    for k, (h, t) in delau.items():
-        print(f"  {k:9s} Delaunay edges carrying an optimal tour edge: {h}/{t}"
-              f" = {h/t:.3f}")
+def wilson(k, n, z=1.96):
+    p = k / n
+    d = 1 + z * z / n
+    c = p + z * z / (2 * n)
+    h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n))
+    return (c - h) / d, (c + h) / d
 
 
-def e2(rows):
-    print("\nE2  near-optimal ensembles: overlap law")
-    print("kind     n  eps  m        sum p^2   n      sigma   rho = (n-sum p^2)/(n-sigma)/...")
-    for r in rows:
-        if r["m"] != 1:
-            continue
-        n = r["n"]
-        P = np.array(r["coords"], float)
-        D = inst.int_matrix(P.astype(np.int64))
-        opt = r["opt"]
-        # eps such that the band has ~ 32/128/512 tours: use multiples of the
-        # smallest edge gap via a doubling search
-        for eps in [0]:
-            b = inst.enumerate_band(D, eps)
-            print(f"{r['kind']:9s} {n:3d} {eps:3d} {b.m:5d}")
-            break
-        # larger bands
-        eps = 1
-        while True:
-            b = inst.enumerate_band(D, eps)
-            if b.m >= 256 or eps > 400:
-                break
-            eps += 1
-        m = b.m
-        sp2 = sum((f / m) ** 2 for f in b.emul.values())
-        print(f"{r['kind']:9s} {n:3d} eps<={eps:4d} m={m:6d}  sum p^2 = {sp2:.3f}  "
-              f"(n - sum p^2) = {n - sp2:.3f}   mean NON-shared edges per pair "
-              f"= {2*(n - sp2):.3f}")
-        break
+def rank_law():
+    print('== P(edge in an optimal tour | rank of the edge), n in 10..14 ==')
+    print('rank  pooled          95% CI           count')
+    for rk in range(8):
+        k = n = 0
+        for r in rows():
+            if r['n'] < 10:
+                continue
+            for e in r['edges']:
+                if min(e['rank'], 20) == rk:
+                    k += e['f'] > 0
+                    n += 1
+        if n:
+            lo, hi = wilson(k, n)
+            print(f'{rk:4d}  {k/n:.3f}   [{lo:.3f},{hi:.3f}]   {n}')
+    print('\nper family (edges of an optimal tour only):  rank<=0  rank<=1  rank>3  non-covered  C')
+    for kind in KINDS:
+        v = defaultdict(list)
+        for r in rows():
+            if r['kind'] != kind or r['n'] < 10:
+                continue
+            opt = [e for e in r['edges'] if e['p'] > 0]
+            if not opt:
+                continue
+            v['r0'].append(sum(e['rank'] <= 0 for e in opt) / len(opt))
+            v['r1'].append(sum(e['rank'] <= 1 for e in opt) / len(opt))
+            v['r3'].append(sum(e['rank'] > 3 for e in opt) / len(opt))
+            v['cov'].append(sum(e['cover'] for e in opt) / len(opt))
+            if r['tours']:
+                P = np.array(r['coords'], float); t = r['tours'][0]; n = r['n']
+                L = sum(math.dist(P[t[i]], P[t[(i + 1) % n]]) for i in range(n))
+                v['C'].append(max(math.dist(P[t[i]], P[t[(i + 1) % n]]) for i in range(n)) / (L / n))
+        print(f'{kind:8s}  {np.mean(v["r0"]):.3f}  {np.mean(v["r1"]):.3f}  {np.mean(v["r3"]):.3f}  '
+              f'{np.mean(v["cov"]):.3f}  {np.mean(v["C"]):.2f}')
 
 
-def main():
-    rows = load()
-    print(f"{len(rows)} instances, m distribution:",
-          {m: sum(1 for r in rows if r["m"] == m) for m in {r["m"] for r in rows}})
-    e1(rows)
-    e2(rows)
+def filter_cost():
+    print('\n== filter economics: optimal-tour edges forbidden / edges forbidden ==')
+    tot = defaultdict(lambda: [0, 0])
+    per = defaultdict(lambda: defaultdict(lambda: [0, 0]))
+    for r in rows():
+        for e in r['edges']:
+            f = e['f'] > 0
+            for name, hit in (('rank>3', e['rank'] > 3), ('covered', e['cover']),
+                              ('both', e['rank'] > 3 and e['cover'])):
+                if hit:
+                    tot[name][0] += f
+                    tot[name][1] += 1
+                    per[r['kind']][name][0] += f
+                    per[r['kind']][name][1] += 1
+    for name, (h, t) in tot.items():
+        print(f'  {name:8s} {h:5d} / {t:6d} = {h/t:.4f}')
+    for kind in KINDS:
+        print('  ', kind, {k: (v[0], v[1]) for k, v in per[kind].items()})
 
 
-if __name__ == "__main__":
-    main()
+if __name__ == '__main__':
+    rank_law()
+    filter_cost()
