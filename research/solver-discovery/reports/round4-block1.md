@@ -122,3 +122,45 @@ and `rank:ndcg` degenerates on all-positive groups.
 No LKH3-beating *new mechanism* exists yet. The candidates for one are the
 per-trial repair (untested), compressed-set scoring (open, well-posed), and
 recombination under a bound (SD, running).
+
+## 6. Block-1 late additions (18:35 → 19:00)
+
+**Ascent budget sweep (Lead, 45 runs, `R4_ASCENT_FRAC`, 10 s, 3 instances × 3
+seeds).** Plateau for any cap in [0.15, 1.0] of the budget; capping at 0.3 is
+never worse and reaches the optimum on 3/3 pr2392 seeds instead of 2/3; a cliff
+below 0.1 on clustered geometry (+14 000 ppm, 8× slower trials). Effect ≤ 58 ppm
+at 10 s — real but below the 100 ppm bar at these n; grows with n since the
+ascent cost grows ~n².
+
+**DU — dual proxies closed.** Restricted α (8-NN subgraph) is the *worst* recall
+of LKH's own list (.849 vs distance .941); α is a leaf weight of a weight-
+preserving tree (`α + pathmax = r^π`); a sound local price surrogate cannot be
+α-shaped (prices cancel on cycles). Also: LKH's α threshold never binds (100 % of
+pairs pass), so the list is pure MAX_CANDIDATES; and LKH's evaluated α is a
+*connected sub-path* maximum via Dad pointers, not the textbook pair path max.
+
+**LS — state features closed.** Pre-registered falsifier fired: state features
+add ΔAUC = +0.025 [−0.088, +0.120] over elapsed time, worse on 4/6 instances.
+Correction to the inherited picture: last improvement is heavy-tailed (median
+0.08–0.38, max 0.94), not "by T/2".
+
+**PR — probability laws survive, and yield the best open mechanism.**
+Exact ensembles (150 instances, n=8–14, complete enumeration): P(opt|rank) =
+0.873 at rank 0 → 0.026 at rank 4; optimal-tour rank-0 share 0.553–0.658 across
+processes (same band as E-MC-001); 5-NN misses 12.4 % of optimal edges on
+clustered vs 0 % on uniform. Proved: `2L = Σ|v_{i−1}v_{i+1}| + 2Σδ` and the chord
+law `δ = 4ac cos²(R/2)/(a+c+g)`, so small turns are nearly free (δ ∼ R²).
+**Mechanism to test:** a *path* filter — forbid `i–j–k` when
+`|v_i v_k| + δ > Λ` — O(1), exact, and it acts on long legs at sharp turns,
+where the data says the loss lives. This escapes both closed doors: it is not a
+single-edge filter (X4-GE-001) and not candidate admission (E4-AUX-001).
+
+**Corrected next bets (replacing §4's first item).** LKH *already* implements
+perturbation-local activation (`LinKernighan.c:84-87`: nodes whose two edges are
+both in the best tour are not re-activated) — my proposed "persistent don't-look
+bits" mechanism is largely present. Profiling (`gprof`, n=2392, 12 s) shows the
+remaining time is the ascent (MinimumSpanningTree 31 %) and the 5-opt move
+generator (Best5OptMove 25 %), not bookkeeping. So the live bets are:
+1. PR's quadratic turn price as an O(1) path filter inside the k-opt traversal.
+2. Instance-adaptive ascent budget (needs a cheap clustering/tightness predictor).
+3. RE's plateau/segment structure and SD's bounded recombination.
