@@ -1,0 +1,7 @@
+PROBLEM_FILE = /home/wufy/projects/LKH3/data/raw/tsplib/instances/eil101.tsp
+OUTPUT_TOUR_FILE = /home/wufy/projects/LKH3/tsp/routes/r4_shared/trials/eil101/1s/seed1/tour.tsp
+RUNS = 1
+SEED = 1
+TIME_LIMIT = 1
+TRACE_LEVEL = 1
+R4_TRIAL_FILE = /home/wufy/projects/LKH3/tsp/routes/r4_shared/trials/eil101/1s/seed1/trials.csv

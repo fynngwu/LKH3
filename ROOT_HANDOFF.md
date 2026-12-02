@@ -1,5 +1,29 @@
 # ROOT_HANDOFF — autonomous TSP mathematics research
 
+> **Current entry point:** the [Round 3 index](research/INDEX-ROUND3.md),
+> [registry](research/registry.md), and the latest dated section in each route's
+> HANDOFF. [AUD-V instructions](research/audits/README.md) govern promotions;
+> individual Round 1/2 status claims below are historical, not current evidence.
+
+## Round 3 continuation
+
+- Continue with a guarded exact joint-exchange experiment, not a wider
+  parameter sweep. Instantiate the conditions in the Round 3 fusion record and
+  [evaluation gates](research/notes/lead-round3-evaluation-gates.md). Run a
+  structural correctness oracle first, then freeze a solver-only input path.
+- Author data and independent V data have separate paths. A `PASS` on a
+  corrected lemma is not retroactive validation of the original proof or its
+  old empirical table. Read the dated correction histories before reusing scripts.
+- The active-agent cap is 8. Rotate the ten routes, keep one live writer per
+  route (especially V and the shared toolkit), and persist the smallest
+  complete result before moving to another research question. Start new
+  contexts from these files rather than bulk-loading historical notebook logs.
+- Preserve the historical experiments, but do not regenerate the old multi-minute
+  sweep as a default. New experiments should name the instance, exact move/graph
+  convention, whether they are exhaustive or sampled, seed and resource budget.
+
+## Round 1 historical handoff
+
 **Session:** 2026-12-01 16:42 → 17:30 (Asia/Shanghai). Closed at user request.
 **Repo:** /home/wufy/projects/LKH3  ·  **Next action:** a fresh Root Agent session
 (or the user) resumes from this file, then `research/registry.md` and

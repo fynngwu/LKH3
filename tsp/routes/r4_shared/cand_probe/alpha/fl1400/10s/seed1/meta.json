@@ -1,0 +1,13 @@
+{
+ "instance": "fl1400",
+ "budget": 10.0,
+ "seed": 1,
+ "variant": "alpha",
+ "pre_s": 1.28,
+ "trials": 96,
+ "cost_at_budget": 20165,
+ "final_cost": 20165,
+ "verified": true,
+ "wall_s": 10.052229166030884,
+ "load": 6.552734375
+}

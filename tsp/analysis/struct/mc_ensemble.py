@@ -47,11 +47,8 @@ ROOT = Path(__file__).resolve().parents[3]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-# "grid"/"att532"-style families are the only ones with EXACT optimal-tour
-# multiplicity among round-integer Euclidean instances, because ties require
-# irrational-free coincidences (rectangular cells, equal spacings).  The
-# uniform/clustered/convex/circle families are generically unique at eps=0;
-# their (A)-ensemble content appears only in the eps>0 band.
+# These are finite synthetic designs, not a generic uniqueness claim.
+# Integer rounding can introduce exact ties (including in clustered rows).
 FAMILIES = ("uniform", "clustered", "grid", "jittered_grid", "convex", "circle", "tie_rich")
 
 
@@ -230,10 +227,8 @@ def enumerate_band(D: np.ndarray, eps: int = 0, cap: int = 4_000_000):
         if cost + int(h[last, rest]) > limit:
             return
         if rest == 0:
-            # Every undirected tour is emitted exactly twice: once with
-            # first < last and once with first > last.  Keep only one
-            # orientation, otherwise p_e is halved and the identity
-            # E|T1∩T2| = Σ p_e² fails by a factor 4 (observed 2026-12-02).
+            # Each undirected tour has two rooted orientations. Keep one to
+            # enumerate undirected edge sets without duplicate support atoms.
             if first < last:
                 out.append(tuple(path))
                 if len(out) > cap:
@@ -326,35 +321,35 @@ def ensemble_stats(n: int, tours, opt: int, p_opt0=None) -> dict:
             T[a, idx[e]] = 1.0
     p = F / m
     sp2 = float(np.sum(p * p))
-    # direct pair-average (cheap when m small; sampled when m large)
+    # The upper triangle estimates overlap conditional on distinct atoms.
+    # The full Gram matrix includes the m self-pairs required by iid draws.
     if m <= 1500:
-        # NOTE: T@T.T is m×m and, raveled, has row-major indexing (a,b) -> a*m+b,
-        # NOT column-major -> b*m+a.  The first version mixed the two, so the
-        # "pair mean" was nonsense (it mixed self-overlaps n with pairs) and the
-        # E|T1∩T2| = Σp_e² self-check fired on every row (2026-12-02).
         Tf = T.astype(np.float64)
-        G = (Tf @ Tf.T).ravel()
-        ii, jj = np.triu_indices(m, 1)
-        ov = G[ii * m + jj] if m > 1 else np.array([0.0])
-        pair_mean = float(ov.mean()) if m > 1 else 0.0
-        pair_note = "exact over all C(m,2) pairs"
+        G = Tf @ Tf.T
+        iid_pair_mean = float(G.mean())
+        pair_mean = float(G[np.triu_indices(m, 1)].mean()) if m > 1 else None
+        pair_note = "exact over all C(m,2) distinct pairs" if m > 1 else "undefined (m=1)"
+        iid_note = "exact over all m^2 ordered pairs, including self-pairs"
     else:
         rng = np.random.default_rng(1)
         ii = rng.integers(0, m, 200_000)
         jj = rng.integers(0, m, 200_000)
+        overlaps = np.fromiter((np.dot(T[i], T[j]) for i, j in zip(ii, jj)),
+                               dtype=np.float64, count=ii.size)
+        iid_pair_mean = float(overlaps.mean())
         keep = ii != jj
-        pair_mean = float(np.mean(np.sum(T[ii[keep]] * T[jj[keep]], axis=1)))
-        pair_note = "200k random pairs"
-    # correlations between edge indicators
+        pair_mean = float(overlaps[keep].mean()) if keep.any() else None
+        pair_note = "sampled distinct pairs"
+        iid_note = "200k iid sampled pairs, including self-pairs"
+    # Same-tour population covariances must use divisor m, not m-1.
     inc = (F > 0) & (F < m)
     pi = p[inc]
-    C = np.cov(T[:, inc], rowvar=False) if inc.sum() > 1 else np.zeros((1, 1))
-    sd = np.sqrt(np.clip(pi * (1 - pi), 1e-300, None))
-    with np.errstate(divide="ignore", invalid="ignore"):
-        PHI = C / np.outer(sd, sd)
+    centered = T[:, inc].astype(np.float64) - pi
+    C = (centered.T @ centered) / m
+    sd = np.sqrt(pi * (1 - pi))
+    PHI = C / np.outer(sd, sd)
     iu = np.triu_indices(inc.sum(), 1)
     phi_vals = PHI[iu]
-    phi_vals = phi_vals[np.isfinite(phi_vals)]
     Hmarg = float(h2(p).sum())
     lnm = math.log(m)
     # co-occurrence summary for the strongest pairs
@@ -370,46 +365,28 @@ def ensemble_stats(n: int, tours, opt: int, p_opt0=None) -> dict:
                                 p_e=float(p[a]), p_f=float(p[b]),
                                 p_ef=float((T[:, a] * T[:, b]).mean()),
                                 phi=float(phi_vals[k])))
-    # --- co-occurrence structure inside the optimal ensemble (measured) ---
-    # For m = 2 the measured facts (checked on every m = 2 row of E-MC-003 and
-    # by hand on clustered n=7 seed 1) are:
-    #   * p_e = 1/2 on D := edges in exactly one of the two tours, p_e = 1 on
-    #     the common edges, p_e = 0 elsewhere;
-    #   * Var(1_e) = 1/4 on D, 0 on common edges;
-    #   * |Cov(1_e,1_f)| = 1/4 for e ≠ f both in D (*), 0 if either is common;
-    #   * Σ_{e,f} Cov = 0: the diagonal +|D|/4 is cancelled by the off-diagonal
-    #     −|D|/4, so the i.i.d. identity E|T1∩T2| = Σ p_e² is off by
-    #     −|D|/4 = −(symmetric difference)/8.  [(*) exact sign pattern not yet
-    #     derived; recorded as an open item, NOT as a theorem.]
-    # Overlap and Σp² are recorded as data (sum_p2, pair_mean_overlap); no
-    # closed-form claim for m ≥ 3 is made here.
-    co_id = dict(m2_holds=None)
+    # At m=2, indicators of the two exclusive classes are X and 1-X.
+    # These are same-tour covariances, not covariances of replica indicators.
+    co_id = dict(m2_signed_covariance_ok=None)
     if m == 2:
-        pf = p.astype(np.float64)
-        dis = np.abs(pf - 0.5) < 1e-12
-        ndis = int(dis.sum())
-        Tf = T.astype(np.float64)
-        nnz = np.where(F > 0)[0]
-        Cemp = (Tf[:, nnz].T @ Tf[:, nnz]) / m - np.outer(pf[nnz], pf[nnz])
-        off = Cemp - np.diag(np.diag(Cemp))
-        dnn = dis[nnz]
+        signs = 2 * T[0, inc].astype(np.float64) - 1
+        d = int(inc.sum())
         co_id = dict(
-            m2_n_distinguishing_edges=ndis,
-            m2_sum_p2=float(np.sum(pf ** 2)),
-            m2_overlap=pair_mean,
-            m2_overlap_minus_sump2=pair_mean - float(np.sum(pf ** 2)),
-            m2_sum_cov=float(np.sum(Cemp)),
-            m2_cov_abs_quarter_on_D=bool(np.allclose(np.abs(Cemp[np.ix_(dnn, dnn)]), 0.25)),
-            m2_cov_zero_off_D=bool(off[np.ix_(~dnn, ~dnn)].size == 0
-                                   or np.allclose(off[np.ix_(~dnn, ~dnn)], 0.0)),
+            m2_n_distinguishing_edges=d,
+            m2_signed_covariance_ok=bool(np.allclose(C, np.outer(signs, signs) / 4)),
+            m2_sum_same_tour_cov=float(C.sum()),
+            m2_iid_mean_prediction=n - d / 4,
+            m2_distinct_mean_prediction=n - d / 2,
         )
     return dict(
         m=m, n=n,
         p_sum=float(p.sum()),                     # = n exactly
         sum_p2=sp2,
-        pair_mean_overlap=pair_mean,
+        pair_mean_overlap=pair_mean,  # distinct only; undefined for m=1
+        iid_pair_mean_overlap=iid_pair_mean,
         co_identity=co_id,
         pair_note=pair_note,
+        iid_pair_note=iid_note,
         n_universal=int((F == m).sum()),
         n_uncertain=int(inc.sum()),
         n_zero=int((F == 0).sum()),
@@ -497,13 +474,13 @@ def run_grid(ns, seeds, families, eps_list, json_path=None, absolute_eps=None):
                 row = dict(family=fam, n=n_eff, seed=seed, opt=opt,
                            eps_abs=eps_abs, row_seconds=round(time.time() - t1, 2),
                            stats={str(k): v for k, v in res.items()})
-                # exact (A) sanity: p sums to n, Σp² self-check vs pair mean
+                # Independent observable: set-overlap mean with self-pairs.
                 s0 = row["stats"]["0"]
                 row["ok_sum_p"] = abs(s0["p_sum"] - n_eff) < 1e-9
-                row["pair_selfcheck_abs"] = abs(s0["sum_p2"] - s0["pair_mean_overlap"])
+                row["pair_selfcheck_abs"] = abs(s0["sum_p2"] - s0["iid_pair_mean_overlap"])
                 rows.append(row)
                 print(f"{fam:14s} n={n_eff:3d} s={seed} m={s0['m']:<7d} "
-                      f"Sump2={s0['sum_p2']:.4f} pairmean={s0['pair_mean_overlap']:.4f} "
+                      f"Sump2={s0['sum_p2']:.4f} iidmean={s0['iid_pair_mean_overlap']:.4f} "
                       f"gap={s0['entropy_gap']:.4f} p1={s0['n_universal']:3d} "
                       f"p0={s0['n_zero']:4d} t={time.time()-t1:.1f}s", flush=True)
     out = dict(rows=rows, seconds=round(time.time() - t0, 1),
@@ -516,7 +493,7 @@ def run_grid(ns, seeds, families, eps_list, json_path=None, absolute_eps=None):
 
 
 def selftest(nmax=9, trials=12):
-    """Validate enumerate_band against brute force (all (n-1)! tours)."""
+    """Check enumeration against brute force and stats against set intersections."""
     rng = np.random.default_rng(3)
     bad = 0
     for t in range(trials):
@@ -532,7 +509,21 @@ def selftest(nmax=9, trials=12):
             bad += not ok
             if not ok:
                 print("BAD", n, eps, opt, bopt, len(tours), bcnt)
-    print("selftest bad", bad, "of", trials * 3)
+    t0, t1 = (0, 1, 2, 3, 4, 5), (0, 2, 1, 3, 4, 5)
+    for ts in ([t0], [t0, t1]):
+        ss = [set(edge_keys(t)) for t in ts]
+        iid = [len(a & b) for a, b in itertools.product(ss, repeat=2)]
+        distinct = [len(a & b) for a, b in itertools.combinations(ss, 2)]
+        stats = ensemble_stats(6, ts, opt=0)
+        ok = stats["iid_pair_mean_overlap"] == sum(iid) / len(iid)
+        ok &= stats["pair_mean_overlap"] == (sum(distinct) / len(distinct) if distinct else None)
+        if len(ts) == 2:
+            ok &= stats["phi_min"] == -1 and stats["phi_max"] == 1
+            ok &= stats["co_identity"]["m2_signed_covariance_ok"]
+        bad += not ok
+        if not ok:
+            print("BAD overlap/phi", ts, stats)
+    print("selftest bad", bad, "of", trials * 3 + 2)
     return bad
 
 

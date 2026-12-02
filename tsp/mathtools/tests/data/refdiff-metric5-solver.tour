@@ -1,0 +1,7 @@
+NAME : refdiff-metric5-solver
+TYPE : TOUR
+DIMENSION : 5
+TOUR_SECTION
+1 3 2 5 4
+-1
+EOF

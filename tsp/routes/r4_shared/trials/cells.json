@@ -1,0 +1,27 @@
+[
+ {
+  "instance": "eil101",
+  "budget": 1.0,
+  "seed": 1,
+  "params": {
+   "PROBLEM_FILE": "/home/wufy/projects/LKH3/data/raw/tsplib/instances/eil101.tsp",
+   "OUTPUT_TOUR_FILE": "/home/wufy/projects/LKH3/tsp/routes/r4_shared/trials/eil101/1s/seed1/tour.tsp",
+   "RUNS": 1,
+   "SEED": 1,
+   "TIME_LIMIT": "1",
+   "TRACE_LEVEL": 1,
+   "R4_TRIAL_FILE": "/home/wufy/projects/LKH3/tsp/routes/r4_shared/trials/eil101/1s/seed1/trials.csv"
+  },
+  "returncode": 0,
+  "wall_s": 0.024398326873779297,
+  "verified": true,
+  "final_cost": 629,
+  "binary_sha256": "cb9f62d1e8c0dbc35ca0afe320d70f1041e8ba309fd327a42d382236a5e2124d",
+  "load": [
+   7.22119140625,
+   4.849609375,
+   2.93994140625
+  ],
+  "started": "2026-12-02T17:46:15"
+ }
+]

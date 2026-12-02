@@ -5,13 +5,13 @@ This script is the executable version of the two corrected statements of D-MA-00
 
   (#TS)  the number of TRANSITION SYSTEMS (opposite-colour pairings of the D-edges at
          every degree-4 vertex) is exactly 2^{z(D)};
-  (#DEC) the number of DISTINCT DECOMPOSITIONS (multisets of edge-sets of alternating
-         closed trails) is <= 2^{z(D)} and in general strictly smaller.  z(D) = 1 gives
-         1, not 2.
+  (#PART) the number of support partitions (collections of edge-sets of
+          alternating closed trails, ignoring cyclic order) is <= 2**z.
 
-The bug it documents: `altcycle.canonical_trail` rotates a closed trail about the
-position of its minimum vertex but does not identify a trail with its direction
-reversal, so the pairing swap at a single degree-4 vertex is counted twice.
+By contrast altcycle.decompositions preserves cyclic order up to rotation and
+reversal; these are different objects, not a direction-deduplication bug.
+At z=1 X-MA-001 has two distinct cyclic trails with the same edge support,
+whereas the K7 example in selftest has two different support partitions.
 
 Run:
   taskset -c 8 .venv/bin/python tsp/routes/ma_graph/altstruct.py --selftest
@@ -25,7 +25,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from altcycle import all_tours, symdiff_coloured, z_of  # noqa: E402
+from altcycle import all_tours, decompositions, edge_list, n_components, symdiff_coloured, z_of  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -84,7 +84,7 @@ def walk_transition_system(D, pair):
 
 
 def enumerate_structure(D, colour):
-    """(#transition systems, sorted list of distinct decompositions)"""
+    """(#transition systems, sorted list of distinct edge-support partitions)."""
     at = incidences(D)
     verts = sorted(at)
     per = [vertex_pairings(at[v], colour) for v in verts]
@@ -148,18 +148,22 @@ def selftest():
     chk("n=6 witness #DEC = 2", len(decs6) == 2)
     shapes = sorted(len(d) for d in decs6)
     chk("n=6 witness: one 8-trail and one (4,4)", shapes == [1, 2])
-    # for every pair at n <= 6, #TS must be exactly 2^z
-    for n in (4, 5, 6):
+    d7, c7 = symdiff_coloured(tuple(range(7)), (0, 1, 3, 2, 4, 6, 5))
+    ts7, parts7 = enumerate_structure(d7, c7)
+    chk("K7 z=1 can have two support partitions", z_of(d7) == 1 and ts7 == 2 and parts7 == [
+        ((0, 1, 2, 3, 4, 5, 6, 7),), ((0, 1, 6, 7), (2, 3, 4, 5)),
+    ])
+    for n in (4, 5, 6, 7):
         T = tuple(range(n))
-        for t in all_tours(n):
-            if t == T:
-                continue
+        for t in all_tours(n)[1:]:
             DD, cc = symdiff_coloured(T, t)
-            ts_, decs_ = enumerate_structure(DD, cc)
-            if ts_ != 2 ** z_of(DD):
-                chk(f"#TS = 2^z at n={n} {t}", False)
-            if len(decs_) > ts_ or len(decs_) < 1:
-                chk(f"1 <= #DEC <= #TS at n={n} {t}", False)
+            ts_, parts = enumerate_structure(DD, cc)
+            _, walks = decompositions(T, t)
+            index = {e: i for i, e in enumerate(DD)}
+            from_walks = {tuple(sorted(tuple(index[e] for e in edge_list(w)) for w in p)) for p in walks}
+            chk(f"systems/ordered walks n={n} {t}", ts_ == len(set(walks)) == 2 ** z_of(DD))
+            chk(f"support partitions n={n} {t}", from_walks == set(parts))
+            chk(f"trail connectivity n={n} {t}", any(len(p) == 1 for p in parts) == (n_components(DD) == 1))
     print("altstruct selftest:", "OK" if ok else "FAILURES")
     return 0 if ok else 1
 

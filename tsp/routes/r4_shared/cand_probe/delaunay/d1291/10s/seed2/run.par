@@ -1,0 +1,8 @@
+PROBLEM_FILE = /home/wufy/projects/LKH3/data/raw/tsplib/instances/d1291.tsp
+OUTPUT_TOUR_FILE = /home/wufy/projects/LKH3/tsp/routes/r4_shared/cand_probe/delaunay/d1291/10s/seed2/tour.tsp
+RUNS = 1
+SEED = 2
+TIME_LIMIT = 10
+TRACE_LEVEL = 1
+R4_TRIAL_FILE = /home/wufy/projects/LKH3/tsp/routes/r4_shared/cand_probe/delaunay/d1291/10s/seed2/trials.csv
+CANDIDATE_SET_TYPE = DELAUNAY

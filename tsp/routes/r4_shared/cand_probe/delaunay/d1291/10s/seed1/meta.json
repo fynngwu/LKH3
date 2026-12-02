@@ -1,0 +1,13 @@
+{
+ "instance": "d1291",
+ "budget": 10.0,
+ "seed": 1,
+ "variant": "delaunay",
+ "pre_s": 0.67,
+ "trials": 399,
+ "cost_at_budget": 50845,
+ "final_cost": 50845,
+ "verified": true,
+ "wall_s": 10.014075756072998,
+ "load": 9.4482421875
+}

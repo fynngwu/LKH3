@@ -16,8 +16,9 @@ Consequences that must NOT be forgotten (the earlier theory got them wrong):
 * ``D`` is **Eulerian but not necessarily a disjoint union of simple cycles**;
   alternating closed *trails* can share vertices (through degree-4 vertices),
   and the decomposition into such trails is **not unique**.
-* Every decomposition has exactly ``t = (1/2) Σ_v max(0, deg_D(v) − 2)`` trails,
-  ``t = #4-degree vertices``.  ``t = 0``  <=>  ``D`` is a single simple cycle.
+* With ``z`` degree-4 vertices there are ``2**z`` opposite-colour transition
+  systems, not necessarily ``2**z`` distinct partitions into trail edge sets.
+  The number of trails can vary by transition system.
 * ``|T \\ T'| = |T' \\ T| = |D| / 2``.
 * ``T △ D = T'`` whenever both are tours (always true if ``D = T △ T'``).
 
@@ -25,9 +26,8 @@ Alternating trails are returned as ``Trail`` objects: a closed walk
 ``v0, e1, v1, e2, v2, ..., e_k, v0`` in which the edges alternate
 ``T ∖ T'``, ``T' ∖ T``, ``T ∖ T'``, … so ``k`` is even.  Because several
 decompositions exist, :func:`decompose_alternating_trails` is **deterministic**:
-it always starts at the smallest unused directed (vertex, via-edge) arc and
-always takes the smallest candidate edge, so the same input gives the same
-output on every run and every machine.
+it starts each trail at the smallest unused directed (vertex, via-edge)
+arc, then follows the selected transition system.
 
 Public API
 ----------
@@ -37,7 +37,7 @@ degrees(edge_set)                              -> {v: deg(v)}  (0-entries omitte
 t_edges / tp_edges(T, Tp)                      -> edges only in T / only in T'
 decompose_alternating_trails(T, Tp_or_SD)      -> list[Trail]  (deterministic)
 trails_as_strings(trails)                      -> ["0-4-2-1-3-2-0", ...]
-count_trails(SD)                               -> (1/2)Σ max(0, deg-2)
+count_transition_systems(SD)                   -> 2**z, z = # degree-4 vertices
 is_simple_cycle(edge_set, n=None)              -> bool
 is_alternating_trail(T, walk)                  -> bool
 verify_decomposition(T, SD, trails)            -> bool  (partition + alternating + closed)
@@ -45,7 +45,7 @@ exchange(T, SD)                                -> tour | None  (T △ SD as a to
 is_tour_after_exchange(T, SD)                  -> bool
 symdiff_size(T, Tp)                            -> (|T \\ T'|, |T △ T'|)
 verify_symmetric_difference(T, Tp)             -> dict report (degrees, trails, exchange)
-k_opt_distance(T, Tp)                          -> |T \\ T'| = |T △ T'|/2
+k_opt_distance(T, Tp)                          -> |T \\ T'| = |T △ T'|/2 (edge count)
 
 Types: tours are ``list[int]`` (0-based, cyclic); edge sets are
 ``frozenset[frozenset[int]]`` as everywhere in ``tsp.mathtools``.
@@ -55,6 +55,7 @@ Complexity: everything is O(n α(n))–O(n log n) for input size n, memory O(n).
 
 from __future__ import annotations
 
+import operator
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path

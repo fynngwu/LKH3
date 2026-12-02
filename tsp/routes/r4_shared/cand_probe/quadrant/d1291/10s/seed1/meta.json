@@ -1,0 +1,13 @@
+{
+ "instance": "d1291",
+ "budget": 10.0,
+ "seed": 1,
+ "variant": "quadrant",
+ "pre_s": 0.01,
+ "trials": 672,
+ "cost_at_budget": 50842,
+ "final_cost": 50842,
+ "verified": true,
+ "wall_s": 10.019728183746338,
+ "load": 9.427734375
+}

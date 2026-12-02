@@ -8,18 +8,12 @@ D = T xor T'.  The corrected structure theorem (D-MA-001, corrected
 
     deg_D(v) = 4 - 2*m(v)  in {0,2,4},      m(v) = |E(T) & E(T') at v|,
 
-so D is *Eulerian with maximum degree 4*; it decomposes into edge-disjoint
-*alternating closed trails* which may share vertices, and the decomposition is
-NOT unique: a decomposition is the same thing as a *transition system*
-(at each vertex, a pairing of the incident D-edges into T/T' pairs), so there
-are exactly 2^{z(D)} of them where z(D) = #{v : deg_D(v) = 4} (Theorem A4 here).
-
-Everything in this module is written to be used by
-  exp_altcycle.py   (structure experiments)
-  lpthresh.py       (LP thresholds, EXT1-02)
-  exp_euclid.py     (Euclidean realisation search)
-and to be independently checkable against
-  research/audits/artifacts-v2/ext1-five-point.py  (stdlib only, Lead's copy).
+so D is balanced in its two colours. Transition systems (opposite-colour
+pairings at each vertex) are in bijection with decompositions into CYCLIC
+alternating closed trails, modulo rotation and reversal: there are 2**z of
+these. Forgetting the walk order in each piece gives edge-support partitions,
+possibly fewer. See D-MA-001. One all-edge trail exists iff the non-isolated
+support is connected (L-MA-005).
 
 Run `python altcycle.py --selftest` for the internal consistency suite.
 """
@@ -272,28 +266,29 @@ def canonical_trail(walk):
 
 
 def alternating_walk_ok(walk, T):
-    """Check that the closed walk alternates T / non-T edges."""
-    ET = tour_edges(T)
-    labels = []
-    for i in range(len(walk) - 1):
-        labels.append(1 if frozenset((walk[i], walk[i + 1])) in ET else -1)
-    if len(set(labels)) == 1 and len(labels) > 1:
+    """Test cyclic alternation (including closure) in an edge-distinct trail."""
+    if len(walk) < 5 or walk[0] != walk[-1]:
         return False
-    return all(labels[i] != labels[i + 1] for i in range(len(labels) - 1))
+    edges = [frozenset((a, b)) for a, b in zip(walk, walk[1:])]
+    if len(set(edges)) != len(edges) or any(len(e) != 2 for e in edges):
+        return False
+    ET = tour_edges(T)
+    labels = [e in ET for e in edges]
+    return all(s != t for s, t in zip(labels, labels[1:] + labels[:1]))
 
 
 def decompositions(T, Tp):
-    """All decompositions of D = T xor T' into alternating closed trails.
+    """All *cyclic walk* decompositions of D, one per transition system.
 
-    Returns (D, list-of-decompositions) where each decomposition is a sorted
-    tuple of canonical trails.  Theorem A4: the number of decompositions is
-    2^{z(D)}, z(D) = #{v : deg_D(v) = 4} = #{v : m(v) = 0}."""
+    Returns (D, list of sorted tuples of canonical cyclic trails). Each trail
+    is modulo rotation AND reversal, stored without its repeated closing
+    vertex. For edge-set partitions (forgetting cyclic order), see altstruct.
+    """
     D, colour = symdiff_coloured(T, Tp)
     out = []
     for ts in transition_systems(D, colour):
         trails = trails_of(D, colour, ts)
         out.append(tuple(sorted(canonical_trail(w) for w in trails)))
-    # distinct decompositions (as multisets of canonical trails)
     return D, out
 
 
@@ -411,8 +406,8 @@ def neighbourhood_single_trail(n):
     for t in all_tours(n):
         if t == T:
             continue
-        D, decs = decompositions(T, t)
-        if any(len(d) == 1 for d in decs):
+        D, _ = symdiff_coloured(T, t)
+        if n_components(D) == 1:
             out.append(t)
     return out
 
@@ -439,13 +434,7 @@ def _rand_matrix(n, rng, metric=False):
 
 
 def selftest(verbose=True):
-    """NOTE (2026-12-02): the group-2 check `#decompositions = 2^z` is checking the
-    *transition-system* count computed by `decompositions()` above, which canonicalises a
-    trail only up to rotation and therefore counts the two directions of one trail as two.
-    The true number of distinct decompositions is <= 2^z (z=1 gives 1).  See
-    research/definitions/D-MA-001-*.md, Correction history 2, and `altstruct.py` for the
-    correct count.  This selftest is therefore green but must not be cited as evidence about
-    decompositions."""
+    """Check cyclic decompositions against explicit walks and graph connectivity."""
     rng = random.Random(20261202)
     checks = []
 
@@ -504,9 +493,12 @@ def selftest(verbose=True):
     check("5pt m(v)", [m_of_v(T, Ts)[v] for v in range(5)] == [1, 1, 0, 1, 1])
     _, decs = decompositions(T, Ts)
     decset = set(decs)
-    # 2026-12-02: this counts two transition systems, which are ONE decomposition
-    check("5pt two transition systems (one decomposition!)", len(decset) == 2)
-    check("5pt both single-trail", all(len(d) == 1 for d in decset))
+    # Expected cyclic walks written independently by hand, not inferred from 2**z.
+    check("5pt two different cyclic trails", decset == {
+        ((0, 2, 1, 3, 2, 4),), ((0, 2, 3, 1, 2, 4),),
+    })
+    check("5pt rejects alternation only linear, not cyclic", not alternating_walk_ok([0, 1, 3, 2, 4, 0], T))
+    check("5pt both walks have the same support", {tuple(edge_list(d[0])) for d in decset} == {tuple(D)})
     m = all_tours(5)
     check("5pt T 2-opt-local", all(tour_cost(c5, t) >= 60 for t in m
                                     if 0 < kdist(T, t) <= 2))

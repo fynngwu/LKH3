@@ -1,1828 +1,947 @@
-[
- {
-  "n": 4,
-  "family": "dist2",
-  "metric": false,
-  "n_close": 2,
-  "n_far": 0,
-  "verdict": "vacuous: every tour is a neighbour (no far tour)"
- },
- {
-  "n": 4,
-  "family": "dist2",
-  "metric": true,
-  "n_close": 2,
-  "n_far": 0,
-  "verdict": "vacuous: every tour is a neighbour (no far tour)"
- },
- {
-  "n": 4,
-  "family": "dist3",
-  "metric": false,
-  "n_close": 2,
-  "n_far": 0,
-  "verdict": "vacuous: every tour is a neighbour (no far tour)"
- },
- {
-  "n": 4,
-  "family": "dist3",
-  "metric": true,
-  "n_close": 2,
-  "n_far": 0,
-  "verdict": "vacuous: every tour is a neighbour (no far tour)"
- },
- {
-  "n": 4,
-  "family": "dist4",
-  "metric": false,
-  "n_close": 2,
-  "n_far": 0,
-  "verdict": "vacuous: every tour is a neighbour (no far tour)"
- },
- {
-  "n": 4,
-  "family": "dist4",
-  "metric": true,
-  "n_close": 2,
-  "n_far": 0,
-  "verdict": "vacuous: every tour is a neighbour (no far tour)"
- },
- {
-  "n": 4,
-  "family": "cycle",
-  "metric": false,
-  "n_close": 2,
-  "n_far": 0,
-  "verdict": "vacuous: every tour is a neighbour (no far tour)"
- },
- {
-  "n": 4,
-  "family": "cycle",
-  "metric": true,
-  "n_close": 2,
-  "n_far": 0,
-  "verdict": "vacuous: every tour is a neighbour (no far tour)"
- },
- {
-  "n": 4,
-  "family": "trail",
-  "metric": false,
-  "n_close": 2,
-  "n_far": 0,
-  "verdict": "vacuous: every tour is a neighbour (no far tour)"
- },
- {
-  "n": 4,
-  "family": "trail",
-  "metric": true,
-  "n_close": 2,
-  "n_far": 0,
-  "verdict": "vacuous: every tour is a neighbour (no far tour)"
- },
- {
-  "n": 4,
-  "family": "good2",
-  "metric": false,
-  "n_close": 2,
-  "n_far": 0,
-  "verdict": "vacuous: every tour is a neighbour (no far tour)"
- },
- {
-  "n": 4,
-  "family": "good2",
-  "metric": true,
-  "n_close": 2,
-  "n_far": 0,
-  "verdict": "vacuous: every tour is a neighbour (no far tour)"
- },
- {
-  "n": 4,
-  "family": "trail2",
-  "metric": false,
-  "n_close": 2,
-  "n_far": 0,
-  "verdict": "vacuous: every tour is a neighbour (no far tour)"
- },
- {
-  "n": 4,
-  "family": "trail2",
-  "metric": true,
-  "n_close": 2,
-  "n_far": 0,
-  "verdict": "vacuous: every tour is a neighbour (no far tour)"
- },
- {
-  "n": 5,
-  "family": "dist2",
-  "metric": false,
-  "n_close": 5,
-  "n_far": 6,
-  "float_delta": 0.33333333333333337,
-  "far_tour": [
-   0,
-   1,
-   4,
-   2,
-   3
-  ],
-  "delta_star_rational": "1/3",
-  "metric_residual": "1/2",
-  "c": [
-   1,
-   2,
-   1,
-   1,
-   2,
-   2,
-   1,
-   1,
-   1,
-   1
-  ],
-  "verify": {
-   "all_neighbours_ge": true,
-   "min_neighbour_gain": 0,
-   "argmin": [
-    0,
-    1,
-    2,
-    4,
-    3
-   ],
-   "far_gain": -1,
-   "metric": true,
-   "c(T)": 6,
-   "n_close": 5
-  },
-  "verdict": "FAILS (delta* > 0; integer witness verified)"
- },
- {
-  "n": 5,
-  "family": "dist2",
-  "metric": true,
-  "n_close": 5,
-  "n_far": 6,
-  "float_delta": 0.11111111111111119,
-  "far_tour": [
-   0,
-   1,
-   4,
-   2,
-   3
-  ],
-  "delta_star_rational": "1/9",
-  "metric_residual": "0",
-  "c": [
-   4,
-   10,
-   7,
-   7,
-   7,
-   10,
-   4,
-   4,
-   4,
-   7
-  ],
-  "verify": {
-   "all_neighbours_ge": true,
-   "min_neighbour_gain": 0,
-   "argmin": [
-    0,
-    1,
-    2,
-    4,
-    3
-   ],
-   "far_gain": -6,
-   "metric": true,
-   "c(T)": 29,
-   "n_close": 5
-  },
-  "verdict": "FAILS (delta* > 0; integer witness verified)"
- },
- {
-  "n": 5,
-  "family": "dist3",
-  "metric": false,
-  "n_close": 10,
-  "n_far": 1,
-  "float_delta": 0.0,
-  "far_tour": [
-   0,
-   2,
-   4,
-   1,
-   3
-  ],
-  "delta_star": 0,
-  "verdict": "EXACT (delta* = 0)",
-  "certificates_all_ok": true,
-  "certificates": [
-   {
-    "far": [
-     0,
-     2,
-     4,
-     1,
-     3
-    ],
-    "ok": true,
-    "den": 3,
-    "n_nonzero": 5,
-    "sum_lam": "5/3"
+{
+ "families": {
+  "4": {
+   "tours": 3,
+   "distance": {
+    "2": 2
+   },
+   "simple": {
+    "2": 2
+   },
+   "trail": {
+    "2": 2
    }
+  },
+  "5": {
+   "tours": 12,
+   "distance": {
+    "2": 5,
+    "3": 5,
+    "5": 1
+   },
+   "simple": {
+    "2": 5
+   },
+   "trail": {
+    "2": 5,
+    "3": 5,
+    "5": 1
+   }
+  },
+  "6": {
+   "tours": 60,
+   "distance": {
+    "2": 9,
+    "3": 20,
+    "4": 15,
+    "5": 12,
+    "6": 3
+   },
+   "simple": {
+    "2": 9,
+    "3": 8
+   },
+   "trail": {
+    "2": 9,
+    "3": 20,
+    "4": 15,
+    "5": 12,
+    "6": 3
+   }
+  },
+  "7": {
+   "tours": 360,
+   "distance": {
+    "2": 14,
+    "3": 49,
+    "4": 91,
+    "5": 112,
+    "6": 70,
+    "7": 23
+   },
+   "simple": {
+    "2": 14,
+    "3": 28
+   },
+   "trail": {
+    "2": 14,
+    "3": 49,
+    "4": 91,
+    "5": 112,
+    "6": 70,
+    "7": 23
+   }
+  }
+ },
+ "K6_all_far_k_at_most_3": {
+  "013524": [
+   "012354",
+   "013425"
+  ],
+  "013542": {
+   "only_supported": "013245",
+   "uncovered_added": "02"
+  },
+  "014253": [
+   "012453",
+   "014325"
+  ],
+  "014352": {
+   "only_supported": "014325",
+   "uncovered_added": "02"
+  },
+  "015243": {
+   "only_supported": "012543",
+   "uncovered_added": "15"
+  },
+  "015324": {
+   "only_supported": "012354",
+   "uncovered_added": "15"
+  },
+  "015342": [
+   "015432",
+   "012435"
+  ],
+  "021354": [
+   "021345",
+   "012354"
+  ],
+  "021453": {
+   "only_supported": "032145",
+   "uncovered_added": "02"
+  },
+  "021534": {
+   "only_supported": "043215",
+   "uncovered_added": "02"
+  },
+  "023154": {
+   "only_supported": "015432",
+   "uncovered_added": "04"
+  },
+  "023514": [
+   "023415",
+   "012354"
+  ],
+  "024135": [
+   "021345",
+   "014235"
+  ],
+  "024153": [
+   "021435",
+   "015423"
+  ],
+  "024315": {
+   "only_supported": "021345",
+   "uncovered_added": "15"
+  },
+  "024513": [
+   "021345",
+   "015423"
+  ],
+  "025134": [
+   "021345",
+   "015234"
+  ],
+  "025143": [
+   "021543",
+   "014325"
+  ],
+  "025314": [
+   "021345",
+   "012354",
+   "014325"
+  ],
+  "025413": [
+   "021345",
+   "014523"
+  ],
+  "031254": {
+   "only_supported": "012543",
+   "uncovered_added": "04"
+  },
+  "031425": [
+   "031245",
+   "014325"
+  ],
+  "031524": [
+   "031245",
+   "015234"
+  ],
+  "032415": {
+   "only_supported": "032145",
+   "uncovered_added": "15"
+  },
+  "032514": [
+   "032145",
+   "015234"
+  ],
+  "035124": [
+   "032154",
+   "012435"
+  ],
+  "035214": [
+   "032145",
+   "012534"
+  ],
+  "041325": {
+   "only_supported": "014325",
+   "uncovered_added": "04"
+  },
+  "042135": {
+   "only_supported": "012435",
+   "uncovered_added": "04"
+  },
+  "042315": [
+   "043215",
+   "013245"
   ]
  },
- {
-  "n": 5,
-  "family": "dist3",
-  "metric": true,
-  "n_close": 10,
-  "n_far": 1,
-  "float_delta": 0.0,
-  "far_tour": [
-   0,
-   2,
-   4,
-   1,
-   3
+ "K7_k_at_most_5_partition_count": {
+  "6": 70,
+  "7": 23
+ },
+ "distinguishers": {
+  "K5_fractional_only": {
+   "target": "02413",
+   "twice_cover": [
+    "01243",
+    "01324",
+    "01432",
+    "02134",
+    "03214"
+   ]
+  },
+  "K5_exactly_three": {
+   "T_cost": 7,
+   "target_cost": 5,
+   "min_neighbour_gain": 0,
+   "optima": [
+    "01243"
+   ],
+   "triangle_ok": true
+  },
+  "K6_supported_but_no_cover": {
+   "T_cost": 38,
+   "target_cost": 37,
+   "min_neighbour_gain": 0,
+   "optima": [
+    "013542"
+   ],
+   "triangle_ok": true
+  },
+  "K8_two_subtours": {
+   "T_cost": 108,
+   "target_cost": 104,
+   "min_neighbour_gain": 7,
+   "optima": [
+    "05634127"
+   ],
+   "triangle_ok": true,
+   "tours": 2520,
+   "trail_neighbours": 2509
+  }
+ },
+ "padding": {
+  "all_spokes_100_fails": [
+   250,
+   240
   ],
-  "delta_star": 0,
-  "verdict": "EXACT (delta* = 0)",
-  "certificates_all_ok": true,
-  "certificates": [
-   {
-    "far": [
+  "forced_shared_01_gap": 10,
+  "n7_metric_clone_gap": 1,
+  "n7_collapses_checked": 360
+ },
+ "unit_sum_bounds": [
+  {
+   "n": 4,
+   "k_at_most": 2,
+   "triangle_cone": false,
+   "close": 2,
+   "far": 0,
+   "delta_star": null
+  },
+  {
+   "n": 4,
+   "k_at_most": 2,
+   "triangle_cone": true,
+   "close": 2,
+   "far": 0,
+   "delta_star": null
+  },
+  {
+   "n": 5,
+   "k_at_most": 2,
+   "triangle_cone": false,
+   "close": 5,
+   "far": 6,
+   "delta_star": "1/3",
+   "by_distance_and_bound": {
+    "3:1/3": 5,
+    "5:0": 1
+   },
+   "all_far_bounds": {
+    "01342": "1/3",
+    "01423": "1/3",
+    "02143": "1/3",
+    "02314": "1/3",
+    "02413": "0",
+    "03124": "1/3"
+   },
+   "maximizer": {
+    "target": "01342",
+    "upper_triangle": [
      0,
-     2,
-     4,
+     0,
      1,
-     3
+     1,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0
     ],
-    "ok": true,
-    "den": 3,
-    "n_nonzero": 5,
-    "sum_lam": "5/3"
+    "T_cost": 1,
+    "target_cost": 0,
+    "min_neighbour_gain": 0,
+    "optima": [
+     "01342"
+    ],
+    "triangle_ok": false
    }
-  ]
- },
- {
-  "n": 5,
-  "family": "dist4",
-  "metric": false,
-  "n_close": 10,
-  "n_far": 1,
-  "float_delta": 0.0,
-  "far_tour": [
-   0,
-   2,
-   4,
-   1,
-   3
-  ],
-  "delta_star": 0,
-  "verdict": "EXACT (delta* = 0)",
-  "certificates_all_ok": true,
-  "certificates": [
-   {
-    "far": [
-     0,
-     2,
-     4,
+  },
+  {
+   "n": 5,
+   "k_at_most": 2,
+   "triangle_cone": true,
+   "close": 5,
+   "far": 6,
+   "delta_star": "1/9",
+   "by_distance_and_bound": {
+    "3:1/9": 5,
+    "5:0": 1
+   },
+   "all_far_bounds": {
+    "01342": "1/9",
+    "01423": "1/9",
+    "02143": "1/9",
+    "02314": "1/9",
+    "02413": "0",
+    "03124": "1/9"
+   },
+   "maximizer": {
+    "target": "01342",
+    "upper_triangle": [
      1,
-     3
+     1,
+     3,
+     2,
+     2,
+     2,
+     3,
+     2,
+     1,
+     1
     ],
-    "ok": true,
-    "den": 3,
-    "n_nonzero": 5,
-    "sum_lam": "5/3"
+    "T_cost": 8,
+    "target_cost": 6,
+    "min_neighbour_gain": 0,
+    "optima": [
+     "01342"
+    ],
+    "triangle_ok": true,
+    "lpmatrix.verify_witness": {
+     "local": true,
+     "optimal": false,
+     "metric_ok": true
+    }
+   },
+   "positive_metric_attainment": true
+  },
+  {
+   "n": 5,
+   "k_at_most": 3,
+   "triangle_cone": false,
+   "close": 10,
+   "far": 1,
+   "delta_star": "0",
+   "by_distance_and_bound": {
+    "5:0": 1
+   },
+   "all_far_bounds": {
+    "02413": "0"
    }
-  ]
- },
- {
-  "n": 5,
-  "family": "dist4",
-  "metric": true,
-  "n_close": 10,
-  "n_far": 1,
-  "float_delta": 0.0,
-  "far_tour": [
-   0,
-   2,
-   4,
-   1,
-   3
-  ],
-  "delta_star": 0,
-  "verdict": "EXACT (delta* = 0)",
-  "certificates_all_ok": true,
-  "certificates": [
-   {
-    "far": [
-     0,
-     2,
-     4,
-     1,
-     3
-    ],
-    "ok": true,
-    "den": 3,
-    "n_nonzero": 5,
-    "sum_lam": "5/3"
+  },
+  {
+   "n": 5,
+   "k_at_most": 3,
+   "triangle_cone": true,
+   "close": 10,
+   "far": 1,
+   "delta_star": "0",
+   "by_distance_and_bound": {
+    "5:0": 1
+   },
+   "all_far_bounds": {
+    "02413": "0"
    }
-  ]
- },
- {
-  "n": 5,
-  "family": "cycle",
-  "metric": false,
-  "n_close": 5,
-  "n_far": 6,
-  "float_delta": 0.33333333333333337,
-  "far_tour": [
-   0,
-   1,
-   4,
-   2,
-   3
-  ],
-  "delta_star_rational": "1/3",
-  "metric_residual": "1/2",
-  "c": [
-   1,
-   2,
-   1,
-   1,
-   2,
-   2,
-   1,
-   1,
-   1,
-   1
-  ],
-  "verify": {
-   "all_neighbours_ge": true,
-   "min_neighbour_gain": 0,
-   "argmin": [
-    0,
-    1,
-    2,
-    4,
-    3
-   ],
-   "far_gain": -1,
-   "metric": true,
-   "c(T)": 6,
-   "n_close": 5
   },
-  "verdict": "FAILS (delta* > 0; integer witness verified)"
- },
- {
-  "n": 5,
-  "family": "cycle",
-  "metric": true,
-  "n_close": 5,
-  "n_far": 6,
-  "float_delta": 0.11111111111111119,
-  "far_tour": [
-   0,
-   1,
-   4,
-   2,
-   3
-  ],
-  "delta_star_rational": "1/9",
-  "metric_residual": "0",
-  "c": [
-   4,
-   10,
-   7,
-   7,
-   7,
-   10,
-   4,
-   4,
-   4,
-   7
-  ],
-  "verify": {
-   "all_neighbours_ge": true,
-   "min_neighbour_gain": 0,
-   "argmin": [
-    0,
-    1,
-    2,
-    4,
-    3
-   ],
-   "far_gain": -6,
-   "metric": true,
-   "c(T)": 29,
-   "n_close": 5
-  },
-  "verdict": "FAILS (delta* > 0; integer witness verified)"
- },
- {
-  "n": 5,
-  "family": "trail",
-  "metric": false,
-  "n_close": 11,
-  "n_far": 0,
-  "verdict": "vacuous: every tour is a neighbour (no far tour)"
- },
- {
-  "n": 5,
-  "family": "trail",
-  "metric": true,
-  "n_close": 11,
-  "n_far": 0,
-  "verdict": "vacuous: every tour is a neighbour (no far tour)"
- },
- {
-  "n": 5,
-  "family": "good2",
-  "metric": false,
-  "n_close": 5,
-  "n_far": 6,
-  "float_delta": 0.33333333333333337,
-  "far_tour": [
-   0,
-   1,
-   4,
-   2,
-   3
-  ],
-  "delta_star_rational": "1/3",
-  "metric_residual": "1/2",
-  "c": [
-   1,
-   2,
-   1,
-   1,
-   2,
-   2,
-   1,
-   1,
-   1,
-   1
-  ],
-  "verify": {
-   "all_neighbours_ge": true,
-   "min_neighbour_gain": 0,
-   "argmin": [
-    0,
-    1,
-    2,
-    4,
-    3
-   ],
-   "far_gain": -1,
-   "metric": true,
-   "c(T)": 6,
-   "n_close": 5
-  },
-  "verdict": "FAILS (delta* > 0; integer witness verified)"
- },
- {
-  "n": 5,
-  "family": "good2",
-  "metric": true,
-  "n_close": 5,
-  "n_far": 6,
-  "float_delta": 0.11111111111111119,
-  "far_tour": [
-   0,
-   1,
-   4,
-   2,
-   3
-  ],
-  "delta_star_rational": "1/9",
-  "metric_residual": "0",
-  "c": [
-   4,
-   10,
-   7,
-   7,
-   7,
-   10,
-   4,
-   4,
-   4,
-   7
-  ],
-  "verify": {
-   "all_neighbours_ge": true,
-   "min_neighbour_gain": 0,
-   "argmin": [
-    0,
-    1,
-    2,
-    4,
-    3
-   ],
-   "far_gain": -6,
-   "metric": true,
-   "c(T)": 29,
-   "n_close": 5
-  },
-  "verdict": "FAILS (delta* > 0; integer witness verified)"
- },
- {
-  "n": 5,
-  "family": "trail2",
-  "metric": false,
-  "n_close": 5,
-  "n_far": 6,
-  "float_delta": 0.33333333333333337,
-  "far_tour": [
-   0,
-   1,
-   4,
-   2,
-   3
-  ],
-  "delta_star_rational": "1/3",
-  "metric_residual": "1/2",
-  "c": [
-   1,
-   2,
-   1,
-   1,
-   2,
-   2,
-   1,
-   1,
-   1,
-   1
-  ],
-  "verify": {
-   "all_neighbours_ge": true,
-   "min_neighbour_gain": 0,
-   "argmin": [
-    0,
-    1,
-    2,
-    4,
-    3
-   ],
-   "far_gain": -1,
-   "metric": true,
-   "c(T)": 6,
-   "n_close": 5
-  },
-  "verdict": "FAILS (delta* > 0; integer witness verified)"
- },
- {
-  "n": 5,
-  "family": "trail2",
-  "metric": true,
-  "n_close": 5,
-  "n_far": 6,
-  "float_delta": 0.11111111111111119,
-  "far_tour": [
-   0,
-   1,
-   4,
-   2,
-   3
-  ],
-  "delta_star_rational": "1/9",
-  "metric_residual": "0",
-  "c": [
-   4,
-   10,
-   7,
-   7,
-   7,
-   10,
-   4,
-   4,
-   4,
-   7
-  ],
-  "verify": {
-   "all_neighbours_ge": true,
-   "min_neighbour_gain": 0,
-   "argmin": [
-    0,
-    1,
-    2,
-    4,
-    3
-   ],
-   "far_gain": -6,
-   "metric": true,
-   "c(T)": 29,
-   "n_close": 5
-  },
-  "verdict": "FAILS (delta* > 0; integer witness verified)"
- },
- {
-  "n": 6,
-  "family": "dist2",
-  "metric": false,
-  "n_close": 9,
-  "n_far": 50,
-  "float_delta": 0.28571428571428575,
-  "far_tour": [
-   0,
-   1,
-   2,
-   5,
-   3,
-   4
-  ],
-  "delta_star_rational": "1/4",
-  "metric_residual": "1/3",
-  "c": [
-   1,
-   2,
-   2,
-   1,
-   1,
-   1,
-   1,
-   1,
-   1,
-   2,
-   2,
-   1,
-   1,
-   1,
-   1
-  ],
-  "verify": {
-   "all_neighbours_ge": true,
-   "min_neighbour_gain": 0,
-   "argmin": [
-    0,
-    1,
-    2,
-    3,
-    5,
-    4
-   ],
-   "far_gain": -1,
-   "metric": true,
-   "c(T)": 7,
-   "n_close": 9
-  },
-  "verdict": "FAILS (delta* > 0; integer witness verified)"
- },
- {
-  "n": 6,
-  "family": "dist2",
-  "metric": true,
-  "n_close": 9,
-  "n_far": 50,
-  "float_delta": 0.11764705882352956,
-  "far_tour": [
-   0,
-   1,
-   3,
-   2,
-   5,
-   4
-  ],
-  "delta_star_rational": "2/17",
-  "metric_residual": "0",
-  "c": [
-   3,
-   5,
-   3,
-   1,
-   3,
-   3,
-   1,
-   3,
-   5,
-   3,
-   5,
-   3,
-   3,
-   5,
-   3
-  ],
-  "verify": {
-   "all_neighbours_ge": true,
-   "min_neighbour_gain": 0,
-   "argmin": [
-    0,
-    1,
-    2,
-    3,
-    5,
-    4
-   ],
-   "far_gain": -4,
-   "metric": true,
-   "c(T)": 18,
-   "n_close": 9
-  },
-  "verdict": "FAILS (delta* > 0; integer witness verified)"
- },
- {
-  "n": 6,
-  "family": "dist3",
-  "metric": false,
-  "n_close": 29,
-  "n_far": 30,
-  "float_delta": 0.16666666666666669,
-  "far_tour": [
-   0,
-   1,
-   3,
-   5,
-   4,
-   2
-  ],
-  "delta_star_rational": "1/6",
-  "metric_residual": "1/4",
-  "c": [
-   1,
-   1,
-   2,
-   2,
-   2,
-   1,
-   1,
-   2,
-   2,
-   1,
-   1,
-   2,
-   1,
-   1,
-   1
-  ],
-  "verify": {
-   "all_neighbours_ge": true,
-   "min_neighbour_gain": 0,
-   "argmin": [
-    0,
-    1,
-    2,
-    3,
-    5,
-    4
-   ],
-   "far_gain": -1,
-   "metric": true,
-   "c(T)": 7,
-   "n_close": 29
-  },
-  "verdict": "FAILS (delta* > 0; integer witness verified)"
- },
- {
-  "n": 6,
-  "family": "dist3",
-  "metric": true,
-  "n_close": 29,
-  "n_far": 30,
-  "float_delta": 0.06250000000000015,
-  "far_tour": [
-   0,
-   1,
-   3,
-   5,
-   4,
-   2
-  ],
-  "delta_star_rational": "1/16",
-  "metric_residual": "0",
-  "c": [
-   5,
-   5,
-   13,
-   13,
-   9,
-   9,
-   9,
-   17,
-   13,
-   9,
-   9,
-   13,
-   9,
-   5,
-   5
-  ],
-  "verify": {
-   "all_neighbours_ge": true,
-   "min_neighbour_gain": 0,
-   "argmin": [
-    0,
-    1,
-    2,
-    3,
-    5,
-    4
-   ],
-   "far_gain": -8,
-   "metric": true,
-   "c(T)": 46,
-   "n_close": 29
-  },
-  "verdict": "FAILS (delta* > 0; integer witness verified)"
- },
- {
-  "n": 6,
-  "family": "dist4",
-  "metric": false,
-  "n_close": 44,
-  "n_far": 15,
-  "float_delta": 0.0,
-  "far_tour": [
-   0,
-   1,
-   3,
-   5,
-   2,
-   4
-  ],
-  "delta_star": 0,
-  "verdict": "EXACT (delta* = 0)",
-  "certificates_all_ok": true,
-  "certificates": [
-   {
-    "far": [
-     0,
-     1,
-     3,
-     5,
-     2,
-     4
-    ],
-    "ok": true,
-    "den": 1,
-    "n_nonzero": 2,
-    "sum_lam": "2"
+  {
+   "n": 6,
+   "k_at_most": 2,
+   "triangle_cone": false,
+   "close": 9,
+   "far": 50,
+   "delta_star": "2/7",
+   "by_distance_and_bound": {
+    "3:1/4": 12,
+    "3:1/7": 2,
+    "3:2/7": 6,
+    "4:0": 3,
+    "4:1/4": 12,
+    "5:1/6": 6,
+    "5:1/7": 6,
+    "6:0": 3
    },
-   {
-    "far": [
-     0,
-     1,
-     4,
-     2,
-     5,
-     3
-    ],
-    "ok": true,
-    "den": 1,
-    "n_nonzero": 2,
-    "sum_lam": "2"
+   "all_far_bounds": {
+    "012453": "1/4",
+    "012534": "1/4",
+    "013254": "2/7",
+    "013425": "1/4",
+    "013452": "1/4",
+    "013524": "1/6",
+    "013542": "1/4",
+    "014235": "1/4",
+    "014253": "1/7",
+    "014352": "1/4",
+    "014523": "1/7",
+    "014532": "2/7",
+    "015234": "1/4",
+    "015243": "1/4",
+    "015324": "1/4",
+    "015342": "0",
+    "015423": "2/7",
+    "021354": "0",
+    "021435": "2/7",
+    "021453": "1/4",
+    "021534": "1/4",
+    "021543": "1/4",
+    "023145": "1/4",
+    "023154": "1/4",
+    "023415": "1/4",
+    "023514": "1/6",
+    "024135": "1/6",
+    "024153": "0",
+    "024315": "1/4",
+    "024513": "1/6",
+    "025134": "1/6",
+    "025143": "1/7",
+    "025314": "0",
+    "025413": "1/7",
+    "031245": "1/4",
+    "031254": "1/4",
+    "031425": "1/7",
+    "031524": "0",
+    "032154": "1/4",
+    "032415": "1/4",
+    "032514": "1/7",
+    "034125": "1/7",
+    "034215": "2/7",
+    "035124": "1/6",
+    "035214": "1/7",
+    "041235": "1/4",
+    "041325": "1/4",
+    "042135": "1/4",
+    "042315": "0",
+    "043125": "2/7"
    },
-   {
-    "far": [
+   "maximizer": {
+    "target": "013254",
+    "upper_triangle": [
+     0,
+     1,
+     0,
+     0,
+     0,
+     1,
+     0,
+     1,
+     0,
      0,
      2,
-     3,
-     5,
-     1,
-     4
-    ],
-    "ok": true,
-    "den": 1,
-    "n_nonzero": 2,
-    "sum_lam": "2"
-   },
-   {
-    "far": [
      0,
-     2,
-     4,
      1,
-     3,
-     5
-    ],
-    "ok": true,
-    "den": 1,
-    "n_nonzero": 2,
-    "sum_lam": "2"
-   },
-   {
-    "far": [
-     0,
-     2,
-     4,
      1,
-     5,
-     3
+     0
     ],
-    "ok": true,
-    "den": 2,
-    "n_nonzero": 3,
-    "sum_lam": "3/2"
-   },
-   {
-    "far": [
-     0,
-     2,
-     4,
-     5,
-     1,
-     3
+    "T_cost": 2,
+    "target_cost": 0,
+    "min_neighbour_gain": 0,
+    "optima": [
+     "013254"
     ],
-    "ok": true,
-    "den": 1,
-    "n_nonzero": 2,
-    "sum_lam": "2"
-   },
-   {
-    "far": [
-     0,
-     2,
-     5,
-     1,
-     3,
-     4
-    ],
-    "ok": true,
-    "den": 1,
-    "n_nonzero": 2,
-    "sum_lam": "2"
-   },
-   {
-    "far": [
-     0,
-     2,
-     5,
-     1,
-     4,
-     3
-    ],
-    "ok": true,
-    "den": 1,
-    "n_nonzero": 2,
-    "sum_lam": "2"
-   },
-   {
-    "far": [
-     0,
-     2,
-     5,
-     3,
-     1,
-     4
-    ],
-    "ok": true,
-    "den": 1,
-    "n_nonzero": 2,
-    "sum_lam": "2"
-   },
-   {
-    "far": [
-     0,
-     2,
-     5,
-     4,
-     1,
-     3
-    ],
-    "ok": true,
-    "den": 1,
-    "n_nonzero": 2,
-    "sum_lam": "2"
-   },
-   {
-    "far": [
-     0,
-     3,
-     1,
-     4,
-     2,
-     5
-    ],
-    "ok": true,
-    "den": 1,
-    "n_nonzero": 2,
-    "sum_lam": "2"
-   },
-   {
-    "far": [
-     0,
-     3,
-     1,
-     5,
-     2,
-     4
-    ],
-    "ok": true,
-    "den": 1,
-    "n_nonzero": 2,
-    "sum_lam": "2"
-   },
-   {
-    "far": [
-     0,
-     3,
-     2,
-     5,
-     1,
-     4
-    ],
-    "ok": true,
-    "den": 1,
-    "n_nonzero": 2,
-    "sum_lam": "2"
-   },
-   {
-    "far": [
-     0,
-     3,
-     5,
-     1,
-     2,
-     4
-    ],
-    "ok": true,
-    "den": 1,
-    "n_nonzero": 2,
-    "sum_lam": "2"
-   },
-   {
-    "far": [
-     0,
-     3,
-     5,
-     2,
-     1,
-     4
-    ],
-    "ok": true,
-    "den": 1,
-    "n_nonzero": 2,
-    "sum_lam": "2"
+    "triangle_ok": false
    }
-  ]
- },
- {
-  "n": 6,
-  "family": "dist4",
-  "metric": true,
-  "n_close": 44,
-  "n_far": 15,
-  "float_delta": 1.3877787807814457e-15,
-  "far_tour": [
-   0,
-   1,
-   4,
-   2,
-   5,
-   3
-  ],
-  "delta_star": 0,
-  "verdict": "EXACT (delta* = 0)",
-  "certificates_all_ok": true,
-  "certificates": [
-   {
-    "far": [
-     0,
-     1,
-     3,
-     5,
-     2,
-     4
-    ],
-    "ok": true,
-    "den": 1,
-    "n_nonzero": 2,
-    "sum_lam": "2"
+  },
+  {
+   "n": 6,
+   "k_at_most": 2,
+   "triangle_cone": true,
+   "close": 9,
+   "far": 50,
+   "delta_star": "2/17",
+   "by_distance_and_bound": {
+    "3:1/12": 2,
+    "3:2/17": 6,
+    "3:2/21": 12,
+    "4:0": 3,
+    "4:1/12": 6,
+    "4:2/17": 6,
+    "5:1/16": 6,
+    "5:1/17": 6,
+    "6:0": 3
    },
-   {
-    "far": [
-     0,
-     1,
-     4,
-     2,
-     5,
-     3
-    ],
-    "ok": true,
-    "den": 1,
-    "n_nonzero": 2,
-    "sum_lam": "2"
+   "all_far_bounds": {
+    "012453": "2/21",
+    "012534": "2/21",
+    "013254": "2/17",
+    "013425": "2/21",
+    "013452": "2/21",
+    "013524": "1/16",
+    "013542": "1/12",
+    "014235": "2/21",
+    "014253": "1/17",
+    "014352": "2/17",
+    "014523": "1/12",
+    "014532": "2/17",
+    "015234": "2/21",
+    "015243": "2/17",
+    "015324": "1/12",
+    "015342": "0",
+    "015423": "2/17",
+    "021354": "0",
+    "021435": "2/17",
+    "021453": "2/17",
+    "021534": "1/12",
+    "021543": "2/21",
+    "023145": "2/21",
+    "023154": "1/12",
+    "023415": "2/21",
+    "023514": "1/16",
+    "024135": "1/16",
+    "024153": "0",
+    "024315": "1/12",
+    "024513": "1/16",
+    "025134": "1/16",
+    "025143": "1/17",
+    "025314": "0",
+    "025413": "1/17",
+    "031245": "2/21",
+    "031254": "2/17",
+    "031425": "1/17",
+    "031524": "0",
+    "032154": "2/21",
+    "032415": "2/17",
+    "032514": "1/17",
+    "034125": "1/12",
+    "034215": "2/17",
+    "035124": "1/16",
+    "035214": "1/17",
+    "041235": "2/21",
+    "041325": "2/17",
+    "042135": "1/12",
+    "042315": "0",
+    "043125": "2/17"
    },
-   {
-    "far": [
-     0,
-     2,
-     3,
-     5,
+   "maximizer": {
+    "target": "013254",
+    "upper_triangle": [
      1,
-     4
+     2,
+     1,
+     0,
+     1,
+     1,
+     0,
+     1,
+     2,
+     1,
+     2,
+     1,
+     1,
+     2,
+     1
     ],
-    "ok": true,
-    "den": 1,
-    "n_nonzero": 2,
-    "sum_lam": "2"
+    "T_cost": 6,
+    "target_cost": 4,
+    "min_neighbour_gain": 0,
+    "optima": [
+     "013254",
+     "031254",
+     "041325",
+     "043125"
+    ],
+    "triangle_ok": true,
+    "lpmatrix.verify_witness": {
+     "local": true,
+     "optimal": false,
+     "metric_ok": true
+    }
    },
-   {
-    "far": [
-     0,
-     2,
-     4,
-     1,
-     3,
-     5
-    ],
-    "ok": true,
-    "den": 1,
-    "n_nonzero": 2,
-    "sum_lam": "2"
-   },
-   {
-    "far": [
-     0,
-     2,
-     4,
-     1,
-     5,
-     3
-    ],
-    "ok": true,
-    "den": 2,
-    "n_nonzero": 3,
-    "sum_lam": "3/2"
-   },
-   {
-    "far": [
-     0,
-     2,
-     4,
-     5,
-     1,
-     3
-    ],
-    "ok": true,
-    "den": 1,
-    "n_nonzero": 2,
-    "sum_lam": "2"
-   },
-   {
-    "far": [
-     0,
-     2,
-     5,
-     1,
-     3,
-     4
-    ],
-    "ok": true,
-    "den": 1,
-    "n_nonzero": 2,
-    "sum_lam": "2"
-   },
-   {
-    "far": [
-     0,
-     2,
-     5,
-     1,
-     4,
-     3
-    ],
-    "ok": true,
-    "den": 1,
-    "n_nonzero": 2,
-    "sum_lam": "2"
-   },
-   {
-    "far": [
-     0,
-     2,
-     5,
-     3,
-     1,
-     4
-    ],
-    "ok": true,
-    "den": 1,
-    "n_nonzero": 2,
-    "sum_lam": "2"
-   },
-   {
-    "far": [
-     0,
-     2,
-     5,
-     4,
-     1,
-     3
-    ],
-    "ok": true,
-    "den": 1,
-    "n_nonzero": 2,
-    "sum_lam": "2"
-   },
-   {
-    "far": [
-     0,
-     3,
-     1,
-     4,
-     2,
-     5
-    ],
-    "ok": true,
-    "den": 1,
-    "n_nonzero": 2,
-    "sum_lam": "2"
-   },
-   {
-    "far": [
-     0,
-     3,
-     1,
-     5,
-     2,
-     4
-    ],
-    "ok": true,
-    "den": 1,
-    "n_nonzero": 2,
-    "sum_lam": "2"
-   },
-   {
-    "far": [
-     0,
-     3,
-     2,
-     5,
-     1,
-     4
-    ],
-    "ok": true,
-    "den": 1,
-    "n_nonzero": 2,
-    "sum_lam": "2"
-   },
-   {
-    "far": [
-     0,
-     3,
-     5,
-     1,
-     2,
-     4
-    ],
-    "ok": true,
-    "den": 1,
-    "n_nonzero": 2,
-    "sum_lam": "2"
-   },
-   {
-    "far": [
-     0,
-     3,
-     5,
-     2,
-     1,
-     4
-    ],
-    "ok": true,
-    "den": 1,
-    "n_nonzero": 2,
-    "sum_lam": "2"
+   "positive_metric_attainment": false,
+   "forced_zero_edge_by_maximizing_target": {
+    "013254": "04",
+    "014352": "02",
+    "014532": "35",
+    "015243": "15",
+    "015423": "24",
+    "021435": "02",
+    "021453": "02",
+    "031254": "04",
+    "032415": "24",
+    "034215": "15",
+    "041325": "04",
+    "043125": "04"
    }
-  ]
- },
- {
-  "n": 6,
-  "family": "cycle",
-  "metric": false,
-  "n_close": 17,
-  "n_far": 42,
-  "float_delta": 0.2,
-  "far_tour": [
-   0,
-   1,
-   2,
-   4,
-   5,
-   3
-  ],
-  "delta_star_rational": "1/5",
-  "metric_residual": "1/3",
-  "c": [
-   1,
-   2,
-   1,
-   2,
-   2,
-   1,
-   1,
-   1,
-   2,
-   1,
-   1,
-   2,
-   1,
-   1,
-   1
-  ],
-  "verify": {
-   "all_neighbours_ge": true,
-   "min_neighbour_gain": 0,
-   "argmin": [
-    0,
-    1,
-    2,
-    3,
-    5,
-    4
-   ],
-   "far_gain": -1,
-   "metric": true,
-   "c(T)": 7,
-   "n_close": 17
   },
-  "verdict": "FAILS (delta* > 0; integer witness verified)"
- },
- {
-  "n": 6,
-  "family": "cycle",
-  "metric": true,
-  "n_close": 17,
-  "n_far": 42,
-  "float_delta": 0.09523809523809533,
-  "far_tour": [
-   0,
-   1,
-   2,
-   5,
-   3,
-   4
-  ],
-  "delta_star_rational": "2/21",
-  "metric_residual": "0",
-  "c": [
-   6,
-   11,
-   26,
-   16,
-   16,
-   6,
-   21,
-   21,
-   11,
-   16,
-   26,
-   6,
-   11,
-   11,
-   21
-  ],
-  "verify": {
-   "all_neighbours_ge": true,
-   "min_neighbour_gain": 0,
-   "argmin": [
-    0,
-    1,
-    2,
-    3,
-    5,
-    4
-   ],
-   "far_gain": -20,
-   "metric": true,
-   "c(T)": 76,
-   "n_close": 17
+  {
+   "n": 6,
+   "k_at_most": 3,
+   "triangle_cone": false,
+   "close": 29,
+   "far": 30,
+   "delta_star": "1/6",
+   "by_distance_and_bound": {
+    "4:0": 3,
+    "4:1/6": 6,
+    "4:1/9": 6,
+    "5:0": 12,
+    "6:0": 3
+   },
+   "all_far_bounds": {
+    "013524": "0",
+    "013542": "1/6",
+    "014253": "0",
+    "014352": "1/9",
+    "015243": "1/9",
+    "015324": "1/6",
+    "015342": "0",
+    "021354": "0",
+    "021453": "1/9",
+    "021534": "1/6",
+    "023154": "1/6",
+    "023514": "0",
+    "024135": "0",
+    "024153": "0",
+    "024315": "1/6",
+    "024513": "0",
+    "025134": "0",
+    "025143": "0",
+    "025314": "0",
+    "025413": "0",
+    "031254": "1/9",
+    "031425": "0",
+    "031524": "0",
+    "032415": "1/9",
+    "032514": "0",
+    "035124": "0",
+    "035214": "0",
+    "041325": "1/9",
+    "042135": "1/6",
+    "042315": "0"
+   },
+   "maximizer": {
+    "target": "013542",
+    "upper_triangle": [
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
+    "T_cost": 1,
+    "target_cost": 0,
+    "min_neighbour_gain": 0,
+    "optima": [
+     "013542"
+    ],
+    "triangle_ok": false
+   }
   },
-  "verdict": "FAILS (delta* > 0; integer witness verified)"
- },
- {
-  "n": 6,
-  "family": "trail",
-  "metric": false,
-  "n_close": 59,
-  "n_far": 0,
-  "verdict": "vacuous: every tour is a neighbour (no far tour)"
- },
- {
-  "n": 6,
-  "family": "trail",
-  "metric": true,
-  "n_close": 59,
-  "n_far": 0,
-  "verdict": "vacuous: every tour is a neighbour (no far tour)"
- },
- {
-  "n": 6,
-  "family": "good2",
-  "metric": false,
-  "n_close": 9,
-  "n_far": 50,
-  "float_delta": 0.28571428571428575,
-  "far_tour": [
-   0,
-   1,
-   2,
-   5,
-   3,
-   4
-  ],
-  "delta_star_rational": "1/4",
-  "metric_residual": "1/3",
-  "c": [
-   1,
-   2,
-   2,
-   1,
-   1,
-   1,
-   1,
-   1,
-   1,
-   2,
-   2,
-   1,
-   1,
-   1,
-   1
-  ],
-  "verify": {
-   "all_neighbours_ge": true,
-   "min_neighbour_gain": 0,
-   "argmin": [
-    0,
-    1,
-    2,
-    3,
-    5,
-    4
-   ],
-   "far_gain": -1,
-   "metric": true,
-   "c(T)": 7,
-   "n_close": 9
+  {
+   "n": 6,
+   "k_at_most": 3,
+   "triangle_cone": true,
+   "close": 29,
+   "far": 30,
+   "delta_star": "1/16",
+   "by_distance_and_bound": {
+    "4:0": 3,
+    "4:1/16": 6,
+    "4:2/33": 6,
+    "5:0": 12,
+    "6:0": 3
+   },
+   "all_far_bounds": {
+    "013524": "0",
+    "013542": "1/16",
+    "014253": "0",
+    "014352": "2/33",
+    "015243": "2/33",
+    "015324": "1/16",
+    "015342": "0",
+    "021354": "0",
+    "021453": "2/33",
+    "021534": "1/16",
+    "023154": "1/16",
+    "023514": "0",
+    "024135": "0",
+    "024153": "0",
+    "024315": "1/16",
+    "024513": "0",
+    "025134": "0",
+    "025143": "0",
+    "025314": "0",
+    "025413": "0",
+    "031254": "2/33",
+    "031425": "0",
+    "031524": "0",
+    "032415": "2/33",
+    "032514": "0",
+    "035124": "0",
+    "035214": "0",
+    "041325": "2/33",
+    "042135": "1/16",
+    "042315": "0"
+   },
+   "maximizer": {
+    "target": "013542",
+    "upper_triangle": [
+     1,
+     1,
+     3,
+     3,
+     2,
+     2,
+     2,
+     4,
+     3,
+     2,
+     2,
+     3,
+     2,
+     1,
+     1
+    ],
+    "T_cost": 10,
+    "target_cost": 8,
+    "min_neighbour_gain": 0,
+    "optima": [
+     "013542"
+    ],
+    "triangle_ok": true,
+    "lpmatrix.verify_witness": {
+     "local": true,
+     "optimal": false,
+     "metric_ok": true
+    }
+   },
+   "positive_metric_attainment": true
   },
-  "verdict": "FAILS (delta* > 0; integer witness verified)"
- },
- {
-  "n": 6,
-  "family": "good2",
-  "metric": true,
-  "n_close": 9,
-  "n_far": 50,
-  "float_delta": 0.11764705882352956,
-  "far_tour": [
-   0,
-   1,
-   3,
-   2,
-   5,
-   4
-  ],
-  "delta_star_rational": "2/17",
-  "metric_residual": "0",
-  "c": [
-   3,
-   5,
-   3,
-   1,
-   3,
-   3,
-   1,
-   3,
-   5,
-   3,
-   5,
-   3,
-   3,
-   5,
-   3
-  ],
-  "verify": {
-   "all_neighbours_ge": true,
-   "min_neighbour_gain": 0,
-   "argmin": [
-    0,
-    1,
-    2,
-    3,
-    5,
-    4
-   ],
-   "far_gain": -4,
-   "metric": true,
-   "c(T)": 18,
-   "n_close": 9
+  {
+   "n": 6,
+   "k_at_most": 4,
+   "triangle_cone": false,
+   "close": 44,
+   "far": 15,
+   "delta_star": "0",
+   "by_distance_and_bound": {
+    "5:0": 12,
+    "6:0": 3
+   },
+   "all_far_bounds": {
+    "013524": "0",
+    "014253": "0",
+    "023514": "0",
+    "024135": "0",
+    "024153": "0",
+    "024513": "0",
+    "025134": "0",
+    "025143": "0",
+    "025314": "0",
+    "025413": "0",
+    "031425": "0",
+    "031524": "0",
+    "032514": "0",
+    "035124": "0",
+    "035214": "0"
+   }
   },
-  "verdict": "FAILS (delta* > 0; integer witness verified)"
- },
- {
-  "n": 6,
-  "family": "good3",
-  "metric": false,
-  "n_close": 8,
-  "n_far": 51,
-  "float_delta": 0.4,
-  "far_tour": [
-   0,
-   1,
-   2,
-   4,
-   5,
-   3
-  ],
-  "delta_star_rational": "2/5",
-  "metric_residual": "1/3",
-  "c": [
-   1,
-   1,
-   1,
-   2,
-   2,
-   1,
-   1,
-   2,
-   2,
-   2,
-   1,
-   1,
-   1,
-   1,
-   1
-  ],
-  "verify": {
-   "all_neighbours_ge": true,
-   "min_neighbour_gain": 0,
-   "argmin": [
-    0,
-    1,
-    3,
-    2,
-    5,
-    4
-   ],
-   "far_gain": -2,
-   "metric": true,
-   "c(T)": 8,
-   "n_close": 8
+  {
+   "n": 6,
+   "k_at_most": 4,
+   "triangle_cone": true,
+   "close": 44,
+   "far": 15,
+   "delta_star": "0",
+   "by_distance_and_bound": {
+    "5:0": 12,
+    "6:0": 3
+   },
+   "all_far_bounds": {
+    "013524": "0",
+    "014253": "0",
+    "023514": "0",
+    "024135": "0",
+    "024153": "0",
+    "024513": "0",
+    "025134": "0",
+    "025143": "0",
+    "025314": "0",
+    "025413": "0",
+    "031425": "0",
+    "031524": "0",
+    "032514": "0",
+    "035124": "0",
+    "035214": "0"
+   }
   },
-  "verdict": "FAILS (delta* > 0; integer witness verified)"
- },
- {
-  "n": 6,
-  "family": "good3",
-  "metric": true,
-  "n_close": 8,
-  "n_far": 51,
-  "float_delta": 0.1600000000000001,
-  "far_tour": [
-   0,
-   1,
-   2,
-   4,
-   5,
-   3
-  ],
-  "delta_star_rational": "4/25",
-  "metric_residual": "0",
-  "c": [
-   4,
-   7,
-   4,
-   4,
-   7,
-   4,
-   7,
-   7,
-   10,
-   10,
-   4,
-   7,
-   7,
-   4,
-   4
-  ],
-  "verify": {
-   "all_neighbours_ge": true,
-   "min_neighbour_gain": 0,
-   "argmin": [
-    0,
-    1,
-    3,
-    2,
-    5,
-    4
-   ],
-   "far_gain": -12,
-   "metric": true,
-   "c(T)": 36,
-   "n_close": 8
+  {
+   "n": 7,
+   "k_at_most": 4,
+   "triangle_cone": false,
+   "close": 154,
+   "far": 205,
+   "delta_star": "1/10",
+   "by_distance_and_bound": {
+    "5:0": 84,
+    "5:1/10": 7,
+    "5:1/14": 14,
+    "5:1/15": 7,
+    "6:0": 70,
+    "7:0": 23
+   },
+   "maximizer": {
+    "target": "0135642",
+    "upper_triangle": [
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
+    "T_cost": 1,
+    "target_cost": 0,
+    "min_neighbour_gain": 0,
+    "optima": [
+     "0135642"
+    ],
+    "triangle_ok": false
+   }
   },
-  "verdict": "FAILS (delta* > 0; integer witness verified)"
- },
- {
-  "n": 6,
-  "family": "trail2",
-  "metric": false,
-  "n_close": 9,
-  "n_far": 50,
-  "float_delta": 0.28571428571428575,
-  "far_tour": [
-   0,
-   1,
-   2,
-   5,
-   3,
-   4
-  ],
-  "delta_star_rational": "1/4",
-  "metric_residual": "1/3",
-  "c": [
-   1,
-   2,
-   2,
-   1,
-   1,
-   1,
-   1,
-   1,
-   1,
-   2,
-   2,
-   1,
-   1,
-   1,
-   1
-  ],
-  "verify": {
-   "all_neighbours_ge": true,
-   "min_neighbour_gain": 0,
-   "argmin": [
-    0,
-    1,
-    2,
-    3,
-    5,
-    4
-   ],
-   "far_gain": -1,
-   "metric": true,
-   "c(T)": 7,
-   "n_close": 9
+  {
+   "n": 7,
+   "k_at_most": 4,
+   "triangle_cone": true,
+   "close": 154,
+   "far": 205,
+   "delta_star": "1/25",
+   "by_distance_and_bound": {
+    "5:0": 84,
+    "5:1/25": 7,
+    "5:1/26": 14,
+    "5:1/27": 7,
+    "6:0": 70,
+    "7:0": 23
+   },
+   "maximizer": {
+    "target": "0135642",
+    "upper_triangle": [
+     1,
+     1,
+     3,
+     3,
+     3,
+     2,
+     2,
+     2,
+     4,
+     4,
+     3,
+     2,
+     2,
+     4,
+     3,
+     2,
+     2,
+     3,
+     2,
+     1,
+     1
+    ],
+    "T_cost": 12,
+    "target_cost": 10,
+    "min_neighbour_gain": 0,
+    "optima": [
+     "0135642"
+    ],
+    "triangle_ok": true,
+    "lpmatrix.verify_witness": {
+     "local": true,
+     "optimal": false,
+     "metric_ok": true
+    }
+   },
+   "positive_metric_attainment": true
   },
-  "verdict": "FAILS (delta* > 0; integer witness verified)"
- },
- {
-  "n": 6,
-  "family": "trail2",
-  "metric": true,
-  "n_close": 9,
-  "n_far": 50,
-  "float_delta": 0.11764705882352956,
-  "far_tour": [
-   0,
-   1,
-   3,
-   2,
-   5,
-   4
-  ],
-  "delta_star_rational": "2/17",
-  "metric_residual": "0",
-  "c": [
-   3,
-   5,
-   3,
-   1,
-   3,
-   3,
-   1,
-   3,
-   5,
-   3,
-   5,
-   3,
-   3,
-   5,
-   3
-  ],
-  "verify": {
-   "all_neighbours_ge": true,
-   "min_neighbour_gain": 0,
-   "argmin": [
-    0,
-    1,
-    2,
-    3,
-    5,
-    4
-   ],
-   "far_gain": -4,
-   "metric": true,
-   "c(T)": 18,
-   "n_close": 9
+  {
+   "n": 7,
+   "k_at_most": 5,
+   "triangle_cone": false,
+   "close": 266,
+   "far": 93,
+   "delta_star": "0",
+   "by_distance_and_bound": {
+    "6:0": 70,
+    "7:0": 23
+   }
   },
-  "verdict": "FAILS (delta* > 0; integer witness verified)"
- },
- {
-  "n": 6,
-  "family": "trail3",
-  "metric": false,
-  "n_close": 29,
-  "n_far": 30,
-  "float_delta": 0.16666666666666669,
-  "far_tour": [
-   0,
-   1,
-   3,
-   5,
-   4,
-   2
-  ],
-  "delta_star_rational": "1/6",
-  "metric_residual": "1/4",
-  "c": [
-   1,
-   1,
-   2,
-   2,
-   2,
-   1,
-   1,
-   2,
-   2,
-   1,
-   1,
-   2,
-   1,
-   1,
-   1
-  ],
-  "verify": {
-   "all_neighbours_ge": true,
-   "min_neighbour_gain": 0,
-   "argmin": [
-    0,
-    1,
-    2,
-    3,
-    5,
-    4
-   ],
-   "far_gain": -1,
-   "metric": true,
-   "c(T)": 7,
-   "n_close": 29
-  },
-  "verdict": "FAILS (delta* > 0; integer witness verified)"
- },
- {
-  "n": 6,
-  "family": "trail3",
-  "metric": true,
-  "n_close": 29,
-  "n_far": 30,
-  "float_delta": 0.06250000000000015,
-  "far_tour": [
-   0,
-   1,
-   3,
-   5,
-   4,
-   2
-  ],
-  "delta_star_rational": "1/16",
-  "metric_residual": "0",
-  "c": [
-   5,
-   5,
-   13,
-   13,
-   9,
-   9,
-   9,
-   17,
-   13,
-   9,
-   9,
-   13,
-   9,
-   5,
-   5
-  ],
-  "verify": {
-   "all_neighbours_ge": true,
-   "min_neighbour_gain": 0,
-   "argmin": [
-    0,
-    1,
-    2,
-    3,
-    5,
-    4
-   ],
-   "far_gain": -8,
-   "metric": true,
-   "c(T)": 46,
-   "n_close": 29
-  },
-  "verdict": "FAILS (delta* > 0; integer witness verified)"
- }
-]
+  {
+   "n": 7,
+   "k_at_most": 5,
+   "triangle_cone": true,
+   "close": 266,
+   "far": 93,
+   "delta_star": "0",
+   "by_distance_and_bound": {
+    "6:0": 70,
+    "7:0": 23
+   }
+  }
+ ]
+}

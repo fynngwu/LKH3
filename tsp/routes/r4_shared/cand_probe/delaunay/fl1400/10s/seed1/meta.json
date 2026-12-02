@@ -1,0 +1,13 @@
+{
+ "instance": "fl1400",
+ "budget": 10.0,
+ "seed": 1,
+ "variant": "delaunay",
+ "pre_s": 0.8,
+ "trials": 101,
+ "cost_at_budget": 20164,
+ "final_cost": 20164,
+ "verified": true,
+ "wall_s": 10.100439310073853,
+ "load": 6.8974609375
+}

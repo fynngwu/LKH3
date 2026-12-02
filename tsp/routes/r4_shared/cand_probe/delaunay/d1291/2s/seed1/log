@@ -1,0 +1,85 @@
+PARAMETER_FILE = /home/wufy/projects/LKH3/tsp/routes/r4_shared/cand_probe/delaunay/d1291/2s/seed1/run.par
+Reading PROBLEM_FILE: "/home/wufy/projects/LKH3/data/raw/tsplib/instances/d1291.tsp" ... done
+ASCENT_CANDIDATES = 50
+BACKBONE_TRIALS = 0
+BACKTRACKING = NO
+# BWTSP =
+# CANDIDATE_FILE =
+CANDIDATE_SET_TYPE = DELAUNAY
+# DEPOT =
+# EDGE_FILE =
+EXCESS = 0.000774593
+EXTERNAL_SALESMEN = 0
+EXTRA_CANDIDATES = 0 
+EXTRA_CANDIDATE_SET_TYPE = QUADRANT
+GAIN23 = YES
+GAIN_CRITERION = YES
+INITIAL_PERIOD = 645
+INITIAL_STEP_SIZE = 1
+INITIAL_TOUR_ALGORITHM = WALK
+# INITIAL_TOUR_FILE = 
+INITIAL_TOUR_FRACTION = 1.000
+# INPUT_TOUR_FILE = 
+KICK_TYPE = 0
+KICKS = 1
+# MAX_BREADTH =
+MAKESPAN = NO
+MAX_CANDIDATES = 5 
+MAX_SWAPS = 1291
+MAX_TRIALS = 1291
+# MERGE_TOUR_FILE =
+MOVE_TYPE = 5 
+# MTSP_MIN_SIZE =
+# MTSP_MAX_SIZE =
+# MTSP_OBJECTIVE =
+# MTSP_SOLUTION_FILE = 
+# NONSEQUENTIAL_MOVE_TYPE = 5
+# OPTIMUM =
+OUTPUT_TOUR_FILE = /home/wufy/projects/LKH3/tsp/routes/r4_shared/cand_probe/delaunay/d1291/2s/seed1/tour.tsp
+PATCHING_A = 1 
+PATCHING_C = 0 
+# PI_FILE = 
+POPMUSIC_INITIAL_TOUR = NO
+POPMUSIC_MAX_NEIGHBORS = 5
+POPMUSIC_SAMPLE_SIZE = 10
+POPMUSIC_SOLUTIONS = 50
+POPMUSIC_TRIALS = 1
+# POPULATION_SIZE = 0
+PRECISION = 100
+PROBLEM_FILE = /home/wufy/projects/LKH3/data/raw/tsplib/instances/d1291.tsp
+RECOMBINATION = IPT
+RESTRICTED_SEARCH = YES
+RUNS = 1
+SALESMEN = 1
+SCALE = 1
+SEED = 1
+STOP_AT_OPTIMUM = YES
+SUBGRADIENT = YES
+# SUBPROBLEM_SIZE =
+# SUBPROBLEM_TOUR_FILE = 
+SUBSEQUENT_MOVE_TYPE = 5 
+SUBSEQUENT_PATCHING = YES
+TIME_LIMIT = 2.0
+# TOUR_FILE = 
+TRACE_LEVEL = 1
+VEHICLES = 1
+
+Lower bound = 50188.5, Ascent time = 0.73 sec.
+Cand.min = 2, Cand.avg = 5.0, Cand.max = 5
+Preprocessing time = 0.74 sec.
+* 1: Cost = 51471, Time = 0.11 sec. 
+Writing OUTPUT_TOUR_FILE: "/home/wufy/projects/LKH3/tsp/routes/r4_shared/cand_probe/delaunay/d1291/2s/seed1/tour.tsp" ... done
+* 2: Cost = 50968, Time = 0.19 sec. 
+Writing OUTPUT_TOUR_FILE: "/home/wufy/projects/LKH3/tsp/routes/r4_shared/cand_probe/delaunay/d1291/2s/seed1/tour.tsp" ... done
+* 6: Cost = 50940, Time = 0.41 sec. 
+Writing OUTPUT_TOUR_FILE: "/home/wufy/projects/LKH3/tsp/routes/r4_shared/cand_probe/delaunay/d1291/2s/seed1/tour.tsp" ... done
+*** Time limit exceeded ***
+Run 1: Cost = 50940, Time = 1.28 sec. 
+
+Successes/Runs = 0/1 
+Cost.min = 50940, Cost.avg = 50940.00, Cost.max = 50940
+Gap.min = 0.0000%, Gap.avg = 0.0000%, Gap.max = 0.0000%
+Trials.min = 30, Trials.avg = 30.0, Trials.max = 30
+Time.min = 1.28 sec., Time.avg = 1.28 sec., Time.max = 1.28 sec.
+Time.total = 2.03 sec.
+

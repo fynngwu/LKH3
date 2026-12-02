@@ -222,6 +222,49 @@ def verify_diff_report(rep: dict, D) -> bool:
 # CLI
 # ---------------------------------------------------------------------------
 
+def _read_tour(path: Path, n: int) -> list[int]:
+    """Read one TSPLIB TOUR_SECTION; do not trust reported costs or size."""
+    started = terminated = eof = False
+    vertices = []
+    with path.open(encoding="utf-8") as stream:
+        for raw in stream:
+            line = raw.strip()
+            if not line:
+                continue
+            if eof:
+                raise ValueError(f"{path}: data after EOF")
+            if not started:
+                if line == "TOUR_SECTION":
+                    started = True
+                else:
+                    key, _, value = line.partition(":")
+                    if key.strip().upper() == "DIMENSION" and int(value) != n:
+                        raise ValueError(f"{path}: DIMENSION does not match instance ({n})")
+                    if key.strip().upper() == "TYPE" and value.strip().upper() != "TOUR":
+                        raise ValueError(f"{path}: TYPE must be TOUR")
+                continue
+            if line == "EOF":
+                terminated = eof = True
+                continue
+            for token in line.split():
+                if terminated:
+                    raise ValueError(f"{path}: data after tour terminator")
+                if token == "-1":
+                    terminated = True
+                    continue
+                try:
+                    vertices.append(int(token) - 1)
+                except ValueError as exc:
+                    raise ValueError(f"{path}: invalid vertex token {token!r}") from exc
+                if len(vertices) > n:
+                    raise ValueError(f"{path}: more than {n} vertices")
+    if not started or not terminated:
+        raise ValueError(f"{path}: expected TOUR_SECTION terminated by -1 or EOF")
+    if len(vertices) != n or set(vertices) != set(range(n)):
+        raise ValueError(f"{path}: tour must be a permutation of one-based vertices 1..{n}")
+    return vertices
+
+
 def _main(argv: list[str]) -> int:
     import argparse
     import json
@@ -231,19 +274,20 @@ def _main(argv: list[str]) -> int:
     ap.add_argument("--ref-tour", default=None, help="reference tour (default: the verified one on disk)")
     ap.add_argument("--max-subset", type=int, default=4)
     a = ap.parse_args(argv)
-    D = tourio.distance_matrix(a.instance)
-    Ts = tourio.read_tour_file(a.solver_tour)
-    if a.ref_tour:
-        Tr = tourio.read_tour_file(a.ref_tour)
-    else:
-        p = tourio.find_reference_tour(a.instance)
+    try:
+        inst = tourio.load_instance(a.instance)
+        Ts = _read_tour(Path(a.solver_tour), inst.n)
+        p = Path(a.ref_tour) if a.ref_tour else tourio.find_reference_tour(inst)
         if p is None:
-            raise SystemExit("no reference tour on disk; pass --ref-tour")
-        Tr = tourio.read_tour_file(p)
-    rep = diff_report(D, Ts, Tr, max_subset=a.max_subset)
+            raise ValueError("no reference tour on disk; pass --ref-tour")
+        Tr = _read_tour(p, inst.n)
+        D = tourio.instance_matrix(inst)
+        rep = diff_report(D, Ts, Tr, max_subset=a.max_subset)
+    except (OSError, ValueError, OverflowError) as exc:
+        ap.error(str(exc))
     rep["consistent"] = verify_diff_report(rep, D)
-    print(json.dumps(rep, indent=1, default=str))
-    return 0
+    print(json.dumps(rep, indent=1))
+    return 0 if rep["consistent"] else 1
 
 
 if __name__ == "__main__":

@@ -1569,5 +1569,5 @@
    ]
   }
  ],
- "note": "delta* is attained (compact polytope); delta*=0 <=> exact; positive delta* <=> counterexample"
+ "note": "Historical float-only archive. For exact far-target certificates, signs, and metric normalization use the Round 3 exactlp.py and exactlp.json, not these flags."
 }
