@@ -529,3 +529,19 @@ real traces because its aging generator is itself a power law — the age
 refutation rests on the real cells only, which is stated; (b) M-b's defect
 measure needs a per-trial tour hash, i.e. a patched LKH — outside M-F's write
 scope and worth assigning explicitly; (c) exact ensembles at n ≥ 16 time out.
+
+## 2026-12-02 — repository rule: push at the end of every research round
+
+User-mandated. Written into two places so it cannot be missed:
+- `AGENTS.md` (new, repo root) — the binding operational rules, which every agent
+  session loads automatically;
+- `research/MATHEMATICS_PROGRAM.md` §7 — the persistence rules, sixth bullet.
+
+The rule: a round is not finished until its commits are on `origin/master`.
+Procedure: triage any killed-agent partial writes → `git add` research/tsp with
+the heavy paths excluded → commit naming the round and headline results →
+`git push origin master` → confirm `git status -sb` has no `ahead` marker and
+`git log --oneline origin/master -1` is the new commit → record the pushed hash
+in this log.
+
+Round 2 was pushed as `f1fb19c` (4919eed..f1fb19c) on 2026-12-02, 27 commits.

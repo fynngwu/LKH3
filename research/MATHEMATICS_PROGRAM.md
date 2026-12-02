@@ -174,6 +174,25 @@ novelty against literature. A record may only move to `proved` after review.
 * Computational budget is shared and finite: small-n exact experiments are cheap;
   declare heavy jobs and pin cores as instructed in each task. Do not run
   unbounded sweeps without a question they can answer.
+* **Push at the end of every research round (repository rule, user-mandated
+  2026-12-02).** A round is not finished until its commits are on
+  `origin/master`. Procedure, in order:
+  1. `git status --short` must show no uncommitted research output. If a lab
+     agent was killed mid-write, triage its partial files first: commit what is
+     finished and self-consistent, and either finish or explicitly mark the rest.
+  2. `git add` the knowledge base, route files, notebooks, instruments and any
+     summary/JSON artifacts; keep the heavy/regenerable paths listed in
+     `.gitignore` out (`tsp/runs/`, `tsp/routes/*/data/raw/`, `tsp/routes/*/data/logs/`,
+     `tsp/routes/*/data/tours/`, `vendor/builds/`).
+  3. Commit with a message naming the round and its headline results.
+  4. `git push origin master`, then confirm with `git status -sb` that the branch
+     shows no `ahead` marker and `git log --oneline origin/master -1` is the new
+     commit.
+  5. Record the pushed commit hash in `research/notes/lead-log.md` together with
+     the round summary, so the next session can tell whether the last round was
+     actually archived.
+  Never leave a completed round uncommitted or unpushed; a session can end at
+  any time and unpushed work is lost work.
 
 ## 8. Reporting cadence
 
