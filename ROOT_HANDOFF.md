@@ -1,3 +1,54 @@
+# ROOT_HANDOFF — autonomous TSP research
+
+> **Current entry point: Round 4 (solver discovery).** Read
+> [RESEARCH_STATE_ROUND4](research/RESEARCH_STATE_ROUND4.md), the
+> [Round-4 charter](research/RESEARCH_PROMPT_ROUND4.md), the
+> [method registry](research/METHOD_REGISTRY_ROUND4.md) and
+> [block-1 report](research/solver-discovery/reports/round4-block1.md).
+> Round 1–3 material below is historical; its mathematics is still valid input
+> but its *performance* conclusions were all negative.
+
+## Round 4 — state at 2026-12-02 18:45
+
+**Dispatched:** 10 routes (GE, PR, DU, RK, QV, LS, RE, SD, AT, EV), 8 concurrent
+(host cap). GE and RK finished block 1 and wrote HANDOFF.md; EV, DU, PR, QV, LS,
+RE, SD, AT were live at close.
+
+**Established (EMPIRICAL, dev, pre-EV-interleaving):**
+1. LKH's α-candidate pipeline costs 1.3 s at n≈1.3–2.4k and ~24 s at n=5000
+   (Held–Karp ascent). Below preprocessing + one orbit, LKH writes **no tour**.
+2. `CANDIDATE_SET_TYPE=QUADRANT` skips the ascent (prep 0.01–0.06 s): fl1400 @2 s
+   14 731 → 50 ppm; u5k @15 s DNF → 5 079 884. At n=2392 α wins above ≈7–8 s
+   because it halves per-trial cost (8–13 vs 14–23 ms) — break-even model in
+   `research/notes/lead-round4-candidates.md`.
+3. Candidate *admission* is saturated at k ≥ 5 (E4-AUX-001 verifying E4-RK-001);
+   candidate *ordering* is at seed-noise level. MF-01 as framed is closed.
+4. **PROVEN:** no β∈[1,2] single-edge lune filter is sound (X4-GE-001).
+   **EMPIRICAL:** RNG-lune-empty adds +0.258 conditional tour-rate over 9/9 dev
+   instances but costs ~10² ns/edge — not deployable.
+5. Learning-loop mechanics that matter: within-instance rank normalisation is
+   mandatory; `rank:ndcg` degenerates on all-positive groups; EXPLICIT instances
+   (pa561, si535, si1032, si175) have no usable coordinates.
+
+**Next bets, in order (none started):**
+- *Perturbation-local repair with persistent don't-look bits* — at n≈2.4k each
+  trial is a full re-descent at 8–13 ms even though a double-bridge kick changes
+  4 edges; `LinKernighan.c:60-70` reactivates **all** nodes every trial. A 5×
+  cheaper trial multiplies the effective budget. Highest-value untested lever.
+- Compressed candidate sets (k = 1–2) with a learned/derived score — the only
+  regime where a score can still beat distance ranking (ceiling 0.715 at k=2 on
+  pr1002).
+- Recombination under an admissible bound (SD, running).
+
+**Instruments:** `vendor/builds/r4-src/LKH` = reference + patch 0001 (per-trial
+CSV `R4_TRIAL_FILE`) + patch 0002 (`R4_ASCENT_FRAC`, `R4_CAND_ORDER`),
+identity-verified; diffs in `research/solver-discovery/experiments/patches/`;
+driver `research/solver-discovery/experiments/run_trials.py`.
+
+**Provenance note:** commit `0ca96e3` adopts uncommitted working-tree changes
+from the Round-3 session as found; they were not re-verified in Round 4.
+
+---
 # ROOT_HANDOFF — autonomous TSP mathematics research
 
 > **Current entry point:** the [Round 3 index](research/INDEX-ROUND3.md),
