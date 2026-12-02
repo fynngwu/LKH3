@@ -231,3 +231,53 @@ E-MC-003 all NOT written — stoppage arrived before Step 1 output landed).
 the C usage comment (line 13 says "line 1"), which is what broke the first
 validation pass — fix the comment and move the print ahead of `rec` with a
 `volatile` snapshot of the counters, or keep header-last and document it.
+
+---
+
+## 9. 2026-12-02 (Asia/Shanghai) — Mathematics Round 3, fresh MC block
+
+- Base `eea38e6eabcbac2f37303d8b8da8bf82fc76e787`. Read charter, registry,
+  Round 2 index, eval protocol, both templates, MC handoff and active/void
+  baselines. At intake: D-MC-001, C-MC-001, L-MC-001, E-MC-001…007,
+  X-MC-001 (one physical MC counterexample file in this checkout). Minted
+  D-MC-002, L-MC-002/003, E-MC-008, T-MC-001. No old assertion used as a proof premise.
+- **Repaired:** iid with replacement, $X_e$ for one tour, $Y_e=X_e(T)X_e(U)$
+  for overlap. At $m=2$, same/opposite exclusive-class covariance is
+  $+1/4,-1/4$ for $X$ and $+3/16,-1/16$ for $Y$; constant cases vanish.
+  Both signed summation and four ordered pairs give $\operatorname{Var}(O)=d^2/16$.
+  Fixed-size tours generally cannot have independent edges. Same-tour row sums
+  vanish, not replica variance. Distinct-only mean explains legacy $d/4$ gap;
+  a Gram transpose cannot do so (the matrix is symmetric). Population phi now
+  uses denominator $m$ rather than $m-1$. Old artifacts remain unchanged.
+- **Exact replay:** independent degree-bound DFS plus full permutations at
+  $n\le9$, then ordered edge-set intersections versus inclusion counts. For
+  3×3, shifted-column 4×3 (x=0,150,200,350), and 4×4, $m=8,4,6$, variance
+  $63/64,27/16,308/81$; old 3×3 $3/16$ max includes diagonal, corrected distinct
+  max is $3/32$. First strict off-diagonal assertion exposed the discrepancy.
+- **Collinear:** two increasing paths up to complement prove $2^{n-3}$ and
+  exact marginals. Full permutation checks $n=3..9$ and independent readback
+  match 21 void E3 rows as 1-D. 12 E5 rows stay void as 2-D. Active `tie_rich`
+  is separate. Active E5's 36 rows omit grid n=9/16; historical solver hit
+  ratios 8/8 and 5/6 remain unverified, not disproved by missing evidence.
+- **Joint law:** strict integer metric on $3r$ vertices, unique optimum and
+  exact $2^r$-tour band. Binary path switches and a full-support parity tilt
+  match up to $r-1$ joint edge indicators and overlap moments; the $r$th
+  moment difference is $t^2r!$. Opposite parity alone failed as an overlap
+  witness (identical XOR laws). Exact first marginals identify genuine uniform
+  full sublevels (cost separator plus support-size ordering) and additive Gibbs
+  laws (log-ratio monotonicity) within their respective classes. Neither implies
+  identification of arbitrary band-supported weights, or an LKH/Euclidean transfer.
+- **Reruns (CPU 10, no solver or reference inputs):**
+
+  ```bash
+  OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 taskset -c 10 python -B tsp/analysis/struct/mc_round3_verify.py | cmp - research/routes/MC/artifacts/round3-mc-exact.json
+  OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 taskset -c 10 .venv/bin/python -B tsp/analysis/struct/mc_ensemble.py --selftest
+  ```
+
+  Exact artifact byte match; instrument `bad 0 of 38`. No raw/log/tour
+  directories, background jobs, evaluation, staging, commit or push from MC.
+- **Next:** V reviews signs, enumeration and $r=2$ boundary/threshold proof.
+  With M-B, seek a planar three-switch product or an embedding obstruction;
+  T-AUX-001 is separate planar optimum calibration. M-F: distinguish Bernoulli,
+  occupation and joint entropies. M-D: exact line optimum count is not an
+  attractor claim under float/tie conventions.

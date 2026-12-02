@@ -1,93 +1,81 @@
-# D-MB-001 — Euclidean tour, crossing, 2-opt, lens/lune objects
+# D-MB-001 — Round 2 crossing and proximity terminology (superseded)
 
 - **Type:** Definition
 - **Route:** M-B
-- **Owner:** math-geom (route M-B)
-- **Date:** 2026-12-01
-- **Status:** proved *(a definition is not "true"; status records that the entry is unambiguous and every concept below is used in a later M-B record)*
-- **Strength:** proved
-- **Provenance:** [REDISCOVERED] (standard objects of Euclidean TSP geometry; the specific named quantities `Λ`, `cross`, `T_2opt` are [ORIGINAL] notation introduced by M-B for exact statement reuse)
+- **Owner:** math-geom
+- **Date:** 2026-12-02 (correction; original 2026-12-01)
+- **Status:** refuted (the original geometric identifications and assertions)
+- **Strength:** proof-sketch (historical; do not use the old formulas)
+- **Provenance:** [REDISCOVERED] Historical vocabulary at base `eea38e6eabcbac2f37303d8b8da8bf82fc76e787`; source for the standard lune convention below: Adamatzky, [*On excitable β-skeletons*, §2](https://arxiv.org/html/1007.0054#S2).
 - **Review:** unreviewed
-- **Dependencies:** none (self-contained). Later: T-MB-001, T-MB-002, L-MB-004, T-MB-003, T-MB-004, E-MB-001.
+- **Dependencies:** None. Replacement for tour and exchange conventions: [D-MB-002](D-MB-002-embedded-tours-and-admissible-two-opt.md).
 
 ## Statement
 
-**Setting.** Let $P=\{p_1,\dots,p_n\}\subset\mathbb{R}^2$, $n\ge 3$, with all points distinct. Write $|xy|$ for the Euclidean distance, and for a set $S$ let
+Use [D-MB-002](D-MB-002-embedded-tours-and-admissible-two-opt.md) for labelled planar tours, exact and rounded cost, contact terminology, and 2-opt. No Round 3 proof depends on a lune, a proximity-graph theorem, or a legacy predicate from this record.
 
-$$c(S)=\sum_{\{x,y\}\in S}|xy| .$$
-
-**Tours.** A tour is a Hamiltonian cycle on $P$, taken as the set $T\subset\binom{P}{2}$ of its $n$ edges (undirected, unoriented). $\mathcal{T}$ = set of all tours, $c^\*= \min_T c(T)$, $\mathcal{T}^\*=\{T:c(T)=c^\*\}$ (all optima; $\mathcal{T}^\*$ may have $>1$ element). For a metric $d'$ other than Euclidean, $c_{d'}$, $\mathcal{T}^\*_{d'}$ are defined verbatim with $d'$.
-
-**Crossings.** For $\{a,b\},\{c,d\}\in\binom{P}{2}$ write $\operatorname{cross}(\{a,b\},\{c,d\})$ iff $\{a,b\}\cap\{c,d\}=\emptyset$ ("disjoint") and the open segments $(a,b)$, $(c,d)$ meet. Two disjoint edges are **properly crossing** iff their closed segments meet in exactly one point interior to both. (Intersections at endpoints are impossible for disjoint edges; "touching" means the two segments are collinear and overlap or meet at an interior point of both — for *touching* edges both endpoints of one lie on the line of the other.)
-
-**2-opt.** The 2-opt neighbourhood of $T$ consists of all $T'$ obtained by deleting two edges $\{a,a'\},\{b,b'\}$ of $T$ (with $a,a',b,b'$ the four distinct vertices in cyclic tour order) and reconnecting as $\{a,b\},\{a',b'\}$ or $\{a,b'\},\{a',b\}$, the reconnect that is a single cycle being "the" 2-opt move for that pair of edges when the other reconnect is guaranteed to be two cycles. $T$ is **2-opt optimal under $d'$** iff $c_{d'}(T')\ge c_{d'}(T)$ for every 2-opt neighbour $T'$.
-
-**The three geometric neighbourhoods** (metric: Euclidean, $|ab|$; degeneracy: closed sets, all inequalities non-strict).
-
-1. *Gabriel lens* $L(a,b)= B(a,|ab|)\cap B(b,|ab|)$ where $B(x,r)$ is the closed disk. Algebraically, for $x\notin\{a,b\}$:
- $$x\in L(a,b)\iff |ax|^2+|xb|^2\le |ab|^2 \iff \angle axb \ge 90^\circ .$$
- (Pythagoras; equality $\angle axb=90^\circ=\angle xab=\angle abx$?? No: equality is $\angle axb=90^\circ$ and $x$ on the circle with diameter $ab$.)
- Hence every point of the open lens other than $a,b$ has $\angle axb>90^\circ$; the two lens boundary arcs are the closed semicircles with diameter $ab$.
-
-2. *$\beta$-lune*, for a real $\beta\in(0,2]$: let $u=b-a$ and
- $$A_\beta=\Big(1-\tfrac{\beta}{2}\Big)a+\tfrac{\beta}{2}b,\quad B_\beta=\tfrac{\beta}{2}a+\Big(1-\tfrac{\beta}{2}\Big)b,$$
- $$L_\beta(a,b)= B\Big(A_\beta,\beta|ab|\Big)\cap B\Big(B_\beta,\beta|ab|\Big).$$
- For $\beta=1$ this is the Gabriel lens (the midpoint $A_1=B_1$); for $\beta=2$ it is $B(b,2|ab|)\cap B(a,2|ab|)$, the *second-order* lune (see the remarks below). $x\in L_\beta(a,b)$ (with $u=b-a$, $d=|u|^2$, $w=x-a$, $e=|w|^2$, $r=w\cdot u$) iff both of
- $$4\,d\,e - 4\beta\, d\, r - 3\beta^2 d^2 \le 0 \ \ (\ast_1)$$
- and the same inequality with $\beta$ replaced by $(2-\beta)$  $(\ast_2)$. Derivation of $(\ast_1)$: $|x-A_\beta|^2 = e - \beta r + \tfrac{\beta^2}{4}d$, so $|x-A_\beta|^2\le\beta^2 d$ becomes $e-\beta r+\tfrac{\beta^2}{4}d\le\beta^2 d$, i.e. $4e-4\beta r-3\beta^2 d\le 0$, and multiplying by $d>0$ gives $(\ast_1)$. $(\ast_2)$ is the same computation with $A_\beta$ replaced by $B_\beta=a+(1-\tfrac\beta2)(b-a)$, i.e. $\beta\mapsto2-\beta$ (both directions of the segment are covered, since $\beta\le2$). Both inequalities define disks in $x$, hence $L_\beta$ is an intersection of two disks: **convex**, closed and bounded, i.e. compact.
-
-3. *$\beta$-skeleton* $\mathcal{G}_\beta=\big\{\{a,b\}\in\binom{P}{2} : L_\beta(a,b)\cap P=\emptyset \text{ or } = \{a,b\}\big\}$ — i.e. no third point in the closed lune. $\mathcal{G}_1$ is the Gabriel graph, $\mathcal{G}_2$ is the relative neighbourhood graph (RNG); for $\beta>2$ the lune contains the segment $[a,b]$, so $\mathcal{G}_\beta$ keeps no pair at all and is useless (only $\beta\le2$ is used).
-
-**Definition of the lune density.** For an edge set $S$ and $x\in P$: $\deg_S(x)$; for an instance $P$ and $\beta$: $\kappa_\beta=\#\{\{a,b\}:\ L_\beta(a,b)\cap P\ne\emptyset,\ne\{a,b\}\}$ … (not used further).
+For future **terminology only**, with distinct positions $a,b$, let $B(z,r)$ be the closed disk of radius $r$ and $d=|ab|$. The closed Gabriel exclusion region is the *diameter disk* $B((a+b)/2,d/2)$. The closed relative-neighbourhood exclusion region is the *lens* $B(a,d)\cap B(b,d)$. In the standard lune-based convention for $1\le\beta\le2$, intersect the two disks of radius **$\beta d/2$** centred at $a+(\beta/2)(b-a)$ and $b+(\beta/2)(a-b)$; these are the above regions at $\beta=1,2$ respectively. With the closed convention an edge is retained if no third point belongs to the region, including its boundary. These definitions do not assert containment of an optimal tour. $\beta<1$, other boundary conventions, and legacy code fixes are deferred.
 
 ## Assumptions
 
-* Euclidean plane $\mathbb{R}^2$, exact real distances. Statements about TSPLIB "EUC_2D integers" instances are a **different** metric (TSPLIB's rounded integer distance, which is *not* a metric on the plane — it fails the triangle inequality in general) and are always labelled as such.
-* $n\ge3$, distinct points; duplicate coordinates are treated as distinct vertices at distance $0$ (only relevant to the integer-distance discussion, never used in a geometric proof).
-* Multiplicities of optima: every statement about "the optimal tour" is read as "every $T\in\mathcal{T}^\*$" unless stated.
-* Closed neighbourhoods: "empty lens" always means "contains no point of $P\setminus\{a,b\}$". The *open* variants are only used where explicitly said.
+The two locations defining a proximity region are distinct planar points and the disc tests are closed. [D-MB-002](D-MB-002-embedded-tours-and-admissible-two-opt.md) gives the separate label and position assumptions for tour results, which can allow repeated locations.
 
 ## Motivation
 
-Every M-B record refers to these objects. The programme's audit rule (MATHEMATICS_PROGRAM §2.4) forces an explicit metric and a "one optimum vs all optima" convention; both are fixed here once.
+Prevent an invalid geometric radius or membership test from being used as an exact optimal-edge filter.
 
 ## Derivation
 
-Definition only. The algebraic equivalences are one-line identities, stated so that later proofs can cite them:
-* $|ax|^2+|xb|^2-|ab|^2 = |(x-a)-(x-b)|^2 - 2\,(x-a)\cdot(x-b)$ expanded gives $2(x-a)\cdot(b-x)$; and $\cos\angle axb=\frac{(a-x)\cdot(b-x)}{|ax||xb|}$, so $x\in L(a,b)\iff \angle axb\ge90^\circ$ (Thales).
-* $\beta=2$: $A_2=b$, $B_2=a$, so $L_2(a,b)=B(b,2|ab|)\cap B(a,2|ab|)$, a convex region of width $2\sqrt3\,|ab|$ at its waist — *not* the segment. ($L_\beta$ is **not** monotone in $\beta$; in particular $L_1\subsetneq L_{1.5}$ can fail: the disks' centres move. Consequence recorded in T-MB-002: the skeletons $\mathcal{G}_\beta$ are not nested.)
-* **Radial bound (exact, used by every filter implementation).** For $\beta\in(0,2]$ and $x\in L_\beta(a,b)$:
-  $|x-A_\beta|\le\beta|ab|$ and $|A_\beta-a|=\tfrac{\beta}{2}|ab|$, hence $|ax|\le\tfrac{3\beta}{2}|ab|$; symmetrically
-  $|bx|\le\tfrac{3\beta}{2}|ab|$. So **every lune member is within $\tfrac{3\beta}{2}|ab|$ ($\le3|ab|$) of each endpoint**,
-  and for $\beta\le\sqrt2$ within $2.13\,|ab|$. A lune search therefore never needs points farther than
-  $\tfrac{3\beta}{2}|ab|$ from $a$ or $b$. (A tighter bound may hold — not claimed here; this one is proved in one line
-  and is what implementations use.)
+For the first standard disk the condition $|x-a-(\beta/2)(b-a)|^2\le(\beta d/2)^2$ simplifies to $|x-a|^2\le\beta(x-a)\cdot(b-a)$. The second condition is this formula with $a,b$ exchanged and **the same $\beta$**. In particular the $\beta=1$ diameter disk test is $|ax|^2+|xb|^2\le |ab|^2$. For $\beta'\ge\beta$ in the above range, the displacement of each centre is $(\beta'-\beta)d/2$, exactly the increase of radius. By the triangle inequality each smaller disk embeds into its corresponding larger one, so the standard lunes are nested, and the empty-lune edge sets are nested in the reverse direction.
 
 ## Evidence
 
-No computation needed.
+No numerical data needed for this correction; the [primary-source convention](https://arxiv.org/html/1007.0054#S2) and elementary disk algebra suffice. The legacy [exact predicates](../../tsp/routes/mb_geom/exact.py), [vectorized predicates](../../tsp/routes/mb_geom/mbgeom.py), and [stale selftest](../../tsp/routes/mb_geom/selftest.py) are **not certified** by this correction. In particular the legacy lune predicates do not implement the radius and second test above; the Round 3 verifier does not import them.
 
 ## Counterexamples
 
-Not applicable. **Note.** A predecessor implementation in `tsp/routes/mb_geom/mbgeom.py` used the two inequalities
-`(2-β)|ac|² + β|bc|² ≤ β(2-β)|ab|²` *and its symmetric swap*, calling the result the "β-lune". That set is a **petal of a weighted ellipsoidal pseudo-distance** (its bisector is an Apollonius circle), not the intersection of two equal disks, and it can be empty of any point (e.g. it excludes *every* third point for β=√2 under that formula). That object is recorded separately as D-MB-003 and is **not** used by any M-B theorem.
+For $a=(0,0), b=(2,0), x=(1,3/2)$, each of $|ax|^2,|bx|^2$ is $13/4<4$: $x$ is in the relative-neighbourhood lens, but its squared distance from the midpoint is $9/4>1$, outside the Gabriel disk. Distinct labels and distinct endpoint positions still allow a T-junction; see [X-MB-001](../counterexamples/X-MB-001-noncrossing-not-two-opt.md).
 
 ## Status
 
-Definition, 2026-12-01.
+2026-12-02: original record superseded; geometry/2-opt vocabulary moved to [D-MB-002](D-MB-002-embedded-tours-and-admissible-two-opt.md). All old sharp-lune/containment claims and predicates are withheld pending separate proof and review.
 
 ## Dependencies
 
-None. Used by T-MB-001, T-MB-002, L-MB-001, L-MB-003, L-MB-004, T-MB-003, T-MB-004, E-MB-001.
+None for the elementary corrections. [D-MB-002](D-MB-002-embedded-tours-and-admissible-two-opt.md) replaces the tour vocabulary without relying on these proximity regions.
 
 ## Implications
 
-Fixes the vocabulary so that "lens", "lune", "crossing" cannot drift between records; makes the metric and multiplicity conventions auditable.
+Do not use predecessor proximity tests as exclusion certificates. Scope the distinction between geometry and cycle feasibility with [T-MB-005](../theorems/T-MB-005-exact-uncrossing-and-contacts.md) before considering a separate proximity rule.
 
 ## Open Questions
 
-1. A single named inclusion chain $\mathcal{G}_2\subseteq\dots\subseteq\mathcal{G}_1\subseteq\mathcal{G}_0=$DT is stated in L-MB-003; the chain $\mathcal{G}_{\beta'}\subseteq\mathcal{G}_\beta$ for $\beta'\ge\beta$ (a lune monotonicity claim) is **false** in general (the endpoints move), so no such chain exists except at $\beta=2$.
+If the proximity line resumes, first verify a standard integer disk predicate against independent centred-disk calculations at $\beta=1,3/2,2$, including boundaries. Only then test candidate containment hypotheses one by one; no old proposed sharp constant is an input.
+
+## Correction history
+
+**2026-12-02 — Round 3 (original wording preserved below).**
+
+> Intersections at endpoints are impossible for disjoint edges;
+
+False for endpoint-on-interior contact even with distinct coordinates, or at common coordinates of different labels. See [D-MB-002](D-MB-002-embedded-tours-and-admissible-two-opt.md).
+
+> when the other reconnect is guaranteed to be two cycles.
+
+The other new perfect matching never completes a Hamiltonian cycle; it attempts to close each remaining path, possibly by repeating a one-edge path's edge instead of making a simple cycle. See [D-MB-002](D-MB-002-embedded-tours-and-admissible-two-opt.md).
+
+> *Gabriel lens* $L(a,b)= B(a,|ab|)\cap B(b,|ab|)$
+>
+> $L_\beta(a,b)= B\Big(A_\beta,\beta|ab|\Big)\cap B\Big(B_\beta,\beta|ab|\Big).$
+>
+> and the same inequality with $\beta$ replaced by $(2-\beta)$  $(\ast_2)$.
+
+These conflate the Gabriel diameter disk with the relative-neighbourhood lens, double the standard disk radii, and replace the radius parameter in the second test when only the centre changes. The correction above is deliberately limited to the standard closed $1\le\beta\le2$ convention.
+
+> $L_\beta$ is **not** monotone in $\beta$
+
+Not the standard lune family above: centre movement is compensated by radius growth. Neither this correction nor the earlier non-nestedness suggestion licenses any optimal-tour filter. Previously mentioned future MB IDs are not existing proofs.
 
 ## Review Notes
 
-(unreviewed)
+Pending V; especially check boundary conventions before any future comparison with another route's proximity graphs.

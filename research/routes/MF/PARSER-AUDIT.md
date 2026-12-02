@@ -1,5 +1,7 @@
 # M-F parser audit — LKH `TRACE_LEVEL` consumers in the repo (requested by Lead, 2026-12-01)
 
+> **Round 3 correction (2026-12-02):** “non-improving trials are printed bare” and “a large share of trials prints no ordinal at all” at level 2 are refuted for the retained/probed scalar build. `Trial` labels are present from trial 1 and flats are two-space prefixed; legacy MF `haz2_run` misses **stars**. The “one-line acceptance test” below both omits `MULTILINE` and fails to validate order, flags or fixed-horizon selection; check the full contract in [E-MF-007](<../../empirical-findings/E-MF-007-lkh-trace-contract-reaudit.md>). The per-consumer table is a historical lead list, not a new adjudication or blanket guarantee. Do not propagate R1/R6/anytime flags or declare their performance costs unaffected without route-specific replay.
+
 Author: route-mf. Companion to **E-MF-002** (the instrument record: what LKH prints and the
 `T == Trials.min` acceptance test). Purpose: name every consumer of LKH trace output, its
 regex, whether it is affected by the defect found in M-F, and which published numbers are

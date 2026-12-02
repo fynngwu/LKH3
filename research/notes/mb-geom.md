@@ -194,3 +194,77 @@ must be re-derived by an independent route (hand/C) before any alert.
    table, β<√2 counterexample verification.
 2. Write T-MB-002, T-MB-003, L-MB-004, T-MB-004 in the KB (proof text sketched above).
 3. Record D-MB-003 (the "pseudo-lune" that misled gen-2) so nobody reuses it.
+
+## 2026-12-02 — Round 3 bounded independent block (Asia/Shanghai)
+
+Base `eea38e6eabcbac2f37303d8b8da8bf82fc76e787`; initial pass 09:38–09:48,
+recovered at 14:42. The only baseline MB KB IDs on disk were D-MB-001 and
+T-MB-001; the old handoff's other IDs were prospective only. Leave its
+T-MB-002–004 topic slots unused. X-MB-001 names the eight-point example referred
+to under T-MB-001(c), not the earlier invalid convex-position proposal.
+
+- **Definitions and repair:** [D-MB-002](../definitions/D-MB-002-embedded-tours-and-admissible-two-opt.md)
+  separates abstract labels, segment contacts, and exact `|ab|` vs half-up
+  `q_h` weights. In order `a,b,...,c,d,...`, the two retained paths admit
+  only `ac,bd` as a new tour. The exact gain is the sum of two nonnegative
+  triangle deficits at any intersection. [T-MB-005](../theorems/T-MB-005-exact-uncrossing-and-contacts.md)
+  uses triangle equality rather than squared sums: proper (including antipodal)
+  and noncollinear T-junction contacts are strict; collinear overlap of length
+  `L` gives `2L` or `0` according to admissibility, and common-coordinate
+  endpoints/zero edges can tie. Retired [T-MB-001](../theorems/T-MB-001-uncrossing.md)
+  and [D-MB-001](../definitions/D-MB-001-euclidean-tour-crossing-lens-lune.md)
+  with quoted correction histories; the latter gives only the correct standard
+  closed $1\le\beta\le2$ disk convention, no tour-containment theorem.
+- **Noncrossing check:** [X-MB-001](../counterexamples/X-MB-001-noncrossing-not-two-opt.md).
+  The old script's “0 proper” stands, but its interpretation as a simple
+  polygon fails: disjoint edges `05,67` meet at `(t,s)=(2/5,0)`; adjacent
+  `05,56` overlap. New rational segment solver and all 2520 undirected cycles
+  identify all 20 neighbours by edge difference and prove the unique best
+  neighbour (here 2819.550535030677–2819.550535030683). Moving point 6 down
+  one unit gives simplicity and preserves the exact gain of the named splice
+  (87.478805174689–87.478805174693); no best-neighbour claim for the change.
+- **Rounded boundary:** [X-MB-002](../counterexamples/X-MB-002-rounded-unique-crossing.md)
+  at $n=4$ has a unique crossing optimum under `EUC_2D` (cost 12 vs hull 13;
+  third tour 17), but exact gain $4\sqrt5-6\sqrt2>0$ to the hull and rounded
+  gain `-1`. [T-MB-006](../theorems/T-MB-006-rounded-uncrossing-margins.md)
+  derives $|G_h-G|<2h$, non-worsening at $G\ge h$, strict gain at $G\ge2h$,
+  the optimal min-arm/angle lower bound $4\rho(1-\cos(\phi/2))$, and sharpness
+  of both rounding thresholds on integer coordinates via parity and density of
+  irrational rotations. Two explicit near-threshold fixtures verify the
+  arithmetic but are not the proof of arbitrary closeness.
+- **Failures/limits:** The old interval script tests no T-junctions and takes
+  the smallest lower endpoint without comparing the winner's upper endpoint
+  to the remaining bounds. That was repaired in the independent check, not in
+  historical code. No iteration over “neutral antipodal” swaps is needed; there
+  is no such case. The old sharp lune and order-Delaunay assertions, $\beta<1$,
+  and the old [geometry predicates](../../tsp/routes/mb_geom/mbgeom.py) remain out
+  of scope/unverified. No solver or quality benchmark, no reference data.
+- **Provenance:** [Brodowsky–Hougardy–Zhong §2](https://arxiv.org/html/2109.00069v2#S2)
+  describes exactly one tour reconnection; classical uncrossing is not original.
+  [Official TSPLIB FAQ](https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/TSPFAQ.html)
+  and [LKH source](../../vendor/lkh3-official/SRC/Distance.c#L56-L60) confirm the
+  `nint` convention; [Adamatzky §2](https://arxiv.org/html/1007.0054#S2) states the
+  standard lune radii. No novelty claim for the explicit bounds or witnesses.
+
+**Evidence and rerun.** Deterministic fixed $n=8,4$ and six degeneracy fixtures;
+no seeds. Exploratory discovery before recovery was bounded to subsets of
+integer grids of sides 4–6 and, for the symmetric examples, $s\le1000$ with
+$m$ in the finite target-gain interval. Floating-point ranking was exploratory
+only; tracked claims are from exact arithmetic or analytic proof.
+[Independent verifier](../../tsp/routes/mb_geom/verify_round3.py),
+[one-line output](../routes/MB/artifacts/round3-uncrossing.json):
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 taskset -c 9 python3 -B tsp/routes/mb_geom/verify_round3.py
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 taskset -c 9 python3 -B research/routes/MB/artifacts/verify_t_mb_001c.py
+```
+
+**Next.** V: re-derive triangle equalities and lattice parity; recheck all
+three cycles and the original/perturbed segment contacts with a different
+engine. M-A: shared undirected-cycle convention, not an LP-threshold
+comparison. M-C: do not infer exact-Euclidean proximity exclusions from rounded
+near-optimal edge/rank data. Follow-up: determine finite-box shortfall from
+$G=1$ for reversing pairs via integer half-threshold separation, or derive
+orientation-aware exchange tests at a straight cut. New proofs read complete
+but are marked proof-attempt/proof-sketch; external review and any application
+to real distributions remain open.

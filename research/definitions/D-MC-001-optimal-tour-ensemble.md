@@ -16,6 +16,12 @@
 
 ## 0. Why this rewrite
 
+> **Round 3 scope update:** [D-MC-002](D-MC-002-band-boltzmann-and-observed-laws.md)
+> separates uniform full ε-bands from Boltzmann laws and arbitrary band-supported
+> laws. [L-MC-002](../lemmas/L-MC-002-signed-replica-overlap.md) fixes iid versus
+> distinct-pair conventions. Finite run observations are (D), not proof of
+> population support or concentration in (B), per [E-MC-007](../empirical-findings/E-MC-007-support-undersampling.md).
+
 The 2026-12-01 version of this record defined the uniform ensemble (A) and the
 LKH ensemble (B) in one breath, called (B) the "near-optimal ensemble", and used
 "the optimal tour" (C) in its Counterexamples section. That conflates four
@@ -90,9 +96,9 @@ need not be uniform.
   optimal tour contains); this is the **single-optimum-inverted bias**: a
   solver that always returns one tour has q_e = 1[e ∈ T0], which can be *wrong*
   in both directions relative to (A).
-- q_e may be 0 for edges with p_e > 0 if B's support misses optimal tours
-  (observed: LKH misses optima at n = 1000 in E-MC-002's consensus regime —
-  "10/10 identical" means B is a point mass).
+- q_e may be 0 for an edge with p_e > 0 if B gives probability zero to every
+  tour containing that edge. Nonappearance in a finite run list does not
+  establish q_e = 0 (E-MC-007); "10/10 identical" makes (D), not (B), a point mass.
 
 **Joint statistics.** For e ≠ f, q_ef := Pr_B[e, f ∈ T]; the same algebra as
 §1 gives Cov_B, φ^B_ef, q_{f|e}. Joint dependence under B is *not* a property of
@@ -106,15 +112,14 @@ For LKH-3 in this programme: binary `/tmp/r3/bin/LKH` (LKH-3.0.6), default
 config (MAX_CANDIDATES=5, CANDIDATE_SET_TYPE=ALPHA, MOVE_TYPE=5, RUNS=1),
 budget θ stated per experiment.
 
-**Bias statement.** (i) *Seed dependence*: LKH's seed is passed via a file;
-runs with different seeds are i.i.d. only if LKH consumes the seed as a random
-stream and nothing else (verified per binary/config). (ii) *Budget dependence*:
-B_{s,θ} is not a fixed object across θ; all claims must fix θ. (iii) *Selection
-among optimums*: nothing forces B to be uniform on OPT even when B ⊆ OPT (eil101,
-E-MC-002: 10/10 optimal, symdiff 12.9 — the draws are optimal but not one
-distribution on them is identified). (iv) *Unidentified*: no measured quantity
-in this programme currently separates (iii) from (ii) at n ≥ 100; see E-MC-005
-(A-vs-B at n ≤ 12, where (A) is exact).
+**Bias statement.** (i) *Seed dependence*: different fixed seeds do not imply
+an iid sample. Iid draws would follow from the same deterministic run map
+with iid seeds, or under corresponding independent and identically distributed
+extra randomness. (ii) *Budget dependence*: B_{s,θ} need not be fixed across θ.
+(iii) *Selection among optima*: nothing forces B to be uniform even if its
+support is contained in OPT. At eil101 (E-MC-002) all ten reported runs were
+optimal, not evidence of population support containment or uniformity by itself.
+(iv) Those finite summaries do not separate selection and budget effects.
 
 ## 3. (C) SINGLE REFERENCE OPTIMUM
 
@@ -215,16 +220,13 @@ definitions; the Euclidean experiments state their metric. m ≥ 1 always.
 
 ## 10. Counterexamples
 
-- **A = B is false in general** (e.g. eil101, E-MC-002: all runs optimal, so
-  B ⊆ OPT, yet the tours differ — B restricted to OPT(I) is not shown to be
-  uniform; and at u1k B is a point mass on a single optimal tour, so B = δ_{T0}
-  = (C), not (A)).
-- **(C) ≠ (A)** whenever m ≥ 2: a single T0 assigns weight 1 to n edges; the
-  exact Σp_e² < n at n = 8..12 in every E-MC-003 family.
-- **(D) ≠ (A)**: identical runs (u1k 10/10) prove nothing about uniform OPT
-  (E-MC-002, corrected).
-- **(A) is not what a solver samples**: at n = 10, uniform-family instances with
-  m > 1, E-MC-005 reports the fraction of exact optima missed by 20 LKH seeds.
+- (A) need not equal (B): on an instance with $m>1$, a solver always returning
+  one fixed optimum gives a point mass, a conceptual counterexample. The past
+  finite samples (E-MC-002/005) do not prove their population support.
+- (C) differs from (A) whenever $m\ge2$: a fixed $T_0$ assigns weight 1 to all
+  its $n$ edges and has iid overlap $n$, while (A) has $\sum p_e^2<n$.
+- Identity of (D) and (A) is not guaranteed: 10/10 identical runs make (D) a
+  point mass but say nothing decisive about OPT multiplicity.
 
 ## 11. Status
 
@@ -257,6 +259,13 @@ counterexample); `tsp/analysis/struct/enumtours.c` + `enumtours_validate.py`.
    that also predicts when single-optimum bias appears (E-MC-004)?
 
 ## 15. Correction history
+
+- **2026-12-02, Round 3:** “10/10 identical means B is a point mass” (and the
+  corresponding u1k inference) confuses the finite empirical measure with the
+  solver law. Likewise “all runs optimal, so B ⊆ OPT” does not follow from
+  finite runs; and “uniform-family instances with m > 1” was not supported
+  by the active solver artifact. See [D-MC-002](D-MC-002-band-boltzmann-and-observed-laws.md)
+  and [E-MC-008](../empirical-findings/E-MC-008-round3-overlap-recheck.md).
 
 - **2026-12-02 (this rewrite, EXT1-04).** The record previously defined the
   uniform optimal ensemble and the LKH "near-optimal ensemble" in one

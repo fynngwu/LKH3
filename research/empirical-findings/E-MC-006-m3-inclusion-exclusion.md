@@ -1,119 +1,119 @@
-# E-MC-006 — m ≥ 3: what the uniform law closes and what it does not (inclusion–exclusion over OPT)
+# E-MC-006 — Exact overlap moments on three small uniform optimum ensembles
 
-- **Type:** Empirical Finding (with proved identities)
+- **Type:** Empirical Finding
 - **Route:** M-C
-- **Owner:** struct-stats (route-mc)
+- **Owner:** struct-stats (historical); agent-7 (Round 3 correction)
 - **Date:** 2026-12-02
-- **Status:** identities **proved** (L-MC-001 §Lemma 1, Lemma 3 below);
-  the "closure" question is answered negatively with exact enumeration
-- **Strength:** proved (identities) + exact (n ≤ 16 enumeration)
-- **Provenance:** [ORIGINAL] framing; the identities are linearity-of-expectation
-- **Review:** unreviewed
-- **Dependencies:** L-MC-001; D-MC-001; E-MC-003
+- **Status:** numerically-supported (table survives with covariance convention corrected)
+- **Strength:** numerical (exact small-instance counts)
+- **Provenance:** [ORIGINAL] historical measurement and framing; expectation identities are elementary
+- **Review:** unreviewed; independently rechecked within M-C, not a V audit
+- **Dependencies:** D-MC-001; [L-MC-002](../lemmas/L-MC-002-signed-replica-overlap.md); [E-MC-008](E-MC-008-round3-overlap-recheck.md)
 
-## The question the Lead posed
+## Statement
 
-For m optima, does a general inclusion–exclusion over the uniform measure on
-OPT(I) close the overlap formula the way it did (apparently) at m = 2?
+For two independent draws with replacement from uniform OPT, the replica
+intersection size $O$ has the following moments on the reconstructed grids.
+Count ordered edge pairs with $p_{ee}=p_e$ in moment formulas. Covariance maxima
+for **distinct** edges are reported separately from the legacy all-entry maximum.
 
-## Answer
+| Points | $n$ | $m$ | $E O$ | $E O^2$ | $\operatorname{Var} O$ | $\max_{e\ne f}|p_{ef}-p_ep_f|$ | legacy max including diagonal |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 3×3 square | 9 | 8 | 53/8 | 359/8 | 63/64 | 3/32 | 3/16 |
+| shifted-column 4×3 | 12 | 4 | 39/4 | 387/4 | 27/16 | 3/16 | 3/16 |
+| 4×4 square | 16 | 6 | 112/9 | 476/3 | 308/81 | 2/9 | 2/9 |
 
-**There is nothing to close at the first moment, and a real gap at the second.**
+## Assumptions
 
-### (a) First moment: always exact, no inclusion–exclusion needed
+Undirected symmetric TSP; integer-rounded Euclidean distances for the table,
+see [E-MC-008](E-MC-008-round3-overlap-recheck.md) for exact coordinates.
+The identities themselves require neither uniformity nor metricity, just iid
+copies of one tour law. No independent-edge assumption.
 
-By L-MC-001 Lemma 1 (re-proved here), for any m and independent T₁,T₂ ~ (A):
+## Motivation
 
-  **E|T₁∩T₂| = Σ_e p_e²**,
+The mean closes using only first marginals. The second moment can be computed
+from pair marginals. Nonfactorization of a pair is not the same claim as
+non-identifiability from the entire vector of edge marginals.
 
-because Pr[e ∈ T₁ ∩ T₂] = p_e·p_e by independence and expectation is linear.
-Verified exactly on m = 4, 8, 32, 128, 512 instances (E-MC-003 harness,
-2·10⁵ random pairs; relative deviation < 1.3·10⁻³ = sampling noise). So the
-m = 2 "deviation" published in E-MC-003 draft 1 was never real, and **no
-general-m correction term exists for the mean**.
+## Derivation
 
-### (b) Second moment: inclusion–exclusion closes with the PAIR co-occurrence
+For each edge $X_e=1[e\in T]$, $Y_e=X_e(T)X_e(U)$. Thus
+$\operatorname{Cov}(X_e,X_f)=p_{ef}-p_ep_f$ but
+$\operatorname{Cov}(Y_e,Y_f)=p_{ef}^2-p_e^2p_f^2$.
+$E O=\sum_e p_e^2$, $E O^2=\sum_{e,f}p_{ef}^2$, and
+$\operatorname{Var}O=\sum_{e,f}(p_{ef}^2-p_e^2p_f^2)$.
+See [L-MC-002](../lemmas/L-MC-002-signed-replica-overlap.md) for the complete
+proof, $m=2$ signs, and genuine independence conditions. In an unconstrained
+product-Bernoulli null the diagonal terms alone are generally nonzero.
 
-Let O := |T₁∩T₂| = Σ_e A_e with A_e := 1_e(T₁)1_e(T₂), and p_ef := Pr_A[e,f ∈ T].
-Since T₁ ⊥ T₂:
+## Evidence
 
-  E[A_e] = p_e²,  E[A_e A_f] = Pr[e,f ∈ T₁]·Pr[e,f ∈ T₂] = **p_ef²**,
+Historical [E-MC-006-m3 artifact](../routes/MC/artifacts/E-MC-006-m3.json) and
+independent [Round 3 artifact](../routes/MC/artifacts/round3-mc-exact.json).
+[E-MC-008](E-MC-008-round3-overlap-recheck.md) re-enumerates all optima up to
+$n=16$ and computes all $m^2$ overlap intersections directly, not from the
+analytic prediction or resampling. Exact values agree with the historical
+variance column. No historical Monte Carlo validation is needed or claimed.
 
-hence (linearity, no independence between e and f assumed)
+## Counterexamples
 
-  **E[O²] = Σ_{e,f} p_ef²**  and  **Var(O) = Σ_{e,f}(p_ef² − p_e² p_f²)**.
+The three rows reject pairwise factorization for some distinct edge pairs.
+They are not witnesses to a collision of full marginal vectors. Such a
+counterexample for general band-supported laws is in
+[T-MC-001](../theorems/T-MC-001-low-order-ensemble-identifiability.md); the same
+record shows that exact first marginals identify **true uniform full bands** as
+laws on a fixed labeled universe. Never transfer the non-identification claim
+from general band-supported laws to the latter class.
 
-This is a closed form **in the pair marginals p_ef**; p_ef² is exactly the
-"inclusion–exclusion" object (p_ef = (1/m)·#{T : e,f ∈ T}), i.e. the uniform
-measure closes at second order **with the 2-point correlations, and with
-nothing less**.
+## Status
 
-### (c) Does p_ef factor through p_e? No — measured
-
-| instance | n | m | max \|p_ef − p_e·p_f\| | E[O] (exact) | E[O²] (exact) | Var(O) |
-|---|---|---|---|---|---|
-| 3×3 grid | 9 | 8 | 0.1875 | 6.6250 | 44.8750 | 0.9844 |
-| brick 4×3 | 12 | 4 | 0.1875 | 9.7500 | 96.7500 | 1.6875 |
-| 4×4 grid | 16 | 6 | 0.2222 | 12.4444 | 158.6667 | 3.8025 |
-
-All values exact (full enumeration of OPT(I), no sampling). If edges were
-independent under (A) — which is what any "marginals + inclusion–exclusion over
-edges" closure would amount to — the variance column would be 0 and the
-deviation column 0. Both are strictly positive at every m ≥ 3 instance tested.
-**So: marginals do not determine the overlap law; the pair co-occurrences are a
-genuinely new degree of freedom, and they are needed at second order.**
-
-### (d) Why m = 2 looked exactly solvable (and m ≥ 3 does not)
-
-At m = 2 the whole dependence collapses onto one bit: with X = 1[T = T₁],
-every indicator is affine in X (L-MC-001 Lemma 2), so all covariances are
-computable from p_e alone. At m = 3 the uniform law has two degrees of freedom
-and no affine reduction; the 2-point function p_ef is no longer a function of
-the 1-point function p_e. That is the precise sense in which **m = 2 is a
-degenerate, not a representative, case.**
-
-## Verification of E[O²] = Σ p_ef² (exact vs sampled)
-
-3×3: predicted 44.875000, sampled (4·10⁵ iid pairs) 44.896687 — deviation
-0.05 %, consistent with sampling error. 4×3 brick: 112.500000 predicted vs
-112.625528 sampled (that instance had m=2 in an earlier construction).
-
-## Correction history
-
-- **2026-12-02 (this record, first version).** Two upstream errors are
-  corrected here, both found while preparing it:
-  1. **The `att532` family was collinear.** The generator built a 38×14 lattice
-     and took `P[:n]`, which for every n ≤ 12 returned the **first column only**:
-     n collinear points. All 21 E-MC-003 and 12 E-MC-005 "att532" rows were
-     therefore computed on a 1-D point set (where the optimum is degenerate and
-     m = 2^(n−3) by the pigeonhole of in-line reversals), not a lattice. Those
-     rows are **VOID** and quarantined in `research/routes/MC/artifacts/void/`.
-     The generator is fixed (grid now sized to hold n points spanning ≥ 2
-     columns); the corrected 2-D family gives m ∈ {1, 3} over n = 6..12.
-  2. Consequently the claim "m = 2^(n−3) on the att532 lattice" (E-MC-003
-     statement 2) is **withdrawn**: it described collinear degeneracy, not
-     lattice structure.
-- This record replaces the intended "lattice at n = 10, 12 with m = 128, 512"
-  testbed, which never existed as described.
-
-## Scope
-
-Exact, n ≤ 16, hand-built tie-rich constructions (3×3 grid, brick 4×3, 4×4
-grid). These are symmetric, integer-coordinate, degenerate instances chosen to
-have m ≥ 3; nothing here transfers to generic instances, where m = 1.
+Numerically-supported exact table, Round 3 correction on 2026-12-02. Identities
+are recorded separately as proof-attempts pending V.
 
 ## Dependencies
 
-L-MC-001; D-MC-001; E-MC-003 (corrected).
+[L-MC-002](../lemmas/L-MC-002-signed-replica-overlap.md) (proof replacement);
+[E-MC-008](E-MC-008-round3-overlap-recheck.md) (independent computation replacement);
+[L-MC-003](../lemmas/L-MC-003-exact-collinear-ensemble.md) (line-only proof).
+
+## Implications
+
+The result concerns exact tour laws only, not pooled LKH outputs. A sampled
+pair statistic that rejects equal indices targets a different moment.
 
 ## Open Questions
 
-1. Is there a family with m growing like 2^Θ(n) that is genuinely 2-D (the
-   5×5 square lattice exceeds enumeration reach: m is large)? That is the
-   testbed an m ≥ 3 programme actually needs.
-2. Can p_ef be predicted from geometry (e.g. only for edges within the same
-   "cell")? The 3×3 values suggest a cell-factorised structure worth testing.
+Try controlled covariances on the genuine 2-D product testbed
+[T-AUX-001](../theorems/T-AUX-001-grid-chain-product-ensemble.md), with distinct
+edge pairs and true iid draws stated explicitly.
+
+## Correction history
+
+- **2026-12-02, Round 3:** withdraw “the variance column would be 0” under
+  edge independence and “with the 2-point correlations, and with nothing less”
+  as an inference from these rows. The diagonal Bernoulli variances survive a
+  product null; an actual tour law cannot have all edges pairwise independent
+  unless deterministic. The 3×3 “0.1875” maximum included diagonal; use $3/32$
+  for distinct pairs. Replace with [L-MC-002](../lemmas/L-MC-002-signed-replica-overlap.md)
+  and [E-MC-008](E-MC-008-round3-overlap-recheck.md).
+- **2026-12-02, Round 3:** withdraw “at m = 2 ... all covariances are computable
+  from p_e alone” for arbitrary two-atom laws: class orientation is not encoded
+  by the marginals, although the iid $m=2$ overlap distribution is. Scope the
+  unqualified “marginals do not determine the overlap law” as in
+  [T-MC-001](../theorems/T-MC-001-low-order-ensemble-identifiability.md).
+- **2026-12-02, Round 3:** “Verified exactly ... 2·10⁵ random pairs” was not exact
+  verification; the label and the alternate brick sample no longer support the
+  table. “the corrected 2-D family gives m ∈ {1, 3}” contradicts the active data.
+  Use [E-MC-008](E-MC-008-round3-overlap-recheck.md) for exact replay and artifact
+  provenance, not the old samples or count range.
+- **Prior collinear correction retained:** the claim “m = 2^(n−3) on the att532
+  lattice” refers to a 38×14 synthetic construction sliced by `P[:n]`, which
+  returned only the first column for these sizes. Quarantine the 21 E3 and 12
+  E5 rows as 2-D claims. See [L-MC-003](../lemmas/L-MC-003-exact-collinear-ensemble.md)
+  for the actual 1-D count and [E-MC-008](E-MC-008-round3-overlap-recheck.md) for
+  the artifact check. The void archive is not evidence about TSPLIB att532.
 
 ## Review Notes
 
-(vacant — for V)
+Pending V on the reconstructed brick coordinates and exact recheck.

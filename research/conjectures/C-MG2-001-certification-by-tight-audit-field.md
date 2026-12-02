@@ -1,143 +1,62 @@
-> **ID COLLISION NOTICE (2026-12-02).** IDs `*-MG-001/002` were also used by a
-> parallel M-G session (`math-open2`, 21:25–21:35) for the retracted Sobolev
-> tour-form line (D-MG-001-sobolev-tour-form, X-MG-001-defect-negative-tree-metric,
-> C-MG-001-sobolev-energy-predicts-quality, C-MG2-002-squared-cost-nearest-neighbour,
-> T-MG-002, T-MG-004). All of that line is `refuted` (see
-> `research/routes/MG/CORRECTION-2026-12-01.md`). IDs are permanent per the
-> programme rules, so this file does **not** claim the bare ID: **cite it as
-> `C-MG-001` disambiguated by the file name slug (`certification-by-tight-audit-field`).** A successor must
-> request a namespace split from the Lead/registry; until then always pair the
-> ID with its slug when citing.
+# C-MG2-001 — A tight audit field certifies exactly the TSP optima (definitional)
 
-# C-MG-001 — A tight audit field certifies only optimal tours (and the fields attaining LB are computed without reference tours)
-
-- **Type:** Conjecture
+- **Type:** Conjecture (historical ID; core statement is not open)
 - **Route:** M-G
-- **Owner:** math-open
+- **Owner:** math-open; Round 3 correction by agent-12
 - **Date:** 2026-12-02
-- **Status:** conjecture (tested; 508 tight-field instances, 0 falsifiers)
+- **Status:** proof-attempt
 - **Strength:** proof-sketch
-- **Provenance:** [ORIGINAL]
+- **Provenance:** [REDISCOVERED] immediate equality-of-values argument and classical LP weak duality; no novelty claim.
 - **Review:** unreviewed
-- **Dependencies:** T-MG2-001 (parts (1)–(5)), L-MG2-001, D-MG2-001
+- **Dependencies:** [T-MG2-002](../theorems/T-MG2-002-degree-two-models-and-duals.md) for the model, bound, and exact attainment conditions.
 
 ## Statement
 
-n ≥ 4, C a symmetric integer cost matrix on V with a unique optimal tour cost
-n* := OPT. For y ∈ R^V put r_e := C_e − y_i − y_j (the **audit field**) and
-  LB(y) := 2Σ_v y_v + Σ_e min(r_e, 0)      (valid for every y — T-MG2-001 (4)).
-Call y **tight** if LB(y) = n*, and call a tour T **certified** by y if
-c(T) = LB(y).
-
-**(C-MG-001)** For every tight field y:
-
-  (i) at least one tour is certified (the certification is never vacuous);
-  (ii) **every certified tour is optimal** — i.e. c(T) = LB(y) ⇒ c(T) = OPT.
-
-Both statements are meant for arbitrary (not necessarily LP-optimal) y.
-
-**Falsifiable predictions** (the point of stating it):
- (P1) exhaustive enumeration over 𝒯 and over random/structured y never finds a
-       certified non-optimal tour;
- (P2) a decoder that searches for a tour whose reduced-cost sum equals
-       LB(y) − (negative-mass term) returns an optimal tour whenever it returns
-       anything;
- (P3) the weakest channels — y = 0 and y = shift·(vertex-deficit vector) — are
-       tight only when a greedy-by-weight structure already solves the instance.
-
-If a single instance with a certified non-optimal tour is found, C-MG-001 is
-refuted and the mechanism it describes is unusable.
+Let `B(y)=2Σ_v y_v+Σ_e min(c_e−y_i−y_j,0)` for arbitrary real prices `y`. “Tight” means `B(y)=TSP`, and “certified” means that a tour's complete cost equals `B(y)`. For a tight field the certified set is exactly the whole optimal tour set. For a nontight field it is empty. Tightness also implies capped-dual optimality, although not uncapped-dual feasibility.
 
 ## Assumptions
 
-- C symmetric; integer values in experiments (to make "=" unambiguous).
-- "Tight" uses the *true* OPT for measurement purposes only; fields are
-  constructed from the instance alone (y = 0, projection of a random vector onto
-  the degree-2 hyperplane, LP marginals computed without reference tours, and a
-  floor-derived shift). No experiment reads a reference tour.
+Complete loopless undirected graph, `n≥3`, finite real symmetric costs; no integrality, metric, uniqueness, or LP-marginal assumption. A historical definition of “unique optimal tour cost” did not express uniqueness of a tour and is unnecessary either way.
 
 ## Motivation
 
-T-MG2-001 (5) rewrites c(T) − LB(y) as a sum of independent per-edge non-negative
-terms plus a credit for negative reduced costs — a "profit by consuming
-occurrences" account: every tour costs c(T) = ρ(T) + 2Σ y_v and the audit field
-prices each edge. The strongest possible statement about such an encoding is
-that the *zero-deviation* set is exactly the optima. C-MG-001 says exactly that,
-and it is *not* a restatement of LP duality: **the conjecture claims it for all
-tight y, including y that no LP has produced.**
+What can be checked from a bound and a candidate tour, and which part still requires finding a tour or closing the bound? The certification identity alone does not supply either.
 
 ## Derivation
 
-The trivial direction is (T) for LP-optimal y: complementary slackness gives
-r_e = 0 on the optimal support and r_e ≤ 0 off it, so a tour T has
-c(T) − LB(y) = Σ_{e∈T, r_e > 0} r_e ≥ 0 with equality iff T avoids all positive
-edges, i.e. iff T ⊆ support, i.e. iff T is optimal (T-MG2-001 (3),(5)). This
-proves (ii) **for the LP-marginal fields** (Status: proved for that subclass,
-2026-12-02).
-
-The content of C-MG-001 is the *generalisation* of (ii) to all tight y. The
-intuition is that tightness is a single equation and the certified tours are
-constrained to lie in the zero-reduced-cost subgraph; for a non-optimal certified
-tour to exist, ALL of its positive-r edges would have to sum exactly to zero,
-i.e. it must be a zero-cost tour of the residue field — a codimension-one
-coincidence. A proof would need to show the residue polytope {x ∈ 𝒫 : Σ r_e x_e = 0}
-has no integer point other than the optima when LB(y) = OPT; **not established**.
+Tight gives `c(T)=B(y)` iff `c(T)=TSP`, just by substitution; there is at least one optimum since the tour set is finite nonempty. By [T-MG2-002](../theorems/T-MG2-002-degree-two-models-and-duals.md), `B(y)≤C≤TSP`, so strict inequality to `TSP` implies no attaining tour, and equality forces `B(y)=C`. The sign test is equivalent to the original cost equality by the capped gap identity: include all negative-residual edges and no positive-residual edges. Minimizing `Σ_{e∈T}r_e` over all tours is *exactly* TSP for every `y`, since the two objectives differ by the same constant `2Σy` for every tour; it does not imply a faster decoder.
 
 ## Evidence
 
-`/tmp`-free reproduction: `tsp/routes/mg_open/exp2_boundtax.py --check lp` for the
-LP part; the random-field search is `research/notes/mg-open.md` §"C-MG-001 run
-(seed 41)". Summary of the three channels, all exhaustive over 𝒯:
-
-| channel | instances | tight fields | certified non-optimal tours | certified tours total |
-|---|---|---|---|---|
-| LP marginals y (scipy eqlin.marginals) | 180 (n = 4..9) | 5 | **0** | 5 |
-| random y ∈ N(0,60²) and its negation | 1800 | 0 | 0 | 0 |
-| projection of random y onto {Σ a_v (deg_v − 2) = 0} | 200 | 0 | 0 | 0 |
-| y = shift·(vertex-deficit vector), shift = (⌈sum of 2 smallest edges/2⌉ − LB)/… | 200 | 3 | **0** | 3 |
-
-Total: **8 tight fields, 8 certified tours, 0 non-optimal certified tours**, and
-in every tight case the certified set was inside the optimal set.
+No data are needed for the definitional implication. [X-MG2-001](../counterexamples/X-MG2-001-degree-two-separation-witnesses.md) supplies tied, exactly certified examples, a tight field with negative residuals, and examples where the best capped bound is nontight. Its [output](../../tsp/routes/mg_open/data/round3-exact-faces.json) independently counts every tour reaching the displayed bounds. The legacy tight-field sample rates are not used.
 
 ## Counterexamples
 
-- The *stronger* story "tight fields are automatically LP-marginal fields" is
-  **not** claimed and would be **false**: the two floor-derived fields above are
-  tight without being LP duals (their y is not an LP solution; LB equals OPT for
-  a completely different reason).
-- The naive "LP gap ⇒ LP optimal solutions are fractional" is **false** at
-  n ≤ 10: the LP optimum was integral in 100 % of 210 instances (see T-MG2-001
-  Evidence) — the gap is subtour/integrality, not fractional slack.
+A nonoptimal certified tour with the stated tightness is impossible. A different conjecture, that every tight field is uncapped-dual feasible, is refuted by `matching4` in [X-MG2-001](../counterexamples/X-MG2-001-degree-two-separation-witnesses.md). For every tight field its capped-dual extension is optimal.
 
 ## Status
 
-**Conjecture** (2026-12-02). Subclass (LP-marginal fields): **proved** via
-complementary slackness. General case: tested, no falsifier, but the search is
-weak (only 8 tight fields found out of ~2400 random fields) — a proof needs a
-construction of tight fields, not more sampling.
+2026-12-02: proof-attempt / proof-sketch pending V for the corrected statement; the definitional proof is complete as written. The claimed open certification question and old search for nonoptimal certified tours are closed by the definitions, not by experimental absence of examples.
 
 ## Dependencies
 
-T-MG2-001 (1)–(5); L-MG2-001; D-MG2-001.
+The identity from tightness does not require LP duality. T-MG2-002 supplies the bound and test, and proves the capped-dual assertion.
 
 ## Implications
 
-- If true, the audit field is an *exact certificate* mechanism and the
-  "profit by consuming occurrences" encoding is exact at the optimum — the
-  strongest statement one can make about a linear encoding of the TSP.
-- The mechanism (ALG-MG-001 proposal): compute LP marginals **without reference
-  tours**, decode by searching the zero/positive-reduced-cost subgraph for a tour.
-  The decoding question (is the zero-cost subgraph's tour easy to find?) is open.
+All tied tours are preserved by a valid attained bound. To get a certificate one needs a candidate tour and its exact equality to a known feasible bound, not an externally supplied optimum. Exact optimal-face recovery and its connectivity limitation: [T-MG2-003](../theorems/T-MG2-003-optimal-face-recovery.md).
 
 ## Open Questions
 
-- Construct tight non-LP fields systematically (e.g. via Lagrangian relaxation of
-  the degree constraints with a *non-linear* price), then re-test (ii). Smallest
-  decisive experiment: 200 instances at n = 6..8 with a field from a
-  second-order price rule; record the first certified non-optimal tour.
-- Is the certified-set ⊆ optimal-set statement true for n ≥ 11 (exhaustive
-  enumeration impossible; use LP support + branch-and-bound)?
+Do not resample fields looking for nonoptimal attainment at exact equality. Instead, have V independently check that exact cap and cut prices have the claimed attainment conditions, then test a solver's ability to produce exact face witnesses on the fixed metrics.
 
 ## Review Notes
 
-(unreviewed)
+Unreviewed.
+
+## Correction history
+
+- **2026-12-02 (Round 3).** “The content of C-MG-001 is the *generalisation* of (ii) to all tight y” misstated an identity as an open problem; tightness already *is* equality with `TSP`. The old in-file heading `C-MG-001` was a typo for this record's `C-MG2-001` ID. The unsupported sampling headers and predictions are withdrawn as evidence of a nontrivial conjecture.
+- “r_e = 0 on the optimal support and r_e ≤ 0 off it” gave the wrong general condition. For any capped field the negative edges are required at equality; an omitted negative edge incurs a penalty. No particular primal LP support determines the tied tour set.
+- The old claim that tight fields can have `B(y)=TSP` although “their y is not an LP solution” is model-dependent. Such prices need not be feasible uncapped, but necessarily extend to a capped-dual optimum. This is not a different mechanism for attaining `B`.
+- **Replacement:** [T-MG2-002](../theorems/T-MG2-002-degree-two-models-and-duals.md) and the structural consequence [T-MG2-003](../theorems/T-MG2-003-optimal-face-recovery.md).

@@ -1,5 +1,7 @@
 # M-F route report — Information theory & statistical physics of TSP search
 
+> **Historical Round 2 report.** Use the [Round 3 handoff](<HANDOFF.md>) before citing this page. [E-MF-007](<../../empirical-findings/E-MF-007-lkh-trace-contract-reaudit.md>) supersedes the parser diagnosis, [E-MF-008](<../../empirical-findings/E-MF-008-heldout-score-and-gain-reaudit.md>) reverses the NLL interpretation and withdraws the mechanism claims, and [E-MF-004](<../../empirical-findings/E-MF-004-marginal-vs-joint-entropy.md>) recomputes the entropy convention. The headline “age … is NOT supported” is not a nested state-information result.
+
 STATUS: **round 2 (EXT1-06) answered in this block by `route-mf` (permanent M-F owner,
 session 2026-12-01).** Six records written; two block-1 records corrected; one
 instrument defect found that voids numbers in three other routes.

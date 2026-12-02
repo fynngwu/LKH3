@@ -1,5 +1,7 @@
 # M-D — Dynamics & topology of the TSP solution space: state report
 
+**Historical Round 1 report.** For current definitions, scope and evidence, use the [Round 3 handoff](HANDOFF.md#round-3-handoff--m-d-2026-12-02-asiashanghai). In particular the drafted two-count/double-bridge identification and barrier-distance wording below are superseded by [D-MD-006](../../definitions/D-MD-006-kick-conventions.md) and [L-MD-002](../../lemmas/L-MD-002-minimax-and-activation-barriers.md).
+
 Route: **M-D** (`math-dyn` / this session owner `large-n`), shared task `task-10`.
 Status: **code-ready, unmeasured** (session ended by user before the family sweep).
 KB records: **none published** (definitions below are drafts, marked unverified per handoff

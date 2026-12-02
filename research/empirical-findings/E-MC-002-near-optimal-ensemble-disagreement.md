@@ -32,28 +32,21 @@ default configuration) fall into two sharply different regimes:
 1. **Consensus regime (n ≤ ~1000, uniform/clustered) [(D), level of D: 10
    draws]:** all 10 runs return the *identical* tour: u1k (n=1000, θ=20 s):
    10/10 tours identical, symmetric difference 0, Jaccard 1.000; c1k likewise.
-   **Reading (2026-12-02):** D_10 is a point mass on one tour T_obs; if T_obs is
-   optimal then B is either δ_{T_obs} or concentrated on a subset of OPT(I) that
-   10 seeds did not distinguish. This is the strongest possible *solver*
-   consensus and the weakest possible *information about (A)*: a point-mass (B)
-   carries no p_e information beyond 1[e ∈ T_obs] (i.e. it collapses to (C)).
-   Whether (A) is itself unifocal at these sizes is a separate, open question
-   that small-n exact work (E-MC-003/005) must answer — at n ≤ 12 exact (A)
-   shows m > 1 whenever the instance has coordinate coincidence or symmetric
-   families, and m = 1 generically. pr1002 (θ=20 s): 9/10 optimal
+   **Reading (Round 3):** D_10 is a point mass on one observed tour T_obs.
+   Neither point-mass nor optimum-support claims for (B) follow. Whether (A)
+   is itself a point mass on these instances is separate; the exact small-n
+   work (E-MC-003/005) covers other inputs. pr1002 (θ=20 s): 9/10 optimal
    (259045) and mean pairwise symmetric difference 3.6/1002.
 2. **Non-consensus regime (n = 5000, θ=90 s):** 8 seeds on u5k: costs
    5 077 931–5 079 791 (spread 0.037%), mean pairwise symmetric difference
    **273/5000 = 5.5%** of edges (max 640). g1k (θ=20 s, jittered grid):
    mean symdiff 35.3/1000, 8/10 tours identical, 2 slightly worse.
-3. **Multi-optimum case [(B) supported on OPT(I), still not (A)]:** eil101
-   (n=101): all 10 runs find the optimum 629, but the *optimal tours differ*:
-   mean symdiff 12.9/101, Jaccard 0.881 (min 0.756). Here (B) ⊆ OPT(I) with
-   m ≥ 2. That the tours differ proves B is not a point mass; it does **not**
-   show B is uniform on OPT(I) (we do not know m, and B's selection rule among
-   the optima is unobserved). The correct statement is: *multiplicity of OPT(I)
-   plus the solver's selection rule*, jointly, produce the observed spread;
-   the share of each factor is unidentified at n = 101.
+3. **Multi-optimum case (observed (D) supported on OPT):** eil101 (n=101): all
+   10 runs report optimum 629, but the *optimal tours differ*: mean symdiff
+   12.9/101, Jaccard 0.881 (min 0.756). These observations witness $m\ge 2$ if
+   the costs and optimum are certified. They do not establish (B)'s support
+   containment or uniformity. The roles of OPT multiplicity and solver
+   selection are not separately identified at n = 101.
 
 ## Assumptions
 
@@ -101,6 +94,12 @@ bootstrap CI) pending. Any scale-free law Δ(n) = c·n^α estimated from these r
 is a law of the **solver**, not of the optimal set.
 
 ## Correction history
+
+- **2026-12-02, Round 3.** “B is either δ_{T_obs} or concentrated on a subset
+  of OPT(I)” and “Here (B) ⊆ OPT(I)” are unsupported by finite run lists, even
+  if all reported runs were optimal. Distinguish (B) from (D) using
+  [D-MC-002](../definitions/D-MC-002-band-boltzmann-and-observed-laws.md).
+  No historical costs, seeds, or tours revalidated in this block.
 
 - **2026-12-02 — EXT1-04 demotion (this edit).**
   *Retracted reading:* "u1k/c1k 10/10 identical tours" was listed under

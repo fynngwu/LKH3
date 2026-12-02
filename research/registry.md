@@ -1,23 +1,28 @@
 # Research registry (mathematics programme)
 
-Read `research/MATHEMATICS_PROGRAM.md` first. Status: `planning` · `active` ·
-`stalled` · `merged` · `done` · `dead` (auxiliary routes: `aux`).
+Read the [programme charter](MATHEMATICS_PROGRAM.md) first, then the
+[Round 3 index](INDEX-ROUND3.md), the [dependency graph](registry/graph.md)
+and the newest dated section of the relevant HANDOFF. [Formal audits](audits/README.md)
+control review status; a report or registry summary cannot promote a claim.
+Status: `planning` · `active` · `stalled` · `merged` · `done` · `dead`
+(auxiliary routes: `aux`).
 
 ## Mathematical routes
 
 | route | mathematical basis | current object of study | status | owner | write scope |
 |---|---|---|---|---|---|
-| M-A | graph theory / combinatorics | **round 2: D-MA-001 degree error under repair** — correct object is the alternating *Eulerian* subgraph (deg_D∈{0,2,4}, trail decomposition non-unique); minimal failing scale re-computed by LP (2-opt fails at n=5 with a metric witness; 3-opt at n=6); then coloured Eulerian graphs / circuit partitions / coexistence of negative-gain exchanges | active (correction + new math) | math-graph |
-| M-B | computational geometry | **launched round 2**: uncrossing, sharp lens/β condition, convex position, order-k Delaunay containment, valid candidate filters, geometric barriers | active | math-geom |
-| M-C | probability / statistics | **round 2: four distributions separated** (true optimal ensemble / LKH-induced / single reference optimum / multi-run empirical); exact small-n joint + conditional statistics, entropy-proxy vs true joint entropy, dependence modules | active | struct-stats |
-| M-D | dynamical systems / topology | **round 2 block 3 DONE: measured + published.** Exhaustive n=6..10 (all of X_n), 5 families: uniform mean K = 1.13/1.29/1.75/1.58/2.04 (no exponential growth), optimal-basin mass >= 0.83; convex position => K=1 at the optimum; collinear K = 2^(n-3) exactly. **Basins are connected in G_n: 0/300 disconnected.** K is operator-invariant (150/150). Barrier height D-MD-005 measured: kick-graph distance is CONSTANT (mean 1.0-1.3) and carries no barrier information (rho undefined for 59/60 instances). C-draft-1 and C-draft-2-decay REFUTED (X-MD-001). Next: exhaustive n=11 for growth laws. | active (block 3 complete) | math-dyn |
-| M-E | mathematical programming / duality | **round 2: real LKH α must replace the MST proxy**; T-ME-001 inequality repaired; subtour-LP/2-matching, per-edge forced duals, joint constraints, exclusions vs realistic gap | active | dual-lab |
-| M-F | information theory / statistical physics | **round 2 DONE for EXT1-06**: instrument fixed (E-MF-002, block-1 hazard numbers void); age is NOT a state variable (C-MF-003 refuted, E-MF-003); N_eff ≤ m proved + measured 0.25–0.74 (E-MF-004); record-process gain scaling survives, defect saturation and perturbation information refuted, improvable window = first 3–17 % of budget (E-MF-005); elites information-singular (E-MF-006). Next: cost-state variable, α(n) law, tour-hash instrumentation | active | route-mf (M-F owner) |
-| M-G | open-ended mathematics | **round 2: Sobolev line RETRACTED (X-MG-001); current object = tour-polytope algebra under the canonical inner product (M0 energies, entry potentials, rank families) + the degree-2/segment LP.** Collision-free IDs are the **MG2** namespace: D-MG2-001, L-MG2-001, T-MG2-001, C-MG2-001, C-MG2-001b, C-MG2-002, DR-MG2-001. The retracted line keeps MG IDs. **T-MG2-001(4): LB(y)=2Σy+Σmin(r_e,0) valid for every y. C-MG2-002 REFUTED: degree-2 LP integral in 700/700 but equals OPT in 14/700 — the gap is the subtour gap, not fractionality.** | active (block 1 complete) | math-open |
-| TOOL | engineering support | **round 2: build underway** — tourio/exact/local/enumerate/altstruct/lpmatrix/dual/geometry/stats/basin/refdiff + selftest; contract in `tsp/mathtools/README.md` | active | toolsmith |
-| V | independent review | proof checking, counterexample reproduction, statistics/leakage audit, literature-novelty check, math↔algorithm link audit | active | verifier | `research/audits/**` |
-| DATA | data curation | TSPLIB instances + reference optimal tours + index (user request) | active | tsplib-cases | `data/raw/tsplib/**`, `tsp/analysis/tsplib/**` |
-| FUSION | cross-route synthesis | joint objects/definitions combining ≥3 routes, leading to candidate theorems/scores/algorithms | planning | lead | `research/derivations/*fusion*`, `tsp/routes/fusion/**` |
+| M-A | graph theory / combinatorics | [Neighbour cones](theorems/T-MA-001-neighbour-cone-overlay.md), exact small thresholds, integer vs fractional exchanges, and connected-tour feasibility | active | MA lab | [MA handoff](routes/MA/HANDOFF.md) |
+| M-B | computational geometry | [Admissible uncrossing](theorems/T-MB-005-exact-uncrossing-and-contacts.md), rounded compatibility margins, and what two-edge restrictions can safely certify | active | MB lab | [MB handoff](routes/MB/HANDOFF.md) |
+| M-C | probability / statistics | [Low-order identifiability](theorems/T-MC-001-low-order-ensemble-identifiability.md) for genuine additive sublevel/Gibbs laws vs general band-supported and observed laws; signed replica dependence | active | MC lab | [MC handoff](routes/MC/HANDOFF.md) |
+| M-D | dynamics / topology | Deterministic basin connectivity, undirected minimax vs directed transitions, and different destinations from equal-cost kicks; recounted small fixtures instead of extrapolating | active | MD lab | [MD handoff](routes/MD/HANDOFF.md) |
+| M-E | programming / duality | [Joint rooted forcing](theorems/T-ME-003-fixed-price-joint-supermodularity.md) and reversible updates at fixed prices. Compare against true singleton α and exact fixing; do not sum per-query-optimised gains | active | ME lab | [ME handoff](routes/ME/HANDOFF.md) |
+| M-F | information / statistical physics | [Tie- and stop-aware nulls](theorems/T-MF-001-tie-and-stopping-aware-record-order-test.md), entropy conventions, trial parser and sign audit. The old law and age verdict are not established | active | MF lab | [MF handoff](routes/MF/HANDOFF.md) |
+| M-G | open mathematics | [Degree-two model taxonomy](theorems/T-MG2-002-degree-two-models-and-duals.md) and [optimal-face recovery](theorems/T-MG2-003-optimal-face-recovery.md); even connected SEC supports can fail extraction | active | MG lab | [MG handoff](routes/MG/HANDOFF.md) |
+| TOOL | research instrumentation | Verified offline tour differences, feasible trajectories and scoped bottleneck search; reference tour data is never solver input | active | TOOL lab | [TOOL handoff](routes/TOOL/HANDOFF.md) |
+| V | independent review | Proof, counterexample, numerical/instrument and provenance reviews; claim-specific verdicts in [formal audits](audits/README.md) | active | V lab, independent of authors | [V handoff](routes/V/HANDOFF.md) |
+| DATA | data curation | Reference library maintained offline, not an active Round 3 research route | aux | DATA lab | [DATA handoff](routes/DATA/HANDOFF.md) |
+| FUSION | cross-route synthesis | Conditional joint-exchange completeness and certified branch bounds, geometry and probability only within their verified scopes | active | FUSION lab | [FUSION handoff](routes/FUSION/HANDOFF.md) |
+| AUX | Lead controls | [Metric price-optimisation obstruction](counterexamples/X-AUX-001-reoptimised-forcing-not-modular.md) and [planar many-optimum testbed](theorems/T-AUX-001-grid-chain-product-ensemble.md) | aux | Lead | [Lead notebook](notes/lead-round3-forced-dual.md) |
 
 ## Auxiliary (demoted) routes — retained as instruments/measurement only
 
@@ -48,6 +53,11 @@ Dependencies fields). Edges: record → records/external results it needs.
   launched)` rather than `active`. All other statuses are as of the handoff.
 
 ## Round-2 history (2026-12-02)
+
+Historical attribution only. The Lead's old two-partition count for the
+five-point witness and one-LP-per-size shortcut were incorrect. Use the
+[baseline re-derivation](audits/AUD-V-001-round-2-baseline.md) and the
+[replacement locality record](lemmas/L-MA-003-exact-thresholds-delta-star.md).
 
 - External review round 1 received (M-A degree error, M-E LKH-α baseline,
   M-C distribution conflation, M-D unmeasured, M-F controls, M-B/M-G unlaunched,

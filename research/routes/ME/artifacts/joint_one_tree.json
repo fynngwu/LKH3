@@ -1,0 +1,168 @@
+{
+  "by_n": {
+    "3": {
+      "admissible": 32,
+      "bases": 4,
+      "cases": 4,
+      "finite_joint_only_at_ub": 0,
+      "finite_second_differences": 24,
+      "negative_edges": 3,
+      "optimum_extendable": 32,
+      "positive_second_differences": 0,
+      "pushes": 96,
+      "queries": 32,
+      "signed_cases": 2,
+      "strict_over_additive": 0,
+      "tied_optimum_cases": 0,
+      "tour_extendable": 32,
+      "tour_extendable_joint_only_at_ub": 0,
+      "tours": 4
+    },
+    "4": {
+      "admissible": 196,
+      "bases": 36,
+      "cases": 4,
+      "finite_joint_only_at_ub": 12,
+      "finite_second_differences": 492,
+      "negative_edges": 5,
+      "optimum_extendable": 88,
+      "positive_second_differences": 49,
+      "pushes": 1480,
+      "queries": 256,
+      "rejected_pushes": 120,
+      "signed_cases": 2,
+      "strict_over_additive": 46,
+      "tied_optimum_cases": 2,
+      "tour_extendable": 148,
+      "tour_extendable_joint_only_at_ub": 8,
+      "tours": 12
+    },
+    "5": {
+      "admissible": 1672,
+      "bases": 384,
+      "cases": 4,
+      "finite_joint_only_at_ub": 197,
+      "finite_second_differences": 9060,
+      "negative_edges": 13,
+      "optimum_extendable": 198,
+      "positive_second_differences": 1090,
+      "pushes": 34370,
+      "queries": 4096,
+      "rejected_pushes": 4848,
+      "signed_cases": 2,
+      "strict_over_additive": 800,
+      "tied_optimum_cases": 2,
+      "tour_extendable": 872,
+      "tour_extendable_joint_only_at_ub": 52,
+      "tours": 48
+    },
+    "6": {
+      "admissible": 18624,
+      "bases": 5000,
+      "cases": 4,
+      "finite_joint_only_at_ub": 3630,
+      "finite_second_differences": 176640,
+      "negative_edges": 16,
+      "optimum_extendable": 304,
+      "positive_second_differences": 20150,
+      "pushes": 1304552,
+      "queries": 131072,
+      "rejected_pushes": 224896,
+      "signed_cases": 2,
+      "strict_over_additive": 12624,
+      "tied_optimum_cases": 1,
+      "tour_extendable": 6184,
+      "tour_extendable_joint_only_at_ub": 554,
+      "tours": 240
+    },
+    "7": {
+      "admissible": 27148,
+      "bases": 77760,
+      "cases": 4,
+      "finite_joint_only_at_ub": 954,
+      "finite_second_differences": 142680,
+      "negative_edges": 24,
+      "optimum_extendable": 1235,
+      "positive_second_differences": 17760,
+      "pushes": 225046,
+      "queries": 30188,
+      "rejected_pushes": 6080,
+      "signed_cases": 2,
+      "strict_over_additive": 13288,
+      "tied_optimum_cases": 4,
+      "tour_extendable": 19408,
+      "tour_extendable_joint_only_at_ub": 569,
+      "tours": 1440
+    }
+  },
+  "seeds_per_n": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "sizes": [
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "totals": {
+    "admissible": 47672,
+    "bases": 83184,
+    "cases": 20,
+    "finite_joint_only_at_ub": 4793,
+    "finite_second_differences": 328896,
+    "negative_edges": 61,
+    "optimum_extendable": 1857,
+    "positive_second_differences": 39049,
+    "pushes": 1565544,
+    "queries": 165644,
+    "rejected_pushes": 235944,
+    "signed_cases": 10,
+    "strict_over_additive": 26758,
+    "tied_optimum_cases": 9,
+    "tour_extendable": 26644,
+    "tour_extendable_joint_only_at_ub": 1183,
+    "tours": 1744
+  },
+  "witnesses": {
+    "arbitrary_candidate_k4": {
+      "candidate_forced": 12,
+      "forced_tour_min": 11,
+      "full_forced": 11,
+      "ub": 11
+    },
+    "dense_leaf_rule_k4": {
+      "chosen_leaf_alpha_12": 0,
+      "dense_rule_bound": 5,
+      "full_mst_gamma_12": 1,
+      "rooted_bounds_by_root": [
+        6,
+        5,
+        5,
+        5
+      ]
+    },
+    "joint_k4": {
+      "base": 10,
+      "forced_tour_min": 12,
+      "joint": 12,
+      "singletons": [
+        11,
+        10
+      ],
+      "sum_control": 11,
+      "ub": 11
+    },
+    "transient_k4": {
+      "forced_pair_bound": 14,
+      "tours_in_order": [
+        13,
+        15,
+        12
+      ]
+    }
+  }
+}

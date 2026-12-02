@@ -1,10 +1,12 @@
-# C-MF-003 — "Age since last improvement is a state variable" for LKH-3 trial hazards — **refuted** (given the trial index)
+# C-MF-003 — Does causal age add predictive information? (prior refutation withdrawn)
+
+> **Round 3 disposition (2026-12-02):** Age information beyond the clock remains open. The old conjunction of two marginal wins fails on `w−t`, not on `w−plaw-P`; neither comparison is a nested information test. See [E-MF-008](<../empirical-findings/E-MF-008-heldout-score-and-gain-reaudit.md>).
 
 - **Type:** Conjecture (successor to C-MF-001(c); C-MF-001(a),(b) are retracted by E-MF-002)
 - **Route:** M-F
 - **Owner:** route-mf
 - **Date:** 2026-12-01
-- **Status:** refuted
+- **Status:** open (state-variable refutation withdrawn)
 - **Strength:** numerical
 - **Provenance:** [ORIGINAL]
 - **Review:** unreviewed
@@ -103,3 +105,7 @@ answered negatively within the measured scope).
 ## Review Notes
 
 —
+
+## Correction history
+
+- **2026-12-02.** “w_t = 0 at an improving trial” leaked the event; “Held-out = odd seeds, train = even seeds” was not the archived split. “on every cell measured, LL(w) > LL(p ∝ t^-α)” reversed the scores and “the budget fraction is the sufficient statistic” does not follow. [E-MF-008](<../empirical-findings/E-MF-008-heldout-score-and-gain-reaudit.md>) supplies the directions and split, and [D-MF-004](<../definitions/D-MF-004-state-variable-and-record-process.md>) separates conditional information from fitted-model and sufficiency claims.

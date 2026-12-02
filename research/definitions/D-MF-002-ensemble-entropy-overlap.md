@@ -1,60 +1,66 @@
-# D-MF-002 — Edge-occupation ensemble entropy, effective solution count, replica overlap
+# D-MF-002 — Edge occupation, ensemble entropies, and replica overlap
 
 - **Type:** Definition
 - **Route:** M-F
-- **Owner:** math-inf
-- **Date:** 2026-12-01
-- **Status:** n/a (definition; estimators used in C-MF-002, E-MF-001)
-- **Strength:** numerical
-- **Provenance:** [ORIGINAL] combinations of standard objects: edge-occupation entropy and Hamming/replica overlap are classical statistical-physics devices for solution ensembles (classical, source to locate); the normalisation N_eff=exp(H/n) for tours and the null model below are stated here explicitly.
+- **Owner:** math-inf; Round 3 correction by MF
+- **Date:** 2026-12-01; corrected 2026-12-02
+- **Status:** definition (corrected)
+- **Strength:** speculative (no empirical law in this definition)
+- **Provenance:** [REDISCOVERED] Standard entropy and overlap objects; no priority claim.
 - **Review:** unreviewed
-- **Dependencies:** none
+- **Dependencies:** L-MF-001 (entropy, support and pair identities); D-MC-001 (four ensemble laws); E-MF-004 (corrected evidence).
 
 ## Statement
-Let A = {T_1,…,T_K} be tours on the same n-node instance; identify a tour with its undirected edge set, |T_k| = n.
-- **occupation probability** p_e = (1/K) Σ_k 1[e ∈ T_k];  Σ_e p_e = n.
-- **edge-occupation entropy** H(A) = −Σ_{e:p_e>0} p_e log p_e  (0 ≤ H ≤ n log K).
-- **effective number of solutions** N_eff(A) = exp(H/n) (∈ [1, K]; =K if all tours edge-disjoint, =1 if all identical).
-- **replica overlap** q(T_a,T_b) = |T_a ∩ T_b| / n ∈ [0,1]; overlap distribution P(q) over the C(K,2) unordered pairs.
-- **random-tour null** E[|T_a∩T_b|] = C(n,2)(2/n)^2 = 2(n−1)/n, so q_null = 2(n−1)/n² ≈ 2/n for independent uniform random tours.
-Estimators are plug-in; uncertainty by bootstrap over tours (resample K tours with replacement) or over instance seeds.
+
+Identify a tour `T` with its `n` undirected edges on fixed vertices. Let `T∼P` with finite positive support of size `m≥1`, `p_e=P(e∈T)`, `Σ p_e=n`, using natural logs and `0 log 0=0`. Keep distinct:
+
+* `H_J=H(P)` — joint tour entropy, `log m` only for uniform P.
+* `H_B=Σ_e h_b(p_e)` (each Bernoulli entropy includes the `1−p_e` term) — M-C's convention for its marginal **sum**.
+* `H_O=−Σ_e p_e log p_e` — occupation contribution used in `N_eff=N_O=exp(H_O/n)`, a **one-edge information proxy**, not joint perplexity, inverse Simpson or true support.
+* `q(T,T')=|T∩T'|/n`; for two independent draws its expectation is `Σ p_e²/n`. The empirical mean over distinct run indices excludes `K` same-index terms but can include identical tours at different indices. The complete-graph uniform iid null of `q` is `2/(n−1)`.
+
+Label the measure explicitly: true uniform optima (or uniform exact cost band), solver-induced population law at a specified budget, one fixed reference point mass, or empirical law of K runs. Do not substitute one for another. `N_O=1` means degeneracy only of the law used; if all sampled tours coincide it is an empirical point mass, not evidence that the true optimum set or solver support has size one. There is no distinct-tour overlap distribution for a singleton (independent-copy overlap is 1).
 
 ## Assumptions
-Symmetric TSP; tours as edge sets (orientation/rotation ignored); ensemble members independently generated (different seeds); Euclidean instances in experiments.
+
+Symmetric TSP, `n≥3`, tours as undirected edge sets; no Euclidean assumption for definitions. Statistical uncertainty from independent runs/tours under the same sampling law, or by instance for independent-instance designs; pairs are not automatically independent samples. The null uses all tours on the complete simple graph, not a cost-constrained null.
 
 ## Motivation
-Provides scalar "diversity"/"backbone" statistics for elite populations, and a natural predictive-potential candidate for search control: if the ensemble collapses (N_eff→1) while still improving, diversity has no predictive value; if diversity predicts future improvement, it can control restarts/recombination.
+
+Avoid confounding edge coverage, joint entropy, sample consensus and total support when interpreting elite populations.
 
 ## Derivation
-Plug-in estimator of discrete distribution over edge-occupation; N_eff normalises entropy by per-tour edge count n so that N_eff is comparable across n and K. Null expectation computed above (linearity of expectation). No theorem claimed.
+
+[L-MF-001](<../lemmas/L-MF-001-occupation-entropy-and-overlap.md>) gives `H_O/n=I(T;U)` for one random tour edge `U`, hence `1≤N_O≤exp(H_J)≤m`; the occupation count is equal to joint perplexity iff the support tours are edge-disjoint. True subadditivity applies to `H_B`, not the occupation expression. Same-index correction and plug-in bias bounds are in that record.
 
 ## Evidence
-E-MF-001: pcb3038 K=4 → q̄=0.970, N_eff=1.034; u1k K=8, pr1002 K=8 → all tours identical (N_eff=1). Raw: tsp/routes/mf_info/data/tours/**, analysis tsp/routes/mf_info/data/analysis_quick.json.
+
+[E-MF-004](<../empirical-findings/E-MF-004-marginal-vs-joint-entropy.md>) and L-MF-001 distinguish the conventions on 111 ε=0 small-n archive ensembles. E-MF-008 scopes observed LKH edge-set duplicates at the file/sample level.
 
 ## Counterexamples
-None applicable (definition).
+
+L-MF-001's two edge-disjoint 5-cycles attain the support cap, contradicting unconditional strict inequality. Reusing the binary sum within `exp(·/n)` need not respect the cap. On `K₃` the uniform null is itself degenerate.
 
 ## Status
-Definition fixed 2026-12-01. **Correction 2026-12-01 (E-MF-004):** `H` is a
-*marginal* proxy, not the joint entropy of the solution set. On exact ensembles
-(uniform on m tours) the true joint entropy is `log m` and
-`H ≥ log m` (subadditivity), so `N_eff = m^{H/(n log m)} ≤ m`: N_eff can never
-exceed the number of distinct solutions and is measured at **0.25–0.74 × m**
-(n ≤ 12, 21 exact rows, M-C artifacts). "N_eff = number of effectively distinct
-solutions" must be read as a *lower* effective count normalised by the
-edge-occupation marginal, and is vacuous (0/1) whenever the solution set is a
-single tour. See E-MF-004 for the bounds and the measurements.
+
+Definition corrected 2026-12-02; proof path in L-MF-001 pending V.
 
 ## Dependencies
-None.
+
+L-MF-001, E-MF-004; D-MC-001 for labels, not an assumption that solver runs are uniform on the optimum set.
 
 ## Implications
-* N_eff is a candidate state variable for stopping/restart/recombination decisions only if it predicts future improvements; E-MF-001's ensembles are too small/degenerate to decide this.
-* P(q) shape distinguishes a "single pure state" (concentrated overlap) from a fragmented landscape; on the measured instances only concentration was observed.
+
+No interpretation of marginal concentration as joint support or fixed-budget improvement potential without an explicit model and held-out comparison.
 
 ## Open Questions
-1. Does N_eff(A_t) of a running elite set predict improvements over (t, t+Δ] out-of-sample?
-2. Is P(q) unimodal for ensembles of *sub-optimal* tours of genuinely different quality (e.g. u5k at short budgets)?
+
+Does the occupation proxy predict future strict records above a causal index/incumbent baseline when the sample has genuine variations? See E-MF-008 for a split rather than fitting on these selected cells.
+
+## Correction history
+
+- 2026-12-02: Replaced “`q_null = 2(n−1)/n²`” (single-edge probability was mis-normalized) and “`H ≥ log m` (subadditivity)” (would refer to the binary sum, not `H_O`; it would not give the upper bound for `N_eff`). [L-MF-001](<../lemmas/L-MF-001-occupation-entropy-and-overlap.md>) supplies the correct null and proof. The reported “**0.25–0.74 × m**” used the binary-sum artifact; corrected values in [E-MF-004](<../empirical-findings/E-MF-004-marginal-vs-joint-entropy.md>). “P(q) shape distinguishes a ‘single pure state’ … from a fragmented landscape” is not established by overlap alone.
 
 ## Review Notes
-—
+
+Pending V.

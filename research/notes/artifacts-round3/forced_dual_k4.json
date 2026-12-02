@@ -1,0 +1,136 @@
+{
+  "root": 0,
+  "edge_order": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      0,
+      3
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      2,
+      3
+    ]
+  ],
+  "weights": [
+    3,
+    4,
+    2,
+    2,
+    4,
+    3
+  ],
+  "n_tours": 3,
+  "n_rooted_1_trees": 9,
+  "rows": [
+    {
+      "forced": [],
+      "price": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "lower_and_upper": 10
+    },
+    {
+      "forced": [
+        [
+          0,
+          1
+        ]
+      ],
+      "price": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "lower_and_upper": 10
+    },
+    {
+      "forced": [
+        [
+          0,
+          2
+        ]
+      ],
+      "price": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "lower_and_upper": 12
+    },
+    {
+      "forced": [
+        [
+          1,
+          3
+        ]
+      ],
+      "price": [
+        0,
+        0,
+        -1,
+        0
+      ],
+      "lower_and_upper": 12
+    },
+    {
+      "forced": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "price": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "lower_and_upper": 12
+    },
+    {
+      "forced": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "price": [
+        0,
+        0,
+        0,
+        -2
+      ],
+      "lower_and_upper": 14
+    }
+  ],
+  "supermod_gap": -2,
+  "submod_gap": 2
+}

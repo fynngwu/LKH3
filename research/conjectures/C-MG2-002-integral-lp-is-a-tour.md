@@ -1,128 +1,62 @@
-> **ID COLLISION NOTICE (2026-12-02).** IDs `*-MG-001/002` were also used by a
-> parallel M-G session (`math-open2`, 21:25–21:35) for the retracted Sobolev
-> tour-form line (D-MG-001-sobolev-tour-form, X-MG-001-defect-negative-tree-metric,
-> C-MG-001-sobolev-energy-predicts-quality, C-MG2-002-squared-cost-nearest-neighbour,
-> T-MG-002, T-MG-004). All of that line is `refuted` (see
-> `research/routes/MG/CORRECTION-2026-12-01.md`). IDs are permanent per the
-> programme rules, so this file does **not** claim the bare ID: **cite it as
-> `C-MG2-002` disambiguated by the file name slug (`integral-lp-is-a-tour`).** A successor must
-> request a namespace split from the Lead/registry; until then always pair the
-> ID with its slug when citing.
+# C-MG2-002 — A binary degree-two LP optimum need not be a tour (refuted)
 
-# C-MG2-002 — "An integral degree-2 LP optimum is a Hamiltonian cycle" — REFUTED
-
-- **Type:** Conjecture (refuted; kept under its original ID per programme rules)
+- **Type:** Conjecture (historical)
 - **Route:** M-G
-- **Owner:** math-open
+- **Owner:** math-open; Round 3 correction by agent-12
 - **Date:** 2026-12-02
-- **Status:** **refuted** (numerically, exhaustively over tours, all instances)
-- **Strength:** refuted (the statement itself was a natural but false guess; the
-  *refutation* is a complete finite computation)
-- **Provenance:** [ORIGINAL] guess; refuted by experiment in this block
+- **Status:** refuted
+- **Strength:** proof-sketch
+- **Provenance:** [REDISCOVERED] simple degree-two counterexample; no novelty claim.
 - **Review:** unreviewed
-- **Dependencies:** T-MG2-001 (3), D-MG2-001
+- **Dependencies:** [T-MG2-002](../theorems/T-MG2-002-degree-two-models-and-duals.md) (replacement); [X-MG2-001](../counterexamples/X-MG2-001-degree-two-separation-witnesses.md) (`bridged_triangles6`).
 
 ## Statement
 
-**Conjecture as stated (the falsified object).** For n ≥ 4 and every symmetric
-integer cost matrix C, if the degree-2 LP
-
-  LP(n) = min { Σ C_e x_e : Σ_{e∋v} x_e = 2 ∀v, x ≥ 0 }
-
-has an *integral* optimal solution (x ∈ {0,1}^E), then LP(n) = OPT(n); i.e. the
-integral optimum is a Hamiltonian cycle.
-
-**Falsifiable content.** Two consequences were predicted:
- (Q1) "fractional LP optimal solution" ⇒ "LP gap" (the converse is common sense);
- (Q2) "the 2-matching optimum (LP value when integral) equals OPT for n ≤ 5, and
-        on the way to n ≥ 6 becomes strictly smaller".
+The historical conjecture said that if the degree-two LP has an optimal point in `{0,1}^E`, its value equals TSP. False for both the uncapped and the capped LP, even if the optimal binary point is unique among capped optima. A binary degree-two point is a simple 2-factor, not necessarily connected. In the uncapped LP, an integer point may also have doubled edges and need not even be a simple 2-factor.
 
 ## Assumptions
 
-C symmetric, integer (round(100·Euclidean)); n = 4..10; complete graph K_n.
+Undirected complete graph, finite symmetric costs. The refutation is an integer metric at `n=6`. For `3≤n≤5`, every binary 2-factor is a tour, and the **capped** value equals TSP; the uncapped gap can still be strict at `n=4`.
 
 ## Motivation
 
-The natural hope was: "for small n the degree-2 relaxation is exact except when
-its optimum is fractional, so the LP can act as an exact oracle up to the size
-where half-integrality appears". If true, the representation would give a free
-exact test; the experiment was designed to localise the first failure (n*).
+An exact relaxation value needs a tour on the optimum face, not merely integrality of a returned point. A fractional optimum point can also coexist with optimal tours.
 
 ## Derivation
 
-(Q1) is *false* in the strongest way. By T-MG2-001 (3), an integral LP solution
-must be an optimal 2-matching, and the LP value ≤ 2-matching value. But an
-optimal 2-matching need not be a tour: **it can be a disjoint union of cycles**.
-An integral LP optimum is therefore a 2-factor, and the deficit is the subtour
-gap. The proof of the refutation is the demonstration that the LP is integral
-while strictly below OPT (below).
+`bridged_triangles6`: costs 1 on two disjoint triangles and their single bridge, 2 elsewhere. Any degree-two point has total mass 6 and costs at least 6. The two triangles attain 6 as a binary point of both LPs. Any tour must cross between the triples twice or more; only one cheap crossing edge exists, so its cost is at least 7, attained by `(0,3,4,5,2,1)`. No solution of cost 6 is a tour. The original equivalences are replaced in [T-MG2-002](../theorems/T-MG2-002-degree-two-models-and-duals.md).
 
 ## Evidence
 
-`tsp/routes/mg_open/exp2_boundtax.py --check conj` — integer metric, uniform
-random points, `rng = default_rng(20261202 + n + 1000k)`, 100 instances per n,
-artifact `tsp/routes/mg_open/data/conj.json`:
-
-| n | P[LP integral] | P[LP = OPT] | number of positive edges in the LP solution | mean (OPT−LP)/OPT |
-|---|---|---|---|---|
-| 4 | **1.00** | 0.00 | {2} | 0.201 |
-| 5 | **1.00** | 0.04 | {4, 5} | 0.169 |
-| 6 | **1.00** | 0.00 | {3, 6} | 0.216 |
-| 7 | **1.00** | 0.01 | {5, 6, 7} | 0.205 |
-| 8 | **1.00** | 0.00 | {4, 7} | 0.216 |
-| 9 | **1.00** | 0.02 | {6, 7, 9} | 0.210 |
-| 10 | **1.00** | 0.00 | {5, 8} | 0.227 |
-
-**The LP optimum was integral in 700/700 instances, and equal to OPT in only
-14/700 (2 %), the rest being strictly below OPT.** The "number of positive
-edges" equal to n is the signature of a tour; the 2-factor regimes are
-e.g. n = 6 with 3 positive edges (three doubled edges: x = 2 on three disjoint
-edges) and n = 8 with 4 or 7 positive edges — the latter a union of two odd
-cycles plus doubled edges, 4 of 4 or 8 of 8 instances.
-
-**Explicit smallest witness (n = 6, k = 0 of the conj run).** The LP optimum has
-three positive edges (a perfect matching, each edge doubled, x = 2), i.e. the
-integral 2-factor M ∪ M, cost = 2·(perfect matching); the optimal tour has 6
-edges. The bound is then the "twice the perfect matching" bound — integral,
-optimal for the LP, and strictly below OPT.
+[X-MG2-001](../counterexamples/X-MG2-001-degree-two-separation-witnesses.md) and its [exact output](../../tsp/routes/mg_open/data/round3-exact-faces.json) certify `(U,C,I,S,T)=(6,6,6,7,7)`, with one optimal binary 2-factor and four optimal tours. Legacy [conj.json](../../tsp/routes/mg_open/data/conj.json) is historical only; it reports uncapped returned points and does not measure the capped subtour gap.
 
 ## Counterexamples
 
-The witnesses above are the counterexamples to (Q1)/(Q2): n* = 4 already (the
-LP is integral at n = 4 and equals OPT only when the tour of K_4 is the 4-cycle
-realising the LP). The refinement "the LP is a valid exact oracle for n ≤ 5" is
-**also refuted** (n = 5: LP = OPT in 4/100 only).
+The bridge witness refutes the binary implication directly. `uniform4` refutes “fractional optimum point ⇒ positive gap”, since fractional optima can be mixtures even when all LP values equal TSP. `prism6` shows genuine fractionality loss `C=S<I`, independently of any legacy run.
 
 ## Status
 
-**Refuted** (2026-12-02). Replacement statement, which is what T-MG2-001 proves:
-  LP(n) = OPT(n) ⟺ some optimal LP solution is a Hamiltonian cycle,
-and the deficit is the *subtour* (integrality) gap, not the fractional-vertex
-gap. This refutation is precisely what makes the LP usable as an *audit field*
-(T-MG2-001 (5), C-MG-001) but *unusable* as an exact oracle.
+Refuted (Round 3, 2026-12-02); exact refutation pending V review.
 
 ## Dependencies
 
-T-MG2-001 (1)–(3), D-MG2-001.
+T-MG2-002, distinct feasible sets; X-MG2-001, exact separation witnesses.
 
 ## Implications
 
-- **Explains** the structure of the relaxation's gap: subtour, not fractionality.
-- **Forbids**: using the degree-2 LP alone as an exact/almost-exact oracle; any
-  claim that "half-integrality is the only obstruction" (it is not the
-  obstruction at all for n ≤ 10 on random integer metrics).
-- Points the mechanism direction at *connectivity cuts*: adding one connectivity
-  cut per subtour of the integral optimum is the natural next object.
+Connectivity cuts can close some, but not all, gaps; `petersen10` still has `S<T`. [T-MG2-003](../theorems/T-MG2-003-optimal-face-recovery.md) recovers capped or SEC fixings without conflating the LP and TSP optimum faces.
 
 ## Open Questions
 
-- Does the number of subtours of the integral LP optimum predict the size of the
-  gap? (Data available in `conj.json`; needs the subtour count decoded and added
-  to the artifact — not done yet.)
-- For which n does the *fractional* regime first appear on random integer metrics?
-  (Not observed up to n = 10.)
+Next independently check the first-size examples and the capped vertex description in [T-MG2-002](../theorems/T-MG2-002-degree-two-models-and-duals.md). Do not infer an incidence rate for capped fractional optima from the old uncapped experiment.
 
 ## Review Notes
 
-(unreviewed; note the refutation is a *runtime result*, reproducible by the
-command above; the numbers are in `data/conj.json`.)
+Unreviewed.
+
+## Correction history
+
+- **2026-12-02 (Round 3).** Old text called the doubled matching “the integral 2-factor M ∪ M” and also defined “integral” as `x∈{0,1}^E`. The witness with `x_e=2` did **not** refute the stated binary premise; use the exact six-vertex binary witness instead.
+- “The LP optimum was integral in 700/700 instances, and equal to OPT in only 14/700 (2 %)” is withdrawn as evidence for either the binary premise or the claimed gap attribution. [The instrument](../../tsp/routes/mg_open/exp2_boundtax.py) calls the uncapped routine and tallies its returned point. Its labelled `frac_lp_eq_opt` uses `(nz == n) and (abs(L-hk)<1e-6)` (not a standalone value test); the [displayed cells](../../tsp/routes/mg_open/data/conj.json) of that predicate add to **7/700**, not 14/700. `nz==n` is not a connectivity check. These are code/artifact readings, not a rerun or a corrected estimate of LP equality frequency.
+- “the deficit is the *subtour* (integrality) gap, not the fractional-vertex gap” did not separate capacities, fractionality, and connectivity. All three separate in exact metrics.
+- **Replacement:** [T-MG2-002](../theorems/T-MG2-002-degree-two-models-and-duals.md) and [X-MG2-001](../counterexamples/X-MG2-001-degree-two-separation-witnesses.md).

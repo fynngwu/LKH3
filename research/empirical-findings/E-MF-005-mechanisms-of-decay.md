@@ -1,10 +1,12 @@
 # E-MF-005 — Why the improvement hazard decays: three pre-registered mechanisms, results, and the one that survived (EXT1-06 iv)
 
+> **Round 3 disposition (2026-12-02):** Old mechanism verdicts below are not current evidence. Use [E-MF-008](<../empirical-findings/E-MF-008-heldout-score-and-gain-reaudit.md>) for observed timing/correct gain predictor and [L-MF-002](<../lemmas/L-MF-002-iid-strict-records-and-gains.md>) for the iid and extreme-value laws.
+
 - **Type:** Empirical Finding
 - **Route:** M-F
 - **Owner:** route-mf
 - **Date:** 2026-12-01
-- **Status:** numerically-supported (one mechanism survives in weakened form; two refuted in their stated form)
+- **Status:** numerically-supported (recorded finite-window timing only; mechanism conclusions withdrawn)
 - **Strength:** numerical
 - **Provenance:** [ORIGINAL] designs; record-process/extensible-limit background classical ([PROB]/Pareto records, source to locate)
 - **Review:** unreviewed
@@ -141,3 +143,7 @@ E-MF-003, D-MF-004, D-MD-003.
 ## Review Notes
 
 —
+
+## Correction history
+
+- **2026-12-02.** “gain shrinks exactly like 1/t” used `log(record count)`, not `log t`, and previous trial cost rather than incumbent; “absolute gain is ≈ constant×1/t²” conflated conditional/unconditional and absolute/relative quantities. “τ_k ∝ k^{1/θ}” is not the iid record law. [E-MF-008](<../empirical-findings/E-MF-008-heldout-score-and-gain-reaudit.md>) gives causal slopes (descriptive, no new CI) and [L-MF-002](<../lemmas/L-MF-002-iid-strict-records-and-gains.md>) gives the distributional hypotheses. “defect saturation is refuted as the mechanism”, “probability … is below 1/T” and “no gain is available later” are unsupported; no backbone measured, and one u1k record is at 561/1000. “injected information log2(2 C(n,4)) is constant” assumes a uniform kick not in the tested `KICK_TYPE=0` configuration and an unsupported entropy-to-hazard link; its code did not compute the advertised exponent CI. Both mechanism tests are inconclusive.

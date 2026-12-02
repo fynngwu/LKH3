@@ -1,10 +1,12 @@
 # E-MF-006 — Information distance vs cost distance: is the elite set an information cluster? (EXT1-06 iv, final part)
 
+> **Round 3 disposition (2026-12-02):** Use [L-MF-001](<../lemmas/L-MF-001-occupation-entropy-and-overlap.md>) and [E-MF-008](<../empirical-findings/E-MF-008-heldout-score-and-gain-reaudit.md>) for corrected null and retained edge-set counts. The old rank results and cross-cell singleton interpretation below are withdrawn.
+
 - **Type:** Empirical Finding
 - **Route:** M-F
 - **Owner:** route-mf
 - **Date:** 2026-12-01
-- **Status:** numerically-supported (small-n exact landscapes + LKH elites); n ≤ 9, so scope is narrow
+- **Status:** numerically-supported (file-pair edge defects only; old rank inference withdrawn)
 - **Strength:** numerical
 - **Provenance:** [ORIGINAL] measurements on M-C's exact landscapes and M-F's LKH cells
 - **Review:** unreviewed
@@ -113,3 +115,7 @@ D-MF-004, E-MF-003, E-MF-004, E-MC-003, M-D exhaustive engine.
 ## Review Notes
 
 —
+
+## Correction history
+
+- **2026-12-02.** “d_inf = n − 2(n−1)/n” had the wrong iid null; use `n−2n/(n−1)` (and condition on different tours when using that estimand). “the elite set is a single information state” is false in pr2392: u1k 1/9, c1k 1/24, and pr2392 16/17 distinct edge sets/files, pooled tags and no population claim. “Spearman … median +0.50” and sign claims are invalid as tie-aware rank results (double argsort breaks ties). Use [L-MF-001](<../lemmas/L-MF-001-occupation-entropy-and-overlap.md>) and [E-MF-008](<../empirical-findings/E-MF-008-heldout-score-and-gain-reaudit.md>); keep rounded exact optima and float-cost landscape descent conventions separate.

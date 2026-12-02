@@ -1,5 +1,7 @@
 # M-G (open-ended mathematics) — REPORT, block 1 (2026-12-02)
 
+> Historical Round 2 report. Its degree-two LP and tight-field conclusions are superseded by the [Round 3 handoff](HANDOFF.md#round-3-handoff), [T-MG2-002](../../theorems/T-MG2-002-degree-two-models-and-duals.md), and [T-MG2-003](../../theorems/T-MG2-003-optimal-face-recovery.md). The old `700/700, 14/700` is not capped-LP evidence. The M0 overlap/gauge line is not validated.
+
 **Object chosen.** The algebra of the tour polytope under its canonical
 (Euclidean) inner product: tour incidence vectors x^T, M0 energies
 ⟨H,x^T⟩²−⟨x,x⟩, entry potentials and rank families (D-MG2-001), plus the

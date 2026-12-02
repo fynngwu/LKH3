@@ -1,5 +1,9 @@
 # Research index — round 2 (2026-12-02)
 
+> Historical snapshot. The [Round 3 index](INDEX-ROUND3.md) and its formal
+> AUD-V ledger supersede the mathematical and measurement status below. In
+> particular, an old “proved” label is not evidence of independent review.
+
 Supersedes the round-1 snapshot in `INDEX.md` for *current* state. Round 1 is
 kept unchanged as the historical record.
 

@@ -1,5 +1,21 @@
 # Mathematical method-family registry
 
+## Round 3 update
+
+| Method | What it buys | What it does not buy |
+|---|---|---|
+| Alternating supports, orthant cones and exact incidence certificates (MA) | A systematic test of which remote inequalities follow from a declared local neighbourhood | Membership in an arbitrary fixed partition of a tour overlay; an exhaustive LKH coverage claim |
+| Strict triangle inequality and rational/integer geometry (MB) | Safe forbidden *pairs* of properly crossing edges for exact Euclidean optimal tours; rounded certificates only after a certified margin | A Delaunay-only candidate filter or a blanket rounded-uncrossing theorem |
+| Finite probability, parity perturbation and planar product controls (MC/AUX) | Separate identifiability under a specified law from what low-order features determine over general laws | Recovering a general near-optimal solver distribution from observed marginals |
+| Descent graph, bottleneck heights and matched-cost kicks (MD) | Proof of what a basin statistic measures, and a direct check of limits of instantaneous cost as a predictor | A common numerical scale for step counts, orientation-specific transitions and energetic barriers |
+| Matroid rank layers and exact reduced-cost/face arguments (ME/MG) | Complementary certificates for irrevocable choices, common-price joint bounds and exclusion on an exact LP face | Summing separately optimised prices, decoding a Hamilton cycle from connected LP support, or global claims from arbitrary candidate graphs |
+| Trial-tape audit, information identities and tied record null models (MF) | A valid baseline for testing prediction over cost, time and age with known measurement semantics | A universal power law, a memorylessness result, or safe pruning from empirical probability |
+
+The table below records the first-round allocation. The [current route ledger](../registry.md)
+and [audit status](../INDEX-ROUND3.md#independent-review) supersede its coverage labels.
+
+## Historical method allocation
+
 Purpose: classify routes by the *mathematical mechanism* they use, so that
 duplicated mechanisms are detected and under-explored families receive resources
 (user protocol, section 2). Families are mechanism-first, not application-first.

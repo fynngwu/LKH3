@@ -1,5 +1,9 @@
 # Research Index — Phase-1 snapshot
 
+> Historical snapshot. Start with the [Round 3 index](INDEX-ROUND3.md) for current
+> results, corrections and formal review status. The counts and statements below
+> describe only the Phase-1 archive.
+
 **Snapshot time:** 2026-12-01 17:45 Asia/Shanghai (session closed at 17:30;
 handoffs written through 17:45).
 **Scope:** the complete TSP mathematics knowledge base, route state, proofs,

@@ -1,0 +1,63 @@
+{
+  "schema": "round4-suites-v1",
+  "frozen_by": "Lead (round 4 initial dispatch), to be audited by EV",
+  "rule": "Partition by instance name only. dev is the only split research agents may tune on; val is confirmation (one shot per candidate); test is closed until the Lead freezes a candidate. Reference optima are for reporting/offline analysis only.",
+  "splits": {
+    "dev": [
+      {"name": "pr1002", "n": 1002, "family": "EUC_2D-random", "opt": 259045},
+      {"name": "d1291", "n": 1291, "family": "EUC_2D-circle", "opt": 50801},
+      {"name": "nrw1379", "n": 1379, "family": "EUC_2D-city", "opt": 56638},
+      {"name": "fl1400", "n": 1400, "family": "EUC_2D-clustered", "opt": 20127},
+      {"name": "d1655", "n": 1655, "family": "EUC_2D-circle", "opt": 62128},
+      {"name": "pr2392", "n": 2392, "family": "EUC_2D-random", "opt": 378032},
+      {"name": "u_r4_dev1", "n": 1800, "family": "gen-uniform", "seed": 401},
+      {"name": "c_r4_dev1", "n": 1800, "family": "gen-clustered", "seed": 402},
+      {"name": "g_r4_dev1", "n": 1600, "family": "gen-grid", "seed": 403}
+    ],
+    "val": [
+      {"name": "lin318", "n": 318, "family": "EUC_2D-random", "opt": 42029},
+      {"name": "pcb442", "n": 442, "family": "EUC_2D-pcb", "opt": 50778},
+      {"name": "att532", "n": 532, "family": "ATT-pseudo", "opt": 27686},
+      {"name": "u574", "n": 574, "family": "EUC_2D-random", "opt": 36905},
+      {"name": "p654", "n": 654, "family": "EUC_2D-random", "opt": 34643},
+      {"name": "dsj1000", "n": 1000, "family": "CEIL_2D", "opt": 18660188},
+      {"name": "rl1304", "n": 1304, "family": "EUC_2D-real", "opt": 252948},
+      {"name": "u1432", "n": 1432, "family": "EUC_2D-random", "opt": 152970},
+      {"name": "fl1577", "n": 1577, "family": "EUC_2D-clustered", "opt": 22249},
+      {"name": "u1817", "n": 1817, "family": "EUC_2D-random", "opt": 57201},
+      {"name": "rl1889", "n": 1889, "family": "EUC_2D-real", "opt": 316536},
+      {"name": "u2319", "n": 2319, "family": "EUC_2D-random", "opt": 234256},
+      {"name": "u_r4_val1", "n": 2500, "family": "gen-uniform", "seed": 411},
+      {"name": "c_r4_val1", "n": 2500, "family": "gen-clustered", "seed": 412}
+    ],
+    "test": [
+      {"name": "kroA200", "n": 200, "family": "EUC_2D-random", "opt": 29368},
+      {"name": "linhp318", "n": 318, "family": "EUC_2D-chain", "opt": 41345},
+      {"name": "rd400", "n": 400, "family": "EUC_2D-mixture", "opt": 15281},
+      {"name": "fl417", "n": 417, "family": "EUC_2D-clustered", "opt": 11861},
+      {"name": "gr431", "n": 431, "family": "GEO", "opt": 171414},
+      {"name": "pr439", "n": 439, "family": "EUC_2D-random", "opt": 107217},
+      {"name": "d493", "n": 493, "family": "EUC_2D-circle", "opt": 35002},
+      {"name": "ali535", "n": 535, "family": "GEO", "opt": 202339},
+      {"name": "pa561", "n": 561, "family": "EXPLICIT", "opt": 2763},
+      {"name": "d657", "n": 657, "family": "EUC_2D-circle", "opt": 48912},
+      {"name": "gr666", "n": 666, "family": "GEO", "opt": 294358},
+      {"name": "u724", "n": 724, "family": "EUC_2D-random", "opt": 41910},
+      {"name": "si1032", "n": 1032, "family": "EXPLICIT", "opt": 92650},
+      {"name": "u1060", "n": 1060, "family": "EUC_2D-random", "opt": 224094},
+      {"name": "pcb1173", "n": 1173, "family": "EUC_2D-pcb", "opt": 56892},
+      {"name": "u_r4_test1", "n": 1200, "family": "gen-uniform", "seed": 421},
+      {"name": "c_r4_test1", "n": 1200, "family": "gen-clustered", "seed": 422},
+      {"name": "m_r4_test1", "n": 1400, "family": "gen-mixed", "seed": 423}
+    ]
+  },
+  "budget_policy": {
+    "primary": {"n_le_600": [1, 5], "n_600_2500": [2, 10], "n_gt_2500": [5, 30]},
+    "note": "Short budgets expose preprocessing cost (time-to-quality), which is an explicit Round-4 objective. Secondary budgets (20 s, 60 s, 120 s) are used only after a candidate passes the primary grid.",
+    "seeds": {"dev": [1, 2, 3], "val": [1, 2, 3], "test": [1, 2, 3, 4, 5]}
+  },
+  "baselines": {
+    "lkh_reference": {"binary": "vendor/lkh3-official/LKH", "params": "TRACE_LEVEL=1, RUNS=1, SEED, TIME_LIMIT"},
+    "note": "No parameter tuning of LKH in the reference run; a dev-tuned LKH config is a separate baseline (EV owns)."
+  }
+}

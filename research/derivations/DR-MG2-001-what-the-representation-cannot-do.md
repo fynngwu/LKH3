@@ -15,12 +15,13 @@
 - **Route:** M-G
 - **Owner:** math-open
 - **Date:** 2026-12-02
-- **Status:** proof-sketch (each limit is backed by a proved record or by an
-  explicit computation; the "cannot" claims that are only empirical are marked)
+- **Status:** proof-attempt ((iii)–(iv) corrected in Round 3; other sections historical and not revalidated)
 - **Strength:** proof-sketch
-- **Provenance:** [ORIGINAL] synthesis of X-MG-001, L-MG2-001, T-MG2-001, C-MG2-002
+- **Provenance:** [REDISCOVERED] corrected LP interpretation is classical; no novelty claim.
 - **Review:** unreviewed
-- **Dependencies:** X-MG-001, L-MG2-001, T-MG2-001, C-MG-001, C-MG2-002, D-MG2-001
+- **Dependencies:** for (iii)–(iv), [T-MG2-002](../theorems/T-MG2-002-degree-two-models-and-duals.md), [T-MG2-003](../theorems/T-MG2-003-optimal-face-recovery.md), [X-MG2-001](../counterexamples/X-MG2-001-degree-two-separation-witnesses.md).
+
+Round 3 scope: only the LP portion is maintained here. In particular, the old overlap count in (ii) is not usable (distinct tours cannot share exactly `n−1` edges), and squaring an affine function of overlap need not preserve its distinct values. See the [Round 3 handoff](../routes/MG/HANDOFF.md#round-3-handoff).
 
 ## Statement
 
@@ -59,27 +60,9 @@ Measured: optimum and *worst* tour share k in 8–37 % of instances (n = 4..8);
 M0's best tour is optimal in 38 %, 11 %, 4 %, 0 %, 0 % (n = 4..8). **Cannot**
 predict OPT.
 
-**(iii) The route cannot improve the LP-derived bound by "re-classifying" tours
-into the polytope.** T-MG2-001: every tour is a feasible LP point; the optimal
-constraints at K_n are exactly the tour's; the LP optimum is never above OPT, and
-the whole gap is *integrality*. C-MG2-002 measures that the integrality is not an
-exceptional phenomenon: the LP optimum was integral in 700/700 instances (n ≤ 10)
-and equal to OPT in 14/700 (2 %). So the remaining slac**k is subtour/connectivity**;
-the representation, which is blind to connectivity beyond the degree equations,
-**cannot** close it.
+**(iii) Degree-two relaxations can have three distinct obstructions.** In T-MG2-002, `U≤C≤I≤TSP` and `C≤S≤TSP` are separate statements. Capacities eliminate doubled edges, binary restrictions eliminate genuine fractional vertices, and SEC impose cut constraints but do not force a binary tour. X-MG2-001 exhibits each obstruction separately. Merely recognizing that each tour fits the degree equations changes none of these relaxation values.
 
-(iv) The route cannot make the LP/audit-field certificate *frequent* enough to
-be a decoder. C-MG-001: the deviation identity
-c(T) − LB(y) = Σ_{T∋e, r_e≥0} r_e − Σ_{T∌e, r_e<0} r_e is a "profit by
-consuming occurrences" account of a single decoded stream: a linear encoding
-whose bound is complete once the connectivity has been resolved. On the *coded*
-side (the tour must still be found as one cyclic structure) the representation
-**cannot** separate the optima without a search. Measured (C-MG-001): 0 certified
-non-optimal tours, but only 8 tight fields out of ~2400 sampled fields, each
-certifying exactly the optimal tour(s) — the certificate is correct but rare, so
-it cannot serve as a decoder. (An earlier draft of this item borrowed the
-"resolved/coded" vocabulary of the one-shot-information literature; that
-borrowing is withdrawn — the statement here is only about this representation.)
+**(iv) The audit field is an exact lower-bound certificate, not a decoder.** The capped gap is `Σ_{e∈T,r_e>0} r_e − Σ_{e∉T,r_e<0} r_e` for a tour `T`. At equality the negative edges must be present and the positive ones absent. If the bound is tight, exactly all optimum tours attain it by definition; if the capped LP is strictly below TSP, no such field can be tight. T-MG2-003 recovers exact LP fixings from the face but still permits an open Hamiltonicity gap. No rate of tightness or assertion about search difficulty follows from the old field samples.
 
 **(v) The route cannot say anything about search dynamics.** All objects here are
 *static*: a tour's position in the M0 order, the LP value, reduced costs. Nothing
@@ -90,41 +73,34 @@ attractor counts, or why a repair of k occurrences is "hard".
 
 ## Evidence
 
-All limits are backed by the records named in Dependencies; the numbers above are
-quoted from their Evidence sections and from the artifacts
-`tsp/routes/mg_open/data/{gauge,lp,conj}.json`.
+For (iii)–(iv), reproducible exact witnesses through `n=10` are in [X-MG2-001](../counterexamples/X-MG2-001-degree-two-separation-witnesses.md). Historical M0 and uncapped floating summaries were not rerun or used for Round 3.
 
 ## Counterexamples
 
-(none: this record makes only negative claims that are individually supported)
+[X-MG2-001](../counterexamples/X-MG2-001-degree-two-separation-witnesses.md) separates the LP variants and shows why connectivity of the exact SEC allowed graph does not guarantee a tour at that bound.
 
 ## Status
 
-proof-sketch (2026-12-02): (i)–(iii) are proved statements' corollaries, (iv)–(v)
-are consequences plus measured support.
+2026-12-02: proof-attempt. The corrected LP implications follow from the linked replacements pending V. The other sections remain historical, not endorsements of the predecessor's broad conclusions.
 
 ## Dependencies
 
-X-MG-001, L-MG2-001, T-MG2-001, C-MG-001, C-MG2-002, D-MG2-001.
+For (iii)–(iv), T-MG2-002 defines the objects and proves the dual formulas; T-MG2-003 addresses recovery and its limits; X-MG2-001 supplies the explicit separations.
 
 ## Implications
 
-- The route's *usable* contribution is narrow and sharp: (a) the audit-field
-  certificate (T-MG2-001 (4)–(5), C-MG-001) as a candidate/pruning rule derived
-  **without** reference tours; (b) the negative result that 2-matching/spectral/
-  squared-linear views cannot give exact oracles or cost-aware rankings.
-- What survives as a *testable algorithmic* item: ALG-MG-001 (audit-field
-  decoding) — not implemented in this block.
+The LP face is useful as a certificate **at its bound**. Its signs alone are not a universal TSP pruning rule at an open gap. No decoder or evaluated algorithm is claimed.
 
 ## Open Questions
 
-- Does the audit field r from the LP add anything to 1-tree α-nearness as a
-  candidate list at n ≤ 12? (Requires a correct DhK/1-tree instrument, which is
-  the current blocker.)
-- Is there *any* representation in this algebra whose energy order is
-  cost-consistent for every metric? (L-MG2-001 (ii) says no for single covers; the
-  multi-cover rank family is the only remaining hope.)
+Check the exact face recovery with V and then check coordinate fixings from a fresh capped LP solve on the bridge fixture. Revisit the M0 statements only after a separate audit of the overlap formulas and counts.
 
 ## Review Notes
 
-(unreviewed)
+Unreviewed.
+
+## Correction history
+
+- **2026-12-02 (Round 3).** “the whole gap is *integrality*” conflated edge capacities, fractional vertices, and subtours. “and equal to OPT in 14/700 (2 %)” is not supported by the archived [instrument and predicate](../conjectures/C-MG2-002-integral-lp-is-a-tour.md), and says nothing about capped LP tightness.
+- “the certificate is correct but rare, so it cannot serve as a decoder” relied on unvalidated field counts; it is replaced by exact attainment conditions and a counterexample to sufficiency of connected support, not a frequency or runtime claim.
+- **Replacement for (iii)–(iv):** [T-MG2-002](../theorems/T-MG2-002-degree-two-models-and-duals.md), [T-MG2-003](../theorems/T-MG2-003-optimal-face-recovery.md).

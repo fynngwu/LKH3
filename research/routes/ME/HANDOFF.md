@@ -188,3 +188,142 @@ Source-level facts established (all now in code comments):
    where Δ and γ were compared in block 1 — closes E-ME-001 F3 properly.
 3. Then C-ME-001 (forced-dual strengthening) and the subtour LP (STEP 5),
    neither of which was reached this block.
+
+## Round 3
+
+**Status:** audit; no running work.  
+**Generation:** independent M-E lab (`agent-10`) → successor.  
+**Last updated:** 2026-12-02 14:55 Asia/Shanghai.  
+**Context trigger:** requested bounded Round 3 block complete; earlier sections are historical.
+
+### Current mathematical problem
+
+For a fixed root `v` and price `π`, find the minimum transformed rooted 1-tree
+with all queried edges `F` forced, minus `2Σπ`. It must bound **final** tours
+containing `F`. Study the interaction beyond exact singleton gains at the
+same root/price, and reuse the basis along a committed branch stack.
+
+### Established definitions and results (submitted; V review pending)
+
+- Existing IDs at base `eea38e6eabcbac2f37303d8b8da8bf82fc76e787`: D-ME-001,
+  L-ME-001, T-ME-001/002, X-ME-001, E-ME-001. No C-ME-001 file; the old
+  proposed experiment is not an existing conjecture record.
+- [D-ME-002](../../definitions/D-ME-002-joint-rooted-forcing.md): admissible
+  means a nonroot forest plus at most two root edges. Non-admissible is `+∞`,
+  not a finite sensitivity. Admissible need not mean tour-extendable.
+- [T-ME-003](../../theorems/T-ME-003-fixed-price-joint-supermodularity.md):
+  rank layers yield an exact gain, supermodular at one root/price, including
+  signed weights and ties. This gives a lower bound by singleton sum, not
+  exact additivity. Strict `L(F)>U` is safe for final committed membership.
+- [L-ME-002](../../lemmas/L-ME-002-rollback-forced-one-tree.md): push uses
+  heaviest *unforced* path/root-pair exchange; pop undoes one swap. An exact
+  optimum exists inside the full-graph `B₀∪F` (not arbitrary candidates).
+- [L-ME-003](../../lemmas/L-ME-003-dense-lkh-chosen-root-alpha.md): ordinary
+  dense LKH α is the chosen-leaf fixed-price singleton gain. Full-MST γ
+  matches off that leaf star and may differ on it. The old `max_v` claim
+  fails on [X-ME-003](../../counterexamples/X-ME-003-dense-lkh-not-best-root.md).
+- [E-ME-002](../../empirical-findings/E-ME-002-exact-joint-forcing-controls.md):
+  165,644 exhaustive queries (`n≤6` all sets, `n=7` size ≤4), 47,672 finite;
+  328,896 finite mixed differences (39,049 positive, zero negative);
+  26,758 strict over singleton sum, 1,183 tour-extendable joint-only cutoffs
+  versus a fixed-cycle UB, zero bounds above actual forced tour optima.
+
+### Unproven conjectures / exact proof position
+
+The layer proof constructs a greedy completion maximizing every low-weight
+count; incidence-span dimension plus root slot rank gives submodular rank.
+Taking the negative rank deficit yields supermodular gain. The update proof
+uses a cut in an arbitrary new optimum to bound the difference by a single
+allowed exchange. These elementary proofs are complete under the assumptions,
+not formally audited. No claim about performance, arbitrary rollback deletion,
+or improved upper/lower bounds after reoptimizing. An open test is whether
+cache/dynamic paths reduce per-state work at the same certificate values.
+
+### Known counterexamples and failed methods
+
+- [X-ME-002](../../counterexamples/X-ME-002-joint-forcing-boundary-witnesses.md):
+  `K4` base/singletons/sum/joint = `10/(11,10)/11/12` at `U=11`. Both
+  edges individually appear in optima. Removing a heuristic candidate
+  produces a false singleton certificate; a transient superior bound does
+  not apply after deletion of a forced edge.
+- [X-AUX-001](../../counterexamples/X-AUX-001-reoptimised-forcing-not-modular.md)
+  (Lead): optimized-price bound is neither sub- nor supermodular, even on
+  `K4`. A whole-query maximum over prices/roots remains sound. Never sum
+  independently maximized gains.
+- Old α–γ equality counts used `d−Beta` from the same generator, and the
+  written γ leaf-star fallback was α. Superseded, not independent evidence.
+
+### Main mathematical obstacle
+
+A useful exact application must represent force sets that persist in **all**
+completions of the pruned state; a trial candidate edge, a closing edge, and
+an LK continuation are not such commitments. Integer proof logic here has
+no floating-point or sparse-ascent certification policy.
+
+### Next concrete mathematical questions
+
+1. V independently rederive the ranks, exchange and extended-valued scope;
+   rerun the JSON and `K4` arithmetic, including `X-AUX-001`.
+2. Use independently contracted quotient MSTs on bounded force stacks,
+   comparing values and work to current rollback, with no timing/quality claim
+   until a protocol is designed. Any mismatch falsifies the implementation.
+3. Direct upstream LKH replay of the star (no supplied penalties/target
+   optimum, `SUBGRADIENT=NO`) and independent singleton enumeration on tied
+   examples. Obtain Volgenant–Jonker and Helbig-Hansen–Krarup full texts to
+   check technique overlap before claiming a differentiator beyond scope.
+
+### Must-read / related routes
+
+[Source verification](../../notes/me-round3-sources.md) and
+[dated notebook](../../notes/me-dual.md#2026-12-02--round-3-core-b-as shanghai)
+(the notebook entry is titled “2026-12-02 — Round 3 Core B (Asia/Shanghai)”).
+Relevance: M-A committed edge/exchange descriptions, M-B candidate restrictions
+only with proven preservation, M-C joint vs marginal statistics (the present
+quantity is a deterministic undirected set bound, not a probability), V for
+proof/scope review and Lead/FUSION for branch representation. Concorde
+price/fix uses an LP and valid edge universe, not the rooted tree/rank model.
+
+### Running experiments and how to resume
+
+None. [Code](../../../tsp/routes/r6_dual/joint_one_tree.py),
+[checker](../../../tsp/routes/r6_dual/check_joint_one_tree.py), and
+[artifact](artifacts/joint_one_tree.json). From repository root:
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 taskset -c 14 python3 -B tsp/routes/r6_dual/check_joint_one_tree.py
+```
+
+### Resource / coordination notes
+
+Single CPU 14, bounded seeds, standard library, no LKH/Concorde execution,
+TSPLIB/reference inputs, shared tool edits, heavy tracked data, staging,
+commit or push by the lab. Lead controls shared indexes and archiving.
+
+### Recommendation to successor
+
+Continue from the fixed-price full-graph completion object; obtain V before
+promotion. Do not restore the invalid singleton/LKH interpretations.
+
+### Correction history
+
+- “LKH's `Minimum1TreeCost` numerically equals `max_v` classic v-rooted min
+  1-tree” is not a characterization; [X-ME-003](../../counterexamples/X-ME-003-dense-lkh-not-best-root.md)
+  replaces it. “Each score must use its own native dual” conflates valid
+  prices and a measured score: any finite `π` is valid when the rooted
+  minimum is recomputed in consistent units; see [L-ME-003](../../lemmas/L-ME-003-dense-lkh-chosen-root-alpha.md).
+- “Dense Prim scans **all** nodes of the Suc list” and the claim alpha is
+  defined after “`FreeCandidateSets()` + a dense recompute” have the official
+  source operations wrong: nonblue successor scan, and dense recompute
+  **before** freeing (on ordinary default ascent completion). The
+  [source note](../../notes/me-round3-sources.md) verifies these and the
+  relevant [L-ME-003](../../lemmas/L-ME-003-dense-lkh-chosen-root-alpha.md) scope.
+- “`CANDIDATE_FILE` stores alpha = 100·log2(1+a) and drops a=INT_MIN edges”
+  is not the official 3.0.6 write routine, which writes stored integers.
+  See the [verified source note](../../notes/me-round3-sources.md) for this
+  code distinction and [L-ME-003](../../lemmas/L-ME-003-dense-lkh-chosen-root-alpha.md)
+  for what ordinary evaluated α actually denotes.
+- “1,006,900 pairs ... integer equality” is not independent path verification;
+  “α ≥ Δ on 4/4 instances” is not a matched comparison or rerun of the
+  earlier random sample. Use [L-ME-003](../../lemmas/L-ME-003-dense-lkh-chosen-root-alpha.md)
+  and the corrected historical [E-ME-001](../../empirical-findings/E-ME-001.md).
+

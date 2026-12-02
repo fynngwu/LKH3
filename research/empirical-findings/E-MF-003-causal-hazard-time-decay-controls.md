@@ -1,10 +1,12 @@
 # E-MF-003 — Causal wait-time hazard of LKH-3 improvement with the mandatory time-decay controls: **age is *not* a supported state variable**
 
+> **Round 3 disposition (2026-12-02):** The score/age/shape conclusions below are historical and should not be cited. The archive scores log likelihood, not negative log loss. See [E-MF-008](<../empirical-findings/E-MF-008-heldout-score-and-gain-reaudit.md>).
+
 - **Type:** Empirical Finding
 - **Route:** M-F
 - **Owner:** route-mf
 - **Date:** 2026-12-01
-- **Status:** numerically-supported (negative result for the "age is a state variable" claim; positive result that the decay is a function of the trial index only)
+- **Status:** numerically-supported (historical score artifact only; direction and age/shape interpretation superseded)
 - **Strength:** numerical
 - **Provenance:** [ORIGINAL] design and measurements; survival/hazard estimation and Pareto record processes are classical (source to locate: survival analysis; extreme-value/record processes).
 - **Review:** unreviewed
@@ -215,3 +217,7 @@ above — D-MF-001's 1-based gap is not the hazard clock).
 ## Review Notes
 
 —
+
+## Correction history
+
+- **2026-12-02.** “Age loses to the plain power law in 0.0” and “10 free trial-index bins … worse than the constant model” reversed the log-likelihood/NLL sign. “Exp decay does not fit; the power law does” and “a function of the trial index alone” do not follow. “w_t = 0 for an improving trial” is false for predictive age, and “held-out = odd half … train = even half” was not the split. [E-MF-008](<../empirical-findings/E-MF-008-heldout-score-and-gain-reaudit.md>) shows corrected signs, actual lower/upper seed split and totals (201/62/41 incl. trial 1); the named legacy two-clock fits are not matched nested models or calibrated shape comparisons. No population age or asymptotic slope assertion retained.

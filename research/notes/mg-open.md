@@ -250,3 +250,24 @@ DR-MG2-001.
 parity, LP optimum that is an infeasible disconnected 2-factor for a component)
 and the last version still produced a few values above Held–Karp, so it is
 abandoned for this block.
+
+---
+
+## 2026-12-02 — Round 3: degree-two LP and optimal face (Asia/Shanghai)
+
+**Scope:** independent MG lab, agent-12, base `eea38e6eabcbac2f37303d8b8da8bf82fc76e787`. Read the programme, registry, Round 2 index, eval protocol, templates, inherited handoff, and LP/M0 baseline. Enumerated file IDs before writing; see the [Round 3 handoff](../routes/MG/HANDOFF.md#round-3-handoff) for the two namespaces. Worked only within MG/MG2 route scope.
+
+**What changed.** [T-MG2-001](../theorems/T-MG2-001-segment-lp-first-order-optimality.md) and [C-MG2-001b](../conjectures/C-MG2-001b-once-tight-full-audit-field.md) are refuted as stated. [C-MG2-001](../conjectures/C-MG2-001-certification-by-tight-audit-field.md) is definitional: equality of an exact bound with TSP certifies all tied optima, never a nonoptimal tour. [C-MG2-002](../conjectures/C-MG2-002-integral-lp-is-a-tour.md) has a real binary witness replacing the doubled matching. The historical `14/700` count cannot be used: the instrument solved the uncapped model and the displayed `nz==n`-filtered counts sum to `7/700`; not a standalone LP exactness estimate. No legacy runs used.
+
+**Objects and proof paths.** [T-MG2-002](../theorems/T-MG2-002-degree-two-models-and-duals.md) separates uncapped `U` (`Ax=2, x≥0`), capped `C` (`x≤1`), simple binary 2-factor `I`, capped + all SEC `S`, and TSP `T`. Inclusion, support-column independence, and the LP gap identity give the hierarchy/vertex classification and exact CS iff. In capped/SEC, `r=c−A^Ty−D^Tλ`, and projected dual bound `2Σy+2Σλ+Σmin(r,0)` requires negative edges in, positive edges out, and positively priced cuts tight at equality. [T-MG2-003](../theorems/T-MG2-003-optimal-face-recovery.md) recovers the face via those equalities. A universal inequality can be made positively priced by a tiny objective perturbation based on finite vertex gaps; averaging gives a dual exposing all universal inequalities. Exact LP probes on the face recover true edge fixings even if the first dual misses them. Complete written proofs, pending V; general recovery loop not yet coded.
+
+**Exact observations.** Five fixed integer metrics in [X-MG2-001](../counterexamples/X-MG2-001-degree-two-separation-witnesses.md) yielded `(U,C,I,S,T)`: `uniform4=(4,4,4,4,4)`, `matching4=(4,6,6,6,6)`, `bridged_triangles6=(6,6,6,7,7)`, `prism6=(6,9,10,9,10)`, `petersen10=(10,10,10,10,11)`. Matching field `y=1` has two negative edges and certifies both tied cost-6 tours. For the bridge, the weak dual exposes `0` mandatory / `8` forbidden vs the full face `6/9`; SEC closes the bridge gap. Petersen exact SEC support is 3-edge-connected but has no bound-cost tour (120 tours at cost 11). These checks enumerate all binary factors/tours per case, through `n=10` (286,884 factors, 181,440 tours) and score costs independently of exact rational primal/dual certificates. No seeds, evaluated solver, references or timing study.
+
+**Evidence / command:** [checker](../../tsp/routes/mg_open/round3_exact_faces.py), [compact output](../../tsp/routes/mg_open/data/round3-exact-faces.json); no jobs running. From root:
+
+```sh
+set -o pipefail
+taskset -c 13 env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 tsp/routes/mg_open/round3_exact_faces.py | diff -u tsp/routes/mg_open/data/round3-exact-faces.json -
+```
+
+**Failures / next:** support/sign-only connectivity and LP-to-TSP pruning at open gap fail. No sampling can falsify the definition of tightness. M0 overlap/gauge, historic Sobolev and DhK are out of scope, not dependencies. V should independently check signs, exposing perturbation and the Petersen graph, then implement the exact auxiliary loop and try to falsify it on the weak bridge dual (`6` mandatory, `9` forbidden expected). Coordinate LP extraction with M-E/TOOL; no α or quality comparison.

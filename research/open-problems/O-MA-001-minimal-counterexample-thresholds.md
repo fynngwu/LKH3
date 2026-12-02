@@ -1,114 +1,77 @@
-# O-MA-001 — Exactness thresholds and local-search barriers (rewritten)
+# O-MA-001 — Exactness thresholds, metric scope and coupled exchanges
 
+- **ID:** O-MA-001 (retained)
 - **Type:** Open Problem
 - **Route:** M-A
-- **Owner:** route-ma (rewritten from `math-graph`'s 2026-12-01 version)
-- **Date:** 2026-12-02 (original 2026-12-01)
-- **Status:** open (partially **resolved** by L-MA-003 / X-MA-002: the threshold tables for
-  `N_2`, `N_k`, `N_cyc`, `N_trail` are settled for the readings given; what remains open is
-  the metric/Euclidean refinement and the superposition question with ≥ 2 pieces)
-- **Strength:** proved (parts), speculative (parts)
-- **Provenance:** [ORIGINAL]
+- **Owner:** MA Round 3; originally math-graph
+- **Date:** 2026-12-02
+- **Status:** open
+- **Strength:** speculative
+- **Provenance:** [REDISCOVERED] (reformulated from the programme's small-n question; no novelty claim)
 - **Review:** unreviewed
-- **Dependencies:** D-MA-001 (corrected), D-MA-002 (corrected), L-MA-003, X-MA-001, X-MA-002, L-MA-004
+- **Dependencies:** [D-MA-002](../definitions/D-MA-002-cycle-exchange-neighborhood.md), [T-MA-001](../theorems/T-MA-001-neighbour-cone-overlay.md), [L-MA-003](../lemmas/L-MA-003-exact-thresholds-delta-star.md), [L-MA-004](../lemmas/L-MA-004-padding-locality.md), [L-MA-005](../lemmas/L-MA-005-cyclic-trail-threshold.md)
 
 ## Statement
 
-**(Q1) Threshold tables — SETTLED (L-MA-003).** For a move family `X ∈ {N_k (k-opt distance),
-N^k_strict (genuine k-opt), N_cyc (strict simple cycle), N_trail (single alternating trail)}` and
-`n`, define
-
-    δ*_X(n) := max over c ≥ 0, Σ c_e ≤ 1, T'-local for every T' ∈ X(T), and T* ∉ X(T)
-               of   c(T) − c(T*),
-
-computed for the canonical `T = (0,1,…,n−1)` (every tour is a relabelling, so one LP per `(n,X)`
-suffices). `δ*_X(n) > 0` ⟺ an `X`-local non-optimal tour exists at scale `n`. L-MA-003 proves the
-tables, with exact Farkas certificates for the exact cases.
-
-**(Q2) Metric version — settled except Euclidean.** Same question with the triangle inequalities
-`c_ab ≤ c_ac + c_bc` added to the LP, plus the Euclidean realisation question: for which `(n,X)`
-is there a **Euclidean** (point-set) instance? The `n=5` metric witness is **not** Euclidean
-(Schoenberg eigenvalues negative, X-MA-001), and the LP with triangle inequalities is not small
-enough to be solved in exact rational arithmetic at `n = 7, 8` in this session; whatever is known
-is recorded in L-MA-003 §4 with its method.
-
-**(Q3) Superposition — the real barrier question (X-MA-002, L-MA-004).** Given a tour `T` and a
-tour `T*` with `k = |T\T*| = k_1 + k_2` and `T△T* = D_1 ⊔ D_2` (edge-disjoint, each `D_i` a single
-alternating trail), can one have `g(D_1) < 0`, `g(D_2) < 0` while every **single connected**
-exchange `T△D` with `D ⊆ D_1 ∪ D_2` is non-negative or non-tour-producing? Equivalently: how many
-"negative pieces" can a local optimum hide?
-
-**(Q4) General structure.** Is there a *monotone* exactness theorem of the form "`X`-local ⇒
-optimal for `n ≤ n_X`" with `n_X` growing in the neighbourhood, and can `n_X` be characterised
-combinatorially (e.g. by the smallest `k` with `2k > n`)? Known: `n_{N_cyc} = 4 < n_{N_2}`, i.e.
-the strict cycle-exchange family is *not* monotone in `k` (L-MA-003 §2).
+1. For each `n`, what is the smallest at-most radius `k` whose locality is universally exact? The first failures of at-most-2/3/4 are `n=5/6/7`, respectively, and persist; at-most-5 is exact up to `n=7`. Determine, in particular, whether `N_{≤n−2}` is exact for every `n≥5` (first unchecked `n=8`).
+2. What changes for Euclidean costs or for separately specified exactly-`k` and sequential families? L-MA-003 settles metric **existence** at the listed small-n thresholds, not geometric realizability or the normalized gap of every move family.
+3. When are two cost-improving alternating pieces, each infeasible as a legal single move, jointly a tour **and omitted by a named family**? For unrestricted cyclic one-trail locality, L-MA-005 settles the first failure (`n=8`, two disconnected support pieces, both negative). Classify which disconnected `D` are nevertheless cone-forced by compatible legal one-trail moves. For simple-cycle or bounded-trail restrictions, do not infer the answer from the unrestricted case.
 
 ## Assumptions
 
-Symmetric costs; `δ*` normalisation `c ≥ 0, Σ_e c_e ≤ 1` (homogeneity — cost matrices are cones);
-ties allowed (non-strict locality); tours undirected. Metric clause: triangle inequality; Euclidean
-clause: `c_ab = ‖p_a − p_b‖_2` for points `p_i ∈ R^d`, any `d`.
+Undirected simple, symmetric complete TSP; locality means no strictly cheaper neighbour. For exact normalised gaps use `c≥0, Σ c_e=1` and optional closed triangle inequalities; the homogeneous `Σc≤1` form has the same optimum on a nonempty far set. A positive metric additionally has `c_e>0`; Euclidean means true Euclidean distances, not just triangles. No restriction on dimension here.
 
 ## Motivation
 
-Replaces the old framing, which rested on the false belief that the smallest obstruction is two
-vertex-disjoint 4-cycles at `n = 8` (see correction history). The threshold tables tell exactly
-where sequential local search can be trapped, and Q3 is the honest local-search-barrier question
-that survives the correction.
+Local test strength is the cone it generates, not how many tour moves it enumerates. Clarify whether obstructions are caused by missing coordinates, fractional constraints, or search predicates not captured by the cost-blind move family.
 
 ## Derivation
 
-Q1 is a finite LP per `(n,X)`; exactness proofs are Farkas certificates (L-MA-003). Q2: the
-triangle inequalities are homogeneous and add `6·C(n,3)` rows. Q3: see L-MA-004 for what is
-provable; the key structural fact is D-MA-001(C) — with `z(D) = 2` the *same* `D` admits a
-decomposition into two 4-gons and one into an 8-trail, so "two negative pieces" and "one negative
-move" are different objects only because no *legal* single move corresponds to the 8-trail.
+A fixed-tour claim reduces by relabelling to a canonical base, **not** to one far target. T-MA-001 restricts all relevant generators for a target to the tours keeping common edges and using no extras. Exactness is equivalent to a fractional exact cover for every far target; a disconnected support is not a certificate of nonmembership by itself. L-MA-003 establishes the small-n checks. In L-MA-005 the disconnected two-piece example has no compatible intermediate tour, so its strict metric witness is decisive. A cheaper tour whose difference is connected cannot be hidden from *unrestricted* one-trail locality, regardless of a proposed partition.
 
 ## Evidence
 
-`tsp/routes/ma_graph/exactlp.py` (exact rational LP + Farkas certificates, `exactlp.json`);
-`tsp/routes/ma_graph/superpose.py` (Q3, `superpose.json`); `X-MA-001`; `X-MA-002`.
+[Exhaustive compact small-n results](../../tsp/routes/ma_graph/exactlp.json), [exact checks and rerun command](../../tsp/routes/ma_graph/exactlp.py), [X-MA-001](../counterexamples/X-MA-001-n5-metric-2opt-local-nonoptimal.md), [X-MA-002](../counterexamples/X-MA-002-neighbour-cone-distinguishers.md). No result beyond these scopes was tried in this block except verification of the explicit L-MA-005 witness, not a sweep over eight-city targets.
+
+## Counterexamples
+
+X-MA-001 refutes small-n exactness for the strict simple-cycle reading; X-MA-002 distinguishes fractional and integral covers plus exactly-/at-most-3; L-MA-005 gives the two negative but individually infeasible pieces.
 
 ## Status
 
-open; Q1 settled by L-MA-003 (2026-12-02), Q3 attacked with an explicit smallest example in
-X-MA-002.
+`open` (2026-12-02), scoped partial answers in L-MA-003/004/005. No unconditional solution at general `n,k`.
+
+## Dependencies
+
+D-MA-002 (families); T-MA-001 (cover reduction); L-MA-003 (finite radius threshold); L-MA-004 (persistence); L-MA-005 (trail connectivity and sharp failure).
+
+## Implications
+
+A theorem about a neighbourhood must name and quantify its allowed moves. Positive triangle feasibility and Euclidean point realisation answer different questions.
 
 ## Correction history
 
-**Wrong sentences, quoted verbatim (original 2026-12-01):**
+Earlier versions included the following withdrawn wording:
 
-> (a) 2-opt: L-MA-002 gives exactness for n <= 5, so the candidate threshold is n=6
->      (a failure would have T△T* a single 6-cycle);
+> (Q1) Threshold tables — SETTLED (L-MA-003).
 
-> (b) 3-opt (|T\T'| <= 3): exactness for n <= 7, so the candidate threshold is n=8
->      (needs T△T* = two 4-cycles);
+> (Q2) Metric version — settled except Euclidean.
 
-> (c) N_cyc (single alternating cycle of any length): exactness for n <= 7, candidate
->      threshold n=8 (C-MA-001);
+> Known: `n_{N_cyc} = 4 < n_{N_2}`, i.e.
+> the strict cycle-exchange family is *not* monotone in `k` (L-MA-003 §2).
 
-> Counting argument (L-MA-002): a non-optimal local optimum T with optimal T* needs a
-> non-single-cycle or too-long-cycle difference; the smallest configuration for a
-> multi-cycle difference is two 4-cycles (8 vertices), and for a single k-opt-invisible cycle
-> length 2k+2.
+> Q1 is a finite LP per `(n,X)`; exactness proofs are Farkas certificates (L-MA-003). Q2: the
+> triangle inequalities are homogeneous and add `6·C(n,3)` rows.
 
-**Verdict.** Every one of these is the **vertex-disjointness step** in disguise: "two 4-cycles
-need 8 vertices", "a 6-cycle needs 6 vertices", "a single k-opt-invisible cycle has length 2k+2"
-all count *distinct vertices of a simple cycle*, but the difference of two tours is an Eulerian
-graph of maximum degree 4 whose pieces are closed *trails* that revisit vertices, so the resource
-count is the trail length `2k`, not `4` per piece. The true thresholds (L-MA-003) are
-`n=5` for `N_2` and `N_cyc` (not 6, not 8), `n=6` for `N_3` (not 8), and the "multi-cycle vs
-long-cycle" dichotomy is replaced by "strict simple cycle vs repeated-vertex trail".
+> (Q3) ≥ 3 negative pieces in one local optimum; does the number of hidden negative pieces grow
+> with `n` (it must, by the padding construction)?
+
+The replacement scope and signs are [L-MA-003](../lemmas/L-MA-003-exact-thresholds-delta-star.md): both strict simple-cycle and at-most-2 first fail at `n=5`; there are three distinct inequality rows per triple. Padding adds a fixed common path and does **not** increase the number of hidden pieces ([L-MA-004](../lemmas/L-MA-004-padding-locality.md)). Give an explicit family (unbounded trail, simple cycle, or bounded) before testing the prior superposition question ([L-MA-005](../lemmas/L-MA-005-cyclic-trail-threshold.md)). The first incoming version's `n=6` vs `n=8` predictions from counting all partition trails as vertex-disjoint were already refuted by X-MA-001 for strict cycles and are not evidence for the actual one-trail threshold.
 
 ## Open Questions
 
-1. (Q2) Euclidean realisability per `(n, X)`; smallest `n` with a Euclidean 3-opt-local
-   non-optimal instance (random search found one at `n=6`, needs a written record).
-2. (Q3) ≥ 3 negative pieces in one local optimum; does the number of hidden negative pieces grow
-   with `n` (it must, by the padding construction)?
-3. (Q4) Is `n_X` always `4` for `N_cyc`/`N_2`-like families, i.e. is there any family whose
-   exactness threshold exceeds `n = 5`? (`N_trail` seems to be such a family, L-MA-003.)
+Enumerate compatible generators for each far `K_8` target at radius 6; certify overlaps exactly or provide a strict metric separator. For Q3, first classify the two-4-component `K_8` pairs by Hamiltonicity of their two component flips, retaining the agreement edges throughout.
 
 ## Review Notes
 
-(empty)
+V: do not treat any historical threshold row or unreviewed conjecture as a verified premise.

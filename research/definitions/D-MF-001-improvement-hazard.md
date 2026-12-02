@@ -2,105 +2,60 @@
 
 - **Type:** Definition
 - **Route:** M-F
-- **Owner:** math-inf
-- **Date:** 2026-12-01
-- **Status:** n/a (definition; estimators of this object are studied in C-MF-001, E-MF-001)
-- **Strength:** numerical
-- **Provenance:** [ORIGINAL] object/definition; the general machinery of hazard/survival analysis is classical (source to locate), as is the occurrence of heavy-tailed run-time distributions in stochastic local search (classical, source to locate). The application to LKH-3 per-trial traces and the specific estimators below are original to this programme.
+- **Owner:** math-inf; Round 3 correction by MF
+- **Date:** 2026-12-01; corrected 2026-12-02
+- **Status:** definition (corrected)
+- **Strength:** speculative (no solver-law claim)
+- **Provenance:** [REDISCOVERED] Standard discrete survival and strict records, applied to the trial instrument.
 - **Review:** unreviewed
-- **Dependencies:** none
+- **Dependencies:** E-MF-007 (complete trace gate), D-MF-004 (prediction), L-MF-002 (iid null), T-MF-001 (stopping).
 
 ## Statement
 
-Fix a TSP instance, a stochastic local-search solver (the *instrument*), its
-parameters, and a seed. One **run** is the sequence of trial costs it produces
-until a stopping rule (here: LKH-3 `TIME_LIMIT`), indexed by the discrete
-**trial number** `t = 1, 2, …, T`:
+Fix an instance and protocol. `X_t` is the t-th full trial's returned scalar cost; `B₀=+∞`, `B_t=min_{s≤t}X_s`, and `I_t=1[X_t<B_{t−1}]` is a *strict* record. `I_1=1` for a finite first cost, by definition. Define the last record **strictly before** `t` as `τ<t`. The consecutive no-event age `w_t` uses only the history through `t−1`: `w_1=0`, `w_{t+1}=0` if `I_t=1` and `w_t+1` if `I_t=0`. The positive gap `G_t=t−τ=w_t+1` after any record is an alternative label; neither feature is updated using `I_t` until the next trial.
 
-* `c_t` = cost returned by trial `t` (after the trial's local search);
-* best-so-far `B_0 = +∞`, `B_t = min_{s≤t} c_s`;
-* improvement indicator `I_t = 1[B_t < B_{t-1}]`;
-* improvement times `τ_1 < τ_2 < …` = indices with `I_t = 1`;
-* gap process `G_t = t − τ_last(t)` = trials since the last improvement
-  (`G_t = t` if no improvement yet);
-* final trial count `T` (right-censored end of the run).
-
-For a collection of `R` independent runs of the same cell (same instance,
-parameters, budget; different seeds) define, with `N_g` the number of pairs
-`(run, t)` that *visit* gap `g` (i.e. `G_t = g`, the run being at risk) and `D_g`
-the number of those that improve:
-
-* **gap hazard**  `ĥ_g(g) = D_g / N_g`,  `g = 1, 2, …`;
-* **trial-index hazard** `ĥ_t(b)` = improvements / at-risk visits pooled over
-  trial-index bins `b` (e.g. logarithmic bins);
-* **stationarity** = `h_t` constant in `t`; **memorylessness in the gap** =
-  `h_g(g)` constant in `g` (equivalently, waiting time to next improvement is
-  geometric). The joint object is `h(t,g) = P(I_t = 1 | G_t = g, t)`, estimated
-  by a logistic model with trial-index bins and gap bins.
-* **at-risk correction / censoring:** a run with no improvement after trial
-  `τ` contributes to `N_g` for `g = 1…T−τ` but no event; the final partial gap is
-  right-censored, never counted as a failure. Pointwise bootstrap CIs are
-  obtained by resampling the `R` runs with replacement (`B = 2000`), which
-  preserves within-run dependence.
+Distinguish marginal record rate `P(I_t=1)` (latent fixed trial horizon), the history-conditional hazard `P(I_t=1|F_{t−1})`, and observed risk-set hazard `P(I_t=1|T≥t, Z_t)` for a specified predictable feature `Z_t` and observed prefix length `T`. Pooling across trial-index or age bins reports events divided by observed at-risk visits in that bin. Each completed non-event contributes a zero; after the last observed trial there are no risk visits or labels.
 
 ## Assumptions
 
-TSP (symmetric, Euclidean instances used here); the instrument's trial output is
-well-defined and deterministic given (instance, parameters, seed); trials are
-treated as exchangeable time units (no wall-clock claim). Hazard estimates
-assume independent runs (separate processes, different seeds).
+A well-defined scalar trial cost and ordered observations. For inferences about a fixed trial schedule, use a common verified fixed horizon or justify observation independent of the current outcome *conditional on the relevant history/covariates*, with sufficient at-risk support. Outcome-dependent entry, wall durations or caps, and fewer than T logged completions require separate treatment. If all risk sets are observed consistently, proportions estimate the corresponding mixture of observed risk sets; assume independent run units for run-resampling uncertainty, not independent within-run trials.
 
 ## Motivation
 
-Whether the improvement process is memoryless decides whether a search state
-carries exploitable information: under a geometric (memoryless) waiting time no
-restart policy can beat the trivial one; under aging (decreasing hazard) the age
-of the current best tour is a state variable with predictive value. The same
-object is the natural bridge between M-F and search-control mechanisms.
+Separate risk sets, trial index, within-run state, and stop selection. A gap pattern by itself does not establish causal restart benefit.
 
 ## Derivation
 
-Definitions and estimators only; consistency of `ĥ_g` for a discrete-time
-censored process follows from the standard product-limit argument per gap value
-(the at-risk set at gap `g` is the set of runs whose current gap reaches `g`).
-No theorem is claimed here.
+The age recurrence defines a predictable statistic. A one-unit reindex preserves a hazard's values; bins and censoring can change *estimates*. Treating a realized complete-case stop as an independent horizon without checking the selection rule can change the target. L-MF-002 derives iid clock laws and T-MF-001 gives exact conditions for a conditional order diagnostic. Geometric waiting applies on the relevant conditional law with a constant survival hazard, not to an arbitrary pooled collection of gaps.
 
 ## Evidence
 
-Used in E-MF-001. Raw traces: `tsp/routes/mf_info/data/traces.csv`, generated by
-`tsp/routes/mf_info/src/gen_traces.py` (LKH-3, TRACE_LEVEL=2, one entry per
-trial). Definition is instrument-agnostic; a second instrument (EAX) does not
-expose per-trial times and is therefore not used in this block.
+Use E-MF-007's checks for counts, ordered ordinals, record flags and stopping; E-MF-008 independently reads 40 verified complete archived runs. The block-1 trace/hazard evidence in E-MF-001 is withdrawn; raw provenance of that historical derived table is incomplete.
 
 ## Counterexamples
 
-None applicable (definition).
+L-MF-002 gives aging by incumbent mixing even with iid costs, and T-MF-001 gives a bounded iid example where stopping corrupts an unconditional permutation test.
 
 ## Status
 
-Definition fixed 2026-12-01. Estimator behaviour on real traces is evaluated in
-E-MF-001 (numerical).
+Corrected definition, 2026-12-02; no inferred law of LKH or restart policy.
 
 ## Dependencies
 
-None.
+D-MF-004 for predictive comparisons; E-MF-007 for parser scope; L-MF-002 and T-MF-001 for null models.
 
 ## Implications
 
-* A stationary/memoryless hazard would make "age since last improvement"
-  useless as a score and justify restart-only policies.
-* A non-stationary but gap-independent hazard (`h(t,g)=λ(t)`) would imply state
-  predictability must come from `t` (or from cost/tour structure), not from age.
-* A decreasing gap hazard ("aging") would make age a genuine control variable
-  for restart/perturbation mechanisms.
+Use causal features and predefine which hazard is scored. A cutoff before trial t cannot be logged as a trial-level non-event. A wall-clock or threshold monitor is not a random fixed trial budget.
 
 ## Open Questions
 
-1. Is the hazard better predicted by trial index or by wall time when the
-   instrument is CPU-shared (invariance of conclusions under load)?
-2. Does the hazard depend on the current gap to a *reference* cost (e.g.
-   distance to best known) rather than on the gap in trials?
+Measure held-out state information conditional on both trial index and already-observed incumbent cost; first verify the fixed-horizon observation gate.
+
+## Correction history
+
+- 2026-12-02: Old `“G_t = t − τ_last(t)”` did not specify strict pre-trial timing and was subsequently used after updating on `I_t`; use the predictable feature above and [E-MF-008](<../empirical-findings/E-MF-008-heldout-score-and-gain-reaudit.md>). “consistency … follows from the standard product-limit argument” omitted the censoring/target assumptions; see [T-MF-001](<../theorems/T-MF-001-tie-and-stopping-aware-record-order-test.md>). “under a geometric (memoryless) waiting time no restart policy can beat the trivial one” overgeneralized beyond a fixed stochastic law/objective; no control claim retained.
 
 ## Review Notes
 
-—
+Pending V.

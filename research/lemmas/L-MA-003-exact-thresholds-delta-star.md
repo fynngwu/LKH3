@@ -1,254 +1,138 @@
-# L-MA-003 — Exact local-search thresholds δ*(n, X): neighbourhood definitions, the threshold table, and Farkas certificates
+# L-MA-003 — Exact small-n locality for distance neighbourhoods
 
-- **Type:** Lemma (theorem-strength; kept in the Lemma namespace as the successor of L-MA-002)
+- **ID:** L-MA-003 (retained, Round 3 repair)
+- **Type:** Lemma
 - **Route:** M-A
-- **Owner:** route-ma
+- **Owner:** MA Round 3; preceding version route-ma
 - **Date:** 2026-12-02
-- **Status:** **proved except one row**, stated precisely: the rows `δ* > 0` are proved by
-  explicit integer witnesses plus complete enumeration (§4); the rows `δ* = 0` are **proved by
-  the inference of §3** — every `(n ≤ 5, X)` row reduces line by line to the single refined
-  certificate `★(6)` of §3.4, and the `(6, n_4)` / `(6, N_4)` rows for *strict* `N_4` are
-  **attested by exact Farkas certificates checked for every far tour** (`exactlp.json`) without
-  a complete combinatorial proof of Lemma D (the one gap, marked in §3.4).
-- **Strength:** proved (table); proof + exact certificate (the `(6,4)` row)
-- **Provenance:** [ORIGINAL]
-- **Review:** unreviewed; supersedes L-MA-002, C-MA-001, C-MA-002
-- **Dependencies:** D-MA-001 (corrected), D-MA-002 (corrected), L-MA-001 (corrected), X-MA-001,
-  code `tsp/routes/ma_graph/exactlp.py`, `altcycle.py`
+- **Status:** proof-attempt
+- **Strength:** proof-sketch
+- **Provenance:** [REDISCOVERED] (EXT1-01 supplied the five-city starting witness; Round 3 uses fresh finite graph and rational primal–dual checks, no priority claim)
+- **Review:** unreviewed
+- **Dependencies:** [D-MA-001](../definitions/D-MA-001-alternating-cycle-decomposition.md), [D-MA-002](../definitions/D-MA-002-cycle-exchange-neighborhood.md), [T-MA-001](../theorems/T-MA-001-neighbour-cone-overlay.md), [L-MA-004](L-MA-004-padding-locality.md), [L-MA-005](L-MA-005-cyclic-trail-threshold.md)
 
-## §0 Neighbourhood definitions (exact — the n = 5 question turns entirely on these)
+## Statement
 
-A **tour** is a Hamiltonian cycle on `V = {0,…,n−1}`, identified with its edge set. For tours
-`T ≠ T'`:
+`N_{≤k}` contains every non-base tour differing by at most `k` deleted edges; exactly-`k` uses equality and need not contain smaller moves. For undirected symmetric TSP, at-most-2, -3 and -4 are universally exact up through `n=4,5,6` respectively and first fail at `n=5,6,7`, respectively, even for positive metrics. Each failure persists for larger `n` by L-MA-004. At-most-5 is exact at `n≤7`; no larger threshold for it is claimed. Strict simple-cycle exchange is exact at `n≤4` and fails at every `n≥5`; unbounded one-trail exchange has a different threshold (L-MA-005). Neither simple-cycle nor exactly-`k` can be substituted for `N_{≤k}`.
 
-    D := T △ T',    k(T,T') := |T \ T'| = |D|/2      (D-MA-001(D): two-opt distance)
+## Assumptions
 
-| symbol | name | definition | notes |
-|---|---|---|---|
-| `N_k(T)` | k-opt distance | `{T' : 0 < k(T,T') ≤ k}` | `N_k` is *monotone in k* and nested |
-| `N^2(T)` | genuine 2-opt | `{T' : T△T' a single simple 4-cycle}` | `= N_2(T)` (proved §1) |
-| `N^k(T)`, k ≥ 3 | genuine k-opt | `{T' : T△T' a single simple (2k)-cycle}` | the "textbook" k-opt move |
-| `N_3(T)` | 3-opt distance | `{T' : k(T,T') ≤ 3}` | `= N_2 ∪ {k=3 tours}` |
-| `N_cyc(T)` | **strict** cycle exchange | `{T' : T△T' a single *simple* alternating cycle}` | `= ⋃_{k} N^k`, k ≥ 2 |
-| `N_trail(T)` | **single-trail** exchange | `{T' : some decomposition of D (D-MA-001(C)) is a single alternating closed trail}` | the union over all `2^{z(D)}` transition systems (≤ that many decompositions) |
+Undirected complete simple graph, `n≥3`; tours are Hamiltonian cycles. Costs symmetric, with ties allowed for locality. The universal exactness statements allow all real costs; the numerical normalisation uses nonnegative costs. The *closed triangle cone* also permits off-diagonal zero; a positive metric requires strictly positive off-diagonal costs. No Euclidean or implementation claim. Tours in tables are cyclic vertex strings.
 
-Relations (D-MA-002 corrected): `N_2 = N^2 ⊂ N^k ⊆ N_cyc ⊆ N_trail`, `N^k ⊆ N_3` for `k ≤ 3`,
-`N_3 ⊆ N_trail`, and **`N_3 ⊄ N_cyc`** (X-MA-001's `T*`). `N_cyc` is *not* monotone in `k`: it
-keeps 4-gons and 6-cycles and drops every move whose difference has a degree-4 vertex.
+## Motivation
 
-**A tour `T` is `X`-local** for a family `X` if `c(T') ≥ c(T)` for all `T' ∈ X(T)` (non-strict:
-ties allowed).
+Exactness can be non-vacuous: a far tour may be absent from the move set yet forced by a conic combination of moves. This is the true reason for at-most-3 exactness on K5 and at-most-4 exactness on K6.
 
-**The LP.** For `n ≥ 4` and a family `X`:
+## Derivation
 
-    δ*_X(n) := max { c(T) − c(T*)  :  c ∈ R^{E(K_n)}, c ≥ 0, Σ_e c_e = 1,
-                                        c(T') ≥ c(T) ∀ T' ∈ X(T),   T* ∉ X(T) }.
+**K4 and K5.** Nonempty differences decompose into cyclic alternating trails each changing at least two red edges, so distance 1 is impossible and distance 2 is a simple alternating 4-cycle. K4 has three tours, each the complement of a perfect matching; distinct matchings are disjoint, so all other tours are at distance 2. K5 has 12 tours. Fix `T=01234`; its complement `S=02413` is its sole distance-5 target. For any tour `U`, `k(T,U)+k(S,U)=5`, so distance 4 would give an impossible distance 1 from `S`. The five pairs of disjoint edges on `T` give its five legal distance-2 neighbours (delete the two edges; of the two nonoriginal pairings, one reconnects the paths and one closes them separately). The other five tours are at distance 3. For `S`, the five 2-opt moves remove and add each difference edge twice; weight each by `1/2`. Explicitly the deletion pairs are `i(i+1),(i+2)(i+3)` for `i mod 5`, adding `i(i+2),(i+1)(i+3)`. Thus `S` is cone-forced even by at-most-2; at-most-3 covers the other ten directly and is exact **with one far tour**. The independent five-point metric [X-MA-001](../counterexamples/X-MA-001-n5-metric-2opt-local-nonoptimal.md) shows at-most-2 failure; simple alternating cycles at `n=5` have length 4 only, so simple-cycle locality also fails. See [X-MA-002](../counterexamples/X-MA-002-neighbour-cone-distinguishers.md) for why the cover need not be integral and for exactly-3 failure at `n=5`.
 
-Costs are homogeneous, so the `Σ_e c_e = 1` slice loses nothing; the feasible set is a compact
-polytope, so the max is **attained**. `δ*_X(n) > 0` ⟺ some cost matrix on `n` points has an
-`X`-local non-optimal tour. One LP per `(n, X)` is exhaustive: every tour on `V` is a relabelling
-of `T = (0,1,…,n−1)` and relabelling changes neither the families nor the costs.
+**K6: all targets, no symmetry-orbit shortcut.** Fix `T=012345`. Relabelling can fix the base, not independently the target. Among 60 undirected tours, excluding the base, distances `2,3,4,5,6` occur `9,20,15,12,3` times; the strict simple-cycle subset has 9 at distance 2 and 8 at distance 3 (none farther). For completeness, enumerate all permutations of `1..5`, prepend 0 and retain only `second<last`. Comparing removed/added undirected edge sets against `T` gives the counts. To reproduce the columns below, for each `S` at distance 4 or greater filter all 29 `N_{≤3}` tours `U` by `D_U⊆D_S`, i.e. by fixed agreement and no extra edges. In an overlay cell the displayed two `D_U` are disjoint and union to `D_S` (both weights 1); a missing-edge cell lists **all** compatible neighbours (one) and an uncovered blue edge. This is also a literal incidence-vector certificate for each non-neighbour, not an LP solver flag.
 
-**Normalisation warning (record it, do not compare naively).** `lpthresh.py` (2026-12-02, first
-version) maximised `c(T) − c(T*)` subject to `c ≥ 0` and `Σ_e c_e ≤ 1` but with the **neighbour
-constraints left out of the slack accounting**, i.e. a different (slack-based) normalisation; its
-numbers (1/3 for non-metric (5,2), 0.2857 for n = 6, k = 2, …) are *not* comparable term by term
-with the table below. The table is in the `Σ_e c_e = 1` normalisation. The *qualitative* verdicts
-agree row by row (both find (5,2) failing, (5,3) exact, (6,3) failing), the values do not.
+| distance | far `S` | disjoint legal overlay, or sole compatible tour / uncovered edge |
+|---:|---|---|
+| 4 | `013542` | `013245` / `02` |
+| 4 | `014352` | `014325` / `02` |
+| 4 | `015243` | `012543` / `15` |
+| 4 | `015324` | `012354` / `15` |
+| 4 | `015342` | `012435` + `015432` |
+| 4 | `021354` | `012354` + `021345` |
+| 4 | `021453` | `032145` / `02` |
+| 4 | `021534` | `043215` / `02` |
+| 4 | `023154` | `015432` / `04` |
+| 4 | `024315` | `021345` / `15` |
+| 4 | `031254` | `012543` / `04` |
+| 4 | `032415` | `032145` / `15` |
+| 4 | `041325` | `014325` / `04` |
+| 4 | `042135` | `012435` / `04` |
+| 4 | `042315` | `013245` + `043215` |
+| 5 | `013524` | `012354` + `013425` |
+| 5 | `014253` | `012435` + `014523` |
+| 5 | `023514` | `012354` + `023415` |
+| 5 | `024135` | `012435` + `023145` |
+| 5 | `024513` | `013245` + `021543` |
+| 5 | `025134` | `013452` + `043215` |
+| 5 | `025143` | `012543` + `023415` |
+| 5 | `025413` | `012543` + `023145` |
+| 5 | `031425` | `013245` + `034125` |
+| 5 | `032514` | `014325` + `032154` |
+| 5 | `035124` | `012354` + `034215` |
+| 5 | `035214` | `012354` + `034125` |
+| 6 | `024153` | `012453` + `023415` |
+| 6 | `025314` | `012534` + `023145` |
+| 6 | `031524` | `013254` + `034215` |
 
-## §1 `N_2 = N^2`, and why `n ≤ 4` is vacuous
+For a missing-edge cell, give agreement edges cost 5, the uncovered blue edge cost 6, extras cost 9 and all other edges cost 7. Every compatible neighbour ties; every incompatible neighbour incurs at least a 2-unit penalty for leaving agreement or taking an extra and sees at most a 1-unit discount. `S` improves by one. The triangle inequalities hold strictly (`2·5>9`). This proves exactly 12 separable directions for at-most-3 on K6, all at distance 4. At-most-4 tests those 12 directly, as well as the other three distance-4 tours; all 15 remaining targets have the displayed at-most-3 overlays, which are also at-most-4 overlays. No claim about exactly-4 or about simple cycles follows from including smaller moves in a certificate.
 
-`k(T,T') = 2 ⇒ |D| = 4`; `Σ_{v} deg_D(v) = 8` with every `deg_D(v) ∈ {0,2,4}` and `D` Eulerian.
-If some `v` had `deg_D(v) = 4` the other end of its 4 edges would need `≥ 4` more edges, so
-`|D| ≥ 6`: contradiction. Hence `D` is 2-regular on 4 vertices, i.e. a 4-cycle, and it alternates
-(T-edges are a matching). So `N_2 ⊆ N^2`; conversely a simple alternating 4-cycle is a 2-opt move.
-**At `n = 4`**: `K_4` has 3 tours, any two distinct ones at `k = 2`; so every family of D-MA-002
-contains `N_2` = all tours, there is no non-neighbour, and the LP is vacuous (no witness can
-exist). `n ≤ 3` has one tour. ✔
+**K7 and extension.** The 360 canonical tours have counts `(14,49,91,112,70,23)` at distances 2 through 7, plus the base. At-most-4 has 205 far tours; an exact metric witness at distance 5 is the K7 row below (`F` includes `01`). At-most-5 has 93 far tours (70 at distance 6, 23 at distance 7); the finite verifier finds and checks disjoint compatible covers for all 93. This last result is a complete finite case check; no uniform structural proof for larger `n` is supplied. The first failing witnesses at `n=5,6,7` share edges with their improving targets; apply L-MA-004 to pad at-most-2, -3, -4 and simple-cycle failures.
 
-## §2 The strict cycle-exchange family is not the single-trail family
+**LP signs, exact bounds and metric scope.** For a fixed far target set `d=v_T−v_S` and let `A` have rows `v_U−v_T` for neighbours. Let `G` have rows `−A`, plus the rows `c_ab−c_ax−c_bx≤0` in the closed triangle case (three rows per unordered triple). The exact fixed-target problem maximises `d·c` with `Gc≤0`, `c≥0`, `1·c=1`. Each upper bound is checked in `Fraction` arithmetic with `y≥0` and `d−Gᵀy≤β1`; multiplying by `c` gives `d·c≤β+yᵀGc≤β`. Each attained bound additionally has an exact feasible `c` with `d·c=β`. At `β=0` without triangles the certificate is `d+Aᵀλ≤0`, necessarily equality by equal tour cardinalities (T-MA-001). A zero certificate is not a claim that every feasible `c` has tied costs. The base is fixed by relabelling; the maximum over far targets requires one check per target unless symmetry of that reduced set is proved.
 
-* At `n = 5`, `K_5` has **no 6-cycle**, so `N_cyc(5) = N^2(5) = N_2(5)`, of size 5
-  (enumerated: `altcycle.neighbourhood_simple_cycle(5)`).
-* At `n = 5`, every tour pair has a **single-trail decomposition**: `Σ_i |C_i|/2 = k ≤ 5`, and
-  the multi-trail cases need `k ≥ 4`, i.e. `z(D)` large enough to split an 8-trail into two
-  4-gons; direct enumeration (`altcycle.decompositions` over all 11 pairs) finds **0** pairs
-  without a single-trail decomposition. Hence **`N_trail(5)` = all tours**, and
-  `N_trail(6)` = all tours as well (0 multi-trail pairs among the 59 checked at `n = 6`;
-  `exactlp.py` row `n=6 trail` = "vacuous"), and so is `N_trail(7)` (0 among the 359 pairs at
-  `n = 7`, direct enumeration of all transition systems: `altstruct.py --table 7`). So `N_trail ≠` all tours only
-  from `n ≥ 8`, and every "single-trail CE" threshold question is vacuous below that.
-* Therefore **"CE-local ⇒ optimal at n = 5" is false under the strict reading, and vacuous under
-  the single-trail reading**. Both statements are recorded; neither implies the other.
-
-## §3 Exactness: the threshold rows with `δ* = 0`
-
-### §3.1 Lemma A (small k ⇒ single trail)
-
-If `k(T,T') ≤ 3` then `Σ_i |C_i|/2 = k` with each `|C_i|/2 ≥ 2`, so there is exactly one trail
-(D-MA-001(D)). (Verified for all pairs `n ≤ 8` in `altcycle.py --selftest`.)
-
-### §3.2 Lemma C (`n = 5`: the whole tour space, and its structure)
-
-`KN_5 := {T' : k(T,T') ≥ 3}` has 6 members: 5 tours at `k = 3` and one at `k = 5`.
-All five `k = 3` tours have `z(D) = 1` (a single 6-trail through one degree-4 vertex) and
-`z(D) = 2` for the `k = 5` tour, so `N_3(5) = N_trail(5) =` all tours. Computed exactly:
-`exactlp.py`, rows `n=5 dist3` and `n=5 trail`.
-
-### §3.3 Lemma B (a `k = 3` tour has at most one negative *piece*)
-
-Let `k(T,T') = 3`. `D` is a single trail with three `T`-edges. Its edges: alternately
-`f_1, g_1, f_2, g_2, f_3, g_3` (f = T, g = T'), returning to the start. If the start vertex has
-degree 2 in `D`, the walk is a 6-gon (a plain 3-opt move, `T△D` is a tour) — nothing to prove.
-If the start vertex `x` has degree 4, the walk revisits `x` after an even number of edges, so the
-split is `2 + 4` or `4 + 2` (not `6 + 0`: the visits are at positions `0, 2j, 6`-ish). Hence `D`
-splits as a 4-gon `D_1` and a 2-edge piece `D_2` (`{f, g}`, a single T-edge and a single T'-edge
-at a common vertex), and the two transition systems give exactly the two orders.
-**Claim:** if `g(D_1) < 0` then `T△D_1` is a cheaper tour? — *not necessarily*: `D_1` may be
-disconnected-type. What is true and sufficient: `T' = (T△D_1)△D_2` and
-`T'' := (T△D_2)△D_1` are the same tour `T'`; and `g(D_1) + g(D_2) = g(D) = c(T') − c(T)`.
-**If the 4-gon `D_1` is connected-type and `g(D_1) < 0`**, then `T△D_1 ∈ N_2(T) ⊆ X(T)` is
-cheaper — contradiction with `X`-locality (for `X ⊇ N_2`). **If the 2-piece `D_2` has
-`g(D_2) < 0`**, then `T△D_2`… is *not* a tour in general. So the honest form of Lemma B is:
-
-> **Lemma B.** For `k(T,T') = 3` with `z(D) = 1`: if the 4-gon `D_1` of either ordering is
-> connected-type and `g(D_1) < 0` then `T△D_1` is a cheaper 2-opt neighbour. **Computed fact
-> (n = 5):** for **all five** `k=3` tours, **both** 4-gons are *disconnected*-type
-> (`exchange(T, D_1)` is a 2-opt / 6-edge 2-factor with two cycles, `altcycle.exchange` = False
-> for both orderings of all five tours). Hence at `n = 5` **no** 3-opt move decomposes into
-> 2-opt-connected parts, and Lemma B gives no information there: the `n=5` exactness rests
-> entirely on Lemma C (`N_3(5)` = all tours), not on Lemma B.
-
-This is the honest form; the "no two negative pieces" slogan it replaces was too strong.
-
-### §3.4 The refined certificate `★(6)` and the inference that closes the table
-
-**(A) The certified base case at `n = 6`.** The `n = 5` rows are settled by Lemma C (all tours
-are neighbours ⇒ no witness). The first non-vacuous exactness question is therefore `n = 6`, and
-there the certificate is:
-
-> **`★(6)` (certificate, exact).** For `n = 6`, `T = (0,…,5)`, `X = N_4` (distance ≤ 4),
-> **every far tour `T*` (there are 25 of them, `k ∈ {5,6}`) admits `λ ≥ 0` with
-> `v_T − v_{T*} + Σ_{T' ∈ N_4(T)} λ_{T'} (v_T − v_{T'}) ≤ 0`** — verified in `Fraction`
-> arithmetic row by row by `exactlp.py` (`exactlp.json`, `n=6`, `dist4`, key
-> `certificates`, `certificates_all_ok: true`).
-
-**(i) Main headline (proved).** *Let `n ≤ 5`. Every tour that is 3-opt-local (no cheaper tour
-`T'` with `k(T,T') ≤ 3`) is optimal — for every symmetric cost matrix, no metric assumption.*
-*Proof.* `n ≤ 4`: no non-neighbour exists (§1). `n = 5`: the tours other than `T` split into the
-5 tours with `k = 2` (2-opt neighbourhood) and the 6 tours of `KN_5` (`k ∈ {3,5}`, Lemma C);
-`N_3(5)` contains all 11, so "3-opt-local" is a statement about the optimum only. ∎
-**(ii) `(6, N_4)` ⇒ 4-opt-local tours are optimal at `n = 6`**: `★(6)` (every far tour);
-`k ≤ 4` tours are exactly the 2-opt, `k=3` and `k=4` tours. The `k=4` piece orders are the gap
-(§3.4(B)).
-
-**(B) The `n = 6` row.** `★(6)` gives: **4-opt-local ⇒ optimal for `n = 6`** — for every
-symmetric `c`. `N_4(6)` = `N_2 ∪ N^3 ∪ {k=4}` and `{k=4}` tours are the strict 8-cycles
-(`z=0`, in `N_cyc`) and the bowties with two `z`-vertices:
-their decompositions are `(2,2)`, `(2,1,1)`, `(1,1,1,1)`-type pieces, and Lemma B applies to each
-2-opt-connected piece. **Gap:** I did not write out the case analysis over the 4-piece orders;
-`★(6)` supplies the check for every far tour. Recorded as the single gap of this record.
-
-### §3.5 Summary of `δ* = 0` rows and their justification
-
-| row | justification |
-|---|---|
-| `n ≤ 4`, every `X` | §1: no non-neighbour exists |
-| `(5, N_3)`, `(5, N_k k ≥ 3)` | Lemma C: `N_3(5)` = all tours; proved |
-| `(5, N_trail)` | Lemma C + §2; proved (vacuous) |
-| `(6, N_4)`, `(6, N_trail 4..6)` | `★(6)` exact certificate for every far tour; + Lemma A/D sketch §3.4(B) |
-| `(6, N_cyc2 …)` | sub-family of `N_4` ⇒ δ* ≤ `(6, N_4)` = 0 |
-
-## §4 The threshold rows with `δ* > 0` (explicit witnesses)
-
-Every row below is an **integer** matrix `c` (in `exactlp.json`, key `c`, edge order `(i,j)`,
-`i < j`), with the *complete* verification: every `T' ∈ X(T)` has `c(T') ≥ c(T)`, and `c(T*) <
-c(T)`. The δ* column is the exact rational LP value `(c(T) − c(T*))/Σ c_e` at the LP optimum.
-
-| `n` | family `X` | δ* non-metric | δ* metric | `T*` | witness verification |
-|---:|---|---:|---:|---|---|
-| 5 | `N_2 = N^2 = N_cyc` | **1/3** | **1/9** | `(0,1,3,4,2)` | X-MA-001 (metric, `c(T)=60`, `c(T*)=50`); non-metric matrix in json |
-| 6 | `N_2 = N^2` | **1/4** | **2/17** | json | 8 neighbours, brute force |
-| 6 | `N_3 = N_trail3` | **1/6** | **1/16** | json | 30 neighbours (2-opt + `k=3`) |
-| 6 | `N^3` (genuine) | **2/5** | **4/25** | json | `k=3` only ⇒ 3-opt distance fails |
-| 6 | `N_cyc` | **1/5** | **2/21** | json | 4-gons + 6-cycles, brute force |
-| 6 | `N_trail2` | **1/4** | **2/17** | json | `= N_2` at `n=6` |
-
-Consequences: **2-opt fails first at `n = 5`**, **strict cycle exchange fails first at `n = 5`**,
-**3-opt (distance) fails first at `n = 6`**, **genuine 3-opt fails at `n = 6` with a much larger
-ratio (2/5 vs 1/6)**. Old folklore positions (2-opt `n=6`, 3-opt `n=8`) are corrected by one and
-two.
-
-## §5 Padding: failures exist for every `n ≥ n_0`, not only at the threshold
-
-**Padding lemma.** Let `c` be a symmetric matrix on `{0,…,n−1}` and `T` an `X`-local,
-non-optimal tour, `M := max_{ij} c_{ij}`, `B := 10n·M + 10`. Extend to `{0,…,n}` by
-`c_{i,n} = B`. Let `T⁺ := T` with one edge `(a,b)` replaced by `(a,n),(n,b)`, and let `X⁺` be any
-family with `X⁺(T⁺) ∩ {tours on the old vertices} ⊆ X(T)` after contraction of `n`.
-Then `T⁺` is `X⁺`-local and non-optimal.
-
-*Proof.* Every tour has exactly two edges at `n`. A neighbour `u` of `T⁺` either uses both `B`-edges
-(cost ≥ 2B) or exactly one: in the latter case `u` uses one `B`-edge and deletes exactly one
-`T⁺`-edge (2-regularity: the two edges at `n` must be matched by exactly two deleted edges minus
-the number added at `n`), so `u` restricted to the old vertices is `T` with one extra edge
-replaced, i.e. an old tour in `X(T)`. ⋯ (formally: `c(u) ≥ 2B − 2M ≥ c(T⁺) + c(T)`, and in the
-one-`B` case `c(u) ≥ B − M + c(T) − M ≥ c(T⁺)`). And `T*⁺` (same insertion into `T*`) is cheaper
-by the same amount. ∎ (Applied with `X = N_2`, `X⁺ = N_2` one gets δ*(n, `N_2`) > 0 for all
-`n ≥ 5`; with `X = N_3`, `N_cyc` respectively.)
-
-## §6 What is proved, what is checked, what is open
-
-| statement | status |
-|---|---|
-| all `δ* > 0` rows | **proved** (explicit matrix + finite check; script reproduces) |
-| `n ≤ 4` vacuity, `N_2 = N^2`, `N_trail(5)=N_trail(6)=all`, `N_3(5)=all` | **proved** (§1, §2, Lemma C) |
-| 3-opt-local ⇒ optimal, `n ≤ 5`, no metric assumption | **proved** (§3.4 (ii)) |
-| 4-opt-local ⇒ optimal, `n = 6` | **certified** (`★(6)`, every far tour) + proof sketch for the `k=4` piece orders |
-| δ*(7, X) exact values | **open** |
+The unit simplex is compact and the constant cost vector yields zero, so for a nonempty far set `Σc≤1` and `Σc=1` give the **same** optimum: a positive gap at mass `s<1` increases under division by `s`; if no positive exists then both contain a zero-gain vector. If no far target exists the gap is undefined (`—`), not an attained far-tour zero. Strictly positive metrics are not a closed set in this normalisation. Adding the same `ε>0` to every edge of a closed-triangle optimum and renormalising preserves locality and tends to the optimum, so the closed value is the supremum for positive metrics. For K6 at-most-2, all twelve targets attaining the closed bound have exact duals with a strictly slack edge coordinate, forcing that edge to be zero at equality. Thus the positive-metric supremum is not attained there. This is separate from the qualitative shift argument in T-MA-001.
 
 ## Evidence
 
+`δ*` below means the maximum over all far targets and unit-sum costs in the stated **closed** cone. The appended verification column applies to the exact triangle maximizer on its matching **at-most** family, not to exactly-k, simple-cycle, or trail-only moves. `metric_ok` in the verifier tests triangles; positivity is stated separately.
+
+| `n,k` at most | neighbours / far | nonnegative `δ*` | closed triangle `δ*` | integer triangle maximizer, `c(T) → c(S)` | `lpmatrix.verify_witness` on that matrix |
+|---|---:|---:|---:|---|---|
+| 4,2 | 2 / 0 | — | — | — | — |
+| 5,2 | 5 / 6 | `1/3` | `1/9` | `01342`, `8 → 6`, positive | `local=True, optimal=False, metric_ok=True` |
+| 5,3 | 10 / 1 | `0` | `0` | — | — |
+| 6,2 | 9 / 50 | `2/7` | `2/17` | `013254`, `6 → 4`, has zero edges | `local=True, optimal=False, metric_ok=True` |
+| 6,3 | 29 / 30 | `1/6` | `1/16` | `013542`, `10 → 8`, positive | `local=True, optimal=False, metric_ok=True` |
+| 6,4 | 44 / 15 | `0` | `0` | — | — |
+| 7,4 | 154 / 205 | `1/10` | `1/25` | `0135642`, `12 → 10`, positive | `local=True, optimal=False, metric_ok=True` |
+| 7,5 | 266 / 93 | `0` | `0` | — | — |
+
+The witness columns are integer scalings of exact rational primal solutions, not shifted/rounded approximations. For the K7 metric, the lexicographic upper triangle is `(1,1,3,3,3,2,2,2,4,4,3,2,2,4,3,2,2,3,2,1,1)`; exhaustive check finds unique optimum `0135642`, min neighbour gain 0. K6 `N_{≤3}` has 18 far zeros and six each at the two positive exact bound values in each cone (see per-target results). There was no random seed and no reference tour or evaluated solver. Reproduce from workspace root:
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 taskset -c 8 .venv/bin/python tsp/routes/ma_graph/exactlp.py --all
 ```
-taskset -c 8 .venv/bin/python tsp/routes/ma_graph/exactlp.py --selftest    # asserts the n≤5 rows
-taskset -c 8 .venv/bin/python tsp/routes/ma_graph/exactlp.py --grid4to6   # the whole table
-taskset -c 8 .venv/bin/python tsp/routes/ma_graph/altcycle.py --selftest  # structures (8717 checks)
-```
-`exactlp.json`: per row `n`, `family`, `metric`, `n_close`, `n_far`, `delta_star_rational`, the
-integer matrix `c`, the brute-force `verify` block, and for `δ* = 0` the `certificates` block
-(`λ` values, denominators, slacks).
+
+Add `--certificates` to emit each primal and sparse dual (including positive dual slack certs for K6 at-most-2) to stdout. [Source](../../tsp/routes/ma_graph/exactlp.py) and [compact output](../../tsp/routes/ma_graph/exactlp.json). HiGHS proposes points; exact inequalities and attained objective are checked for every target, and failure to reconstruct is an error, never a claim of zero. Metric `lpmatrix.verify_witness` is a separate tour-level witness check, not the proof of optimality of the LP value. No normalized extrema asserted here for non-distance families.
 
 ## Counterexamples
 
-X-MA-001 (metric `(5, N_cyc)`); the `(6, N_3)` witness; X-MA-002 (superposition); padding
-instances (`exactlp.py` can emit them on demand).
+[X-MA-001](../counterexamples/X-MA-001-n5-metric-2opt-local-nonoptimal.md), [X-MA-002](../counterexamples/X-MA-002-neighbour-cone-distinguishers.md), the K7 metric above, and the [padding counterexample](L-MA-004-padding-locality.md#counterexamples). [L-MA-005](L-MA-005-cyclic-trail-threshold.md) treats the different, unrestricted one-trail question.
 
 ## Status
 
-proved except the `k=4` combinatorics of Lemma D (certified). 2026-12-02.
+`proof-attempt` (2026-12-02): K4/K5 argument, all K6 incidences and signs, K7 finite certificates, and normalization argument are complete as written/checkable; no independent V verdict yet. No all-`n` exactness rule for arbitrary `k` is advanced.
 
 ## Dependencies
 
-D-MA-001, D-MA-002, L-MA-001, X-MA-001. Supersedes L-MA-002, C-MA-001, C-MA-002, O-MA-001(Q1).
+T-MA-001 gives support restriction and cone certificates; D-MA-001 supplies balance and minimum trail length; D-MA-002 fixes move-family conventions; L-MA-004 is the replacement padding proof; L-MA-005 is the replacement trail theorem; X-MA-001/002 provide explicit counterexamples and overlay.
 
 ## Implications
 
-1. **3-opt is exact for `n ≤ 5`** — a clean, metric-free exactness statement, and the sharp one:
-   3-opt fails at `n = 6` (ratio 1/6).
-2. **4-opt is exact at `n = 6`** (certified), fails at … (open at `n=7`).
-3. Strict cycle exchange (single *simple* alternating cycle) fails from `n = 5`; single-trail
-   exchange is vacuous up to `n = 6` — the two readings must never be conflated.
-4. For an algorithm: evaluation restricted to simple alternating cycles loses from `n = 5`;
-   evaluating repeated-vertex trails is what makes 3-opt exact up to `n = 5`.
+Locality thresholds differ even for cost-blind neighbourhoods. Exactness is monotone under expanding a family on a fixed instance space; going to a **subfamily** cannot be justified by exactness of a superset. Sequential implementation restrictions must be audited separately.
+
+## Correction history
+
+Round 3 withdraws the following wording from the base version (IDs retained):
+
+> `N_3(5)` contains all 11, so "3-opt-local" is a statement about the optimum only.
+
+> **every far tour `T*` (there are 25 of them, `k ∈ {5,6}`) admits `λ ≥ 0` with
+> `v_T − v_{T*} + Σ_{T' ∈ N_4(T)} λ_{T'} (v_T − v_{T'}) ≤ 0`**
+
+> their decompositions are `(2,2)`, `(2,1,1)`, `(1,1,1,1)`-type pieces
+
+> `(6, N_cyc2 …)` | sub-family of `N_4` ⇒ δ* ≤ `(6, N_4)` = 0
+
+> its numbers (1/3 for non-metric (5,2), 0.2857 for n = 6, k = 2, …) are *not* comparable term by term with the table below.
+
+> Every tour has exactly two edges at `n`. A neighbour `u` of `T⁺` either uses both `B`-edges
+> (cost ≥ 2B) or exactly one
+
+The K5 far complement exists and is forced by X-MA-002's overlay. There are 15 K6 at-most-4 far targets, not 25. Correct cone signs and cover test are [T-MA-001](../theorems/T-MA-001-neighbour-cone-overlay.md); a cyclic alternating trail of half-length 1 cannot occur. The subfamily implication was reversed. The old table's K6 at-most-2 nonmetric `1/4` is wrong (the exact maximum is `2/7`); equality vs slack under these homogeneous rows is not an explanation. The prior instrument had target/rounding and bound-verification issues; its boolean summaries were not exact proof objects. There are two new spokes in *every* enlarged tour under the old all-`B` construction; correct replacements and an explicit refutation are [L-MA-004](L-MA-004-padding-locality.md). Connectivity and actual single-trail threshold replace the earlier scope suggestions in [L-MA-005](L-MA-005-cyclic-trail-threshold.md).
 
 ## Open Questions
 
-1. δ*(7, X) exact (fraction) values: needs the exact-dual LP at `n = 7` (5040 tours, 21 edges);
-   the float→rational round trip loses the optimum at degenerate faces, so an exact two-phase
-   rational simplex is required (§6-adjacent work).
-2. Euclidean (point-set) realisation for the `(6, N_3)` witness (`2/17` metric ≠ Euclidean).
-3. Close the `k=4` lemma (write out the four piece orders and prove Lemma D).
-4. Is there a family `X` whose threshold is *not* `4` or `5`?
+Does each far target on `K_8` admit a compatible fractional cover for at-most-6? Euclidean realizability of the small metric failures is a separate question (the supplied X-MA-001 matrix is not Euclidean). For normalized extrema of exactly-k/simple-cycle-only families, verify using their actual neighbourhoods before publication.
 
 ## Review Notes
 
-(empty — a formal `AUD-V-*` is owed; `exactlp.json`'s certificates are the objects to check)
+V: independently enumerate every K6 far target, check a subset of ratios against sparse duals plus exact primal rows, and verify the two K5 interpretations and both padding cost offsets. Check the K7 finite certificates separately from the hand proof at smaller `n`.

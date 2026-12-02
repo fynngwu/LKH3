@@ -1,5 +1,10 @@
 # External review intake — round 1 feedback (2026-12-02)
 
+> Historical intake and Lead follow-ups. Some addenda contain claims subsequently
+> rejected (notably transition-system counts, covariance signs, and parser scope).
+> Use the [Round 3 independent ledger](../INDEX-ROUND3.md#independent-review)
+> for current verdicts; original statements below are retained for traceability.
+
 - **Type:** review intake (not yet an `AUD-V-*` record; each item must be closed
   by a formal audit record from route V and by record status changes)
 - **Received:** 2026-12-02, from the user as "第一轮数学审查反馈"

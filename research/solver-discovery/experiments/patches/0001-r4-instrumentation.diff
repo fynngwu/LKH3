@@ -1,0 +1,98 @@
+diff -ru -x OBJ -x '*.o' vendor/lkh3-official/SRC/FindTour.c vendor/builds/r4-src/SRC/FindTour.c
+--- vendor/lkh3-official/SRC/FindTour.c	2026-11-27 17:55:03.363623467 +0800
++++ vendor/builds/r4-src/SRC/FindTour.c	2026-12-02 17:44:51.505963785 +0800
+@@ -79,6 +79,23 @@
+             NodeSet[Dimension].Next = &NodeSet[1];
+             Cost = MergeWithTour();
+         }
++        /* R4 instrumentation: one record per completed trial (default off) */
++        if (R4TrialFileName) {
++            if (!R4TrialFile) {
++                R4TrialFile = fopen(R4TrialFileName, "w");
++                if (R4TrialFile)
++                    fprintf(R4TrialFile,
++                            "trial,time_s,cost,penalty,improved,prec\n");
++            }
++            if (R4TrialFile) {
++                fprintf(R4TrialFile, "%d,%.6f,%ld,%ld,%d,%d\n",
++                        Trial, GetTime() - StartTime,
++                        (long) Cost,
++                        (long) CurrentPenalty,
++                        (Cost < BetterCost ? 1 : 0), (int) Precision);
++                fflush(R4TrialFile);
++            }
++        }
+         if (CurrentPenalty < BetterPenalty ||
+             (CurrentPenalty == BetterPenalty && Cost < BetterCost)) {
+             if (TraceLevel >= 1) {
+@@ -146,6 +163,7 @@
+         Trial = MaxTrials;
+     ResetCandidateSet();
+     CurrentPenalty = BetterPenalty;
++    if (R4TrialFile) { fclose(R4TrialFile); R4TrialFile = 0; }
+     return BetterCost;
+ }
+ 
+diff -ru -x OBJ -x '*.o' vendor/lkh3-official/SRC/INCLUDE/LKH.h vendor/builds/r4-src/SRC/INCLUDE/LKH.h
+--- vendor/lkh3-official/SRC/INCLUDE/LKH.h	2026-11-27 19:24:27.238560045 +0800
++++ vendor/builds/r4-src/SRC/INCLUDE/LKH.h	2026-12-02 17:42:12.323041721 +0800
+@@ -473,6 +473,12 @@
+                    output. The higher the value is the more 
+                    information is given */
+ extern int Trial;                     /* Ordinal number of the current trial */
++
++/* ---- Round-4 instrumentation (all default-off; see research/solver-discovery/experiments/INSTRUMENTS.md) ---- */
++extern char *R4TrialFileName;   /* R4_TRIAL_FILE: per-trial CSV, written as trials complete */
++extern char *R4CandFileName;    /* R4_CAND_FILE: candidate list dump (one line per node) */
++extern FILE *R4TrialFile;
++extern int R4TrialLogTours;     /* R4_TRIAL_TOURS: also log the trial's tour (node ids) */
+ extern GainType TSPTW_CurrentMakespanCost;
+ extern int TSPTW_Makespan;
+ 
+diff -ru -x OBJ -x '*.o' vendor/lkh3-official/SRC/LKH.c vendor/builds/r4-src/SRC/LKH.c
+--- vendor/lkh3-official/SRC/LKH.c	2026-11-29 21:51:38.860272677 +0800
++++ vendor/builds/r4-src/SRC/LKH.c	2026-12-02 17:43:14.173315533 +0800
+@@ -148,6 +148,12 @@
+                    output. The higher the value is the more 
+                    information is given */
+ int Trial;                     /* Ordinal number of the current trial */
++
++/* ---- Round-4 instrumentation (default off) ---- */
++char *R4TrialFileName;
++char *R4CandFileName;
++FILE *R4TrialFile;
++int R4TrialLogTours;
+ GainType TSPTW_CurrentMakespanCost;
+ int TSPTW_Makespan;
+ 
+diff -ru -x OBJ -x '*.o' vendor/lkh3-official/SRC/ReadParameters.c vendor/builds/r4-src/SRC/ReadParameters.c
+--- vendor/lkh3-official/SRC/ReadParameters.c	2026-11-27 17:55:03.367845025 +0800
++++ vendor/builds/r4-src/SRC/ReadParameters.c	2026-12-02 17:42:12.323671718 +0800
+@@ -555,6 +555,10 @@
+     SubsequentPatching = 1;
+     TimeLimit = DBL_MAX;
+     TraceLevel = 1;
++    R4TrialFileName = 0;
++    R4CandFileName = 0;
++    R4TrialFile = 0;
++    R4TrialLogTours = 0;
+     TSPTW_Makespan = 0;
+ 
+     if (ParameterFileName) {
+@@ -1129,6 +1133,16 @@
+         } else if (!strcmp(Keyword, "TOUR_FILE")) {
+             if (!(TourFileName = GetFileName(0)))
+                 eprintf("TOUR_FILE: string expected");
++        } else if (!strcmp(Keyword, "R4_TRIAL_FILE")) {
++            if (!(R4TrialFileName = GetFileName(0)))
++                eprintf("R4_TRIAL_FILE: string expected");
++        } else if (!strcmp(Keyword, "R4_CAND_FILE")) {
++            if (!(R4CandFileName = GetFileName(0)))
++                eprintf("R4_CAND_FILE: string expected");
++        } else if (!strcmp(Keyword, "R4_TRIAL_TOURS")) {
++            if (!(Token = strtok(0, Delimiters)) ||
++                !sscanf(Token, "%d", &R4TrialLogTours))
++                eprintf("R4_TRIAL_TOURS: integer expected");
+         } else if (!strcmp(Keyword, "TRACE_LEVEL")) {
+             if (!(Token = strtok(0, Delimiters)) ||
+                 !sscanf(Token, "%d", &TraceLevel))

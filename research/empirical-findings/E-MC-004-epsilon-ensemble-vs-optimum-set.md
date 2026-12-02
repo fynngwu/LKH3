@@ -1,154 +1,102 @@
-# E-MC-004 — Do ε-near-optimal ensembles behave like (A) or like (B)? The single-optimum bias, quantified
+# E-MC-004 — Edge mass outside optimal support in uniform epsilon bands
 
 - **Type:** Empirical Finding
 - **Route:** M-C
-- **Owner:** struct-stats (route-mc)
+- **Owner:** struct-stats (historical); agent-7 (Round 3 correction)
 - **Date:** 2026-12-02
-- **Status:** numerically-supported — exact enumeration of NO(I, ε) at n ≤ 12
-- **Strength:** exact (small n), numerical (interpretation)
-- **Provenance:** [ORIGINAL] measurement
-- **Review:** addresses EXT1-04 ("how local decisions affect global optimality";
-  single-optimum claims demoted)
-- **Dependencies:** D-MC-001 ((A)/(B)/(C)/(D)); E-MC-003 (the exact (A)
-  baseline); E-MC-002 (the (B)/(D) side)
+- **Status:** numerically-supported (finite design; solver extrapolation withdrawn)
+- **Strength:** numerical
+- **Provenance:** [ORIGINAL] historical enumeration, compact Round 3 recount
+- **Review:** unreviewed
+- **Dependencies:** D-MC-002; E-MC-003; E-MC-008
 
-## Question
+## Statement
 
-D-MC-001 defines (A) = Uniform(OPT(I)) and warns that a near-optimal
-ensemble (LKH runs at a budget) is a (B)/(D) object. The question this record
-settles at enumerable n: **how far off is an ε-band ensemble from (A), and in
-which direction?**
+For the finite E-MC-003 design, let $p_e^0$ be the uniform optimum marginal and
+$P_0(\epsilon)=n^{-1}\sum_{e:p_e^0=0}P_{U_\epsilon}(e\in T)$, the fraction of
+edge-occurrences in the **uniform full band** outside all optimal tours.
+Recorded absolute widths are `round(0.01 L*)` and `round(0.02 L*)` (not ceilings).
 
-## Design
+| Active family | $P_0$ at 1%, median [range] | $P_0$ at 2%, median [range] |
+|---|---:|---:|
+| uniform | 0 [0, 27.5]% | 11.1 [0, 33.0]% |
+| clustered | 29.2 [2.3, 47.2]% | 39.2 [12.5, 52.0]% |
+| jittered grid | 0% | 14.8 [0, 16.7]% |
+| grid, `tie_rich`, convex, circle | 0% | 0% |
 
-For every instance of E-MC-003's grid (7 families × n = 6..12 × 3 seeds) and
-ε ∈ {⌈1 % L*⌉, ⌈2 % L*⌉} we enumerate NO(I, ε) **exactly** and compute:
+Grid, `tie_rich`, convex and circle have unchanged tour counts at both recorded
+widths, so equality of bands with OPT follows by nesting. Uniform has growing
+bands in some rows already at the first width. No conclusion about LKH weighting.
 
-- `m_ε` = |NO(I, ε)|;
-- **P0(ε)** = (edge-occurrences of the band that lie on an edge absent from
-  every optimal tour) / (n · m_ε). This is the fraction of the ε-ensemble's
-  mass sitting on edges with p_e = 0. P0(0) = 0 by construction;
-- Δ(ε) = H_marg − ln m_ε (entropy gap vs the *band*).
+## Assumptions
 
-## Result 1 — P0 at ε = 1 % / 2 %, by family (median over rows, range)
+111 active E3 rows, symmetric nearest-integer Euclidean cost, undirected cycles,
+$n\le12$, no reported truncation. Percentages summarize this fixed design,
+not population estimates.
 
-| family | m_ε (median) | P0(1 %) | P0(2 %) |
-|---|---|---|---|
-| uniform | 1 | 0.00 % [0, 27.5] | 11.1 % [0, 33.0] |
-| jittered grid | 1–3 | 0.00 % | 0–17 % |
-| clustered | **23** | **29.2 % [2.3, 47.2]** | **39.2 % [19.2, 52.0]** |
-| grid (3×3) | 8 | 0.00 % | 0.00 % |
-| convex | 1 | 0.00 % | 0.00 % |
-| circle | 1 | 0.00 % | 0.00 % |
-| att532 lattice | 64 | 0.00 % | 0.00 % |
+## Motivation
 
-**Clustered instances are the decisive case.** There, a 1 % relax-and-reexact
-band contains ~30 % (up to 47 %) of its edge-occurrences on edges that **no**
-optimal tour uses; at 2 % it is ~40 % (up to 52 %). On the tie-rich grids and
-lattices the 1 % band is *exactly* OPT(I) (m_ε = m_0, P0 = 0), so no
-ε-relaxation tells (A) apart from a slightly larger ε there.
+A small cost tolerance does not ensure that the uniform band matches uniform
+OPT in edge support or weights. It also does not make it a solver law.
 
-## Result 2 — Which limit does the ε-ensemble approach?
+## Derivation
 
-Three regimes, established by the numbers above:
-
-1. **ε → 0 limit = (A) exactly.** At ε = 0 the ensemble *is* OPT(I) and P0 = 0.
-   So the family {NO(I, ε)} interpolates between (A) at ε = 0 and a much larger
-   set as ε grows.
-2. **Small ε on tie-rich geometry = still (A)-like.** grid/att532 at 1 % (and
-   even 2 %): the band does not grow (m_ε = m_0), P0 = 0. The ε-ensemble behaves
-   *like (A)* here because it *is* (A).
-3. **Small ε on clustered geometry = (B)-like immediately.** At 1 % the band
-   already has ~50× more tours than OPT and a third of its edges have p_e = 0.
-   A sampler from NO(I, ε) that is not uniform on OPT(I) — and any real solver
-   is not — will report 0.3–0.5 of its edges as "frequent" when their (A)-mass
-   is exactly 0.
-
-So: **the ε-ensemble behaves like (A) only where it coincides with (A); the
-moment it grows, on clustered data, it acquires (B)'s characteristic failure —
-mass on p_e = 0 edges — within the first 1 % of cost.** Uniform/convex/circle
-at n ≤ 12 need 2 % before the same happens (P0 up to 33 %), because their band
-grows late (m_ε = 1 up to 1 %).
-
-## Result 3 — The single-optimum bias is exactly P0-type, and it does not
-   vanish with more runs
-
-For the LKH ensembles of E-MC-002:
-
-- **consensus regime** (u1k, c1k, 10/10 identical): the empirical measure (D) is
-  a point mass, i.e. (B) ≈ (C) = δ_{T0}. Its P0-analogue is
-  "(n − |edges shared with OPT|)/n", which is 0 only if T0 is optimal;
-- **u5k (θ = 90 s)**: mean pairwise symdiff 273/5000, cost spread 0.037 % —
-  already ≥ the 1 % band we measured, so the ε-experiment's clustered case is
-  the relevant one, and it says: **expect ~30 % of near-optimal-ensemble edges
-  in no optimal tour**;
-- **eil101** (all runs optimal, tours differ): here (B) ⊆ OPT(I) and P0 = 0 —
-  the ε-ensemble and (A) agree in support; the difference is only in the
-  weights among OPT(I), which E-MC-005 addresses.
-
-**Consequence for the single-optimum claim**: the bias of using one reference
-optimum (C) instead of (A) is *not* reduced by running the solver more times;
-it is reduced only by having p_e ≈ 0 edges correctly excluded — and an
-ensemble that is 0.04 % off OPT (u5k) can already contain them.
-
-## Assumptions / metric
-
-Integer-rounded Euclidean distances (as E-MC-003); tie structure is therefore
-partly engineered (grid/lattice). ε is relative to L* of the rounded matrix.
-n ≤ 12, exhaustive. Nothing here is a claim at n ≥ 1000; see *Scope warning*.
+Count all edges in the band tours not in the union of OPT edge sets, divide by
+$n\,|\mathrm{NO}(I,\epsilon)|$. $P_0(0)=0$ and if $P_0(\epsilon)>0$ then some
+nonoptimal tour contains a nonoptimal-support edge. The converse need not hold:
+in the strict metric on four vertices with one edge of weight 2 and all others
+of weight 3, the two optimum tours of cost 11 cover all six edges. The third
+costs 12, so $U_1\ne U_0$ even though $P_0(1)=0$. No weighting transfer from
+$U_\epsilon$ follows for a differently weighted law supported in the band.
 
 ## Evidence
 
-- `research/routes/MC/artifacts/E3-*.json`: per-row `stats[eps]` with
-  `band_edge_p0_fraction`, `m`, `entropy_gap`, `n_band_edges_in_no_opt_tour`.
-- Code: `tsp/analysis/struct/mc_ensemble.py` (`analyze`, `run_grid`).
-- Reproduce:
-  `taskset -c 10 .venv/bin/python tsp/analysis/struct/mc_ensemble.py --families clustered --n 6 12 --seeds 3 --eps-rel 0.01 0.02 --json OUT.json`
+[Active E3 artifacts](../routes/MC/artifacts/), independently summarized in
+[E-MC-008](E-MC-008-round3-overlap-recheck.md) and the [Round 3 artifact](../routes/MC/artifacts/round3-mc-exact.json).
+No new solver runs. Raw historical family distributions are not republished.
 
 ## Counterexamples
 
-- "An ensemble that is within 1 % of OPT is a good proxy for the optimum set"
-  — refuted on clustered instances (P0 ≈ 30 %). It is a **good cost proxy** and
-  a **bad set proxy**; the two must not be conflated.
-- "More runs fix the single-optimum bias" — refuted: at u1k 10/10 identical the
-  (D) limit *is* (C).
+Finite clustered rows witness positive mass on nonoptimal-support edges despite
+small cost tolerance. A constant pair-overlap or low-order marginal match
+between laws would not by itself validate a model; see
+[T-MC-001](../theorems/T-MC-001-low-order-ensemble-identifiability.md) for scope.
 
 ## Status
 
-numerically-supported, exact small-n, 2026-12-02.
-
-## Scope warning (what does NOT transfer)
-
-P0 values are computed with a *uniform* law on NO(I, ε). A real solver's law on
-NO(I, ε) is not uniform, so the numbers above bound the *support* disagreement
-(which edges have (A)-mass 0 but band-mass > 0), not the solver's own
-probabilities. Transfer to n ≥ 1000 requires assuming (i) the solver's output
-lies in NO(I, ε) for the measured relative ε, and (ii) a model for its
-weighting — neither is established here.
+Numerically-supported exact-band summaries, 2026-12-02 Round 3 scope correction.
 
 ## Dependencies
 
-D-MC-001; E-MC-003 (exact (A) rows); E-MC-002 ((B)/(D) ensembles).
+[D-MC-002](../definitions/D-MC-002-band-boltzmann-and-observed-laws.md),
+[E-MC-003](E-MC-003-exact-optimal-ensemble.md),
+[E-MC-008](E-MC-008-round3-overlap-recheck.md).
 
 ## Implications
 
-- Edge-confidence / candidate-set filters built on near-optimal ensembles must
-  exclude p_e = 0 edges by an (A)-level argument (exact at small n, geometric or
-  dual in general), not by frequency in an ensemble: at 1 % on clustered data,
-  a third of ensemble mass sits on such edges.
-- For recombination: pooling ε-bands adds tours, but 30 % of the new edges are
-  wrong in the (A) sense — a reason elite pools diverge in support, not only in
-  weight.
+Edge frequency in a near-optimal band is not a certificate of optimal edge
+membership. Support disagreements do not transfer to LKH probabilities.
 
 ## Open Questions
 
-1. Is there an instance-family law P0(ε) ≈ a(family)·ε^b at fixed n, with b
-   smaller on uniform and larger on clustered geometry?
-2. Does the transition ε*(n) (where P0 > 0 first) scale like the minimum
-   difference between edge-swap costs, i.e. exponentially small in n?
-3. Can an (A)-level filter (M-B Delaunay/Gabriel-type, M-E α-nearness) be shown
-   to exclude exactly the P0 edges on clustered instances without enumerating?
+Use separate dev/validation instance sets to test whether cost-conditioned solver
+weights agree with $U_\epsilon$ on predeclared edge-pair or module events.
+
+## Correction history
+
+- **2026-12-02, Round 3.** Remove “att532 lattice | 64 | 0.00 % | 0.00 %” and
+  “grid/att532 at 1 % (and even 2 %)”: the historical family was 1-D and its
+  21 E3 rows are void as 2-D claims. Replacements: [L-MC-003](../lemmas/L-MC-003-exact-collinear-ensemble.md)
+  and [E-MC-008](E-MC-008-round3-overlap-recheck.md), including active `tie_rich`.
+- **2026-12-02, Round 3.** Withdraw “Small ε on clustered geometry = (B)-like
+  immediately” and “cost spread 0.037 % — already ≥ the 1 % band”. A spread
+  across observed runs is not an optimality gap, and 0.037% is less than 1%.
+  The “expect ~30 %” transfer to u5k, and “is 0 only if T0 is optimal” for the
+  support statistic, are not justified. Use [D-MC-002](../definitions/D-MC-002-band-boltzmann-and-observed-laws.md)
+  for distinct laws and [E-MC-008](E-MC-008-round3-overlap-recheck.md) for the
+  limited artifact summary. The “⌈1 % L*⌉, ⌈2 % L*⌉” conventions and old
+  clustered 2% range were also corrected from the tracked data.
 
 ## Review Notes
 
-(vacant — for V)
+Pending V.

@@ -1,10 +1,12 @@
 # C-MF-002 — Replica overlap concentrates far above the random-tour null (backbone concentration)
 
+> **Round 3 disposition (2026-12-02):** (a)/(b) are not established beyond sample descriptions; (c) is not a support-size interpretation. Use [L-MF-001](<../lemmas/L-MF-001-occupation-entropy-and-overlap.md>) and [E-MF-004](<../empirical-findings/E-MF-004-marginal-vs-joint-entropy.md>).
+
 - **Type:** Conjecture
 - **Route:** M-F
 - **Owner:** math-inf
 - **Date:** 2026-12-01
-- **Status:** numerically-supported (one non-degenerate instance; degenerate on two others)
+- **Status:** conjecture (prior null/concentration interpretation withdrawn)
 - **Strength:** numerical
 - **Provenance:** [ORIGINAL] applies replica-overlap statistics to LKH tour ensembles; overlap/backbone phenomena in TSP heuristics are folklore-adjacent (classical, source to locate).
 - **Review:** unreviewed
@@ -56,3 +58,7 @@ D-MF-002, E-MF-001.
 
 ## Review Notes
 —
+
+## Correction history
+
+- **2026-12-02.** “expected q_null=2(n−1)/n²” and “binomial-type sampling noise” were mis-normalized/unsupported. Use complete-graph iid `2/(n−1)`; distinguish same-tour ties and off-diagonal run-index pairs. The ≥100× criterion is impossible at `n<201`. “A perfectly uniform K-member ensemble of distinct tours would still report N_eff ≈ K^{0.25…0.74}” conflated a ratio, an exponent and the wrong marginal. See [L-MF-001](<../lemmas/L-MF-001-occupation-entropy-and-overlap.md>), [E-MF-004](<../empirical-findings/E-MF-004-marginal-vs-joint-entropy.md>), [E-MF-008](<../empirical-findings/E-MF-008-heldout-score-and-gain-reaudit.md>); no unimodality, general concentration or support inference.

@@ -1,10 +1,12 @@
 # E-MF-001 — Measured improvement hazard (non-stationary) and replica overlap (concentrated) in LKH-3 traces
 
+> **Round 3 disposition (2026-12-02):** Do not cite hazard, at-risk, or score items 1–2/4 below as evidence. Overlap statements use a legacy null. See [E-MF-007](<../empirical-findings/E-MF-007-lkh-trace-contract-reaudit.md>), [E-MF-008](<../empirical-findings/E-MF-008-heldout-score-and-gain-reaudit.md>), [L-MF-001](<../lemmas/L-MF-001-occupation-entropy-and-overlap.md>).
+
 - **Type:** Empirical Finding
 - **Route:** M-F
 - **Owner:** math-inf
 - **Date:** 2026-12-01
-- **Status:** numerically-supported
+- **Status:** numerically-supported (historical item 3 sample descriptions only; 1–2 and timing inference withdrawn)
 - **Strength:** numerical
 - **Provenance:** [ORIGINAL] measurements in this programme; instruments and hazard/overlap concepts classical (source to locate).
 - **Review:** unreviewed
@@ -54,3 +56,7 @@ D-MF-001, D-MF-002; supports C-MF-001, C-MF-002.
 
 ## Review Notes
 —
+
+## Correction history
+
+- **2026-12-02.** “Total decline ≈3 orders of magnitude” and “0.0342 nats; trial-index-binned hazard 0.0167 nats (−51%)” are withdrawn; derived denominator/provenance is unresolved. “apparent held-out log-loss (−4.4)” used same-trial leakage and is not NLL. “anomaly undiagnosed” is not evidence of an anomalous early stop at the configured/default trial cap. [E-MF-007](<../empirical-findings/E-MF-007-lkh-trace-contract-reaudit.md>) and [E-MF-008](<../empirical-findings/E-MF-008-heldout-score-and-gain-reaudit.md>) replace the instrument and score interpretation without reinstating the old tables; “effective number of solutions” needs the proxy/empirical-law caveats and corrected overlap null in [L-MF-001](<../lemmas/L-MF-001-occupation-entropy-and-overlap.md>).

@@ -1,10 +1,12 @@
 # E-MF-002 — LKH-3 trial traces: what TRACE_LEVEL actually emits, and a decoder validated against `Trials.min` (instrument correction; block-1/2 hazard numbers are invalid)
 
+> **Round 3 disposition (2026-12-02):** Retained and fresh logs contradict the line-grammar/no-first-trial and censoring diagnosis below. Use [E-MF-007](<../empirical-findings/E-MF-007-lkh-trace-contract-reaudit.md>); counts alone do not validate a complete fixed horizon.
+
 - **Type:** Empirical Finding (instrument qualification)
 - **Route:** M-F
 - **Owner:** route-mf (permanent M-F owner, session 2026-12-01)
 - **Date:** 2026-12-01
-- **Status:** numerically-supported (controlled-experiment verified)
+- **Status:** refuted (original line grammar and blanket acceptance test; scoped raw extraction still usable)
 - **Strength:** numerical
 - **Provenance:** [ORIGINAL] (LKH-3 behaviour established here by controlled runs; the `MAX_TRIALS` default and the `FindTour`/`StatusReport` print sites are in the vendored source `vendor/lkh3-official/SRC/`).
 - **Review:** unreviewed
@@ -169,3 +171,7 @@ unsupported**; their recomputation from raw logs is the next step.
 ## Review Notes
 
 —
+
+## Correction history
+
+- **2026-12-02.** “LKH does not emit the two spaces for non-improving trials”, “trial 1 has no ordinal line in the first run”, and “r = D + 1” fail on the retained/tested build. `r` is `Trial`, and u1k/1 yields 996 flats and 4 stars for `gen_traces`; `haz2_run` misses the *stars*. “the run was killed by TIME_LIMIT mid-trial” fails for pcb3038/1 (check before the next trial; 655 completed vs summary 656). “the number of ordinal-carrying lines equals Trials.min” needs verified complete fixed-T mode, not just trace level. See [E-MF-007](<../empirical-findings/E-MF-007-lkh-trace-contract-reaudit.md>) for replacement gate and reproducible counts. Prior denial of block-1 hazard claims remains; derived artifact provenance is not restored.

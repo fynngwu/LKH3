@@ -32,6 +32,16 @@ generation_ledger.json, instances/, tours/, sources/);
 `tsp/analysis/tsplib/` (tsplib_lib.py, build_index.py, lkh_generate.py);
 `research/routes/DATA/REPORT.md`.
 
+## Round 3 — library not modified (2026-12-02)
+
+DATA was outside the ten active research routes. Lead recounted the existing
+library: 111 `.tsp` files, 22 `.tour` files, and 19 index rows marked verified
+out of 111. The extra files are not covered by the indexed verification count;
+no new claims of verification or optimality were made in this round. Next:
+rebuild and separately verify the three-file difference before changing the
+index. Keep reference tours in the offline analysis/evaluation path per the
+[protocol](../../algorithm_eval_protocol.md), never as test solver input.
+
 **Do not touch:** `data/raw/instances/**` (existing programme tree),
 `tsp/harness.py` (Lead-owned), `vendor/`.
 

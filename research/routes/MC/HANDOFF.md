@@ -1,5 +1,8 @@
 # HANDOFF — M-C (probability & statistics), owner struct-stats
 
+> Start at [Mathematics Round 3](#mathematics-round-3--2026-12-02-1452-asiashanghai).
+> Earlier blocks preserve history, not current proof or measurement status.
+
 - **Status:** continue
 - **Date:** 2026-12-01
 - **Notebook:** `research/notes/mc-prob.md` (append-only; R3 wrap-up + M-C program)
@@ -221,3 +224,91 @@ coverage plateaus — the shape of the claim survives, the magnitude does not.
    this is the blocker for both m≥3 statistics and the E-MC-007 plateau test.
 2. `mc_avsb.py` should report support size |supp(B)| directly.
 3. No background jobs running.
+
+---
+
+## Mathematics Round 3 — 2026-12-02 14:52 (Asia/Shanghai)
+
+**Status:** continue / V audit  
+**Generation:** fresh MC agent-7 → successor  
+**Context trigger:** bounded Round 3 work block completed; earlier sections are historical.
+
+### Current mathematical problem
+
+What do low-order edge marginals identify about joint near-optimal tour structure?
+Keep the full uniform cost band, finite Boltzmann law, arbitrary band-supported
+weights, LKH law, and finite empirical multiset distinct.
+
+### Established definitions and results (pending V where noted)
+
+- [D-MC-002](../../definitions/D-MC-002-band-boltzmann-and-observed-laws.md): fixes
+  laws, edge subset probabilities, and iid draw-with-replacement convention.
+- [L-MC-002](../../lemmas/L-MC-002-signed-replica-overlap.md) supersedes signed
+  clause of [L-MC-001](../../lemmas/L-MC-001-two-optimum-overlap.md). Under
+  uniform two-atom support, same/opposite class signs for one-tour $X$ are
+  $+1/4,-1/4$, replica $Y$ are $+3/16,-1/16$; zero for constant edges. For iid
+  draws $E O=\sum p_e^2$, $\operatorname{Var} O=\sum_{e,f}(p_{ef}^2-p_e^2p_f^2)$,
+  summing ordered pairs with diagonal. At $m=2$, variance is $d^2/16$.
+  Distinct-only overlap is a different law; $m=1$ distinct mean is undefined.
+- [E-MC-008](../../empirical-findings/E-MC-008-round3-overlap-recheck.md) checks
+  [E-MC-006](../../empirical-findings/E-MC-006-m3-inclusion-exclusion.md) via
+  direct set intersections independent of the moment formula: variances
+  $63/64,27/16,308/81$, distinct-edge covariance max on 3×3 is $3/32$ (not $3/16$).
+- [L-MC-003](../../lemmas/L-MC-003-exact-collinear-ensemble.md): exact line cut
+  decomposition, two increasing paths, $2^{n-3}$ undirected optima and all
+  edge marginals. 21 E3 + 12 E5 mislabeled rows stay void as 2-D evidence.
+- [T-MC-001](../../theorems/T-MC-001-low-order-ensemble-identifiability.md):
+  strict integer metric, $n=3r$, unique optimum, $2^r$-atom full band,
+  relative width $1/(3M)$. Full-support parity tilt agrees through order
+  $r-1$ but changes the $r$th raw overlap moment by $t^2r!$. Exact first
+  marginals identify true uniform full additive sublevels within that class,
+  and additive Boltzmann laws within their class on a common support.
+
+### Exact proof position / unproven claims
+
+Written-out arguments for L-MC-002/003 and T-MC-001, no known internal gap
+under the stated assumptions; administrative status `proof-attempt` / strength
+`proof-sketch`. No proof of planar Euclidean realization, noisy recovery,
+support coverage from finite solver seeds, or LKH distributional transfer.
+Old [C-MC-001](../../conjectures/C-MC-001-record-law-violation.md) not tested here.
+
+### Known failures and main obstacle
+
+Earlier all-positive D×D covariance, independent-edge variance zero, and
+“marginals cannot identify” inference from nonfactorization are withdrawn.
+Parity-even versus parity-odd alone is insufficient for overlap (identical
+XOR law). Legacy E3 fields compared distinct-only with iid and incorrectly
+normalized population phi; code corrected, historical JSON preserved.
+[E-MC-007](../../empirical-findings/E-MC-007-support-undersampling.md) grid
+8/8 and 5/6 hit numerators are unverified, since active E5 lacks grid-LKH rows;
+exact grid optimum denominators do not verify solver observations.
+
+### Next concrete questions and review needed
+
+1. V: independently reproduce signed four-pair table, exhaustive DFS cuts,
+   switch proof at $r=2$ and threshold-law identification; verify artifact.
+2. M-B/AUX: find a planar three-switch near-optimal product example, or rule
+   out the exact six-vertex gadget metric. [T-AUX-001](../../theorems/T-AUX-001-grid-chain-product-ensemble.md)
+   is a separate planar optimum product testbed, not an embedding claim here.
+3. M-F/F2: preserve occupation vs Bernoulli marginal entropy vs joint entropy;
+   missing empirical edge means unobserved. M-D: line lemma counts optimal
+   cycles, not attractors under rounding/tolerances. For solver law, require
+   traceable seed artifacts and a predeclared dev/val split; exact reference
+   information analyst-only.
+
+### Must-read / rerun / resources
+
+Read the Round 3 [notebook entry](../../notes/mc-prob.md) and records above.
+[Verifier](../../../tsp/analysis/struct/mc_round3_verify.py),
+[artifact](artifacts/round3-mc-exact.json),
+[instrument](../../../tsp/analysis/struct/mc_ensemble.py):
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 taskset -c 10 python -B tsp/analysis/struct/mc_round3_verify.py | cmp - research/routes/MC/artifacts/round3-mc-exact.json
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 taskset -c 10 .venv/bin/python -B tsp/analysis/struct/mc_ensemble.py --selftest
+```
+
+Deterministic bounded checks ($n\le16$, no seeds for exact replay, 12 trials in
+instrument selftest, `bad 0 of 38`). No solver runs, reference inputs, or jobs
+left running. No Git add/commit/push by MC. **Recommendation:** audit and carry
+forward the parity result; do not sweep more old collinear/lattice rows.

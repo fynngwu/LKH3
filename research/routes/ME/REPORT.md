@@ -3,7 +3,26 @@
 Owner: dual-lab. Date: 2026-12-01. Status: **active, first block**. Read with
 `research/routes/ME/HANDOFF.md`, `research/notes/me-dual.md`, and KB records.
 
-## 1. Established formal results (this block)
+**Historical snapshot only.** For current Round 3 scope, use the appended
+[handoff](HANDOFF.md#round-3--2026-12-02-asiasanghai) and the records below.
+The original results are kept in place for provenance, not relied on as
+established lemmas or confirmed experiments.
+
+## Correction history
+
+- 2026-12-02: “LKH's α is exactly the MST forcing sensitivity” is false
+  without qualifications. Use [L-ME-003](../../lemmas/L-ME-003-dense-lkh-chosen-root-alpha.md)
+  at the selected leaf/price and only for the plain dense code path.
+- 2026-12-02: “it computes `max_v L_v(π)` in the tested cases” cannot be used
+  as a characterization. It fails on [X-ME-003](../../counterexamples/X-ME-003-dense-lkh-not-best-root.md).
+- 2026-12-02: “334 of 320 optimal edges” has denominator 336 found in the
+  historical artifact; “LKH-α mean 0.964” was the MST proxy. Corrections
+  and scope: [X-ME-001](../../counterexamples/X-ME-001.md) and
+  [E-ME-001](../../empirical-findings/E-ME-001.md). The “O(1) per edge
+  after one 1-tree computation” query cost omits the path-max structure;
+  see [T-ME-002](../../theorems/T-ME-002.md).
+
+## 1. Original first-block summary (superseded; preserved as history)
 
 * **D-ME-001** (definition, proved-well-defined): symmetric TSP as a graph
   problem; transformed costs `r^π_ij = c_ij + π_i + π_j`; v-rooted 1-tree

@@ -1,10 +1,12 @@
 # C-MF-001 — The LKH improvement hazard is non-stationary but carries held-out predictive value
 
+> **Round 3 disposition (2026-12-02):** Prior support for (a)/(b) withdrawn and (c) remains open. The material below is historical, not evidence. [E-MF-007](<../empirical-findings/E-MF-007-lkh-trace-contract-reaudit.md>) and [E-MF-008](<../empirical-findings/E-MF-008-heldout-score-and-gain-reaudit.md>)
+
 - **Type:** Conjecture
 - **Route:** M-F
 - **Owner:** math-inf
 - **Date:** 2026-12-01
-- **Status:** numerically-supported (split-verified; not proved)
+- **Status:** conjecture (original evidence withdrawn)
 - **Strength:** numerical
 - **Provenance:** [ORIGINAL] specific statement; general heavy-tailed/non-stationary run-time phenomena are known in stochastic local search (classical, source to locate).
 - **Review:** unreviewed
@@ -48,3 +50,7 @@ D-MF-001, E-MF-001.
 
 ## Review Notes
 —
+
+## Correction history
+
+- **2026-12-02.** “Numerically supported (a),(b) on 2 dev instances, split-verified” and “mis-calibrate restart policies by >2×” are withdrawn. The old at-risk and score provenance is not adequate, even though the retained old `gen_traces` literals match these logs. [E-MF-007](<../empirical-findings/E-MF-007-lkh-trace-contract-reaudit.md>) replaces the instrument account and [E-MF-008](<../empirical-findings/E-MF-008-heldout-score-and-gain-reaudit.md>) audit the legacy forecast directions; they do not settle conditional independence in (c).
