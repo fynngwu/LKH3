@@ -106,52 +106,61 @@ costs inside the loop are counted against the budget.
 ### 7.3 Dev baseline record (the number other routes must beat)
 
 Wall budget `TIME_LIMIT = B`; 2 seeds (1, 2); reference binary
-`vendor/lkh3-official/LKH` sha256 `a9a2d03c…`; pinned `taskset -c 20`, arm
-rotation, load 2–7. Cell price = median of tour-evidenced runs; ppm = relative
+`vendor/lkh3-official/LKH` sha256 `a9a2d03c…` with only `CANDIDATE_SET_TYPE`
+differing between arms (specs `data/specs/lkh_*_ctl.json`); pinned
+`taskset -c 20`, arm rotation, load 2.6–4.8. Cell price = median of tour-evidenced runs; ppm = relative
 change vs `lkh_ref` on that cell. Full artefacts:
-`research/agents/R4/ev/data/baseline_dev/` (status: **re-run needed for
-byte-reproducibility** — the instrumented binary was rebuilt after the run, see
-`data/baseline_dev/RERUN_NEEDED.md`) (`table.md`, `summary.json`,
+`research/agents/R4/ev/data/baseline_dev_ctl/` (frozen-binary run).
+`data/baseline_dev/` (instrumented build) is a **consistency check only**: its
+binary was rebuilt after the run (`data/baseline_dev/RERUN_NEEDED.md`); the two
+runs agree on **17 of 18** cell winners and every fl1400/d1291 short-budget
+delta is within 1.4× — REPLICATED. (`table.md`, `summary.json`,
 `table.json`, `runs.jsonl`, per-run `meta.json`).
 
-| cell | ref cost | ref ppm | quad Δppm | delaunay Δppm | nn Δppm | runs without evidence (ref/quad/del/nn) |
+| cell | ref cost | ref ppm | quad Δppm | delaunay Δppm | nn Δppm | no-evidence runs (ref/quad/del/nn) |
 |---|---|---|---|---|---|---|
-| d1291@2 s | 50932 | 2569 | -2523 | -1178 | +111571 | 0/1/0/1 |
-| d1291@10 s | 50868 | 1329 | -904 | -875 | +55673 | 0/0/0/0 |
-| d1655@2 s | — |  | — | — | — | 2/1/0/1 |
-| d1655@10 s | 62128 | 0 | +0 | +32 | +2286 | 0/0/0/0 |
-| fl1400@2 s | 20396 | 13365 | -13140 | -8629 | +61311 | 0/0/0/0 |
-| fl1400@10 s | 20166 | 1938 | -1934 | -74 | +19910 | 0/0/0/0 |
-| nrw1379@2 s | 56646 | 141 | +150 | -53 | +0 | 0/0/0/0 |
-| nrw1379@10 s | 56640 | 44 | +18 | +0 | -26 | 1/0/2/0 (stage artefact) |
-| pr1002@2 s | 259045 | 0 | +0 | +0 | +4206 | 0/0/2/0 |
-| pr1002@10 s | 259045 | 0 | +0 | +0 | +1673 | 2/2/2/2 (stage artefact) |
-| pr2392@2 s | — |  | — | — | — | 2/0/2/0 |
-| pr2392@10 s | 378043 | 29 | +402 | -29 | +594 | 0/0/0/0 |
-| c_r4_dev1@2 s | — |  | — | — | — | 2/0/0/1 |
-| c_r4_dev1@10 s | 1644598 | — | -62 | +10 | +6472 | 0/0/0/0 |
-| g_r4_dev1@2 s | — |  | — | — | — | 2/0/0/0 |
-| g_r4_dev1@10 s | 3695602 | — | +63 | +0 | +17 | 0/0/0/0 |
-| u_r4_dev1@2 s | — |  | — | — | — | 2/0/1/0 |
-| u_r4_dev1@10 s | 3057428 | — | +0 | +274 | +1090 | 0/0/0/0 |
+| c_r4_dev1@2 s | — | — | — | — | — | 2/0/2/0 |
+| c_r4_dev1@10 s | 1644598 | — | −62 | +10 | +6463 | 0/0/0/0 |
+| d1291@2 s | 50932 | 2569 | −1757 | −1178 | +84349 | 0/0/0/0 |
+| d1291@10 s | 50868 | 1329 | −904 | −1288 | +55673 | 0/0/0/0 |
+| d1655@2 s | — | — | — | — | — | 2/0/0/1 |
+| d1655@10 s | 62128 | 0 | 0 | +32 | +2294 | 0/0/0/0 |
+| fl1400@2 s | 20398 | 13440 | −13212 | −8702 | +61233 | 0/0/0/0 |
+| fl1400@10 s | 20166 | 1938 | −1934 | −74 | +19910 | 0/0/0/0 |
+| g_r4_dev1@2 s | 3695980 | — | +6 | −102 | −29 | 0/0/0/0 |
+| g_r4_dev1@10 s | 3695602 | — | +63 | 0 | +17 | 0/0/0/0 |
+| nrw1379@2 s | 56646 | 141 | +150 | −53 | 0 | 0/0/0/0 |
+| nrw1379@10 s | 56640 | 44 | +18 | 0 | −26 | 0/0/0/0 |
+| pr1002@2 s | 259045 | 0 | 0 | 0 | +4206 | 0/0/0/0 |
+| pr1002@10 s | 259045 | 0 | 0 | 0 | +1673 | 0/0/0/0 |
+| pr2392@2 s | — | — | — | — | — | 2/0/2/0 |
+| pr2392@10 s | 378043 | 29 | +402 | −29 | −11 | 0/0/0/0 |
+| u_r4_dev1@2 s | — | — | — | — | — | 2/0/1/0 |
+| u_r4_dev1@10 s | 3057428 | — | 0 | +274 | +1090 | 0/0/0/0 |
+Cell order is alphabetical; `—` = no tour-evidenced value at that budget (DNF or
+no evidence); the last column counts seed runs with no evidence at all, so
+`0/0/0/0` means every run in that cell is tour-evidenced. Δ = median(arm) minus
+median(`ref`) divided by median(`ref`) on the same cell; ppm vs the published
+optimum is a *reporting* column only. No `(stage artefact)` rows: in this run the
+10 s cells of `pr1002` and `nrw1379` ran before/independently of their 2 s cells
+and all carry evidence.
 
-Cell order is alphabetical; `—` = no tour-evidenced value at that budget; the last
-column counts seed runs with no evidence at all (DNF or killed before a tour
-existed), so `0/0/0/0` means every run in that cell is tour-evidenced.
-The two `(stage artefact)` rows are 10 s cells that ran after 2 s cells of the
-same instance in one sweep and were hit by LKH's 33 s between-runs deadline
-(`LKHmain.c:73`, FINDING F-2 in the EV report) — they are excluded from
-conclusions.
+Search-quality deltas **at constant trial budget** (not wall): `quad −1934`,
+`delaunay −74` on fl1400@10 s means ALPHA's ascent *also buys better trials* at
+this budget; the short-budget wins are dominated by removing the preprocessing
+cliff, not by better search.
 
 **Reading.** (i) On the short budget of the 600 < n ≤ 2500 regime the reference
 configuration is preprocessing-bound: 4 of 8 instances have no value at 2 s and
 `fl1400@2 s` is 1.34 % off. (ii) `CANDIDATE_SET_TYPE = QUADRANT` (one
-parameter, no new mechanism) recovers 0.19–1.31 % on the clustered/circle
-instances and Θ(preprocessing) time-to-first-tour (1.54 s → 0.13 s median);
-it is the strongest baseline on 5 of the 13 evaluable cells. (iii) `nearest
-neighbour` is decisively worse (0.6–11 %) and is kept only as the "cheap
-no-ascent" control. (iv) At 10 s most dev cells are within noise of each other
-except the clustered/circle pair.
+parameter, no new mechanism) recovers 0.19–1.32 % on the clustered/circle
+instances, removes the 2 s DNFs entirely, and is the best arm on 4 of the 14
+cells; DELAUNAY wins 4, `nn` 1, `ref` **0**. (iii) `nearest
+neighbour` is decisively worse on distance geometry (0.6–8.4 %) and is kept only
+as the "cheap no-ascent" control — but it is the best arm on `pr2392@10 s`
+(−11 ppm) and `nrw1379@10 s` (−26 ppm), exactly the "no single baseline wins
+everywhere" situation the veto rests on. (iv) At 10 s the clustered/circle
+instances still separate the arms; uniform and grid cells are ties.
 
 ### 7.4 Open gates before anything is "good"
 

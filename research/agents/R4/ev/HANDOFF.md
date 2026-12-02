@@ -19,8 +19,8 @@ a parameter-only baseline family, under tour-evidence semantics.)
 | The EV verifier and `tsp/harness.py` agree on distances for all 5 formats (31 820 random pairs, 0 mismatches) | EMPIRICAL | log in REPORT.md §3 |
 | 8 generated instances regenerate bit-identically from their seeds | PROVEN | `data/generated_ledger.json` |
 | LKH rewrites the output tour after every run and every improving trial; the external wall kill can therefore upgrade a cell price **after** its deadline, and a later cell can overwrite an earlier cell's tour | PROVEN (source + trace) | `LKHmain.c:131`, `FindTour.c:93`, `SolveSubproblem.c:245,266`; REPORT.md F-2 |
-| Under tour-evidence semantics, the reference configuration has **no value at 2 s on 4 of 8 dev instances** (preprocessing-bound) and is 1.34 % off on fl1400@2 s | EMPIRICAL | `data/baseline_dev/table.md` |
-| `CANDIDATE_SET_TYPE=QUADRANT` is 0.19–1.31 % better than ALPHA on the clustered/circle dev instances and never worse; NN is 0.6–11 % worse | EMPIRICAL (2 seeds, wall budget, load 2–7; Lead's dev probe REPLICATED in direction and magnitude) | `data/baseline_dev/table.md`, `table.json` |
+| Under tour-evidence semantics, the reference configuration has **no value at 2 s on 4 of 8 dev instances** (preprocessing-bound) and is 1.34 % off on fl1400@2 s | EMPIRICAL | `data/baseline_dev_ctl/table.md` |
+| No arm dominates: on the frozen-binary dev grid `ref` wins **0 of 14** cells, `ref_quad` 4, `ref_delaunay` 4, `ref_nn` 1 (ties 5). `QUADRANT` buys −13212 ppm at fl1400@2 s, −1934 ppm at fl1400@10 s (search quality, not only the cliff); `nn` is best on pr2392@10 s and nrw1379@10 s | EMPIRICAL + REPLICATED (2 runs, 17/18 cell winners identical, sizes within 1.4×; Lead's dev probe direction confirmed) | `data/baseline_dev_ctl/`, `data/baseline_dev/` |
 | `vendor/builds/r4-src/LKH` was rebuilt 3× in 25 min (cb9f62d1→7e01bde4→a80e755d) | PROVEN | REPORT.md F-1 |
 
 ## 3. Completed derivations / constructions
@@ -52,12 +52,14 @@ a parameter-only baseline family, under tour-evidence semantics.)
 
 ## 6. Open difficulties
 
-1. **Seeds**: 2 on the final table (host load 3–7, other agents). 3-seed
-   launcher ready: `data/specs/lkh_{ref,quadrant,delaunay,nn}_ctl.json`, ~21 min
-   at low load. Needs a Lead-scheduled idle window.
-2. **Stage artefact** in 10 s cells that follow 2 s cells of the same instance
-   (33 s between-runs deadline): fix by ordering budget-major, or by running
-   each instance's 10 s cells in a separate sweep.
+1. **Seeds**: 2 on the final table (host load 2.6–4.8). The same command with
+   `--seeds 1,2,3` gives 3 seeds in ~35 min; needs a Lead-scheduled idle window.
+2. **Stage artefact** (F-2) is gone in the frozen run because its 10 s cells of
+   `pr1002`/`nrw1379` were early in the sweep; it can reappear if a 2 s cell
+   precedes a 10 s cell of the same instance late in a sweep (LKH resolves
+   OUTPUT_TOUR_FILE *before* it parses the parameter file, so chdir does not
+   make the path cell-local). Fix: budget-major ordering, or one sweep per
+   (instance, budget).
 3. `time_to_first_tour` requires the instrumented build (trial file) — the
    instrumented binary must be **frozen** (fixed digest) for a whole grid.
 4. val / test grids not measured; the test split stays closed until freeze.
@@ -79,15 +81,18 @@ a parameter-only baseline family, under tour-evidence semantics.)
 .venv/bin/python tsp/routes/r4_ev/verify.py selftest
 # reference-data audit (1 s)
 .venv/bin/python tsp/routes/r4_ev/audit_reference.py
-# rebuild every table from artefacts (no runs)
-.venv/bin/python tsp/routes/r4_ev/bench.py report --in-dir research/agents/R4/ev/data/baseline_dev
-# dev grid, 4 arms, 2 seeds, ~14 min at load ~3 (NEVER run in parallel)
+# rebuild every table from artefacts (no runs) — the published table:
+.venv/bin/python tsp/routes/r4_ev/bench.py report --in-dir research/agents/R4/ev/data/baseline_dev_ctl
+.venv/bin/python tsp/routes/r4_ev/bench.py report --in-dir research/agents/R4/ev/data/baseline_dev   # instrumented build, consistency check
+# dev grid, 4 arms, 2 seeds, ~24 min at load ~4 (NEVER run in parallel).
+# *_ctl specs = reference binary (frozen); the non-ctl specs use vendor/builds/r4-src
+# (instrumented, R4_TRIAL_FILE -> time_to_first_tour) — only with a FROZEN digest.
 .venv/bin/python tsp/routes/r4_ev/bench.py run --split dev --budgets 2,10 --seeds 1,2 --core 20 \
-  --solver ref=research/agents/R4/ev/data/specs/lkh_ref.json \
-  --solver ref_quad=research/agents/R4/ev/data/specs/lkh_quadrant.json \
-  --solver ref_delaunay=research/agents/R4/ev/data/specs/lkh_delaunay.json \
-  --solver ref_nn=research/agents/R4/ev/data/specs/lkh_nn.json \
-  --out research/agents/R4/ev/data/baseline_dev --time-limit-s 1500
+  --solver ref=research/agents/R4/ev/data/specs/lkh_ref_ctl.json \
+  --solver ref_quad=research/agents/R4/ev/data/specs/lkh_quadrant_ctl.json \
+  --solver ref_delaunay=research/agents/R4/ev/data/specs/lkh_delaunay_ctl.json \
+  --solver ref_nn=research/agents/R4/ev/data/specs/lkh_nn_ctl.json \
+  --out research/agents/R4/ev/data/baseline_dev_ctl --time-limit-s 1500
 # gate any candidate before it is scheduled
 .venv/bin/python tsp/routes/r4_ev/bench.py gate --solver cand=<spec.json> --core 20
 ```

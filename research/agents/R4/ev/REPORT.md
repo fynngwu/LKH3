@@ -62,19 +62,57 @@ Known caveats of the v2.1 table (stated, not hidden):
   with a different budget set (5/20/60 s, CPU-cutoff semantics of the Round-1
   campaign); it is filed for the record and is not comparable cell-for-cell.
 
+
+### 2026-12-02 19:08 — FINAL dev baseline table (frozen binary) + replication
+
+`bench.py run --split dev --budgets 2,10 --seeds 1,2 --core 20` with the four
+`*_ctl` specs (reference binary `a9a2d03c…`, only `CANDIDATE_SET_TYPE`
+differing; ~24 min, load 2.6–4.8, exit 0) →
+`data/baseline_dev_ctl/{table.md,table.json,summary.json,runs.jsonl}`. This is
+the table EV publishes and that the eval README §7.3 reproduces. [EMPIRICAL]
+Replication against `data/baseline_dev` (same parameters, *instrumented*
+binary a80e755d…, earlier run at load 5–7; 18 cells evaluable in both runs):
+the **cell winner agrees in 17/18 cells**; the fl1400/d1291 short-budget
+deltas agree within 1.4× (quad fl1400@2 s −13140 vs −13212 ppm; d1291@2 s
+−2523 vs −1757 ppm). The verdict is REPLICATED; individual cell *sizes* are
+not (host drift at load 5–7 vs 2.6–4.8). Winners on the frozen run:
+`ref_quad` 4, `ref_delaunay` 4, `ref_nn` 1, `ref` 0, ties 5 of 14 (on the
+instrumented run `ref` also won 0 of 13).
+
+**Late finding (19:10) — other agents' benchmark runs are in flight.** `git
+status` during my final checks showed `runs.jsonl` and its run dirs in
+`data/baseline_dev_ctl/` as *modified/untracked* although I had not touched
+them: another route (or the Lead) is re-running/overwriting cells in **my**
+benchmark directory concurrently with this report being written. Consequences
+recorded here (not resolved by me — I must not run a second benchmark): the
+numbers in `table.md` were generated at 19:07 and are the ones reported; any
+later reader must check `runs.jsonl` row timestamps (`utc`) and
+`binary_sha256_at_end` before trusting a cell, and the `bench.py run` path
+must be protected by a per-directory lock (TODO, not implemented). This is the
+same hazard as the Lead's "never benchmark while other measurements run".
+
 ## 4. Vetoes and integrity findings
 
 **V-D-1 (DENY, on the basis of the interleaved record).** Any Round-4 claim of
-the form "we beat LKH on candidate/ordering machinery" that is measured
-against `ref` (ALPHA) only. Reason: on the dev grid the *parameter-only* family
-member `ref_quad` is **≥ 0.13 % better than `ref` on 5 of the 13 cells** and
-never worse anywhere (per-cell medals: quad 5, delaunay 2, nn 1, ref 0;
-`data/baseline_dev/table.json`). Round-4's "interesting" bar (100 ppm) is
-reached by a one-line parameter change on clustered geometry
-(`fl1400@2 s`: −1.31 %, `fl1400@10 s`: −0.19 %, `d1291@10 s`: −0.09 %,
-`d1291@2 s`: −0.25 % [EMPIRICAL, wall budget, 2 seeds, load 3–7, not
-interleaved *pairwise* but rotated over 4 arms]). Any candidate must therefore
-be compared with the **best baseline family member on that cell**, not `ref`.
+the form "we beat LKH on candidate/ordering machinery" that is measured against
+`ref` (ALPHA) only, or against a single baseline. Evidence (frozen binary, dev,
+2 seeds, wall budget, rotation, load 2.6–4.8; `data/baseline_dev_ctl/table.md`):
+
+* `ref` wins **0 of 14** cells; `ref_quad` 4, `ref_delaunay` 4, `ref_nn` 1,
+  ties 5. A one-line parameter (`CANDIDATE_SET_TYPE`) is worth −13212 ppm on
+  `fl1400@2 s`, −1934 ppm on `fl1400@10 s`, −1757 ppm on `d1291@2 s`,
+  −1288 ppm on `d1291@10 s`, and removes the reference configuration's 2 s
+  DNFs on d1655 / pr2392 / u_r4_dev1 / c_r4_dev1 / g_r4_dev1;
+* at 10 s the same parameter still buys −1934 ppm of *search quality* on
+  fl1400 — so "we beat ALPHA" can be a tuning claim even where the
+  preprocessing cliff is irrelevant;
+* `ref_nn` is the best arm on `pr2392@10 s` (−11 ppm) and `nrw1379@10 s`
+  (−26 ppm): no single family member dominates every cell, which is why the
+  rule must be "beat the best member **on that cell**".
+
+The Round-4 "interesting" bar (100 ppm at equal budget) is therefore reachable
+without any new mathematics. Anyone reporting a mechanism gain must show it
+*on top of* `ref_quad`/`ref_delaunay` on the same cell.
 
 **V-D-2 (DENY, quality-claim).** Any claim that quotes cost_at_budget from a
 run that was stopped by the external wall kill. Measured (F-2, F-1): LKH

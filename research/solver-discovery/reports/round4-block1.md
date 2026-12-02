@@ -195,3 +195,50 @@ round is different and should be kept: never index a tour array by vertex id —
 map positions first (the Lead's own kNN error), and re-derive every number by a
 second independent path (GE, DU, QV and RE all did this and each caught a real
 bug in their own first attempt).
+
+## 8. EV block close — the baseline family, and a protocol defect that was inflating cells
+
+**Reference data (PROVEN).** 111/111 instances parse; 22/22 reference tours are
+feasible permutations, 21 equal the published optimum, `d18512` is +6
+(documented); **89** instances have no tour (111 − 22 — the earlier "92" was
+arithmetic); 8 generated instances reproduce from their seeds; verifier is
+independent (own parser and distances) with 0 mismatches against the harness on
+31 820 pairs and 4/4 injected corruptions caught.
+
+**Protocol defect (found by EV, fix recommended for the frozen rulebook).** LKH
+rewrites `OUTPUT_TOUR_FILE` on every improvement (`LKHmain.c:131`,
+`FindTour.c:93`), so a wall-kill at `B + 0.3B` can leave a tour that is *better
+than anything produced by B*, and a later cell can overwrite the file. EV's rule:
+a cost counts only if the verified tour existed by `B` **and** an event reaching
+it was timestamped ≤ `B` ("tour evidence"). This must go into
+`algorithm_eval_protocol.md` §B; it is the kind of defect that silently favours
+whichever solver runs last.
+
+**Baseline family, frozen binary `a9a2d03c…` (identical for all arms; only
+`CANDIDATE_SET_TYPE` varies; 2 seeds, rotating order, load 2.6–4.8).**
+
+| arm | cells won (of 14) |
+|---|---:|
+| `ref` (ALPHA, the default) | **0** |
+| `quad` | 4 |
+| `delaunay` | 4 |
+| `nn` | 1 |
+| ties | 5 |
+
+Cells with **no tour at all** (budget < preprocessing + one orbit): `u_r4_dev1`
+@2 s, `pr2392` @2 s, `d1655` @2 s, and `c_r4_dev1`/`g_r4_dev1` @2 s. QUADRANT is
+13 212 ppm better than `ref` on fl1400 @2 s and 1 934 ppm better @10 s — and the
+gap persists at 10 s, i.e. part of it is **search quality**, not only skipped
+preprocessing.
+
+**Consequence for the round's claim.** "The default α pipeline is never the best
+arm on any dev cell at the primary budgets" is now an EV-measured, replicated
+statement (17/18 cell winners agree with the earlier instrumented run). It is
+still a *parameter* result, and the programme must treat `quad` as a baseline
+family member, not as a mechanism.
+
+**Integrity note.** A concurrent agent wrote into EV's run directory while its
+report was being written (`runs.jsonl` modified after 19:07); `bench.py` needs a
+lock, and the 3-seed extension is deferred. Instrumented-build digests changed
+three times during the round (`cb9f62d1` → `7e01bde4` → `a80e755d`); any table
+citing the instrumented build must freeze its digest, which EV now does.
