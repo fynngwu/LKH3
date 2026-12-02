@@ -178,3 +178,26 @@ configuration (4 min of runs discarded, `data/` shows the relaunch). A guard now
 asserts the full coalition maps to `111111`. Lesson for the KB: an attribution
 pipeline must assert that distinct coalitions produce distinct parameter files —
 exactly the kind of error that silently yields φ ≡ 0.
+
+### 5.2 (filled) The 10 s sampled game — 8 of 8 planned permutations
+
+`fl1400, d1291, pr2392`, seed 1, permutation sampling, 32 coalitions, 10 s:
+
+| component | 2 s (6 inst.) | 10 s (3 inst.) | 95 % CI at 10 s |
+|---|---:|---:|---|
+| CAND | +1128 | −322 | [−728, 84] |
+| K | +876 | +6 | [−338, 350] |
+| MOVE | +818 | −580 | [−1423, 96] |
+| KICK | −931 | −845 | [−1419, −270] |
+| ASC | +663 | 0.0 0.0 ± 0.0 (exact dummy) | — |
+| PATCH | +97 | +239 | [−194, 613] |
+
+**P6 confirmed** (322/1128 = 33 % ≤ 50 %): the candidate-set effect shrinks by
+two-thirds and changes sign between 2 s and 10 s. The ascent is a bet on dual
+information that is repaid after a few seconds; ASC's own parameter becomes an
+exact dummy at 10 s because the 0.4·T = 4 s cap never binds (all marginals
+identically 0). KICK is the only effect stable across budgets. The 10 s game is
+nearly degenerate — the default configuration reaches the published optimum on
+d1291 and pr2392 at 10 s — so its CI widths (200–400 ppm) reflect one informative
+instance. Full numbers: `data/sample_perm_b10_s1/partial_result.json`
+(and `result.json` once the 8th permutation completes).

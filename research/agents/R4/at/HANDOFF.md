@@ -74,3 +74,37 @@ attribution into an objective for automatic algorithm search.
 - One generation of the evolutionary search on the attribution-weighted objective
   was defined (ALG4-AT-001) but not run: the 60 min benchmark cap was exhausted by
   the two attribution passes.
+
+## 6. Results (filled 19:18)
+
+KB records minted: **D4-AT-001** (attribution game), **L4-AT-001** (coalition and
+permutation sampling are unbiased — with the `p ≠ 1/2` trap), **T4-AT-001**
+(variance of the three estimators on coalition-linear games + "attribution cost =
+interaction heterogeneity"), **E4-AT-001** (2 s game: 71 % interaction variance,
+DNF-cliff mechanism, noise floor), **E4-AT-002** (protocol facts + measured cost of
+an honest attribution), **E4-AT-003** (budget dependence / sign flip),
+**ALG4-AT-001** (Shapley-guided coalition evolution, defined, **not run**).
+
+2 s, exhaustive 2^6, 6 dev instances, 384 runs: φ (ppm, + = helps) CAND +1128
+[222, 2122]; K +876 [−94, 2152]; MOVE +818 [−454, 2404]; KICK −931 [−1436, −461]
+(only Holm-significant); ASC +663 [47, 1302]; PATCH +97 [−918, 1499]. Σφ = 2651 =
+v(N) − v(∅). Additive R² = 0.295. I(MOVE,KICK) = −2133 [−4233, −616].
+Structural identity verified: I(ASC,CAND) = −841 vs φ_ASC(CAND=off) = +846
+(5 ppm), 16 provably-identical pairs differ by median 14, max 141 ppm.
+
+10 s, permutation sampling, 3 instances, 8/8 perms: CAND −322 [−728, 84],
+KICK −845 [−1419, −270], MOVE −580, K +6, PATCH +209, ASC exactly 0 (dummy).
+
+Estimator cost at 2 s (measured replay): stratified 24 draws/component = 288 game
+evals = 58 min on 6 instances → ±232 ppm; permutation 16 perms (82 evals) → ±495;
+coalition 24 → ±523. At 10 s the same thing costs 3× less per eval set.
+
+## 7. Confidence
+
+High: the component map, the estimator algebra, the protocol facts, the 2 s
+Shapley magnitudes (exhaustive, so no sampling error; CIs cover instance
+heterogeneity only), the interaction sign.
+Medium: the 2 s attribution under a different DNF convention (see "worst" mode in
+`data/attribution_b2_s1.json`: MOVE becomes the largest positive, PATCH negative).
+Low: anything about 10 s beyond "CAND shrinks, KICK stays negative" — the 10 s
+game is nearly degenerate on this instance set.

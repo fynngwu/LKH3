@@ -73,22 +73,24 @@ def coalition_sampler(oracle: Callable[[frozenset], float], m: int, n_draws: int
 
 def permutation_sampler(oracle: Callable[[frozenset], float], m: int,
                         n_perms: int, rng) -> tuple[list[list[float]], int]:
-    """Returns per-permutation marginals and the number of oracle calls made."""
-    perms = []
-    S = frozenset()
-    oracle(S)
-    vN = oracle(frozenset(range(m)))
+    """Returns per-permutation marginals (one per component) and oracle calls.
+
+    Cost: 2 + n_perms*(m-1) evaluations (v(empty), v(N) are shared)."""
+    v_empty = oracle(frozenset())
+    v_full = oracle(frozenset(range(m)))
     calls = 2
+    perms = []
     for _ in range(n_perms):
         order = list(range(m))
         rng.shuffle(order)
-        cur = frozenset()
-        v_cur = vN if False else oracle(frozenset())
+        cur, v_cur = frozenset(), v_empty
         marg = [0.0] * m
-        for pos, i in enumerate(order):
+        for i in order:
             nxt = cur | {i}
-            v_nxt = vN if len(nxt) == m else oracle(nxt)
-            if len(nxt) != m:
+            if len(nxt) == m:
+                v_nxt = v_full
+            else:
+                v_nxt = oracle(nxt)
                 calls += 1
             marg[i] = v_nxt - v_cur
             cur, v_cur = nxt, v_nxt
@@ -98,25 +100,14 @@ def permutation_sampler(oracle: Callable[[frozenset], float], m: int,
 
 def stratified_sampler(oracle: Callable[[frozenset], float], m: int, n_draws: int,
                        rng, i: int) -> list[float]:
-    """|S| uniform on {0..m-1}; S a uniform subset of that size (no replacement
-    across strata: cycles through an exhaustive list of each stratum)."""
+    """Size-stratified ablation: cycle |S| = 0,1,...,m-1 and draw S uniform of
+    that size.  Unbiased (each size equally often) and strictly lower variance
+    than (A) because the size is a control variate."""
     others = [j for j in range(m) if j != i]
     out = []
-    strata = {k: list(itertools.combinations(others, k)) for k in range(m)}
-    ptr = {k: 0 for k in strata}
-    perm_in = {k: others[:] for k in strata}
-    for _ in range(n_draws):
-        k = rng.randrange(m)
-        if ptr[k] >= len(strata[k]):
-            rng.shuffle(perm_in[k])
-            strata[k] = [tuple(sorted(perm_in[k][:k]))] if k else [()]
-            # rebuild the stratum by random sampling (keeps cost O(1) amortised)
-            strata[k] = []
-            for _j in range(min(math.comb(len(others), k), 64)):
-                strata[k].append(tuple(sorted(rng.sample(others, k))))
-            ptr[k] = 0
-        S = frozenset(strata[k][ptr[k]])
-        ptr[k] += 1
+    for t in range(n_draws):
+        k = t % m
+        S = frozenset(rng.sample(others, k))
         out.append(oracle(S | {i}) - oracle(S))
     return out
 

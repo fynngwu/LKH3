@@ -1,0 +1,184 @@
+diff -ru -x OBJ -x '*.o' vendor/builds/r4-src/SRC/Best5OptMove.c vendor/builds/r4-pf/SRC/Best5OptMove.c
+--- vendor/builds/r4-src/SRC/Best5OptMove.c	2026-12-02 17:42:01.581005034 +0800
++++ vendor/builds/r4-pf/SRC/Best5OptMove.c	2026-12-02 19:09:32.879778041 +0800
+@@ -69,6 +69,10 @@
+             continue;
+         if (++Breadth2 > MaxBreadth)
+             break;
++        /* Route PF: path filter on the new turn at t2 (default off) */
++        if (R4TurnLambda > 0 &&
++            R4TurnReject(R4TurnOther(t2, t1), t2, t3, G1 > 0))
++            continue;
+         /* Choose t4 as one of t3's two neighbors on the tour */
+         for (X4 = !Asymmetric ? 1 : 2; X4 <= 2; X4++) {
+             t4 = X4 == 1 ? PRED(t3) : SUC(t3);
+@@ -97,6 +101,10 @@
+                     continue;
+                 if (++Breadth4 > MaxBreadth)
+                     break;
++                /* Route PF: path filter on the new turn at t4 (default off) */
++                if (R4TurnLambda > 0 &&
++                    R4TurnReject(R4TurnOther(t4, t3), t4, t5, G3 > 0))
++                    continue;
+                 /* Choose t6 as one of t5's two neighbors on the tour */
+                 for (X6 = 1; X6 <= 2; X6++) {
+                     if (X4 == 1) {
+diff -ru -x OBJ -x '*.o' vendor/builds/r4-src/SRC/BestKOptMove.c vendor/builds/r4-pf/SRC/BestKOptMove.c
+--- vendor/builds/r4-src/SRC/BestKOptMove.c	2026-12-02 17:42:01.581542941 +0800
++++ vendor/builds/r4-pf/SRC/BestKOptMove.c	2026-12-02 19:09:32.879907598 +0800
+@@ -96,6 +96,12 @@
+             continue;
+         if (++Breadth2 > MaxBreadth)
+             break;
++        /* Route PF: path filter on the new turn at t2 (default off) */
++        if (R4TurnLambda > 0) {
++            Node *p2 = (k > 2) ? t[2 * k - 3] : R4TurnOther(t2, t1);
++            if (R4TurnReject(p2, t2, t3, G1 > 0))
++                continue;
++        }
+         MarkAdded(t2, t3);
+         t[2 * k - 1] = t3;
+         G[2 * k - 2] = G1 + t3->Pi;
+diff -ru -x OBJ -x '*.o' vendor/builds/r4-src/SRC/FindTour.c vendor/builds/r4-pf/SRC/FindTour.c
+--- vendor/builds/r4-src/SRC/FindTour.c	2026-12-02 17:44:51.505963785 +0800
++++ vendor/builds/r4-pf/SRC/FindTour.c	2026-12-02 19:16:08.939680572 +0800
+@@ -64,6 +64,8 @@
+         if ((ProblemType == SOP || ProblemType == M1_PDTSP) &&
+             (InitialTourAlgorithm != SOP_ALG || Trial > 1))
+             SOP_RepairTour();
++        if (R4TurnLambda > 0)
++            R4TurnDirty = 1;   /* scan the incumbent lazily, inside LinKernighan */
+         Cost = LinKernighan();
+         if (FirstNode->BestSuc && !TSPTW_Makespan) {
+             /* Merge tour with current best tour */
+@@ -96,6 +98,21 @@
+                 fflush(R4TrialFile);
+             }
+         }
++        /* Route PF: per-trial turn-filter counters (default off) */
++        if (R4TurnStatsName) {
++            if (!R4TurnStatsFile) {
++                R4TurnStatsFile = fopen(R4TurnStatsName, "w");
++                if (R4TurnStatsFile)
++                    fprintf(R4TurnStatsFile,
++                            "trial,time_s,cost,n_ext,n_ext_pos,n_rej,n_rej_pos\n");
++            }
++            if (R4TurnStatsFile) {
++                fprintf(R4TurnStatsFile, "%d,%.6f,%ld,%ld,%ld,%ld,%ld\n",
++                        Trial, GetTime() - StartTime, (long) Cost,
++                        R4TurnNExt, R4TurnNExtPos, R4TurnNRej, R4TurnNRejPos);
++                fflush(R4TurnStatsFile);
++            }
++        }
+         if (CurrentPenalty < BetterPenalty ||
+             (CurrentPenalty == BetterPenalty && Cost < BetterCost)) {
+             if (TraceLevel >= 1) {
+@@ -164,6 +181,7 @@
+     ResetCandidateSet();
+     CurrentPenalty = BetterPenalty;
+     if (R4TrialFile) { fclose(R4TrialFile); R4TrialFile = 0; }
++    if (R4TurnStatsFile) { fclose(R4TurnStatsFile); R4TurnStatsFile = 0; }
+     return BetterCost;
+ }
+ 
+diff -ru -x OBJ -x '*.o' vendor/builds/r4-src/SRC/INCLUDE/LKH.h vendor/builds/r4-pf/SRC/INCLUDE/LKH.h
+--- vendor/builds/r4-src/SRC/INCLUDE/LKH.h	2026-12-02 18:08:42.416149215 +0800
++++ vendor/builds/r4-pf/SRC/INCLUDE/LKH.h	2026-12-02 19:16:08.939879115 +0800
+@@ -479,6 +479,17 @@
+ extern char *R4CandFileName;    /* R4_CAND_FILE: candidate list dump (one line per node) */
+ extern FILE *R4TrialFile;
+ extern int R4TrialLogTours;     /* R4_TRIAL_TOURS: also log the trial's tour (node ids) */
++extern double R4TurnLambda;    /* R4_TURN_LAMBDA: theta (0 = off); Lambda = theta*2L/n */
++extern int R4TurnMode;         /* R4_TURN_MODE: 1 g+delta, 2 delta, 3 sound a+c+g */
++extern int R4TurnShadow;       /* R4_TURN_SHADOW: 1 = count but never reject */
++extern char *R4TurnStatsName;  /* R4_TURN_STATS: per-trial counter CSV */
++extern FILE *R4TurnStatsFile;
++extern long R4TurnNExt, R4TurnNRej, R4TurnNRejPos, R4TurnNExtPos;
++extern double R4TurnLen, R4TurnMeanEdge, R4TurnMeanDelta; /* incumbent scan, C units */
++extern void R4TurnScan(void);
++extern int R4TurnDirty;
++extern Node *R4TurnOther(Node *j, Node *a);
++extern int R4TurnReject(Node *p, Node *j, Node *q, int GainPositive);
+ extern double R4AscentFrac;     /* R4_ASCENT_FRAC: max fraction of TIME_LIMIT the ascent may use (default 1.0 = off) */
+ extern double R4AscentUsed;     /* seconds actually spent in the ascent (reported once) */
+ extern char *R4CandOrderFileName; /* R4_CAND_ORDER: per-node target ordering applied after construction */
+diff -ru -x OBJ -x '*.o' vendor/builds/r4-src/SRC/LinKernighan.c vendor/builds/r4-pf/SRC/LinKernighan.c
+--- vendor/builds/r4-src/SRC/LinKernighan.c	2026-12-02 17:42:01.582029020 +0800
++++ vendor/builds/r4-pf/SRC/LinKernighan.c	2026-12-02 19:14:42.636713619 +0800
+@@ -136,7 +136,7 @@
+                     assert(fmod(Gain, Precision) == 0);
+ #endif
+                     Cost -= Gain / Precision;
+-                    CurrentPenalty -= PenaltyGain;
++                                    CurrentPenalty -= PenaltyGain;
+                     StoreTour();
+                     TSPTW_CurrentMakespanCost = Cost;
+                     if (TraceLevel >= 3 ||
+diff -ru -x OBJ -x '*.o' vendor/builds/r4-src/SRC/LKH.c vendor/builds/r4-pf/SRC/LKH.c
+--- vendor/builds/r4-src/SRC/LKH.c	2026-12-02 18:09:46.908615686 +0800
++++ vendor/builds/r4-pf/SRC/LKH.c	2026-12-02 19:16:08.939979788 +0800
+@@ -154,6 +154,14 @@
+ char *R4CandFileName;
+ FILE *R4TrialFile;
+ int R4TrialLogTours;
++double R4TurnLambda = 0.0;
++int R4TurnMode = 1;
++int R4TurnShadow = 0;
++char *R4TurnStatsName;
++FILE *R4TurnStatsFile;
++long R4TurnNExt, R4TurnNRej, R4TurnNRejPos, R4TurnNExtPos;
++double R4TurnLen, R4TurnMeanEdge, R4TurnMeanDelta;
++int R4TurnDirty;
+ double R4AscentFrac = 1.0;
+ double R4AscentUsed = 0.0;
+ char *R4CandOrderFileName;
+diff -ru -x OBJ -x '*.o' vendor/builds/r4-src/SRC/Makefile vendor/builds/r4-pf/SRC/Makefile
+--- vendor/builds/r4-src/SRC/Makefile	2026-12-02 17:42:01.581170012 +0800
++++ vendor/builds/r4-pf/SRC/Makefile	2026-12-02 19:09:25.770934605 +0800
+@@ -39,7 +39,7 @@
+        IsCommonEdge.o IsPossibleCandidate.o KSwapKick.o LinKernighan.o \
+        LKHmain.o LKH.o                                                 \
+        Make2OptMove.o Make3OptMove.o Make4OptMove.o Make5OptMove.o     \
+-       MakeKOptMove.o MergeTourWithBestTour.o MergeWithTourIPT.o       \
++       MakeKOptMove.o MergeTourWithBestTour.o R4Turn.o MergeWithTourIPT.o       \
+        Minimum1TreeCost.o MinimumSpanningTree.o                        \
+        MTSP2TSP.o MTSP_InitialTour.o MTSP_Report.o                     \
+        MTSP_WriteSolution.o                                            \
+Only in vendor/builds/r4-pf/SRC: R4Turn.c
+diff -ru -x OBJ -x '*.o' vendor/builds/r4-src/SRC/ReadParameters.c vendor/builds/r4-pf/SRC/ReadParameters.c
+--- vendor/builds/r4-src/SRC/ReadParameters.c	2026-12-02 18:08:42.423372255 +0800
++++ vendor/builds/r4-pf/SRC/ReadParameters.c	2026-12-02 19:09:25.770657650 +0800
+@@ -555,6 +555,11 @@
+     SubsequentPatching = 1;
+     TimeLimit = DBL_MAX;
+     TraceLevel = 1;
++    R4TurnLambda = 0.0;
++    R4TurnMode = 1;
++    R4TurnShadow = 0;
++    R4TurnStatsName = 0;
++    R4TurnStatsFile = 0;
+     R4TrialFileName = 0;
+     R4CandFileName = 0;
+     R4TrialFile = 0;
+@@ -1144,6 +1149,21 @@
+                 eprintf("R4_ASCENT_FRAC: real expected");
+             if (R4AscentFrac < 0 || R4AscentFrac > 1)
+                 eprintf("R4_ASCENT_FRAC: value in [0,1] expected");
++        } else if (!strcmp(Keyword, "R4_TURN_LAMBDA")) {
++            if (!(Token = strtok(0, Delimiters)) ||
++                !sscanf(Token, "%lf", &R4TurnLambda))
++                eprintf("R4_TURN_LAMBDA: real expected");
++        } else if (!strcmp(Keyword, "R4_TURN_MODE")) {
++            if (!(Token = strtok(0, Delimiters)) ||
++                !sscanf(Token, "%d", &R4TurnMode))
++                eprintf("R4_TURN_MODE: integer expected");
++        } else if (!strcmp(Keyword, "R4_TURN_SHADOW")) {
++            if (!(Token = strtok(0, Delimiters)) ||
++                !sscanf(Token, "%d", &R4TurnShadow))
++                eprintf("R4_TURN_SHADOW: integer expected");
++        } else if (!strcmp(Keyword, "R4_TURN_STATS")) {
++            if (!(R4TurnStatsName = GetFileName(0)))
++                eprintf("R4_TURN_STATS: string expected");
+         } else if (!strcmp(Keyword, "R4_TRIAL_FILE")) {
+             if (!(R4TrialFileName = GetFileName(0)))
+                 eprintf("R4_TRIAL_FILE: string expected");
