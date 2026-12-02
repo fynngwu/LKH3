@@ -92,10 +92,17 @@ PYTHONPATH=. .venv/bin/python tsp/routes/r4_ge/analyse.py  tsp/routes/r4_ge/data
 (each band compared only among equal-rank edges): .69/.63, .93/.82, .66/.61,
 .69/.66, .76/.72, .71/.61, .71/.67, .70/.60, .57/.65 — mean ≈ 0.68 in band 2–4.
 
-**α is non-monotone in the far band**: among candidate edges with
-`knn_rank_min` ≥ 8, the AUC of α is 0.15–0.43 (inverted) on 7/9 instances. So
-the information in "which edge is a tour edge" changes type from near roll to
-far tail; any learned score must be allowed to be non-monotone in α.
+**α is non-monotone in the far band** (α-AUC 0.15–0.43, i.e. inverted, for
+candidate edges with `knn_rank_min` ≥ 8 on 7/9 instances). **But on the two
+instances with independent optimum tours the inversion is not observable**:
+every tour edge of pr1002 (1002 edges) and d1291 (1288 edges) lies in the top-1
+slot of the α order (worst tour-edge α rank = 1 of 6 318 / 8 398), and the
+far-band tour edges there have α percentiles mostly 2–32 % (d1291 has two at
+60 % and 86 %). So the "inverted α" reading is **an artefact of the
+LKH-generated reference tours in 7 instances** (LKH only composes tours from its
+own α-ordered list), not a property of optimal tours. This is the same caveat
+the Report's method note states; it is the reason no solver change may be based
+on α non-monotonicity.
 
 ## Counterexamples
 
@@ -136,3 +143,38 @@ edge-identical, charter §2), so a replication must use *perturbed* instances
 ## Review Notes
 
 Pending V.
+
+## Addendum (2026-12-02 18:15) — tail composition: the alpha tail is already tour-edge free
+
+**Protocol.** For each dev instance, rank all candidate pairs by α (LKH's own
+candidate score) and check *which* reference-tour edges fall into the **last
+4 slots** of the α order among the candidate net (i.e. the part of the list LKH
+would emit last / discard under `MAX_CANDIDATES`). This is a pure offline
+composition check on data already computed; no solver run.
+
+**Result (all 9 dev instances).** Tour edges among the **last 4 / last 10 /
+last 20** α-slots: **0 / 0 / 0 on all nine instances**. The α-tail of the
+candidate net contains no reference-tour edges at all, so the earlier
+"non-monotone in the far band" statement is localised: the inversion concerns
+the band rank 8–30 of *distance* rank inside α-classes, not the α tail itself.
+Consequence: **α-bad tour edges do not exist in the tail** on these instances,
+which rules out the reading "LKH's list tail is wrong for tour edges and a
+geometric score could fix it". (A geometric score can still *compress* the list
+— 84–94 % of rank 1–2 edges are tour edges — but not by rescuing a tail.)
+
+**Consequence for the solver proposal (Report R5).** The tail tie-break by
+`lune2` has **no target**: with the α tail free of tour edges, re-ordering or
+re-admitting tail edges cannot change tour-edge retention. R5's mechanism is
+therefore marked *unsupported by composition evidence* before it runs; the only
+untested lever left in this family is a **head re-ordering** (which edges LKH
+tries first in `BestKOptMove`) and a **list compression** below the α of the
+worst tour edge found (never observed to bite here).
+
+**Grade:** EMPIRICAL (offline composition, dev only, single lab). It is
+*negative* intermediate evidence: it invalidates a mechanism (tail re-scoring)
+before it consumed a solver run. Caveat: the reference tours for seven of nine
+instances are LKH tours, and LKH's search only ever uses edges from its
+candidate list, so "no tour edges in the tail" is partly guaranteed by the
+generative process for those instances; it is a true constraint only for the
+two instances with independent optimum tours (pr1002, d1291), where it also
+holds.

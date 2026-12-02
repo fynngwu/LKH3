@@ -125,3 +125,80 @@ Hence **the only wall budgets that yield a trial count in (0, n) are the sliver
   `(time > A + f·(0.8 T − A))` for a small f; any f reaching the level −∞ at the
   end of the run. This is exactly the policy hypothesised to be inert in the last
   rows of the main traces (decoys are weak: M0 null below).
+
+### Correction of an earlier report line (18:00)
+
+An earlier line in this file claimed "pr2392 improved at T=2392 with B=100, so
+improvement doesn't stop by T/2". **That claim was wrong** and is retracted before
+being used: the `feas` pr2392 runs ended at `Trials.min = 2392` = the internal
+`MaxTrials` cap (n), *not* on a later improvement; and the M-F claim concerns
+merges with the best tour, while my captured cost is the pre-merge local optimum.
+Both will be settled by the ranking-label experiment E4-LS-002/003, not by this
+anecdote.
+
+### Main trace run (17:52–17:56, 42 cells, 186 s, load 4.6→6.3)
+
+`data/raw/main/` (tag `main`): pr2392 (800-trial censoring), pr1002 (default n),
+d1291 (1300), fl1400 (40 = the trials that fit in 2 s), u1817 (800), nrw1379 (800);
+seeds 1–4 × budgets 2 s, 10 s. All runs completed; the 2 s cells on pr2392 start
+trials only after ≈2.0 s preprocessing, so they contain 0–60 trials.
+
+### Theory T4-LS-001 (exact, with a working numeric scanner)
+
+`tsp/routes/r4_ls/theory.py` (`p_last_improvement`, verified against 20k-rep Monte
+Carlo of the same tournament: `data/last_improvement_law.json`). Under M0 (trials
+are i.i.d. draws from a finite outcome law `p_1..p_m`):
+
+* `P(trial t is a new record | t trials) = sum_{k>=2} p_k C(t-1,k) Q_k^k (1-Q_k)^(t-1-k)`, `Q_k = p_1+…+p_{k-1}`;
+* hence `P(improvement at t+1 | t trials, current best = k-th class) = (1-Q_{k+1})^t`:
+  **each distinct outcome class KILLS the hazard as a power law**; if `m` distinct
+  classes are reachable, the trial-time hazard after t trials is `O(m (1-1/m)^t)`,
+  a pure rank law: `alpha ��� log10(m)/(0.434 n)` per trial for m classes;
+* `E[last improvement] = O(m)` in trials (m=10, n=1002: 10.1 by MC), so the
+  last-improvement **fraction of the trial budget is O(m/n)**, not T/2;
+* "one more trial" ≥ the current best with probability `p_k`, which is the *only*
+  trial-intrinsic state signal that exists under M0; it is not a function of time.
+
+### Feature table + classifier pre-registration adherence
+
+`tsp/routes/r4_ls/features.py` builds rows = (run, trial) with label
+`Y_t = 1{some trial t' > t beats best_{1..t}}`. Due to the wall-clock sliver
+(F1) the main cells are capped: `frac_trial = t / MAX_TRIALS(cap or n)` is the
+comparable "elapsed fraction". The evaluation below uses only columns that are
+computable *inside* a run (no reference optimum, no future cost).
+
+### E2 result (18:12) — no state descriptor beats the clock (pre-registered test)
+
+Command: `.venv/bin/python tsp/routes/r4_ls/analyze2.py` (features E2, 36 runs,
+17,852 rows, base rate Y=0.176). LOO-CV by instance, cluster bootstrap over runs.
+
+| model | LOO-CV AUC |
+|---|---|
+| M_TIME (elapsed trial fraction only) | **0.812** |
+| M_TIME + causal state (d_best, n_imp, since, repeat rate, mean gap) | **0.847** |
+| Δ (paired bootstrap 95 %) | +0.025 [−0.088, +0.120], P(Δ≤0)=0.29 |
+
+Per instance (AUC_TIME / AUC_STATE): pr1002 0.989/0.961, d1291 0.972/0.858,
+nrw1379 0.950/0.906, pr2392 0.818/0.782, u1817 0.741/0.658, fl1400 0.625/0.901
+(fl1400 is 167 rows ↔ n=40 trials only). **The state model is WORSE on 4 of 6
+instances**; the pooled gain is carried entirely by the tiny fl1400 cell.
+Verdict for E2: **the pre-registered falsifier fires** — state features add no
+detectable power beyond elapsed trial fraction; the point estimate is +0.025 AUC,
+CI spans 0, and the sign reverses per instance. (Same monotone "is there a record
+left ahead" information the time baseline has, nothing more.)
+
+### Third pre-registration — E0 (distribution of the last-improvement fraction)
+
+*Question*: fusing question — is remaining improvement exhausted early? *Cells*:
+dev instances at their full default trial budget `MaxTrials = n`
+(`data/plan_cap.json`, mode `trials`; 4 instances × 4 seeds). *Statistic*:
+fraction `L/T` where `L` = last improving trial (pre-merge local-optimum cost,
+the quantity the old stall-detection literature measured on merges). *Prediction*:
+M0 (T4-LS-001) with `m` = the run's distinct-cost count predicts a median about
+`c·m/T` with `c ∈ [0.5, 2]`, i.e. (m≈10-40) between 0.01 and 0.05 for pr2392 and
+pr1002; measure whether the observed values match that or are larger.
+REFUTED if the observed median exceeds 5× the M0 prediction on ≥ 4/6
+instance families (that would indicate feedback/structure beyond exchangeability).
+Also record `E[#improvements]` vs `H_T` (uniform-tournament prediction) and the
+coefficient of variation of improvement gaps.
+Status: running at 18:14 (see `data/logs_cap.txt`).

@@ -169,7 +169,9 @@ weakens everything except circ_r (density artefacts: lattice NNs at equal
 distance).
 
 **Alpha is non-monotone in the far band** (rank>=8: alpha AUC 0.15–0.43,
-i.e. inverted). Re-ranking inside LKH to put "small alpha first" is therefore
+i.e. inverted). [LATER CORRECTION, see R6 note: on pr1002/d1291 (independent
+optima) every tour edge has α rank ≤ 1, so this inversion is an artefact of
+LKH-generated reference tours, not a property of optimal tours.] Re-ranking inside LKH to put "small alpha first" is therefore
 *safe within the list it already uses* but any re-ordering that pushes the
 tail earlier has to be rate-controlled, not monotone.
 
@@ -211,3 +213,35 @@ endpoint NN distance is 2 009 (clustered geometry, not a coding artefact).
 `research/counterexamples/X4-GE-001`,
 `research/empirical-findings/E4-GE-001`, `E4-GE-002`,
 `research/features/F4-GE-001..007`.
+
+### Correction (2026-12-02 18:13)
+- The Vended LKH copy `tsp/routes/r4_ge/src/lkh_ge` was removed (unmodified and
+  unused; `vendor/builds/r4-src` is the Lead's patched tree per INSTRUMENTS §1).
+- R5 cost figure corrected: the visible-polygon test is **6–12 ms per 1 000
+  candidate pairs** (not a fraction of that); the RNG-lune test is ~0.3 ms/edge.
+- R5 progress claims: R4's "island connection" example is from c1k (a generated
+  clustered instance), and the alpha value of a pair is per-pair O(n) in my code.
+
+### Result R6 (2026-12-02, final) — offline tail composition (supersedes R5's mechanism)
+
+| instance | tour edges in last 4 / 10 / 20 α-slots |
+|---|---|
+| all 9 dev instances | 0 / 0 / 0 |
+
+⇒ **R5's tail re-ordering has no target and is withdrawn before running.** The
+remaining untested levers are (i) *head* re-ordering in `BestKOptMove`
+(which edge LKH tries first) and (ii) list compression below the α of the
+worst tour edge (not observed to bite). Caveat (honesty): the reference tours
+of 7/9 instances are LKH tours and LKH only ever uses list edges; pr1002 and
+d1291 have independent optimum tours and obey the same 0/0/0 fact, so the
+mechanism is dead at least for those. Method-note also appended to REPORT (see
+below).
+
+### Method note (honesty)
+For 7/9 dev instances the reference tour is an LKH tour, and LKH only ever
+composes tours from its candidate list, so facts of the form "tour edges are
+absent from the α tail" are partly environmental for those instances. Only
+pr1002 and d1291 have independent (TSPLIB optimum) tours. Every claim in
+E4-GE-002 was therefore also checked to hold on those two instances; where it
+does not, the record says so. The two-instance subset cannot support any claim
+about far-band tails (few edges there).

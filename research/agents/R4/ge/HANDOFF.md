@@ -6,6 +6,10 @@
 **Context trigger:** ~30 % context on a long response; block question answered to
 the depth the instruments allow.
 
+## Correction (2026-12-02 18:16)
+R6 (tail composition 0/0/0) supersedes the R5 mechanism described below; the
+E4-GE-002 addendum carries the corrected conclusion.
+
 ## Current mathematical problem
 
 Which local geometric invariants beyond distance rank and Delaunay membership
@@ -23,7 +27,7 @@ hull-visibility and in-circle-long-edge are falsified as positive signals.
 | L4-GE-001 | no constant-rank / reach bound for optimal-tour edges; the intended $d_2$-domination lemma is **refuted** (17–28 % of tour edges lie outside the 2-NN reach; rank distribution table) | refuted + elementary survivors |
 | X4-GE-001 | X-MC-001's unique 8-pt optimum (cost 2448) has an edge whose β∈[1,2] lune is non-empty; tour-edge β-blocked rates per instance table | proved |
 | E4-GE-001 | lune occupancy is not a Delaunay proxy: 26–41 % (β=1) / 41–50 % (β=√2) / 42–60 % (β=2) of DT edges are lune-blocked; lune AUC not monotone in β (subset-aggregate effect) | EMPIRICAL |
-| E4-GE-002 | α-decile conditional residuals on 9 dev instances: lune2 (RNG) median +0.258 (9/9), lune1 +0.138, circ_r +0.068; vis_gap +0.004 (FALSIFIED), L_geo_over_d1 −0.060 (9/9 negative); α non-monotone in far band (AUC 0.15–0.43 at rank ≥ 8) | EMPIRICAL |
+| E4-GE-002 | α-decile conditional residuals on 9 dev instances: lune2 (RNG) median +0.258 (9/9), lune1 +0.138, circ_r +0.068; vis_gap +0.004 (FALSIFIED), L_geo_over_d1 −0.060 (9/9 negative). α tail is tour-edge free (0/0/0); α "inversion" in the far band is an artefact of LKH-generated reference tours — on pr1002/d1291 (independent optima) every tour edge has α rank ≤1 | EMPIRICAL incl. one artefact retraction |
 | F4-GE-001..007 | feature catalogue: rng-lune, gabriel/√2 lune, circumradius ratio, visible-polygon vacuum, NN fan, kNN rank, α | mixed |
 
 Files: `research/definitions/D4-GE-001-*`, `research/lemmas/L4-GE-001-*`,
@@ -95,7 +99,7 @@ Reference tours: `tsp/routes/r4_ge/data/ref/` (LKH 20 s, labelled near-optimal).
 
 ## Recommendation to successor
 
-Continue with question 2 (offline calibrated score → tail tie-break proposal),
-and hand question 1 to the M-B/MF side. The Lead's proposed solver test is
-written in REPORT R5 (tail tie-break by `lune2`, `R4_TAIL` parameter, prediction
-written); it needs the Lead's queue and EV cell.
+Continue with question 2, but **not** as a tail tie-break: R6 shows the α tail
+of the candidate net contains zero tour edges on all 9 dev instances, so the R5
+mechanism is withdrawn. The live lever is head re-ordering / list compression.
+Hand question 1 (paired predicates) to M-B/MF.

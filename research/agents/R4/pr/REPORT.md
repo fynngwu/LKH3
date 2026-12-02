@@ -42,3 +42,19 @@ LKH elites edge-identical (E-MF-006 / E-MC-002) — no ensemble diversity in (B)
 ## Log
 - 17:40 read charter, registry, D-MC-001/002, T-MC-001, L-MC-001, E-MC-001..008,
   X-MC-001, MC+MF handoffs, evaluation README, INSTRUMENTS.
+
+## 18:18 — INSTRUMENT (validated)
+`tsp/routes/r4_pr/hkdp.c` (C): exact Held-Karp `opt` and the table
+`W[S][a]` = cheapest path a -> (chain through exactly S) -> 0, both ends counted,
+S a bitmask over vertices 1..n-1.
+`inst.enumerate_band(D, eps)`: DFS over simple paths from 0 pruned by the
+EXACT completion bound `s + W[rem][bt]`, returns m, per-edge multiplicities,
+tours. `validate.py`: **bad 0 of 180** vs brute-force enumeration of all
+undirected tours (n=5..8, eps 0/1/2, 5 point processes x 3 seeds) and
+**bad 0 of 90** vs `tsp/analysis/struct/enumtours.c` (n=8,10,12).
+Bugs found during the build (recorded so successors do not repeat them):
+C `scanf("%d", &n)` with `n` shadowed by a macro parameter; loops reusing `k`
+while `D()` read the global `N`; the "bit0 = vertex 0" convention vs masks over
+{1..n-1}; a silent `-Wimplicit-function-declaration` from renaming a function;
+and `W[S][0]` holding 0-initialised garbage. Lesson for AGENTS.md: always build
+with `-Wall` and treat any implicit-declaration warning as an error.

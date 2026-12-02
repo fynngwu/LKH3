@@ -75,3 +75,45 @@ tour is fixed-outside segment optimal for every k<=11 window (R2's finding
 reproduced at 204/1291 = 15.8 % free-boundary-violating windows) — the R2
 predicate is nearly vacuous on LKH tours, while the free-boundary predicate is
 NOT. This is the core dichotomy Q1 must quantify across k and gap.
+
+### 2026-12-02 18:30 — Q1 gap-ladder results (DRAFT, before CIs) + Q2 preliminary
+
+Q1 over all n windows, 5 dev instances, tours = LKH at 1/3/10/20/60 s + reference
+tours (`data/raw/q1.jsonl`, `q1_multi.jsonl`):
+
+| inst | tour | gap ppm | fo_bad / n | fb_bad / n | fb_bad % |
+|---|---|---|---|---|---|
+| d1291 | 1s | 7756 | 0/1291 | 175-263 | 13.6-20.4 |
+| d1291 | 3s | 2697 | 0/1291 | 140-202 | 10.8-15.6 |
+| d1291 | 10s | 2657 | 0/1291 | 142-211 | 11.0-16.3 |
+| d1291 | 60s | 984 | 0/1291 | 140-213 | 10.8-16.5 |
+| d1291 | **ref (opt)** | 0 | 0/1291 | **84-134** | **6.5-10.4** |
+| pr1002 | ref (opt) | 0 | 0/1002 | 367-427 | 36.6-42.6 |
+| nrw1379 | 10s | 88 | 0/1379 | 423-534 | 30.7-38.7 |
+| fl1400 | 3s | 2534 | 0/1400 | 514-622 | 36.7-44.4 |
+| fl1400 | 10s_s1 | 1888 | 0/1400 | 508-610 | 36.3-43.6 |
+
+**Fact 1 (EMPIRICAL):** fo_bad = 0 in 53 (instance, tour, k) cells = 68,000+ windows.
+The R2 predictor ("fixed-outside segment optimality") does not discriminate any
+pair of tours in this suite, not even a 7756-ppm tour vs the optimum. It is
+*vacuous on LKH-class tours*, which explains R2's 0/9571 as a property of the
+predicate, not evidence about OPT.
+
+**Fact 2 (EMPIRICAL, HYPOTHESIS to be tested with CIs):** the free-boundary
+predicate DOES order the tours: d1291 ref 6.5-10.4 % < 60s 10.8-16.5 % < 10s
+11.0-16.3 % < 3s 10.8-15.6 % < 1s 13.6-20.4 % (k<=12 monotone in gap).
+BUT pr1002's optimum has 36.6-42.6 % — higher than every non-optimal tour in the
+suite, so the ordering is *within-instance* only; the instance is the dominant
+factor. Any mechanism must standardise per instance.
+
+**Fact 3 (Q2, d1291 pairwise):** the OPT<->60s_s1 difference is exactly 0 (same
+optimum). 10s_s2 -> ref: k=75, z=5, n_cyc=6, gap 135 units, gains
+[-102,-79,-29,-6,0,0] — NOT one dominant alternating cycle but an additive
+bundle: no single cycle (and no single trail) explains the gap; the reference
+needs 3-6 simultaneous exchanges. 3s_s2 -> 60s_s2: ONE alternating cycle of 38
+vertices with gain 79 = 92 % of the gap (87 units). So cycle concentration is
+bimodal (distinct basin: k=O(100), many cycles; same basin: one big cycle).
+fl1400: gap 11-14 units vs k = 298-478 and 37-47 trails of which the best gains
+5 units — LKH's fl1400 plateau (20164-20178) differs by **hundreds of edges at
+near-zero cost** (massive degeneracy); the information is in a "plateau
+manifold", not in a small repair set.
