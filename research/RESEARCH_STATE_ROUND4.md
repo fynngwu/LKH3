@@ -5,9 +5,35 @@ A successor must be able to resume from this file plus its own route handoff.
 
 ## 0. Current state line
 
-Status: **Round 4 opened 2026-12-02 17:45** — ten independent research routes
-dispatched (GE, PR, DU, RK, QV, LS, RE, SD, AT, EV). No Round-4 result exists yet
-beyond the evaluation layer. The Round 1–3 baseline (no LKH3-beating result) stands.
+Status: **Round 4 block 1 closed 2026-12-02 18:35** (opened 17:45). Ten routes
+dispatched; GE and RK finished their first block, EV is measuring baselines, the
+rest are live. Round 1–3 baseline (no LKH3-beating result) still stands, but
+block 1 produced the first *measured* equal-budget wins and, more importantly,
+closed two research directions with evidence.
+
+**Headline of block 1 (all EMPIRICAL, dev, before EV's interleaved grid):**
+
+1. **The candidate-construction cliff.** LKH's default pipeline runs a Held–Karp
+   subgradient ascent before any search: 1.3 s at n≈1.3–2.4k, ~24 s at n=5000
+   (`CreateCandidateSet.c:49-63`). Below that cost plus one full orbit, LKH
+   writes **no tour at all** (EV's correction: TIME_LIMIT counts from process
+   start; the un-interruptible part is the ascent and the first orbit).
+2. **A cheap construction wins where the ascent cannot pay.** With
+   `CANDIDATE_SET_TYPE=QUADRANT` (ascent skipped, k-d-tree candidates, prep
+   0.01–0.06 s): fl1400 @2 s ALPHA 20424 vs QUADRANT 20128 (1.46 % gap); u5k
+   @15 s ALPHA DNF vs QUADRANT 5 079 884. At n=2392 α wins above ≈7–8 s because
+   α-ordering halves per-trial cost (8–13 ms vs 14–23 ms) — the break-even rule
+   in `notes/lead-round4-candidates.md`.
+3. **Two structural ceilings found and verified.**
+   (a) Candidate *admission* is saturated at k ≥ 5 (94–100 % of the ceiling met
+   by plain kNN; E4-AUX-001 independently confirming E4-RK-001). (b) Candidate
+   *ordering* inside LKH is at seed-noise level (Lead probe; RK's counting
+   argument). Together these close MF-01 as originally framed: no learned
+   admission/ranking mechanism can win at k ≥ 5.
+4. **One proven impossibility and one stable feature.** No β∈[1,2] single-edge
+   lune filter is sound for Euclidean optima (X4-GE-001). The RNG-lune-empty
+   indicator carries signal beyond α (+0.258 conditional tour-rate, 9/9 dev
+   instances) but costs ~10² ns/edge in C — above the charter's 50 ns bar.
 
 ## 1. Budget and environment
 
@@ -64,11 +90,28 @@ beyond the evaluation layer. The Round 1–3 baseline (no LKH3-beating result) s
 
 ## 5. Open escalations to the Lead
 
-- **Active-child cap is 8**: SD and AT are written but not yet dispatched. They
-  go out in the first free slot. Their prompts are in this file's §8 (verbatim)
-  so a successor Lead can dispatch them without re-deriving the question.
-- Instrumented LKH is built and verified: see
-  `research/solver-discovery/experiments/INSTRUMENTS.md` §6.
+- **Active-child cap is 8.** SD and AT are now dispatched (18:12). GE and RK
+  finished block 1; if they are re-launched they must read their own REPORT.md
+  plus E4-AUX-001 first.
+- **Instrumented LKH**: `vendor/builds/r4-src` (patch 0001 trial traces,
+  patch 0002 ascent cap + candidate ordering), identity-verified against the
+  reference build. See INSTRUMENTS.md §6–§7.
+- **EV correction to the Lead (accepted)**: LKH's TIME_LIMIT is measured from
+  process start (`LKHmain.c:20`); the cliff is "budget < preprocessing + one
+  full orbit", not "budget < preprocessing".
+- **EXPLICIT instances** (pa561, si535, si1032, si175 in the test suite) have no
+  usable coordinates: coordinate-based features are invalid there
+  (E4-AUX-001 corollary). Any geometry route must state how it handles them.
+
+## 5b. The next big bet (not yet assigned)
+
+At n≈2.4k, ~90 % of a 60 s budget goes into ~5 000 full Lin–Kernighan descents
+at 8–13 ms each. Every trial re-descends from a kicked tour instead of repairing
+the kicked region. **Perturbation-local repair with persistent don't-look bits**
+(kick changes 4 edges; only a bounded region can improve) is the largest untested
+lever: a 5× cheaper trial multiplies the effective budget. Falsifiable:
+implement in the patched build behind a toggle, measure ms/trial and the
+cost-vs-trial curve, then equal-budget comparison. Assign when a slot frees.
 
 ## 6. Timeline
 
