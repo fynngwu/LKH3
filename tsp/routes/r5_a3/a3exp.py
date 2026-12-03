@@ -215,67 +215,63 @@ def cellC(n_per_size=8, seed=21, sizes_n=(12, 14, 16)) -> Dict:
 
 
 def s2_by_dp(C: np.ndarray, blocks: Sequence[Sequence[int]]) -> int:
-    """S2 optimum by Held-Karp over blocks with two-port states.
+    """S2 optimum by Held-Karp over blocks, block interiors free.
 
-    State (visited mask, current block j, entry port e, exit port f); cost = the
-    cost of the prefix up to and including block j.  Transitions from mask to
-    mask|{j2} only (j2 not in mask), so a fresh array per mask is built
-    (never mutating a mask that may already have been scanned).  Close from the
-    exit port f of the last block back to the *entry* port e of the first block.
+    State: (visited mask, current block j, ENTRY port a of the *first* block,
+    EXIT port f of block j).  A block's internal cost depends only on its
+    (entry, exit) pair because M_B(e,f) is the cheapest path of B from e to f
+    using all of B --- the same cost whatever the entry direction. So a block is
+    "traversed" from its entry port to its exit port, and the closing edge goes
+    from the last exit to the first entry.
 
-    BUG HISTORY (2026-12-03, this route): three earlier versions of this
-    function were wrong -- (i) mutating future states in place while iterating
-    masks in increasing integer order, so a mask already scanned could receive
-    states afterwards; (ii) an unintended doubled loop over orientations;
-    (iii) using unordered interface keys and then iterating "both orientations".
-    All three were caught by cross-checking against ``a3loss.s2_min``
-    (contiguous-tour enumeration), never by the DP alone.  The cross-check is in
-    ``a3selftest``.
+    This function replaced three wrong versions (see NOTES.md "three wrong
+    S2 DPs"); the correct formulation is the one below, where the prefix state
+    carries the first entry port explicitly.
+
+    It is validated against ``a3loss.s2_min`` (enumeration over all internal
+    orders) and ``a3loss.minplus_block_cycle`` on every call of the selftest.
     """
     k = len(blocks)
-    M = [G.iface_sym(C, b) for b in blocks]      # ordered keys (e, f), e != f
+    M = [G.iface_sym(C, b) for b in blocks]
     INF = float("inf")
     full = (1 << k) - 1
-    # dp[mask][j] = {(e, f): cost} ; mask contains j
-    dp: List[Dict[Tuple[int, int], Dict[Tuple[int, int], int]]] = [[] for _ in range(1 << k)]
-    for mask in range(1 << k):
-        dp[mask] = [dict() for _ in range(k)]
+    # dp[mask][j][(a, f)] = cost of a contiguous traversal covering `mask`,
+    # starting in block j0 entered at a, currently at exit port f of block j.
+    dp = [[dict() for _ in range(k)] for _ in range(1 << k)]
     for j in range(k):
         b = list(blocks[j])
         if len(b) == 1:
             dp[1 << j][j][(b[0], b[0])] = 0
         else:
-            dp[1 << j][j].update(M[j])
+            for (e, f), v in M[j].items():
+                dp[1 << j][j][(e, f)] = v
     for mask in range(1, 1 << k):
         for j in range(k):
             if not (mask >> j) & 1:
                 continue
-            d = dp[mask][j]
-            if not d:
-                continue
-            for j2 in range(k):
-                if (mask >> j2) & 1:
-                    continue
-                nm = mask | (1 << j2)
-                tgt = dp[nm][j2]
-                b2 = list(blocks[j2])
-                if len(b2) == 1:
-                    z = b2[0]
-                    for (e, f), v in d.items():
+            for (a, f), v in list(dp[mask][j].items()):
+                for j2 in range(k):
+                    if (mask >> j2) & 1:
+                        continue
+                    nm = mask | (1 << j2)
+                    tgt = dp[nm][j2]
+                    b2 = list(blocks[j2])
+                    if len(b2) == 1:
+                        z = b2[0]
                         cand = v + int(C[f, z])
-                        if cand < tgt.get((z, z), INF):
-                            tgt[(z, z)] = cand
-                else:
-                    for (e, f), v in d.items():
-                        row = C[f]
+                        key = (a, z)
+                        if cand < tgt.get(key, INF):
+                            tgt[key] = cand
+                    else:
                         for (e2, f2), v2 in M[j2].items():
-                            cand = v + int(row[e2]) + v2
-                            if cand < tgt.get((e2, f2), INF):
-                                tgt[(e2, f2)] = cand
+                            cand = v + int(C[f, e2]) + v2
+                            key = (a, f2)
+                            if cand < tgt.get(key, INF):
+                                tgt[key] = cand
     best = INF
     for j in range(k):
-        for (e, f), v in dp[full][j].items():
-            cand = v + int(C[f, e])
+        for (a, f), v in dp[full][j].items():
+            cand = v + int(C[f, a])
             if cand < best:
                 best = cand
     return int(best)

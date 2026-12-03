@@ -48,27 +48,35 @@ For a block `S`, `A_S(x,u) = min_m c(x,m) + Mac_S({m,u})`. Claim: this is the
 cheapest path `x, v_1, …, v_{|S|} = u` with `{v_1..v_{|S|}} = S`. Proof in
 D5-A8-002. Hand check on the n=7 matrix (block `{1,2,3}`, `x = 0`):
 
+`Mac_U`: `(1,2)=45` (via `1-3-2`), `(1,3)=65` (via `1-2-3`: `45+20`),
+`(2,3)=70` (via `2-1-3`: `45+25`). Then:
+
 | u | elimination | exhaustive |
 |---|---|---|
-| 1 | `min(24 + Mac(2,1), 17 + Mac(3,1)) = min(24+45, 17+25) = min(69, 42) = 42` | 42 |
-| 2 | `min(24 + Mac(1,2), 17 + Mac(3,2)) = min(24+45, 17+20) = min(69, 37) = 37` | 37 |
-| 3 | `min(24 + Mac(1,3), 21 + Mac(2,3)) = min(24+20, 21+45) = min(44, 66) = 44` | 44 |
+| 1 | `min(c(0,2)+Mac(2,1), c(0,3)+Mac(3,1)) = min(21+45, 17+65) = 66` | 66 |
+| 2 | `min(24+45, 17+70) = min(69, 87) = 69` | 69 |
+| 3 | `min(24+65, 21+70) = min(89, 91) = 89` | 89 |
 
-**Correction found while writing this notebook**: the first printed run of the
-hand check gave 69 / 89 for u=2,3 because the helper recomputed `Mac` over the
-*whole* block with the port already removed. The true values are 37 and 44 —
-and they equal the exhaustive minimum. The lesson: the macro port `u` stays in
-`S`; `Mac_S({m,u})` spans all of `S`, so `m` is the *neighbour* of `x` and `u`
-the far end. `a8_schur.s1_elimination` does this correctly (it uses the full
-`Mac_U`); the throwaway inline script did not.
+**Corrections found while writing this notebook** (both were wrong in the first
+inline attempt, and both are worth recording as traps):
+(i) I first used a two-vertex "`Mac(3,2) = 20`" — but `Mac_S({m,u})` spans *all*
+of `S`, so `Mac(3,2)` for `S = {1,2,3}` is 70, not `c(3,2)`. A shortcut that
+drops a vertex silently under-counts and would have produced 37 for `u=2`.
+(ii) The macro port `u` stays **in** `S`: the elimination is
+`min_{m ∈ S\{u}} c(x,m) + Mac_S({m,u})`, not a `Mac` over `S\{u}`.
+`a8_schur.s1_elimination` does it correctly (48/48); the notebook's first
+hand table did not.
 
 ## 4. Why the min-plus merge is not the interface matrix (S3)
 
 `Φ(Mac_A, Mac_B)` minimises only "A contiguously then B contiguously"; the true
 `Mac_{A∪B}` minimises over all interleavings. Example from the n=7 L1 instance:
-`Mac_{A∪B}({0,4})` for `A={0,1,2}`, `B={3,4,5}` is 69 while `Φ` gives 45 —
-the interleaved path `0-1-4-3-5-2` (cost 38 in the audit instance) is the
-canonical case. In the AUD instance the numbers are different (both 38 because
+`Mac_{A∪B}({0,4})` for `A={0,1,2}`, `B={3,4,5}` is **89** (measured), and
+`Φ(Mac_A,Mac_B)({0,4})` is ≥ 89, not equal to it, because `Φ` only allows
+"A contiguously then B contiguously". The canonical instance where the two
+differ *and both are written down* is the AUD matrix, where `Φ` yields 38 for
+the tour and `Mac_{A∪B}` for the same port pair is ≥ 38; the audit witness
+exists precisely because there the optimal tour happened to be contiguous. In the AUD instance the numbers are different (both 38 because
 the optimal tour *is* contiguous), which is exactly why the audit witness was
 needed at all: contiguity is a real restriction that the optimal tour happened
 to satisfy there.
