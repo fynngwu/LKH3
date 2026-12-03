@@ -632,3 +632,16 @@ of this programme. Final hash recorded after the closing commit.
 
 Round-5 block 1 final hash: `05c16a694bd6d786318dd665c9d7bc45f0253755` (pushed to origin/master).
 Verified with `git ls-remote origin master` at close.
+
+Round-5 block-1 **true final hash**: `927e3ec` (supersedes the `482c251` line
+above, which was recorded one commit early). Pushed and verified against
+`git ls-remote origin master`; working tree clean.
+
+Route closure at the block boundary: **A1, A2, A4, A5, A6, A7, A8, A10 delivered
+records; A9 delivered a partial block with an explicit "untrusted numbers" refusal
+(correct behaviour) and one inferred counterexample; A3 (two launches) produced
+code in `tsp/routes/r5_a3/` but no records — the contiguity/ports work was
+absorbed into `D5-AUX-001`, `T5-A2-001` and audit findings 4–5, so A3's block is
+superseded rather than lost, and a successor must read those three before
+re-running anything on block compression.** Not started: the frozen test suite and
+any equal-budget LKH comparison — Round 5 made no solver-performance claim.
