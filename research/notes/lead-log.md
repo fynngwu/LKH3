@@ -652,3 +652,7 @@ was "superseded" is itself superseded. Its independent re-derivation of the
 two-space split, the exact `S1`/`S2` gap frequency, the fact that loss is **not**
 monotone in block count (60/60), and the proof that local loss estimators are
 blind all stand as Round-5 results and are indexed in `INDEX-ROUND5.md`.
+
+Round-5 block-1 **final hash (supersedes 927e3ec and 482c251)**: `a880829`.
+Pushed, `git ls-remote origin master` matches `git rev-parse HEAD`, working tree
+clean. All ten routes + the advisor consultation are closed.
