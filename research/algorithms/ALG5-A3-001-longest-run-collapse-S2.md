@@ -32,10 +32,11 @@ failure cases:
 
 - **T2 lowest-local-gain greedy** (`a3strat.t2_greedy`, `local_freeze_gain`):
   ranks candidate blocks by the incumbent's internal path cost minus the cheapest
-  internal path. Its failure case is X5-A3-002: on the 4-node A1 fixture the local
-  estimator returns `0` for blocks whose cheap edges sit on an all-expensive
-  baseline; the local gain of the pair `{(0,2),(1,3)}` is not the sum of the
-  single gains.
+  internal path. Its failure case is X5-A3-002: on the 4-node A1 fixture the pair
+  `{(1,2),(0,2)}` has `R = 2` although each member alone has `R = 0`, so a
+  per-edge local gain is not additive and cannot certify a decision. (In
+  `strategy_sweep` T2 additionally produced no *valid disjoint partition* in 40/40
+  instances: its candidate blocks overlap, so it is a ranker, not a partitioner.)
 - **T3 Dörfler threshold** (`a3strat.t3_dorfler`): keeps every block whose local
   gain exceeds `theta * max`, and produced **no valid partition** in 40/40 random
   instances of `strategy_sweep` (overlapping candidate blocks) — it cannot be used
@@ -66,6 +67,10 @@ Regenerating command:
 ```
 cd /home/wufy/projects/LKH3 && PYTHONPATH=. .venv/bin/python -u -m tsp.routes.r5_a3.run_all S
 ```
+
+The check `F1` printed by `a3selftest` (`R_single = [0,0]`, `R_joint = 2`) is the
+mathematical certificate of the X5-A3-002 negative; it does not depend on the
+sweep.
 
 `a3strat.strategy_sweep`: 40 random n = 6..8 Manhattan instances, k ≈ n/3 blocks.
 

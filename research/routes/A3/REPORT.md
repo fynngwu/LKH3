@@ -42,6 +42,10 @@ opt = 38 ; S2 = 38 ; S1 = 46 ;  gap = 8
 
 Regenerate: `PYTHONPATH=. .venv/bin/python -c "from tsp.routes.r5_a3 import a3strat as S; print(S.f3_s1_s2_witness())"`.
 
+**Gap frequency** (12-instance exact sample, E5-A3-001 §(b)): `S1 > S2` on
+**9/12**, median gap **10**, max **32**; no gap on any all-size-≤2 partition.
+Regenerate with the command in E5-A3-001.
+
 Consequences recorded: every loss table below states its space; the S1 loss is
 `R(locked paths)` and can be pushed to n = 16 with `locked_min_ports`, the S2 loss
 needs the interface composition.

@@ -19,9 +19,10 @@ equals the sum of the losses of its members") and identifies the exact reason:
 `R` is a *minimum over tours*, and the cheapest tour can be globally
 incompatible with a combination of individually free locks.
 
-Witness (the Round-5 A1 fixture, reproduced with `a3strat.f1_*`):
-`c(0,1) = c(2,3) = a`, every other edge `b = 2a`:
-`R({01}) = R({23}) = 0` **but** `R({01, 23}) = 2(b − a) = 2a > 0`.
+Witness (the Round-5 A1 fixture, reproduced with `a3strat.f1_local_cheapest_but_decisive`):
+`c(0,1) = c(2,3) = a`, every other edge `b`, `b > a` (`a = 2, b = 3`).  The two
+edges lying inside the all-`b` tour `(0,1,2,3)` are `(1,2)` and `(0,2)`:
+`R({1,2}) = R({0,2}) = 0` **but** `R({(1,2),(0,2)}) = 2(b − a) = 2 > 0`.
 
 ## Assumptions
 
@@ -57,9 +58,7 @@ cd /home/wufy/projects/LKH3 && PYTHONPATH=. .venv/bin/python -u -m tsp.routes.r5
 prints, under `=== constructed failure cases === F1`:
 
 ```
-F1 4-node matrix (a=1, b=2) ... local freeze gain per singleton block : [0, 0, 0, 0]
-   R(each cheap edge)                                   : 0
-   R(both cheap edges jointly)                          : 2
+F1 4-node matrix (a=2, b=3): {R_single: [0, 0], R_joint: 2, opt: 10}
 ```
 
 and the second constructed case:

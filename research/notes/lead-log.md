@@ -645,3 +645,10 @@ absorbed into `D5-AUX-001`, `T5-A2-001` and audit findings 4–5, so A3's block 
 superseded rather than lost, and a successor must read those three before
 re-running anything on block compression.** Not started: the frozen test suite and
 any equal-budget LKH comparison — Round 5 made no solver-performance claim.
+
+Round-5 addendum (2026-12-03 14:45): A3's second launch finished after the block
+was nominally closed and delivered 7 records, so the block-closure note that A3
+was "superseded" is itself superseded. Its independent re-derivation of the
+two-space split, the exact `S1`/`S2` gap frequency, the fact that loss is **not**
+monotone in block count (60/60), and the proof that local loss estimators are
+blind all stand as Round-5 results and are indexed in `INDEX-ROUND5.md`.
