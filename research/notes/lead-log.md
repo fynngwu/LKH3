@@ -629,3 +629,6 @@ with evidence rather than intuition. Three of the Lead's own published claims
 were refuted during the block (two by the auditor, one by the advisor) and
 corrected in place with correction histories, which is the intended failure mode
 of this programme. Final hash recorded after the closing commit.
+
+Round-5 block 1 final hash: `05c16a694bd6d786318dd665c9d7bc45f0253755` (pushed to origin/master).
+Verified with `git ls-remote origin master` at close.
