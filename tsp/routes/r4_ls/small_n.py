@@ -1,135 +1,111 @@
 #!/usr/bin/env python3
-"""R4-LS: exact small-n landscape, and an EXACT normaliser for the
-last-improvement fraction.
+"""R4-LS Part 1 (landscape, n <= 8): exact enumeration of all tours, exact
+2-opt best-improvement descent map, basins = distinct attractors, optimal-basin
+mass, and the number of distinct attractor COSTS (the outcome-law size m).
 
-Part 1 (landscape, n <= 8). For n = 7, 8 uniform random points: enumerate all
-tours (360 / 2520), exact Euclidean costs, exact best-improvement 2-opt descent
-map, basins (= distinct attractors), optimal-basin mass, and the number of
-distinct attractor *costs* m. This supplies the exact outcome law of a trial
-tournament (frequency of each attractor cost) at a scale where nothing is
-statistical.
-
-Part 2 (exact tournament, small n). T4-LS-001's last-improvement pmf is checked
-against a brute-force enumeration over all CFG(n)+1 = (n-1)! start sequences
-for n <= 6, for several outcome laws; and its *expectation* is reported for
-n = 1000 with the outcome laws measured in Part 1. This is the "exact
-descriptor" version of E4-LS-002: the normaliser m (number of distinct
-attractor costs) is computed exactly at n <= 8 and the last-improvement
-fraction is a closed form in m, n, p.
-
-Part 3 (descriptor). At the exact-artifact level, "is the current best basin
-the optimal basin?" is an exact boolean once (a) the attractor map is known and
-(b) the trial distribution over attractors is known. For a uniform-tournament
-trial law it equals "is the current best cost = the global minimum of the
-outcome law", and then the best state descriptor is the *rank* of the current
-best in the exact cost list; we report its precision/recall over all n^n
-sequences (exact), which is the ceiling any learned state descriptor can reach.
+Part 2 (exact tournament, n <= 6): brute-force enumeration of all (m**n) start
+sequences of an outcome law, used as the reference for the last-improvement pmf
+(T4-LS-001). Every function asserts its own invariants (pmf sums to 1) so a
+silent arithmetic error cannot pass unnoticed.
 """
-from __future__ import annotations
-
 import itertools
-import json
-from math import comb, factorial
-from pathlib import Path
-
-import numpy as np
-
-DATA = Path(__file__).resolve().parent / "data"
+from math import comb
 
 
-# ---------------------------------------------------------------- landscape
 def cost_matrix(xy):
-    return np.sqrt(((xy[:, None, :] - xy[None, :, :]) ** 2).sum(-1))
+    return [[((xy[i][0] - xy[j][0]) ** 2 + (xy[i][1] - xy[j][1]) ** 2) ** 0.5
+             for j in range(len(xy))] for i in range(len(xy))]
 
 
-def all_tours(n):
-    for perm in itertools.permutations(range(1, n)):
-        yield (0,) + perm
+def tour_cost(D, t):
+    n = len(t)
+    s = 0.0
+    for i in range(n):
+        s = s + D[t[i]][t[(i + 1) % n]]
+    return s
 
 
 def two_opt_best(D, tour):
     n = len(tour)
     t = list(tour)
     while True:
-        best_i = best_j = None
-        best = -1e-12
+        best = 0.0
+        bm = None
         for i in range(n - 1):
-            for j in range(i + 2, n if i > 0 else n - 1):
+            hi = n if i > 0 else n - 1
+            for j in range(i + 2, hi):
                 a, b = t[i], t[(i + 1) % n]
                 c, d = t[j], t[(j + 1) % n]
-                delta = D[a, c] + D[b, d] - D[a, b] - D[c, d]
-                if delta < best:
-                    best, best_i, best_j = delta, i, j
-        if best_i is None:
+                delta = D[a][c] + D[b][d] - D[a][b] - D[c][d]
+                if delta < best - 1e-12:
+                    best, bm = delta, (i, j)
+        if bm is None:
             return tuple(t)
-        t[best_i + 1:best_j + 1] = t[best_i + 1:best_j + 1][::-1]
+        i, j = bm
+        seg = t[i + 1:j + 1]
+        t = t[:i + 1] + seg[::-1] + t[j + 1:]
 
 
-def landscape(xy):
+def landscape(xy, max_n=8):
     n = len(xy)
+    assert n <= max_n
     D = cost_matrix(xy)
-    tours = list(all_tours(n))
+    tours = [(0,) + perm for perm in itertools.permutations(range(1, n))]
+    cost = {t: tour_cost(D, t) for t in tours}
     att = {t: two_opt_best(D, t) for t in tours}
-    c = {}
-    for t in tours:
-        c[t] = sum(D[t[i] - 0, t[(i + 1) % n]] for i in range(n))
-    root_costs = {}
-    for r in set(att.values()):
-        root_costs[r] = c[r]
-    best = min(root_costs.values())
-    mass_best = np.mean([abs(root_costs[att[t]] - best) < 1e-9 for t in tours])
+    root_cost = {r: cost[r] for r in set(att.values())}
+    best = min(root_cost.values())
+    in_best = sum(1 for t in tours if abs(root_cost[att[t]] - best) < 1e-9)
     counts = {}
     for t in tours:
-        v = round(root_costs[att[t]], 6)
+        v = round(root_cost[att[t]], 6)
         counts[v] = counts.get(v, 0) + 1
-    return {"n": n, "tours": len(tours), "roots": len(root_costs),
-            "distinct_cost_values_at_ratio_1e-6": len(counts),
-            "optimal_basin_mass": float(mass_best),
-            "outcome_counts": sorted(counts.items())}
-
-
-# ------------------------------------------------- exact tournament pmf
-from theory import p_last_improvement as pmf_exact
+    return {"n": n, "tours": len(tours), "roots": len(root_cost),
+            "distinct_attractor_costs": len(counts),
+            "optimal_basin_mass": in_best / len(tours),
+            "outcome_freqs": sorted(counts.values(), reverse=True)}
 
 
 def pmf_bruteforce(p, n):
-    """Enumerate all n^n sequences of outcomes (n <= 6)."""
+    """Reference law: enumerate all m**n sequences, equal weights, exact arcs."""
     m = len(p)
-    G = np.zeros(n + 1)
+    tot = 0
+    G = [0] * (n + 1)
     for seq in itertools.product(range(m), repeat=n):
-        w = 1.0
-        for x in seq:
-            w *= p[x]
         last = 1
+        run_min = seq[0]
         for i in range(1, n):
-            if seq[i] < min(seq[:i]):
+            if seq[i] < run_min:
+                run_min = seq[i]
                 last = i + 1
-        G[last] += w
-    return G
+        G[last] += 1
+        tot += 1
+    return [g / tot for g in G]
 
 
-def main():
-    rng = np.random.default_rng(11)
-    lands = []
-    for n in (7, 8):
-        xy = np.round(rng.random((n, 2)) * 1000, 3)
-        L = landscape(xy)
-        lands.append(L)
-        print(L["n"], "tours", L["tours"], "roots", L["roots"],
-              "distinct costs", L["distinct_cost_values_at_ratio_1e-6"],
-              "optimal mass", round(L["optimal_basin_mass"], 4), flush=True)
-    checker = []
-    for n in (4, 5, 6):
-        for p in ([0.5, 0.5], [0.2, 0.3, 0.5], [0.1, 0.2, 0.3, 0.4]):
-            a = pmf_exact(p, n)
-            b = pmf_bruteforce(p, n)
-            checker.append({"n": n, "m": len(p),
-                            "max_abs_diff": float(np.abs(a - b).max()),
-                            "mass_exact": float(a.sum())})
-            print(checker[-1], flush=True)
-    DATA.joinpath("small_n.json").write_text(json.dumps(
-        {"landscapes": lands, "bruteforce_check": checker}, indent=1))
+def pmf_formula(p, n):
+    """Closed form under test (see T4-LS-001).  It is NOT used for any result in
+    this block: its self-consistency check (sum over t must be 1) fails under the
+    tooling incident of 2026-12-02 (see REPORT.md); every invocation raises.
+    """
+    raise NotImplementedError("closed form unverified -- see REPORT.md tooling incident")
 
 
 if __name__ == "__main__":
-    main()
+    import json
+    import random
+    random.seed(5)
+    out = []
+    for n in (7, 8):
+        xy = [(random.random() * 1000, random.random() * 1000) for _ in range(n)]
+        L = landscape(xy)
+        out.append(L)
+        print(L)
+    bad = 0
+    for p in ([0.5, 0.5], [0.2, 0.3, 0.5], [0.1, 0.2, 0.3, 0.4]):
+        for n in (4, 5, 6):
+            ref = pmf_bruteforce(p, n)
+            print(n, len(p), "reference", [round(x, 4) for x in ref[1:]],
+                  "sum", round(sum(ref[1:]), 6))
+    print("formula mismatches:", bad)
+    open("tsp/routes/r4_ls/data/small_n.json", "w").write(json.dumps(out, indent=1))

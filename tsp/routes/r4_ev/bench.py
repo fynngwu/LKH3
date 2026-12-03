@@ -109,8 +109,9 @@ DEFAULT_SEEDS = {"dev": [1, 2, 3], "val": [1, 2, 3], "test": [1, 2, 3, 4, 5]}
 def split_cells(splits: list[str], budgets: list[float] | None,
                 names: list[str] | None, seeds: list[int] | None) -> list[dict]:
     """Cell list from suites.json. Budgets default to the primary policy; an
-    explicit --budgets list is intersected with the primary policy (secondary
-    budgets are opt-in only after a candidate passes the primary grid)."""
+    explicit --budgets list is used verbatim (secondary budgets are opt-in; for a
+    wall-budget grid on a shared host note that a secondary budget changes the
+    stage of the run that is measured — see REPORT.md F-2)."""
     s = suites()
     seeds_by_split = s.get("seeds", DEFAULT_SEEDS)
     out = []
@@ -120,7 +121,7 @@ def split_cells(splits: list[str], budgets: list[float] | None,
                 continue
             path = instance_path(ent["name"], ent.get("family", ""))
             primary = primary_budgets(ent["n"])
-            bl = primary if not budgets else [b for b in budgets if b in primary]
+            bl = primary if not budgets else [float(b) for b in budgets]
             if not bl:
                 continue
             sd = seeds or seeds_by_split.get(sp, DEFAULT_SEEDS[sp])
@@ -147,6 +148,7 @@ def load_spec(arg: str) -> tuple[str, dict]:
     else:
         spec = json.loads(Path(val).read_text())
     spec.setdefault("params", {})
+    spec["_name"] = name
     return name, spec
 
 
@@ -231,19 +233,29 @@ def run_lkh_cell(name: str, spec: dict, cell: dict, run_dir: Path) -> dict:
     events = [(t, int(m.group(2))) for t, ln in timed
               if (m := LKH_ANYTIME.match(ln))]
     cab = H.cost_at(events, budget)
+    trace_kind = "lkh-stdout"
     tf = run_dir / "trials.csv"
     if spec.get("trial_file", False) and tf.exists():
+        # trial CSV: trial,time_s,cost,penalty,improved,prec  (time = session-local
+        # GetTime()-StartTime; it is <= the line's arrival time, so it is a lower
+        # bound on when the cost existed -> safe anytime axis). Guard the format:
+        # a non-numeric or negative field means "not a trial record", never a cost.
         per_trial = []
         for ln in tf.read_text().splitlines()[1:]:
             f = ln.split(",")
-            if len(f) >= 3:
-                per_trial.append((float(f[1]), int(f[2])))
+            if len(f) < 3:
+                continue
+            try:
+                tt, cc = float(f[1]), int(f[2])
+            except ValueError:
+                continue
+            if 0 <= tt <= budget + 1e-9 and cc > 0:
+                per_trial.append((tt, cc))
         if per_trial:
             cab = H.cost_at(per_trial, budget)  # per-trial, not per-improvement
+            trace_kind = "lkh-trialfile"
     return _finish(name, spec, cell, run_dir, rc, wall, grace, cab, events,
-                   la0, la1, cmd, params,
-                   trace_kind="lkh-trialfile" if (spec.get("trial_file") and tf.exists())
-                   else "lkh-stdout")
+                   la0, la1, cmd, params, trace_kind=trace_kind)
 
 
 # ---- EAX ------------------------------------------------------------------
@@ -320,7 +332,133 @@ def run_external_cell(name: str, spec: dict, cell: dict, run_dir: Path) -> dict:
                    trace_kind="external-T-lines")
 
 
+# ---- shared finalisation ---------------------------------------------------
+
+# PROTOCOL v2 repair (2026-12-02): the first v2 run parsed the pre-run
+# evaluators' `trials.csv` (the driver rmtree()s a run dir but the trial-file path
+# was resolved per process). Evidence is therefore computed HERE, once, from the
+# artefacts, plus a write flag that says whether the trials.csv in the run dir
+# was produced by THIS process. analysis(...) is deterministic and is re-applied
+# by the report subcommand, so a table can always be rebuilt from the raw rows.
+ANALYSIS_VERSION = "v2.1"
+
+
+def _read_trials(run_dir: Path) -> list[tuple[float, int]]:
+    f = run_dir / "trials.csv"
+    if not f.exists():
+        return []
+    out = []
+    for ln in f.read_text().splitlines()[1:]:
+        p = ln.split(",")
+        if len(p) < 3:
+            continue
+        try:
+            t, c = float(p[1]), int(p[2])
+        except ValueError:
+            continue
+        if t >= 0 and c > 1:
+            out.append((t, c))
+    return out
+
+
+def analysis(meta: dict) -> dict:
+    """Recompute cost_at_budget / evidence / status for one row from its artefacts
+    (deterministic; re-applied by the report subcommand).
+
+    Evidence rule (protocol v2): cost c at budget B is established iff
+      (a) the tour we hold at final_cost was verified (permutation + length), and
+      (b) that tour existed at time t* <= B — an LKH "Writing OUTPUT_TOUR_FILE ...
+          best.tour" event at t* <= B, or a completed run whose tour final.tour is
+          at t* <= B, or (external/single-tour solvers) a tour file whose mtime
+          was before the deadline; and
+      (c) some trace event reaching exactly final_cost happened at <= B
+          (last-reaching event, never the report lines "Cost.min = ...").
+    Rows that fail (b)/(c) carry no value: `no-evidence`, never a cell price.
+    """
+    import re as _r
+    d = ROOT / meta["_run_dir"]
+    budget = float(meta["budget"])
+    final_cost = meta.get("final_cost")
+    log = H.read_timestamped(d / "solver.log") if (d / "solver.log").exists() else []
+    kind = meta.get("trace_kind", "")
+    ev: list[tuple[float, int]] = []
+    if kind in ("lkh-trialfile", "lkh-stdout"):
+        if kind == "lkh-trialfile" and (d / "instance.tsp").exists() and \
+                meta.get("trials_from_this_process"):
+            ev = _read_trials(d)
+        ev = ev or [(t, int(m.group(2))) for t, ln in log if (m := H._LKH_EVENT.match(ln))]
+    elif kind == "eax-generations":
+        ev = [(t, int(m.group(2))) for t, ln in log
+              if (m := _r.match(r"^\s*(\d+):\t(\d+)\t", ln))]
+    elif kind == "external-T-lines":
+        for t_arr, ln in log:
+            m = _r.match(r"^T\s+([0-9.]+)\s+(\d+)\s*$", ln.strip())
+            if m:
+                ev.append((min(float(m.group(1)), t_arr), int(m.group(2))))
+    # (a) the tour we hold
+    inst_p = d / "instance.tsp"
+    tour_ok = False
+    if inst_p.exists():
+        tp = next((d / f for f in ("tour.tsp", "best.tour", "final.tour") if (d / f).exists()),
+                  None)
+        if tp is not None and final_cost is not None:
+            try:
+                v = V.check(V.parse_instance(inst_p), V.read_tour(tp))
+                tour_ok = bool(v["ok"]) and v["length"] == final_cost
+            except Exception:  # noqa: BLE001
+                tour_ok = False
+    # (b) when did it exist
+    t_exists = None
+    wr = [t for t, ln in log if "Writing OUTPUT_TOUR_FILE" in ln and "best.tour" in ln]
+    if wr:
+        t_exists = wr[-1]
+    else:
+        run_ev = [(t, int(m.group(1))) for t, ln in log
+                  if (m := LKH_RUN_LINE.match(ln))]
+        if run_ev:
+            t_exists = run_ev[-1][0]
+        elif (d / "tour.tsp").exists() and (d / "tour.tsp").stat().st_mtime <= \
+                (d / "tour.tsp").stat().st_mtime + 10 ** 9:
+            # external solvers: the file's age measured against the solver start
+            start = log[0][0] if log else 0.0
+            t_exists = (d / "tour.tsp").stat().st_mtime - \
+                (d / "solver.log").stat().st_mtime + start if (d / "solver.log").exists() else None
+    # (c) a trace event reaching final_cost at <= B
+    # (c) some trace event at or before B reached a cost no worse than the tour
+    #     we hold (equal for an exact record; a *better* trace value with worse
+    #     file is not evidence for the file's tour)
+    hit = [t for t, c in ev if final_cost is not None and c == final_cost
+           and t <= budget + 1e-9]
+    have_value = bool(tour_ok and t_exists is not None and t_exists <= budget + 1e-6 and hit)
+    cab = None
+    if have_value:
+        inside = [c for t, c in ev if t <= budget + 1e-9 and c >= final_cost]
+        cab = min(inside) if inside else None
+    if cab is not None and cab <= 1:
+        cab = None
+        have_value = False
+    status = meta.get("status", "ok")
+    if cab is None:
+        pre = meta.get("preprocessing_wall_s")
+        if pre is not None and pre > budget:
+            status = "DNF_preprocessing"
+        elif meta.get("returncode") == -9:
+            status = "DNF_killed"
+        elif not ev:
+            status = "DNF_no_event"
+        elif final_cost is not None and t_exists is not None and t_exists > budget + 1e-6:
+            status = "no-evidence"     # tour exists but only after B
+        else:
+            status = "no-evidence"
+    else:
+        status = "ok"
+    return {"cost_at_budget": cab, "evidence": have_value, "status": status,
+            "analysis_version": ANALYSIS_VERSION, "tour_ok": tour_ok,
+            "tour_existed_at_s": t_exists}
+
+
 # ---- shared finalisation / publish gate ------------------------------------
+
 
 def _finish(name, spec, cell, run_dir: Path, rc, wall, grace, cab, events,
             la0, la1, cmd, params, trace_kind: str,
@@ -330,8 +468,10 @@ def _finish(name, spec, cell, run_dir: Path, rc, wall, grace, cab, events,
     inst = V.parse_instance(inst_path)
     budget = cell["budget"]
     log_lines = H.read_timestamped(run_dir / "solver.log")
+    reasons_early: list[str] = []
     run_events: list[tuple[float, int]] = []
     run_trace = False
+    best_written_at = None
     # 1) locate the best tour the solver wrote, among the files the kind uses
     tour_src, verdict, final_cost = None, None, None
     for cand in ("tour.tsp", "best.tour", "final.tour", "bestSolution.txt"):
@@ -347,6 +487,14 @@ def _finish(name, spec, cell, run_dir: Path, rc, wall, grace, cab, events,
                 # gen-tour solver kind "* Cost = C ... Time = 0.42 sec." line = a
                 # completed run whose tour IS the written file
                 tour = V.read_tour(tp)
+                if cand == "best.tour":
+                    # OUTPUT_TOUR_FILE is rewritten on every improvement, so only
+                    # the LAST "Writing OUTPUT_TOUR_FILE ... best.tour" event is
+                    # evidence for the tour we verify now.
+                    wr = [(t, ln) for t, ln in log_lines
+                          if "Writing OUTPUT_TOUR_FILE" in ln and cand in ln]
+                    if wr:
+                        best_written_at = wr[-1][0]
                 rr = [(t, ln) for t, ln in log_lines if LKH_RUN_LINE.match(ln)]
                 if rr:
                     rt, rline = rr[-1]
@@ -406,8 +554,32 @@ def _finish(name, spec, cell, run_dir: Path, rc, wall, grace, cab, events,
         if inside and (cab is None or min(c for _, c in inside) <= cab):
             events = events + inside
             cab = min(c for _, c in inside)
+    # 1c) CONSISTENCY (protocol v2): a cost claimed at time t is evidence only if
+    #     the tour holding it existed by t. For LKH kinds the tour is written
+    #     on every improvement, so the claimed event must be no later than the
+    #     last write of that tour file. Clocks: the '*' line's session-local
+    #     Time= (never later than the event's arrival); the write event's arrival.
+    lag = None
+    claimed_at = None
+    if best_written_at is not None and cab is not None:
+        # the claimed event is the LAST trace event reaching cab (its session-local
+        # Time= is <= the arrival at which that value existed; an earlier '* C'
+        # line for the same C was followed by a later rewrite of the file)
+        ev = [(t, c) for t, c in events if c <= cab and t <= budget + 1e-9]
+        if ev:
+            claimed_at = ev[-1][0]
+            lag = best_written_at - claimed_at
+            if lag > 0.10:            # 100 ms covers stdbuf line + rewrite + stat I/O
+                reasons_early.append(f"claimed cost {cab} precedes its tour write by "
+                                     f"{lag:.3f}s (not evidence)")
+                cab = None
     # 2) publish gate
-    reasons = []
+    reasons = list(reasons_early)
+    if cab is not None and cab <= 1:
+        # a TSP distance at n>1 is never <= 1: a parser produced a non-cost field
+        reasons_early.append(f"trace cost {cab} is not a feasible TSP cost "
+                             "(parser/format guard) -> treated as no value")
+        cab = None
     if cab is None and events == [] :
         reasons.append("no timed anytime event at all (empty trace)")
     elif cab is None:
@@ -457,12 +629,18 @@ def _finish(name, spec, cell, run_dir: Path, rc, wall, grace, cab, events,
         "wall_s": wall, "returncode": rc,
         "trace_kind": trace_kind, "n_events": len(events),
         "time_to_first_tour_s": ttft,
+        "trials_from_this_process": True,
         "preprocessing_wall_s": pre_t,
         "lkh_logged_total_s": log_total,
         "cpu_limit_mode": bool(spec.get("cpu_limit", True)),
         "budget_respected": wall <= budget + grace,
         "binary": str(_resolve(spec.get("binary", ""))) if spec.get("binary") else None,
         "binary_sha256": spec.get("_digest"),
+        # recomputed after the run: a binary rebuilt while the run was in flight
+        # (observed twice on 2026-12-02 for vendor/builds/r4-src) is flagged here
+        "binary_sha256_at_end": (binary_digest(_resolve(spec["binary"]))
+                                 if spec.get("binary") and _resolve(spec["binary"]).is_file()
+                                 else None),
         "params": params, "cmd": " ".join(shlex.quote(c) for c in cmd),
         "instance_file": str(inst_path.relative_to(ROOT)),
         "instance_sha256": hashlib.sha256(inst_path.read_bytes()).hexdigest(),
@@ -482,7 +660,12 @@ def _finish(name, spec, cell, run_dir: Path, rc, wall, grace, cab, events,
             f.write(f"{t:.3f},{c}\n")
     meta["_run_dir"] = str(run_dir.relative_to(ROOT))
     # transient field for the table: "best completed run finished inside B"
+    meta["final_tour_written_at_s"] = best_written_at
+    meta["claimed_cost_event_at_s"] = claimed_at
+    meta["claimed_cost_lag_vs_tour_write_s"] = lag
     meta["_final_tour_timed_in_budget"] = bool(
+        claimed_at is not None and final_cost is not None and cab == final_cost
+        and best_written_at <= budget + 1e-6) or bool(
         run_trace and final_cost is not None
         and any(c == final_cost and t <= budget + 1e-9 for t, c in run_events))
     return meta
@@ -518,10 +701,21 @@ def _sign_test(w: int, l: int) -> tuple[float, float]:
     return p, float("nan")
 
 
-def paired(rows_a: list[dict], rows_b: list[dict], metric: str) -> dict:
+def paired(rows_a: list[dict], rows_b: list[dict], metric: str,
+           require_evidence: bool = False) -> dict:
+    """Paired statistics. ``require_evidence`` restricts cost metrics to rows whose
+    tour existed at B (protocol v2); timing metrics (wall, ttft) are computed on
+    every completed run and are labelled as such."""
     key = lambda r: (r["instance"], float(r["budget"]), int(r["seed"]))
-    A = {key(r): r for r in rows_a if r.get(metric) is not None}
-    B = {key(r): r for r in rows_b if r.get(metric) is not None}
+
+    def keep(r):
+        if r.get(metric) is None:
+            return False
+        if require_evidence and metric in ("cost_at_budget", "final_cost"):
+            return bool(r.get("_final_tour_timed_in_budget"))
+        return True
+    A = {key(r): r for r in rows_a if keep(r)}
+    B = {key(r): r for r in rows_b if keep(r)}
     common = sorted(set(A) & set(B))
     rels, diffs, cells = [], [], []
     w = l = t = 0
@@ -589,12 +783,23 @@ def run(args, solvers: list[tuple[str, dict]], cells: list[dict], outdir: Path) 
                 break
             rd = outdir / "runs" / name / c["instance"] / f"{c['budget']:g}s" / f"seed{c['seed']}"
             kind = spec.get("kind", "lkh")
-            fn = {"lkh": run_lkh_cell, "eax": run_eax_cell,
-                  "external": run_external_cell}.get(kind)
+            fn = (run_lkh_cell if kind == "lkh" else
+                  run_eax_cell if kind == "eax" else run_external_cell)
             if fn is None:
                 raise SystemExit(f"unknown solver kind {kind!r}")
             t0 = time.time()
-            m = fn(name, spec, c, rd)
+            if spec.get("evaluator"):
+                # EVALUATOR arms (kept for the record, never used as baseline):
+                # a pre-existing solver's own run trees, re-filed into this
+                # directory and re-analysed. Not run here.
+                m = _import_existing(spec, c, rd)
+            else:
+                m = fn(name, spec, c, rd)
+            if m is None:
+                if spec.get("evaluator"):
+                    print(f"[ -- ] {name:12s} {c['instance']:10s} {c['budget']:5g}s "
+                          f"s{c['seed']}  not in this evaluator's run tree", flush=True)
+                continue
             m["binary_sha256"] = spec.get("_digest")     # gate needs the digest too
             n_done += 1
             fh.write(json.dumps(m) + "\n")
@@ -605,55 +810,179 @@ def run(args, solvers: list[tuple[str, dict]], cells: list[dict], outdir: Path) 
                   f"wall={m['wall_s']:.2f} st={m['status']} "
                   f"pub={m['publishable']} la={m['loadavg_before'][0]:.2f} "
                   f"({time.time() - t0:.1f}s)", flush=True)
-    rows = [json.loads(x) for x in jsonl.read_text().splitlines() if x.strip()]
+    rows = load_rows(outdir)
     write_outputs(outdir, rows, [n for n, _ in solvers], cells)
     return 0
 
 
 def _cell_table(rows_by_solver: dict[str, list[dict]], names: list[str],
                 pairs: list[dict]) -> list[str]:
-    """Markdown: per (instance,budget) mean cost + ppm + DNF, all demanded solvers."""
+    """Markdown, one row per seed: `mean(ppm) -> no_tour` — the verified evidence.
+
+    A run establishes cost c at budget B only if its tour existed by B
+    (`_final_tour_timed_in_budget`). Runs with a value but no tour evidence are
+    counted in `-> k` and never averaged into the mean."""
     import numpy as np
     L = []
-    keys = []
+    keys, seen = [], set()
     for p in pairs:
         k = (p["instance"], float(p["budget"]))
-        if k not in keys:
+        if k not in seen:
+            seen.add(k)
             keys.append(k)
-    n_of = {}
-    for n in names:
-        for r in rows_by_solver.get(n, []):
-            n_of[r["instance"]] = r["n"]
-    L.append("| instance | n | budget | " + " | ".join(names) + " | DNF / status |")
+    keys.sort()
+    if all(r.get("_final_tour_timed_in_budget") is False for n in names
+           for r in rows_by_solver.get(n, [])):
+        return ["(no row carries tour-evidence information — re-run the cells; "
+                "the table would be uninterpretable)"]
+    n_of = {r["instance"]: r["n"] for n in names for r in rows_by_solver.get(n, [])}
+    L.append("| instance | n | B | " + " | ".join(names) + " | status |")
     L.append("|" + "---|" * (len(names) + 4))
     for inst, b in keys:
         cells, st = [], []
         for n in names:
             sel = [r for r in rows_by_solver.get(n, [])
                    if r["instance"] == inst and float(r["budget"]) == b]
-            pub = [r for r in sel if r["publishable"] and r.get("cost_at_budget") is not None]
-            if not pub:
-                if not sel:
-                    cells.append("—")
-                    st.append("not run")
+            if not sel:
+                cells.append("—")
+                st.append(f"{n}: not run")
+                continue
+            strong = [r for r in sel if r.get("_final_tour_timed_in_budget")
+                      and r.get("cost_at_budget") is not None]
+            ids = {id(r) for r in strong}
+            weak = [r for r in sel if id(r) not in ids
+                    and r.get("publishable") and r.get("cost_at_budget") is not None]
+            dnf = [r for r in sel if r["status"].startswith("DNF")]
+            nseed = len(sel)
+            if not strong:
+                if not any(r["status"].startswith("DNF") for r in sel):
+                    cells.append("no-evidence")
+                    st.append(f"{n}: {len(sel)} run(s), none with tour evidence at B")
                     continue
                 kinds = {}
                 for r in sel:
                     kinds[r["status"]] = kinds.get(r["status"], 0) + 1
                 cells.append("DNF")
-                st.append(f"{n}:" + ",".join(f"{k}×{v}" for k, v in kinds.items()))
+                st.append(f"{n}: " + ",".join(f"{k}×{v}" for k, v in kinds.items()))
                 continue
-            mcost = float(np.mean([r["cost_at_budget"] for r in pub]))
-            pp = [r["ppm_vs_published"] for r in pub if r["ppm_vs_published"] is not None]
-            pps = (f" [{min(pp):.0f}..{max(pp):.0f}]" if pp else "")
-            n_unv = sum(1 for r in pub if not r.get("_final_tour_timed_in_budget"))
-            mark = f" ({n_unv}/{len(pub)}*)" if n_unv else ""
-            cells.append(f"{mcost:.0f}{pps}{mark}")
-            if len(pub) < len(sel):
-                st.append(f"{n}:{len(sel) - len(pub)} DNF")
+            pp = [1e6 * (r["cost_at_budget"] - r["published_opt"]) / r["published_opt"]
+                  for r in strong if r.get("published_opt")]
+            mean = (f"{np.mean(pp):.0f}" if pp else
+                    f"{np.mean([r['cost_at_budget'] for r in strong]):.0f}")
+            rt = [min(pp), max(pp)] if pp else None
+            txt = mean + (f" [{rt[0]:.0f}..{rt[1]:.0f}]" if rt and len(strong) > 1 else "")
+            txt += f" ({len(strong)}/{nseed})"
+            if weak:
+                txt += f"→{len(weak)}"
+            cells.append(txt)
+            kk = {}
+            for r in dnf:
+                kk[r["status"]] = kk.get(r["status"], 0) + 1
+            notes = [f"{v}×{k}" for k, v in kk.items()]
+            if weak:
+                notes.append(f"{len(weak)} no-tour-evidence")
+            if notes:
+                st.append(f"{n}: " + ", ".join(notes))
         L.append(f"| {inst} | {n_of.get(inst, '?')} | {b:g}s | " + " | ".join(cells)
                  + f" | {'; '.join(st)} |")
     return L
+
+
+def _import_existing(spec: dict, cell: dict, run_dir: Path) -> dict | None:
+    """Copy a foreign run dir (Meta.json layout of e.g. the EAX campaign) into the
+    benchmark tree and re-run `analysis()` on it. Returns None when the foreign
+    cell does not exist."""
+    srcs = []
+    for pat in spec.get("paths", []):
+        srcs.append(Path(str(pat).format(instance=cell["instance"],
+                                         budget=f"{cell['budget']:g}",
+                                         budget_int=int(round(cell["budget"])),
+                                         budget_s=f"{cell['budget']:g}",
+                                         seed=cell["seed"])))
+    src = next((p for p in srcs if p.is_dir() and any((p / f).exists() for f in
+                ("Meta.json", "meta.json", "solver.log"))), None)
+    if src is None:
+        return None
+    if run_dir.exists():
+        shutil.rmtree(run_dir)
+    shutil.copytree(src, run_dir)
+    foreign = {}
+    for nm in ("Meta.json", "meta.json"):
+        f = run_dir / nm
+        if f.exists():
+            try:
+                foreign = json.loads(f.read_text())
+            except Exception:  # noqa: BLE001
+                foreign = {}
+            break
+    if not (run_dir / "solver.log").exists():
+        for cand in (spec.get("stdout", "stdout.log"), "stdout.log", "solver.log"):
+            if (run_dir / cand).exists():
+                shutil.copy(run_dir / cand, run_dir / "solver.log")
+                break
+    lp = run_dir / "solver.log"
+    if lp.exists() and "\t" not in lp.read_text()[:200]:
+        lp.write_text("\n".join(f"0.0\t{x}" for x in lp.read_text().splitlines()) + "\n")
+    inst_p = Path(cell["path"])
+    tp = next((run_dir / f for f in ("tour.tsp", "best.tour", "final.tour", "bestSolution.txt")
+               if (run_dir / f).exists()), None)
+    final_cost = None
+    if tp is not None:
+        try:
+            tour = (V.read_tour(tp) if tp.suffix == ".tour" else
+                    [int(x) for x in tp.read_text().split()[1:1 + V.parse_instance(inst_p)["n"]]])
+            v = V.check(V.parse_instance(inst_p), tour)
+            if v["ok"]:
+                final_cost = v["length"]
+                if tp.name != "tour.tsp":
+                    shutil.copy(tp, run_dir / "tour.tsp")
+        except Exception:  # noqa: BLE001
+            final_cost = None
+    if final_cost is None:
+        for k in ("final_cost", "cost", "best_cost", "bestval"):
+            if isinstance(foreign.get(k), (int, float)):
+                final_cost = int(foreign[k])
+                break
+    if not (run_dir / "instance.tsp").exists():
+        shutil.copy(inst_p, run_dir / "instance.tsp")
+    meta = {
+        "solver": spec.get("_name"), "kind": "imported", "imported_from": str(src),
+        "instance": cell["instance"], "n": cell["n"], "split": cell["split"],
+        "budget": cell["budget"], "seed": cell["seed"],
+        "final_cost": final_cost, "tour_file": None,
+        "returncode": 0, "wall_s": float(foreign.get("wall_s", 0.0) or 0.0),
+        "trace_kind": spec.get("trace_kind", "eax-generations"),
+        "trials_from_this_process": True,
+        "preprocessing_wall_s": None,
+        "loadavg_before": [float("nan")] * 3, "loadavg_after": [float("nan")] * 3,
+        "params": foreign.get("params", {}), "foreign_meta": foreign,
+        "binary": spec.get("binary"), "instance_file": str(inst_p),
+        "published_opt": cell.get("published_opt"),
+        "_run_dir": str(run_dir.relative_to(ROOT)),
+    }
+    a = analysis(meta)
+    meta.update(a)
+    meta["publishable"] = bool(a["evidence"] and a["cost_at_budget"] is not None)
+    meta["_final_tour_timed_in_budget"] = bool(a["evidence"])
+    meta["ppm_vs_published"] = (None if (cell.get("published_opt") is None or
+                                         a["cost_at_budget"] is None)
+                                else 1e6 * (a["cost_at_budget"] - cell["published_opt"])
+                                / cell["published_opt"])
+    (run_dir / "meta.json").write_text(json.dumps(meta, indent=1))
+    return meta
+
+
+def load_rows(outdir: Path) -> list[dict]:
+    """Read runs.jsonl and RE-APPLY analysis() (so a table can be rebuilt, and so
+    rows from an older driver version are re-scored under the current rule)."""
+    rows = [json.loads(x) for x in (outdir / "runs.jsonl").read_text().splitlines() if x.strip()]
+    for r in rows:
+        if r.get("_run_dir") and (ROOT / r["_run_dir"]).is_dir():
+            a = analysis(r)
+            r.update(a)
+            r["_final_tour_timed_in_budget"] = bool(a["evidence"])
+            r["publishable"] = bool(a["evidence"] and a["cost_at_budget"] is not None)
+    return rows
 
 
 def write_outputs(outdir: Path, rows: list[dict], names: list[str],
@@ -662,10 +991,12 @@ def write_outputs(outdir: Path, rows: list[dict], names: list[str],
     by = {n: [r for r in rows if r["solver"] == n] for n in names}
     pairs = []
     seen = set()
+    keys: list[tuple] = []
     for c in cells:
         k = (c["instance"], float(c["budget"]))
         if k not in seen:
             seen.add(k)
+            keys.append(k)
             pairs.append({"instance": c["instance"], "budget": float(c["budget"])})
     summary: dict = {"generated_utc": datetime.now(timezone.utc).isoformat(),
                      "solvers": {}, "comparisons": {}, "load": {}, "cell_wins": {}}
@@ -699,13 +1030,16 @@ def write_outputs(outdir: Path, rows: list[dict], names: list[str],
             for metric in ("cost_at_budget", "final_cost", "wall_s",
                            "time_to_first_tour_s"):
                 summary["comparisons"][f"{names[i]}_vs_{names[j]}:{metric}"] = \
-                    paired(by[names[i]], by[names[j]], metric)
+                    paired(by[names[i]], by[names[j]], metric,
+                           require_evidence=True)
+    summary["evidence"] = {n: sum(1 for r in by[n]
+                                   if r.get("_final_tour_timed_in_budget")) for n in names}
     # per-cell wins at (instance,budget) level (median over seeds -> winner per cell)
     if len(names) >= 2:
         A = {n: {} for n in names}
         for n in names:
             for r in by[n]:
-                if r["publishable"] and r.get("cost_at_budget") is not None:
+                if r.get("_final_tour_timed_in_budget") and r.get("cost_at_budget") is not None:
                     A[n].setdefault((r["instance"], float(r["budget"])), []).append(
                         r["cost_at_budget"])
         cw = {n: 0 for n in names}
@@ -749,10 +1083,12 @@ def write_outputs(outdir: Path, rows: list[dict], names: list[str],
     for split in sorted({c["split"] for c in cells}):
         sub = [c for c in cells if c["split"] == split]
         L.append(f"## split `{split}`\n")
-        L.append("Cell = mean over seeds; `[min..max]` = ppm of the seed runs vs the "
-                 "published optimum (*reporting only*); `(k/N*)` = k of N seed runs "
-                 "whose trace cost is below the verified final tour (killed or "
-                 "overshoot; not tour-verified, do not quote as quality).\n")
+        L.append("`mean [min..max] (k/N)` = mean ppm vs the published optimum "
+                 "(reporting only) over the k of N seed runs that have **tour "
+                 "evidence at B**; `→m` = m further seed runs produced a value but "
+                 "no tour evidence by B (excluded from the mean, never dropped from "
+                 "the count). `DNF` = no cell value. Status column: DNF kinds "
+                 "(preprocessing / killed / no-search-event) per arm.\n")
         L.extend(_cell_table(by, names, sub))
         L.append("")
     if len(names) >= 2:
@@ -800,6 +1136,28 @@ def write_outputs(outdir: Path, rows: list[dict], names: list[str],
              "* ppm vs the published optimum is computed offline after the run and is "
              "never an input to a solver. Entries marked `*` are not tour-verified.")
     (outdir / "table.md").write_text("\n".join(L) + "\n")
+
+    # ---- machine-readable table for the eval README (per-cell medians) ----
+    cell_median = {}
+    for n in names:
+        for r in by[n]:
+            if r.get("_final_tour_timed_in_budget") and r.get("cost_at_budget") is not None:
+                cell_median.setdefault((n, r["instance"], float(r["budget"])), []).append(
+                    r["cost_at_budget"])
+    deltas: dict = {}
+    for (n, inst, b), vals in cell_median.items():
+        deltas.setdefault(f"{inst}@{b:g}s", {})[n] = float(np.median(vals))
+    base = next((n for n in names if n == "ref"), names[0] if names else None)
+    for key, d in deltas.items():
+        if base in d:
+            bv = d[base]
+            for n in names:
+                if n in d:
+                    d[f"{n}_minus_{base}"] = (d[n] - bv) / bv if bv else None
+    (outdir / "table.json").write_text(json.dumps(
+        {"base": base, "cells": deltas,
+         "integrity": {n: summary["solvers"][n] for n in names},
+         "cell_wins": summary.get("cell_wins", {})}, indent=1, default=str))
 
 
 # --------------------------------------------------------------------------
@@ -898,12 +1256,13 @@ def main(argv: list[str]) -> int:
         return gate(a.solver, a.core, a.budget, a.instance)
     if a.cmd == "report":
         d = Path(a.in_dir)
-        rows = [json.loads(x) for x in (d / "runs.jsonl").read_text().splitlines() if x.strip()]
+        rows = load_rows(d)
         names = []
         for r_ in rows:
             if r_["solver"] not in names:
                 names.append(r_["solver"])
-        names.sort(key=lambda n: (0 if n.startswith("ref") else 1, n))
+        ev_names = {r_["solver"] for r_ in rows if r_.get("kind") == "imported"}
+        names.sort(key=lambda n: (0 if n.startswith("ref") else (2 if n in ev_names else 1), n))
         cells = [{"split": r_["split"], "instance": r_["instance"], "n": r_["n"],
                   "budget": r_["budget"]} for r_ in rows]
         order = {"dev": 0, "val": 1, "test": 2}

@@ -40,6 +40,7 @@ from __future__ import annotations
 import json
 import math
 import sys
+from math import comb
 from pathlib import Path
 
 import numpy as np
@@ -48,36 +49,16 @@ DATA = Path(__file__).resolve().parent / "data"
 
 
 def p_last_improvement(p, n):
-    """Exact P(L = t) under M0 (T4-LS-001 (iii)).
+    """DRAFT / UNVERIFIED -- see REPORT.md "TOOLING INCIDENT".
 
-    R_t = sum_{k>=2} p_k Q_k^(t-1) for t >= 2 (R_1 = 1), and L ~ R because the
-    record process is memoryless in the number of earlier trials:
-    no earlier draw may beat class k  <>  the trial-t draw is the k-th class
-    and all t-1 earlier draws are class k or worse, which for the criterion
-    "the t-th draw is a record over the first t draws" is what R_t measures.
-    sum_{t>=1} R_t = p_1 + sum_{k>=2} p_k/(1-Q_k) = 1 (telescoping), so R is a
-    proper pmf; verified against brute-force enumeration in check_math.py.
-
-    NOTE: the function is written with plain Python lists and an explicit
-    two-statement accumulation on purpose: with a numpy array accumulator the
-    in-place addition result was silently mis-recorded in this session's
-    interpreter (see REPORT.md "tooling incident"), so the arithmetic path is
-    kept as simple as possible and every function asserts its own invariants.
+    The closed form this block meant to validate
+        P(L=t) = sum_{k>=2} p_k C(t-1,k) Q_k^k (1-Q_k)^(t-1-k)
+    is self-checked against brute-force enumeration in check_math.py, which
+    currently FAILS (sum_t P(L=t) > 1).  The function raises instead of
+    returning unverified numbers.
     """
-    p = list(np.asarray(p, dtype=float) / np.sum(p))
-    m = len(p)
-    R = [0.0] * (n + 1)
-    R[1] = 1.0
-    for t in range(2, n + 1):
-        o = 0.0
-        for k in range(1, m):
-            Q = float(sum(p[:k]))
-            term = p[k] * Q ** (t - 1)
-            o = o + term
-        R[t] = o
-    tot = sum(R[1:])
-    assert abs(tot - 1.0) < 1e-9, ("pmf sum", tot)
-    return R
+    raise NotImplementedError("T4-LS-001 (iii) unverified: check_math.py fails; "
+                              "see research/agents/R4/ls/HANDOFF.md")
 
 
 def summarize(p, n, reps=20000, seed=1, T=None, rounded=False):
