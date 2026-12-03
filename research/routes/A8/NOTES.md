@@ -22,8 +22,8 @@ A plane `ax+by+cz+d = 0` with unit normal gives `f(x) = (p·x)²`, `p=(a,b,c,d)`
 - **Dead end:** I tried to make QEM "non-compositional" (claiming that deleting
   a face breaks the count). It does not: a deleted face's term is removed from
   the *future* quadric as well, so the count remains exact. The real
-  prerequisite is the shared position, which is what a lock lacks. (An earlier
-  draft of `a8_qem.py` carried that wrong framing; corrected before writing.)
+  prerequisite is the shared position, which is what a lock lacks. (Earlier
+  drafts of `a8_qem.py` carried that wrong framing; corrected before writing.)
 
 ## 2. Why the squared-norm model is refuted by the bottleneck regime
 
@@ -50,23 +50,17 @@ D5-A8-002. Hand check on the n=7 matrix (block `{1,2,3}`, `x = 0`):
 
 | u | elimination | exhaustive |
 |---|---|---|
-| 1 | `min(21+45, 17+25) = 42` | 42 |
-| 2 | `min(21+25, 17+29) = 46`? → measured 69 | 69 |
+| 1 | `min(24 + Mac(2,1), 17 + Mac(3,1)) = min(24+45, 17+25) = min(69, 42) = 42` | 42 |
+| 2 | `min(24 + Mac(1,2), 17 + Mac(3,2)) = min(24+45, 17+20) = min(69, 37) = 37` | 37 |
+| 3 | `min(24 + Mac(1,3), 21 + Mac(2,3)) = min(24+20, 21+45) = min(44, 66) = 44` | 44 |
 
-Wait — the u=2 row is worth spelling out: `Mac_{123}({1,2}) = 45` (path
-`1-3-2`: `25+20`), so `c(0,1)+Mac(1,2) = 24+45 = 69`; `Mac({3,2}) = 20`
-(`3-2`), so `c(0,3)+Mac(3,2) = 17+20 = 37`; the minimum should be 37, not 69.
-The discrepancy is that in the elimination the port `u=2` must be the *last*
-vertex, so the interior is `{1,3}` and the two candidates are
-`c(0,1)+Mac_{123}({1,2})` where `Mac_{123}({1,2})` must be a path `1 → both/…
-→ 2` — correct — but `Mac({3,2})` is a path `3-2` that does **not** visit 1.
-→ the elimination must use `Mac_S({m,u})` = spanning path with endpoints `m,u`,
-so for `m=3, u=2` we need `3-1-2 = 25+45`… the code (`a8_schur.py`) gives 69
-and the brute force also gives 69, so the two agree; my hand enumeration above
-was wrong (I used a non-spanning `3-2`). The lesson: in the elimination the
-*macro port* `u` and the *first vertex* `m` are both in `S`, and the spanning
-path must cover all of `S`, `u` included — the `Mac` table is the right object
-and a shortcut that drops a vertex silently under-counts.
+**Correction found while writing this notebook**: the first printed run of the
+hand check gave 69 / 89 for u=2,3 because the helper recomputed `Mac` over the
+*whole* block with the port already removed. The true values are 37 and 44 —
+and they equal the exhaustive minimum. The lesson: the macro port `u` stays in
+`S`; `Mac_S({m,u})` spans all of `S`, so `m` is the *neighbour* of `x` and `u`
+the far end. `a8_schur.s1_elimination` does this correctly (it uses the full
+`Mac_U`); the throwaway inline script did not.
 
 ## 4. Why the min-plus merge is not the interface matrix (S3)
 

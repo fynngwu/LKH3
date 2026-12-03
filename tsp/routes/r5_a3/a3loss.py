@@ -114,52 +114,40 @@ def iface_sym(C: np.ndarray, S: Sequence[int]) -> Dict[Tuple[int, int], int]:
 def minplus_block_cycle(C: np.ndarray, blocks: Sequence[Sequence[int]]) -> int:
     """S2 optimum as a min-plus composition of the interface matrices.
 
-    Independent of :func:`a3exp.s2_by_dp` in its state: it enumerates block
-    *orders* explicitly and carries only the entry port of the first block and
-    the exit port of the last (the intermediate blocks are contracted by a
-    two-level min-plus over their port pairs).
+    Explicit block orders; each block contributes M_B(entry, exit); the cycle is
+    closed from the last exit port back to the first entry port.  A singleton
+    block contributes a zero-length path (entry == exit).  Independent in
+    structure from ``a3exp.s2_by_dp`` (which is Held-Karp over blocks).
     """
     k = len(blocks)
-    if k == 1:
-        M = iface(C, blocks[0])
-        return int(min(M.values())) if M else 0
-    Ms = [iface(C, b) for b in blocks]
+    M = [iface_sym(C, b) for b in blocks]
+
+    def options(b: int):
+        blk = list(blocks[b])
+        if len(blk) == 1:
+            return [(blk[0], blk[0], 0)]
+        return [(e, f, v) for (e, f), v in M[b].items()]
+
     best = INF
     for order in itertools.permutations(range(k)):
-        b0, bl = order[0], order[-1]
-        for (a1, a2), v0 in Ms[b0].items():
-            for (z1, z2), vl in Ms[bl].items():
-                # fix block b0 entered at a1 and left at a2, block bl entered
-                # at z1 left at z2; close the cycle with C[a2,...] and C[...,a1]
-                for (e0, f0) in ((a1, a2), (a2, a1)):
-                    # e0 = entry vertex, f0 = exit vertex of b0
-                    cur = {(b0, e0, f0): v0}
-                    for t in range(1, k):
-                        b = order[t]
-                        new = {}
-                        if t == k - 1:
-                            for (jj, e, f), v in cur.items():
-                                for (e2, f2) in ((z1, z2), (z2, z1)):
-                                    cand = v + int(C[f, e2]) + Ms[b][(min(e2, f2), max(e2, f2))]
-                                    key = (b, e2, f2)
-                                    if cand < new.get(key, INF):
-                                        new[key] = cand
-                        else:
-                            for (jj, e, f), v in cur.items():
-                                for (e2, f2), v2 in Ms[b].items():
-                                    for (p, q) in ((e2, f2), (f2, e2)):
-                                        cand = v + int(C[f, p]) + v2
-                                        key = (b, p, q)
-                                        if cand < new.get(key, INF):
-                                            new[key] = cand
-                        cur = new
-                    for (jj, e, f), v in cur.items():
-                        cand = v + int(C[f, a1 if f0 != a1 else a1])
-                        # close: last exit back to the entry vertex of b0
-                        cand = v + int(C[f, e0])
-                        if cand < best:
-                            best = cand
-    return int(best)
+        # cur: (entry of the first block, exit of the current block) -> cost
+        cur = {}
+        for (e, f, v) in options(order[0]):
+            cur[(e, f)] = v
+        for b in order[1:]:
+            nxt = {}
+            for (first, last), val in cur.items():
+                for (e, f, v) in options(b):
+                    cand = val + int(C[last, e]) + v
+                    key = (first, f)
+                    if cand < nxt.get(key, INF):
+                        nxt[key] = cand
+            cur = nxt
+        for (first, last), val in cur.items():
+            cand = val + int(C[last, first])
+            if cand < best:
+                best = cand
+    return None if best == INF else int(best)
 
 
 def s2_min(C: np.ndarray, blocks: Sequence[Sequence[int]]) -> int:
