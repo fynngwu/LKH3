@@ -27,6 +27,47 @@ At the end of each round, in this order:
    `git log --oneline origin/master -1` is the new commit.
 6. Record the pushed hash in `research/notes/lead-log.md` with the round summary.
 
+
+## 1b. Data policy: summaries in git, raw data on disk (user directive, 2026-12-03)
+
+The repository must stay small. **Raw experiment data is never committed.**
+What may be committed:
+
+- knowledge records (`research/{definitions,lemmas,theorems,counterexamples,
+  empirical-findings,conjectures,open-problems,derivations,algorithms,features}/`),
+- route reports, notebooks and handoffs (`research/**/*.md`),
+- summary tables and small ledgers (`*.md`, small `*.json` indices such as
+  `data/raw/tsplib/INDEX.json`, `published_optima.json`),
+- code, tests, patches, and the dataset of record (`data/raw/tsplib/`).
+
+What is ignored by `.gitignore` and must stay out of every commit:
+
+- `tsp/routes/*/data/`, `research/agents/*/data/`, `data/analysis/{runs,coverage}/`,
+  `data/runs/`, `tsp/runs/`, generated instances, build trees.
+
+Every record or report that cites a number must carry the **command that
+regenerates it** and the summary table, so the raw data can be deleted without
+losing the conclusion. If a result exists only as a data dump, it is not yet a
+result.
+
+History was rewritten once on 2026-12-03 to remove the data payloads that had
+accumulated (backup bundle at `/tmp/lkh3-backup/` on the originating host).
+Do not re-add them.
+
+## 1c. Round-completion checklist (binding)
+
+A round is complete only when all of these hold:
+
+1. `git status --short` is empty (no uncommitted research output).
+2. `git add` covers knowledge records, route reports, patches and summary tables
+   — and nothing matched by the data policy above.
+3. One commit names the round and its headline results.
+4. `git push origin master` succeeds.
+5. `git ls-remote origin master` equals `git rev-parse HEAD` (verified against
+   the remote, not against the local reflog).
+6. The pushed hash and a one-line summary are appended to
+   `research/notes/lead-log.md`.
+
 ## 2. Persistence and IDs
 
 - Knowledge lives in files, not in context. Every agent must be able to resume

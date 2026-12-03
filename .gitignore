@@ -26,3 +26,15 @@ tsp/routes/*/data/raw/
 tsp/routes/r4_rk/data/*.npz
 tsp/routes/r4_rk/data/ref/
 tsp/routes/r4_rk/data/*.log
+
+# ---- Research data policy (2026-12-03, user directive) ----------------------
+# Raw experiment data is NEVER committed. Only summary tables live in git:
+#   *.md summaries, small *.json ledgers/indices, and per-record knowledge files.
+# Anything a script regenerates belongs on disk only. This keeps the repository
+# small and makes every committed number traceable to a summary, not a dump.
+tsp/routes/*/data/
+research/agents/*/data/
+data/analysis/runs/
+data/analysis/coverage/
+data/runs/
+# keep the dataset of record (provenance + sha256 ledger): data/raw/tsplib/
