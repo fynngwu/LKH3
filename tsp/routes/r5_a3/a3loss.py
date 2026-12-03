@@ -213,10 +213,13 @@ def loss_s1_class(C: np.ndarray, tour: Sequence[int], block: Sequence[int]) -> i
 def loss_s2_fixed(C: np.ndarray, tour: Sequence[int], block: Sequence[int]) -> int:
     """S2 loss, local formula: keeping the incumbent ports p,q for block B costs
     M_B(p,q) instead of the best pair.  (A stand-in; see loss_s2_retouch.)"""
-    M = iface(C, block)
+    M = iface(C, block)                       # unordered keys (a < b), all of B
     p, q = block_ports(tour, block)
     inner = sum(int(C[block[i], block[i + 1]]) for i in range(len(block) - 1))
-    return int(M[(min(p, q), max(p, q))]) - inner
+    key = (min(p, q), max(p, q))
+    if key not in M:
+        return 0                              # ports outside B: no internal penalty
+    return int(M[key]) - inner
 
 
 def mes(a_band: Sequence[int], b_band: Sequence[int]) -> int:
