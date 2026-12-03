@@ -192,7 +192,17 @@ def or_opt(T, start: int, length: int, insert_pos: int, rev: bool = False) -> li
 # ---------------------------------------------------------------------------
 
 def three_opt_moves(T):
-    """All 3-opt moves as ``(i, j, k, kind)`` with ``i < j < k`` on a fixed rotation.
+    """
+    WARNING (integrity alarm H, 2026-12-03): this generator is INCOMPLETE. It emits
+    only the "cut three edges, re-concatenate the three blocks" family, which
+    misses 10-18% of the true distance-3 neighbourhood (2/20 at n=6, 7/49 at
+    n=7, 16/96 at n=8, 30/165 at n=9; reproduced by two independent parties).
+    Consequences: the best improvement found through this generator is a LOWER
+    BOUND on the best 3-opt improvement (missed-best rate ~8-12% on random L1
+    instances at n<=9), and `kind = 1` returns the identity tour. Use
+    `enumerate.iter_tours` for exact 3-opt statements. See
+    research/counterexamples/X5-A5-002-three-opt-generator-omits-tours.md.
+All 3-opt moves as ``(i, j, k, kind)`` with ``i < j < k`` on a fixed rotation.
 
     The three removed edges are ``(T[i],T[i+1])``, ``(T[j],T[j+1])``,
     ``(T[k],T[k+1])``.  ``kind ∈ 0..7`` selects one of the 8 reconnections;

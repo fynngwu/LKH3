@@ -274,3 +274,59 @@ Replacement: [L-TOOL-001](../lemmas/L-TOOL-001-scoped-minmax.md), checked
 with [X-TOOL-001](../counterexamples/X-TOOL-001-support-is-not-global.md). No edits to
 baseline KB IDs; see [AUD-V-001 §A](../audits/AUD-V-001-round-2-baseline.md#a-k5-complement-k6-certificates-targets-padding)
 for the audited reconciliation of contradictory EXT/MA statements.
+
+## 2026-12-03 — new module `coarsen` (Round 5, ACC)
+
+`tsp/mathtools/coarsen.py`, no behaviour change to existing modules. Adds:
+exact tour enumeration helpers and cost/`R(F)` (`compression_error`), exact
+Moebius interaction coefficients (`mobius_coeffs`, `interaction_identity_ok`),
+path-block interface matrices (`interface_matrix`), the min-plus merge with a
+fixed block order (`merge_fixed_order`) with an independent contiguous-visit
+validator (`contiguous_path_min`), the exact two-port coarse solver
+(`solve_ports`, `coarse_optimum_bruteforce`), and — the important one —
+`locked_min_ports(C, F)`: an **exact** locked optimum by contracting the maximal
+forced paths into two-port objects and running a subset DP. This extends the
+programme's exact-GROUND-TRUTH horizon from `n <= 10` (enumeration, `n!`/2 tours)
+to `n <= 16` objects, and makes large lock sets cheap (each locked edge removes
+an object). Validated 60/60 against full enumeration at `n = 5..8` with random
+lock sets (`_kb_selftest`), and the ports DP against brute force over block
+orders x directions on 40 random instances. Timings on the shared host:
+`n=14` 0.4 s, `n=16` 2.2 s / 140 MB, `n=16` with 6 locks 0.01 s.
+
+Selftest: `.venv/bin/python -m tsp.mathtools.coarsen`.
+
+### Correction history — `locked_min_ports` (same day, before any route published a number)
+
+Route A3's lab found, in its first adversarial test, that the initial
+`locked_min_ports` mishandled two infeasible/degenerate shapes:
+1. a forced **sub-cycle** (a cycle on fewer than `n` vertices) was parsed as an
+   open path, so the DP returned a too-small "locked optimum" instead of
+   infeasible; 2. a forced set that is a **full Hamiltonian path** left `k = 1`
+   object and returned `None` although the completion is the single edge joining
+   the two ends. Both are now handled (`forced_structure` distinguishes paths
+   from cycles; `k = 1` closes the path; a forced Hamiltonian cycle returns its
+   own cost). Re-validated: 800/800 agreement with full enumeration at
+   `n = 4..8` over mixed random lock sets, including 88 forced-cycle cases and
+   15 infeasible cases. The original validation only used subsets of a single
+   tour with `k <= 3` random edges, which can never contain a cycle — the
+   lesson, per AGENTS.md §3, is that a selftest drawn from the same belief as the
+   code is not a test.
+
+### Integrity alarm H (opened 2026-12-03, reproduced by the Lead) — `local.three_opt`
+
+`tsp.mathtools.local.three_opt_moves` + `local.three_opt` do **not** enumerate the
+complete 3-opt neighbourhood: they emit only the "cut three edges and
+re-concatenate the three blocks" family. Missing counts against the exhaustive
+distance-3 set: 2/20 (n=6), 7/49 (n=7), 16/96 (n=8), 30/165 (n=9). Independently
+reproduced by the Lead with a separate code path (same counts). The descriptor
+count also over-counts (392 descriptors → 101 distinct tours at n=8) and
+`kind=1` returns the identity tour.
+
+Consequence for every earlier record: a "best 3-opt improvement" computed with
+this instrument is a **lower bound**, not an equality. Measured miss rate on the
+*best improvement*: ~8–12 % of random L1 instances at n=6..9. Do not cite
+"3-opt finds no improvement" as a fact about the 3-opt neighbourhood.
+Record: `research/counterexamples/X5-A5-002-three-opt-generator-omits-tours.md`.
+No fix has been attempted (the tool is owned by route TOOL); a correct generator
+must be written and cross-checked against `enumerate.iter_tours` before any
+round-6 use.

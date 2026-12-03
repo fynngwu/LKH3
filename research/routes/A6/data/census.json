@@ -1,0 +1,1868 @@
+[
+ {
+  "n": 8,
+  "kind": "euclidean",
+  "seed": 0,
+  "incumbent": "nn",
+  "c_near": 294,
+  "c_opt": 254,
+  "gap": 40,
+  "near_equals_opt": false,
+  "n_cycles": 1,
+  "cycle_sizes": [
+   6
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   1
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 8,
+  "kind": "euclidean",
+  "seed": 1,
+  "incumbent": "nn",
+  "c_near": 252,
+  "c_opt": 238,
+  "gap": 14,
+  "near_equals_opt": false,
+  "n_cycles": 1,
+  "cycle_sizes": [
+   4
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   1
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 8,
+  "kind": "euclidean",
+  "seed": 2,
+  "incumbent": "nn",
+  "c_near": 254,
+  "c_opt": 254,
+  "gap": 0,
+  "near_equals_opt": true,
+  "n_cycles": 0,
+  "cycle_sizes": [],
+  "n_components": 0,
+  "component_sizes": [],
+  "giant_fraction": 0.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 8,
+  "kind": "euclidean",
+  "seed": 3,
+  "incumbent": "nn",
+  "c_near": 347,
+  "c_opt": 294,
+  "gap": 53,
+  "near_equals_opt": false,
+  "n_cycles": 1,
+  "cycle_sizes": [
+   4
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   1
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 8,
+  "kind": "euclidean",
+  "seed": 4,
+  "incumbent": "nn",
+  "c_near": 405,
+  "c_opt": 321,
+  "gap": 84,
+  "near_equals_opt": false,
+  "n_cycles": 1,
+  "cycle_sizes": [
+   8
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   1
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 8,
+  "kind": "euclidean",
+  "seed": 5,
+  "incumbent": "nn",
+  "c_near": 297,
+  "c_opt": 297,
+  "gap": 0,
+  "near_equals_opt": true,
+  "n_cycles": 0,
+  "cycle_sizes": [],
+  "n_components": 0,
+  "component_sizes": [],
+  "giant_fraction": 0.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 8,
+  "kind": "manhattan",
+  "seed": 0,
+  "incumbent": "nn",
+  "c_near": 422,
+  "c_opt": 334,
+  "gap": 88,
+  "near_equals_opt": false,
+  "n_cycles": 1,
+  "cycle_sizes": [
+   10
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   1
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 8,
+  "kind": "manhattan",
+  "seed": 1,
+  "incumbent": "nn",
+  "c_near": 310,
+  "c_opt": 288,
+  "gap": 22,
+  "near_equals_opt": false,
+  "n_cycles": 1,
+  "cycle_sizes": [
+   4
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   1
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 8,
+  "kind": "manhattan",
+  "seed": 2,
+  "incumbent": "nn",
+  "c_near": 306,
+  "c_opt": 306,
+  "gap": 0,
+  "near_equals_opt": true,
+  "n_cycles": 0,
+  "cycle_sizes": [],
+  "n_components": 0,
+  "component_sizes": [],
+  "giant_fraction": 0.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 8,
+  "kind": "manhattan",
+  "seed": 3,
+  "incumbent": "nn",
+  "c_near": 446,
+  "c_opt": 382,
+  "gap": 64,
+  "near_equals_opt": false,
+  "n_cycles": 1,
+  "cycle_sizes": [
+   4
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   1
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 8,
+  "kind": "manhattan",
+  "seed": 4,
+  "incumbent": "nn",
+  "c_near": 388,
+  "c_opt": 386,
+  "gap": 2,
+  "near_equals_opt": false,
+  "n_cycles": 1,
+  "cycle_sizes": [
+   4
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   1
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 8,
+  "kind": "manhattan",
+  "seed": 5,
+  "incumbent": "nn",
+  "c_near": 352,
+  "c_opt": 352,
+  "gap": 0,
+  "near_equals_opt": true,
+  "n_cycles": 0,
+  "cycle_sizes": [],
+  "n_components": 0,
+  "component_sizes": [],
+  "giant_fraction": 0.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 8,
+  "kind": "clustered",
+  "seed": 0,
+  "incumbent": "nn",
+  "c_near": 505,
+  "c_opt": 505,
+  "gap": 0,
+  "near_equals_opt": true,
+  "n_cycles": 1,
+  "cycle_sizes": [
+   4
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   1
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 8,
+  "kind": "clustered",
+  "seed": 1,
+  "incumbent": "nn",
+  "c_near": 1294,
+  "c_opt": 1294,
+  "gap": 0,
+  "near_equals_opt": true,
+  "n_cycles": 1,
+  "cycle_sizes": [
+   4
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   1
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 8,
+  "kind": "clustered",
+  "seed": 2,
+  "incumbent": "nn",
+  "c_near": 1455,
+  "c_opt": 1430,
+  "gap": 25,
+  "near_equals_opt": false,
+  "n_cycles": 1,
+  "cycle_sizes": [
+   6
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   1
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 8,
+  "kind": "clustered",
+  "seed": 3,
+  "incumbent": "nn",
+  "c_near": 442,
+  "c_opt": 427,
+  "gap": 15,
+  "near_equals_opt": false,
+  "n_cycles": 1,
+  "cycle_sizes": [
+   4
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   1
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 8,
+  "kind": "clustered",
+  "seed": 4,
+  "incumbent": "nn",
+  "c_near": 994,
+  "c_opt": 979,
+  "gap": 15,
+  "near_equals_opt": false,
+  "n_cycles": 1,
+  "cycle_sizes": [
+   8
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   1
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 8,
+  "kind": "clustered",
+  "seed": 5,
+  "incumbent": "nn",
+  "c_near": 1023,
+  "c_opt": 1006,
+  "gap": 17,
+  "near_equals_opt": false,
+  "n_cycles": 1,
+  "cycle_sizes": [
+   8
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   1
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 9,
+  "kind": "euclidean",
+  "seed": 0,
+  "incumbent": "nn",
+  "c_near": 274,
+  "c_opt": 260,
+  "gap": 14,
+  "near_equals_opt": false,
+  "n_cycles": 1,
+  "cycle_sizes": [
+   6
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   1
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 9,
+  "kind": "euclidean",
+  "seed": 1,
+  "incumbent": "nn",
+  "c_near": 302,
+  "c_opt": 302,
+  "gap": 0,
+  "near_equals_opt": true,
+  "n_cycles": 0,
+  "cycle_sizes": [],
+  "n_components": 0,
+  "component_sizes": [],
+  "giant_fraction": 0.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 9,
+  "kind": "euclidean",
+  "seed": 2,
+  "incumbent": "nn",
+  "c_near": 291,
+  "c_opt": 232,
+  "gap": 59,
+  "near_equals_opt": false,
+  "n_cycles": 1,
+  "cycle_sizes": [
+   8
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   1
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 9,
+  "kind": "euclidean",
+  "seed": 3,
+  "incumbent": "nn",
+  "c_near": 307,
+  "c_opt": 278,
+  "gap": 29,
+  "near_equals_opt": false,
+  "n_cycles": 2,
+  "cycle_sizes": [
+   4,
+   4
+  ],
+  "n_components": 2,
+  "component_sizes": [
+   1,
+   1
+  ],
+  "giant_fraction": 0.5,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 9,
+  "kind": "euclidean",
+  "seed": 4,
+  "incumbent": "nn",
+  "c_near": 242,
+  "c_opt": 239,
+  "gap": 3,
+  "near_equals_opt": false,
+  "n_cycles": 1,
+  "cycle_sizes": [
+   4
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   1
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 9,
+  "kind": "euclidean",
+  "seed": 5,
+  "incumbent": "nn",
+  "c_near": 342,
+  "c_opt": 283,
+  "gap": 59,
+  "near_equals_opt": false,
+  "n_cycles": 1,
+  "cycle_sizes": [
+   6
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   1
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 9,
+  "kind": "manhattan",
+  "seed": 0,
+  "incumbent": "nn",
+  "c_near": 424,
+  "c_opt": 312,
+  "gap": 112,
+  "near_equals_opt": false,
+  "n_cycles": 1,
+  "cycle_sizes": [
+   8
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   1
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 9,
+  "kind": "manhattan",
+  "seed": 1,
+  "incumbent": "nn",
+  "c_near": 354,
+  "c_opt": 354,
+  "gap": 0,
+  "near_equals_opt": true,
+  "n_cycles": 0,
+  "cycle_sizes": [],
+  "n_components": 0,
+  "component_sizes": [],
+  "giant_fraction": 0.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 9,
+  "kind": "manhattan",
+  "seed": 2,
+  "incumbent": "nn",
+  "c_near": 306,
+  "c_opt": 298,
+  "gap": 8,
+  "near_equals_opt": false,
+  "n_cycles": 1,
+  "cycle_sizes": [
+   4
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   1
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 9,
+  "kind": "manhattan",
+  "seed": 3,
+  "incumbent": "nn",
+  "c_near": 400,
+  "c_opt": 356,
+  "gap": 44,
+  "near_equals_opt": false,
+  "n_cycles": 2,
+  "cycle_sizes": [
+   4,
+   4
+  ],
+  "n_components": 2,
+  "component_sizes": [
+   1,
+   1
+  ],
+  "giant_fraction": 0.5,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 9,
+  "kind": "manhattan",
+  "seed": 4,
+  "incumbent": "nn",
+  "c_near": 304,
+  "c_opt": 294,
+  "gap": 10,
+  "near_equals_opt": false,
+  "n_cycles": 1,
+  "cycle_sizes": [
+   4
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   1
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 9,
+  "kind": "manhattan",
+  "seed": 5,
+  "incumbent": "nn",
+  "c_near": 446,
+  "c_opt": 364,
+  "gap": 82,
+  "near_equals_opt": false,
+  "n_cycles": 1,
+  "cycle_sizes": [
+   6
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   1
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 9,
+  "kind": "clustered",
+  "seed": 0,
+  "incumbent": "nn",
+  "c_near": 1499,
+  "c_opt": 1492,
+  "gap": 7,
+  "near_equals_opt": false,
+  "n_cycles": 1,
+  "cycle_sizes": [
+   4
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   1
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 9,
+  "kind": "clustered",
+  "seed": 1,
+  "incumbent": "nn",
+  "c_near": 2310,
+  "c_opt": 2305,
+  "gap": 5,
+  "near_equals_opt": false,
+  "n_cycles": 1,
+  "cycle_sizes": [
+   6
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   1
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 9,
+  "kind": "clustered",
+  "seed": 2,
+  "incumbent": "nn",
+  "c_near": 1600,
+  "c_opt": 1587,
+  "gap": 13,
+  "near_equals_opt": false,
+  "n_cycles": 1,
+  "cycle_sizes": [
+   10
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   1
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 9,
+  "kind": "clustered",
+  "seed": 3,
+  "incumbent": "nn",
+  "c_near": 1763,
+  "c_opt": 1756,
+  "gap": 7,
+  "near_equals_opt": false,
+  "n_cycles": 1,
+  "cycle_sizes": [
+   4
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   1
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 9,
+  "kind": "clustered",
+  "seed": 4,
+  "incumbent": "nn",
+  "c_near": 2301,
+  "c_opt": 2290,
+  "gap": 11,
+  "near_equals_opt": false,
+  "n_cycles": 1,
+  "cycle_sizes": [
+   6
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   1
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 9,
+  "kind": "clustered",
+  "seed": 5,
+  "incumbent": "nn",
+  "c_near": 1741,
+  "c_opt": 1702,
+  "gap": 39,
+  "near_equals_opt": false,
+  "n_cycles": 1,
+  "cycle_sizes": [
+   10
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   1
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 10,
+  "kind": "euclidean",
+  "seed": 0,
+  "incumbent": "nn",
+  "c_near": 353,
+  "c_opt": 295,
+  "gap": 58,
+  "near_equals_opt": false,
+  "n_cycles": 2,
+  "cycle_sizes": [
+   6,
+   4
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   2
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 1
+ },
+ {
+  "n": 10,
+  "kind": "euclidean",
+  "seed": 1,
+  "incumbent": "nn",
+  "c_near": 277,
+  "c_opt": 277,
+  "gap": 0,
+  "near_equals_opt": true,
+  "n_cycles": 0,
+  "cycle_sizes": [],
+  "n_components": 0,
+  "component_sizes": [],
+  "giant_fraction": 0.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 10,
+  "kind": "euclidean",
+  "seed": 2,
+  "incumbent": "nn",
+  "c_near": 389,
+  "c_opt": 348,
+  "gap": 41,
+  "near_equals_opt": false,
+  "n_cycles": 1,
+  "cycle_sizes": [
+   4
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   1
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 10,
+  "kind": "euclidean",
+  "seed": 3,
+  "incumbent": "nn",
+  "c_near": 321,
+  "c_opt": 292,
+  "gap": 29,
+  "near_equals_opt": false,
+  "n_cycles": 1,
+  "cycle_sizes": [
+   10
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   1
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 10,
+  "kind": "euclidean",
+  "seed": 4,
+  "incumbent": "nn",
+  "c_near": 302,
+  "c_opt": 276,
+  "gap": 26,
+  "near_equals_opt": false,
+  "n_cycles": 1,
+  "cycle_sizes": [
+   6
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   1
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 10,
+  "kind": "euclidean",
+  "seed": 5,
+  "incumbent": "nn",
+  "c_near": 338,
+  "c_opt": 303,
+  "gap": 35,
+  "near_equals_opt": false,
+  "n_cycles": 1,
+  "cycle_sizes": [
+   4
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   1
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 10,
+  "kind": "manhattan",
+  "seed": 0,
+  "incumbent": "nn",
+  "c_near": 440,
+  "c_opt": 368,
+  "gap": 72,
+  "near_equals_opt": false,
+  "n_cycles": 2,
+  "cycle_sizes": [
+   6,
+   4
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   2
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 1
+ },
+ {
+  "n": 10,
+  "kind": "manhattan",
+  "seed": 1,
+  "incumbent": "nn",
+  "c_near": 454,
+  "c_opt": 354,
+  "gap": 100,
+  "near_equals_opt": false,
+  "n_cycles": 1,
+  "cycle_sizes": [
+   6
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   1
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 10,
+  "kind": "manhattan",
+  "seed": 2,
+  "incumbent": "nn",
+  "c_near": 490,
+  "c_opt": 422,
+  "gap": 68,
+  "near_equals_opt": false,
+  "n_cycles": 1,
+  "cycle_sizes": [
+   8
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   1
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 10,
+  "kind": "manhattan",
+  "seed": 3,
+  "incumbent": "nn",
+  "c_near": 382,
+  "c_opt": 356,
+  "gap": 26,
+  "near_equals_opt": false,
+  "n_cycles": 1,
+  "cycle_sizes": [
+   10
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   1
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 10,
+  "kind": "manhattan",
+  "seed": 4,
+  "incumbent": "nn",
+  "c_near": 386,
+  "c_opt": 338,
+  "gap": 48,
+  "near_equals_opt": false,
+  "n_cycles": 1,
+  "cycle_sizes": [
+   4
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   1
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 10,
+  "kind": "manhattan",
+  "seed": 5,
+  "incumbent": "nn",
+  "c_near": 392,
+  "c_opt": 372,
+  "gap": 20,
+  "near_equals_opt": false,
+  "n_cycles": 1,
+  "cycle_sizes": [
+   6
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   1
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 10,
+  "kind": "clustered",
+  "seed": 0,
+  "incumbent": "nn",
+  "c_near": 1855,
+  "c_opt": 1830,
+  "gap": 25,
+  "near_equals_opt": false,
+  "n_cycles": 1,
+  "cycle_sizes": [
+   6
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   1
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 10,
+  "kind": "clustered",
+  "seed": 1,
+  "incumbent": "nn",
+  "c_near": 2104,
+  "c_opt": 2101,
+  "gap": 3,
+  "near_equals_opt": false,
+  "n_cycles": 1,
+  "cycle_sizes": [
+   4
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   1
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 10,
+  "kind": "clustered",
+  "seed": 2,
+  "incumbent": "nn",
+  "c_near": 1465,
+  "c_opt": 1438,
+  "gap": 27,
+  "near_equals_opt": false,
+  "n_cycles": 1,
+  "cycle_sizes": [
+   8
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   1
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 10,
+  "kind": "clustered",
+  "seed": 3,
+  "incumbent": "nn",
+  "c_near": 1651,
+  "c_opt": 1591,
+  "gap": 60,
+  "near_equals_opt": false,
+  "n_cycles": 1,
+  "cycle_sizes": [
+   14
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   1
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 10,
+  "kind": "clustered",
+  "seed": 4,
+  "incumbent": "nn",
+  "c_near": 1759,
+  "c_opt": 1730,
+  "gap": 29,
+  "near_equals_opt": false,
+  "n_cycles": 1,
+  "cycle_sizes": [
+   10
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   1
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 10,
+  "kind": "clustered",
+  "seed": 5,
+  "incumbent": "nn",
+  "c_near": 1913,
+  "c_opt": 1908,
+  "gap": 5,
+  "near_equals_opt": false,
+  "n_cycles": 1,
+  "cycle_sizes": [
+   4
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   1
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 11,
+  "kind": "euclidean",
+  "seed": 0,
+  "incumbent": "nn",
+  "c_near": 356,
+  "c_opt": 332,
+  "gap": 24,
+  "near_equals_opt": false,
+  "n_cycles": 2,
+  "cycle_sizes": [
+   6,
+   4
+  ],
+  "n_components": 2,
+  "component_sizes": [
+   1,
+   1
+  ],
+  "giant_fraction": 0.5,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 11,
+  "kind": "euclidean",
+  "seed": 1,
+  "incumbent": "nn",
+  "c_near": 348,
+  "c_opt": 348,
+  "gap": 0,
+  "near_equals_opt": true,
+  "n_cycles": 0,
+  "cycle_sizes": [],
+  "n_components": 0,
+  "component_sizes": [],
+  "giant_fraction": 0.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 11,
+  "kind": "euclidean",
+  "seed": 2,
+  "incumbent": "nn",
+  "c_near": 387,
+  "c_opt": 319,
+  "gap": 68,
+  "near_equals_opt": false,
+  "n_cycles": 1,
+  "cycle_sizes": [
+   6
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   1
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 11,
+  "kind": "euclidean",
+  "seed": 3,
+  "incumbent": "nn",
+  "c_near": 296,
+  "c_opt": 295,
+  "gap": 1,
+  "near_equals_opt": false,
+  "n_cycles": 1,
+  "cycle_sizes": [
+   4
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   1
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 11,
+  "kind": "euclidean",
+  "seed": 4,
+  "incumbent": "nn",
+  "c_near": 261,
+  "c_opt": 231,
+  "gap": 30,
+  "near_equals_opt": false,
+  "n_cycles": 1,
+  "cycle_sizes": [
+   10
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   1
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 11,
+  "kind": "euclidean",
+  "seed": 5,
+  "incumbent": "nn",
+  "c_near": 303,
+  "c_opt": 288,
+  "gap": 15,
+  "near_equals_opt": false,
+  "n_cycles": 1,
+  "cycle_sizes": [
+   4
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   1
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 11,
+  "kind": "manhattan",
+  "seed": 0,
+  "incumbent": "nn",
+  "c_near": 466,
+  "c_opt": 420,
+  "gap": 46,
+  "near_equals_opt": false,
+  "n_cycles": 1,
+  "cycle_sizes": [
+   10
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   1
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 11,
+  "kind": "manhattan",
+  "seed": 1,
+  "incumbent": "nn",
+  "c_near": 450,
+  "c_opt": 426,
+  "gap": 24,
+  "near_equals_opt": false,
+  "n_cycles": 1,
+  "cycle_sizes": [
+   6
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   1
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 11,
+  "kind": "manhattan",
+  "seed": 2,
+  "incumbent": "nn",
+  "c_near": 460,
+  "c_opt": 416,
+  "gap": 44,
+  "near_equals_opt": false,
+  "n_cycles": 1,
+  "cycle_sizes": [
+   4
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   1
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 11,
+  "kind": "manhattan",
+  "seed": 3,
+  "incumbent": "nn",
+  "c_near": 398,
+  "c_opt": 368,
+  "gap": 30,
+  "near_equals_opt": false,
+  "n_cycles": 2,
+  "cycle_sizes": [
+   4,
+   4
+  ],
+  "n_components": 2,
+  "component_sizes": [
+   1,
+   1
+  ],
+  "giant_fraction": 0.5,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 11,
+  "kind": "manhattan",
+  "seed": 4,
+  "incumbent": "nn",
+  "c_near": 356,
+  "c_opt": 294,
+  "gap": 62,
+  "near_equals_opt": false,
+  "n_cycles": 1,
+  "cycle_sizes": [
+   12
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   1
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 11,
+  "kind": "manhattan",
+  "seed": 5,
+  "incumbent": "nn",
+  "c_near": 376,
+  "c_opt": 358,
+  "gap": 18,
+  "near_equals_opt": false,
+  "n_cycles": 1,
+  "cycle_sizes": [
+   4
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   1
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 11,
+  "kind": "clustered",
+  "seed": 0,
+  "incumbent": "nn",
+  "c_near": 2663,
+  "c_opt": 2641,
+  "gap": 22,
+  "near_equals_opt": false,
+  "n_cycles": 1,
+  "cycle_sizes": [
+   4
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   1
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 11,
+  "kind": "clustered",
+  "seed": 1,
+  "incumbent": "nn",
+  "c_near": 2292,
+  "c_opt": 2292,
+  "gap": 0,
+  "near_equals_opt": true,
+  "n_cycles": 0,
+  "cycle_sizes": [],
+  "n_components": 0,
+  "component_sizes": [],
+  "giant_fraction": 0.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 11,
+  "kind": "clustered",
+  "seed": 2,
+  "incumbent": "nn",
+  "c_near": 1579,
+  "c_opt": 1573,
+  "gap": 6,
+  "near_equals_opt": false,
+  "n_cycles": 2,
+  "cycle_sizes": [
+   8,
+   4
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   2
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 1
+ },
+ {
+  "n": 11,
+  "kind": "clustered",
+  "seed": 3,
+  "incumbent": "nn",
+  "c_near": 1274,
+  "c_opt": 1267,
+  "gap": 7,
+  "near_equals_opt": false,
+  "n_cycles": 1,
+  "cycle_sizes": [
+   8
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   1
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 11,
+  "kind": "clustered",
+  "seed": 4,
+  "incumbent": "nn",
+  "c_near": 1941,
+  "c_opt": 1916,
+  "gap": 25,
+  "near_equals_opt": false,
+  "n_cycles": 1,
+  "cycle_sizes": [
+   8
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   1
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 11,
+  "kind": "clustered",
+  "seed": 5,
+  "incumbent": "nn",
+  "c_near": 2010,
+  "c_opt": 1992,
+  "gap": 18,
+  "near_equals_opt": false,
+  "n_cycles": 1,
+  "cycle_sizes": [
+   8
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   1
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 12,
+  "kind": "euclidean",
+  "seed": 0,
+  "incumbent": "nn",
+  "c_near": 404,
+  "c_opt": 350,
+  "gap": 54,
+  "near_equals_opt": false,
+  "n_cycles": 1,
+  "cycle_sizes": [
+   6
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   1
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 12,
+  "kind": "euclidean",
+  "seed": 1,
+  "incumbent": "nn",
+  "c_near": 353,
+  "c_opt": 281,
+  "gap": 72,
+  "near_equals_opt": false,
+  "n_cycles": 1,
+  "cycle_sizes": [
+   10
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   1
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 12,
+  "kind": "euclidean",
+  "seed": 2,
+  "incumbent": "nn",
+  "c_near": 368,
+  "c_opt": 317,
+  "gap": 51,
+  "near_equals_opt": false,
+  "n_cycles": 1,
+  "cycle_sizes": [
+   10
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   1
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 12,
+  "kind": "euclidean",
+  "seed": 3,
+  "incumbent": "nn",
+  "c_near": 310,
+  "c_opt": 266,
+  "gap": 44,
+  "near_equals_opt": false,
+  "n_cycles": 2,
+  "cycle_sizes": [
+   6,
+   4
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   2
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 1
+ },
+ {
+  "n": 12,
+  "kind": "euclidean",
+  "seed": 4,
+  "incumbent": "nn",
+  "c_near": 380,
+  "c_opt": 305,
+  "gap": 75,
+  "near_equals_opt": false,
+  "n_cycles": 1,
+  "cycle_sizes": [
+   14
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   1
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 12,
+  "kind": "euclidean",
+  "seed": 5,
+  "incumbent": "nn",
+  "c_near": 356,
+  "c_opt": 296,
+  "gap": 60,
+  "near_equals_opt": false,
+  "n_cycles": 2,
+  "cycle_sizes": [
+   8,
+   6
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   2
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 1
+ },
+ {
+  "n": 12,
+  "kind": "manhattan",
+  "seed": 0,
+  "incumbent": "nn",
+  "c_near": 484,
+  "c_opt": 418,
+  "gap": 66,
+  "near_equals_opt": false,
+  "n_cycles": 1,
+  "cycle_sizes": [
+   6
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   1
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 12,
+  "kind": "manhattan",
+  "seed": 1,
+  "incumbent": "nn",
+  "c_near": 432,
+  "c_opt": 352,
+  "gap": 80,
+  "near_equals_opt": false,
+  "n_cycles": 1,
+  "cycle_sizes": [
+   8
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   1
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 12,
+  "kind": "manhattan",
+  "seed": 2,
+  "incumbent": "nn",
+  "c_near": 480,
+  "c_opt": 398,
+  "gap": 82,
+  "near_equals_opt": false,
+  "n_cycles": 1,
+  "cycle_sizes": [
+   10
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   1
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 12,
+  "kind": "manhattan",
+  "seed": 3,
+  "incumbent": "nn",
+  "c_near": 414,
+  "c_opt": 338,
+  "gap": 76,
+  "near_equals_opt": false,
+  "n_cycles": 1,
+  "cycle_sizes": [
+   10
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   1
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 12,
+  "kind": "manhattan",
+  "seed": 4,
+  "incumbent": "nn",
+  "c_near": 452,
+  "c_opt": 372,
+  "gap": 80,
+  "near_equals_opt": false,
+  "n_cycles": 2,
+  "cycle_sizes": [
+   4,
+   4
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   2
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 1
+ },
+ {
+  "n": 12,
+  "kind": "manhattan",
+  "seed": 5,
+  "incumbent": "nn",
+  "c_near": 450,
+  "c_opt": 378,
+  "gap": 72,
+  "near_equals_opt": false,
+  "n_cycles": 1,
+  "cycle_sizes": [
+   12
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   1
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 12,
+  "kind": "clustered",
+  "seed": 0,
+  "incumbent": "nn",
+  "c_near": 2355,
+  "c_opt": 2062,
+  "gap": 293,
+  "near_equals_opt": false,
+  "n_cycles": 1,
+  "cycle_sizes": [
+   14
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   1
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 12,
+  "kind": "clustered",
+  "seed": 1,
+  "incumbent": "nn",
+  "c_near": 2694,
+  "c_opt": 2378,
+  "gap": 316,
+  "near_equals_opt": false,
+  "n_cycles": 2,
+  "cycle_sizes": [
+   10,
+   4
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   2
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 1
+ },
+ {
+  "n": 12,
+  "kind": "clustered",
+  "seed": 2,
+  "incumbent": "nn",
+  "c_near": 2365,
+  "c_opt": 2325,
+  "gap": 40,
+  "near_equals_opt": false,
+  "n_cycles": 1,
+  "cycle_sizes": [
+   12
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   1
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 12,
+  "kind": "clustered",
+  "seed": 3,
+  "incumbent": "nn",
+  "c_near": 2069,
+  "c_opt": 2056,
+  "gap": 13,
+  "near_equals_opt": false,
+  "n_cycles": 2,
+  "cycle_sizes": [
+   4,
+   4
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   2
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 1
+ },
+ {
+  "n": 12,
+  "kind": "clustered",
+  "seed": 4,
+  "incumbent": "nn",
+  "c_near": 1604,
+  "c_opt": 1604,
+  "gap": 0,
+  "near_equals_opt": true,
+  "n_cycles": 0,
+  "cycle_sizes": [],
+  "n_components": 0,
+  "component_sizes": [],
+  "giant_fraction": 0.0,
+  "n_cut": 0,
+  "tw": 0
+ },
+ {
+  "n": 12,
+  "kind": "clustered",
+  "seed": 5,
+  "incumbent": "nn",
+  "c_near": 2167,
+  "c_opt": 2137,
+  "gap": 30,
+  "near_equals_opt": false,
+  "n_cycles": 1,
+  "cycle_sizes": [
+   8
+  ],
+  "n_components": 1,
+  "component_sizes": [
+   1
+  ],
+  "giant_fraction": 1.0,
+  "n_cut": 0,
+  "tw": 0
+ }
+]
