@@ -63,9 +63,16 @@ For `k = 2` with block order fixed at `B_1` then `B_2`,
 where `M_B(i,j)` is the cheapest Hamiltonian path of `B` from `i` to `j`
 (`coarsen.interface_matrix`). The two-port DP replaces `M_B(i,j)` by the single
 value belonging to the *given* internal path, hence it may return a strictly
-larger value. For general `k` the exact object is the cyclic min-plus composition
-of interface matrices, solvable by a subset DP with state
-`(visited blocks, current block, entry port, exit port)`, not by `solve_ports`.
+larger value. For general `k` the exact object is the cyclic min-plus composition of interface
+matrices, solvable by a subset DP over blocks with state
+`(visited blocks, current block, entry port, exit port, first block's entrance
+port)`, not by `solve_ports`. **Correction (2026-12-03, route A2,
+`T5-A2-001`):** the first block's entrance port must be in the state as well,
+because the closing edge returns to that port; without it the DP is wrong. A2
+verified the corrected DP against brute force on 30/30 instances, `k <= 4`,
+`n = 5–8`. (Note: for `k = 2` the formula above is already complete — a cyclic
+order of two blocks is the same as its reverse — so no first-port state is
+needed there.)
 
 ## The separating witness (all values recomputed)
 
