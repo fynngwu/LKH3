@@ -600,3 +600,15 @@ What was done:
 
 Caveat recorded for successors: any clone made before 2026-12-03 has the old
 history; it must be re-cloned, not merged.
+
+## 2026-12-03 — repository rule: opencode subagent channel, max 8 in parallel
+
+Pushed hash `949942a` (`AGENTS.md` §5). User directive: every dispatched
+subagent goes through the opencode model channel
+`cc-switch-open-code-go/deepseek-v4.1-flash`, **not** `wb2api`; never fall back
+silently; and no more than **8 opencode children in flight at once**, batched in
+waves, across `subagent`, `subagent_fork` and `workflow` fan-outs.
+
+Route verified the same day with a one-line smoke test (`provider-probe`
+returned `OK-OPENCODE-PROVIDER`). Reasoning effort ids on this route: `off`,
+`high`, `max`.
