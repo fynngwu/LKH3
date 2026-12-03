@@ -101,3 +101,37 @@ TSPLIB reference optima and optimal tours may be used to *find* mathematical
 structure, construct counterexamples and verify conjectures. No algorithm that is
 evaluated for performance may read a reference tour or the true optimal value.
 See `research/algorithm_eval_protocol.md`.
+
+## 5. Subagent dispatch: prefer the opencode channel, at most 8 in parallel
+
+User directive (2026-12-03). **Every dispatched subagent goes through the opencode
+model channel by default**, not through `wb2api`.
+
+Route to prescribe explicitly on each call:
+
+```
+provider = "cc-switch-open-code-go"
+model    = "deepseek-v4.1-flash"
+```
+
+This is the gateway the operator's own `~/.config/opencode/opencode.json` uses
+(`opencode-go/deepseek-v4.1-flash`). Reasoning effort ids on this route are
+`off`, `high`, `max`; use `high` for ordinary route-lab work and `max` for hard
+judgment and independent review. Omit `provider`/`model` only if the route is
+unavailable — a bare `subagent()` call falls back to the profile default, which
+may be `wb2api`.
+
+- **Never silently fall back to `wb2api`.** If the opencode route errors or is
+  rate-limited, say so and stop, or wait and retry. Switching channels mid-round
+  makes the round's provenance ambiguous.
+- **Hard cap: at most 8 opencode subagents in flight at once.** Larger fan-outs
+  must be batched into waves of ≤ 8, waiting for a wave to finish before starting
+  the next. This applies to `subagent`, `subagent_fork`, and to `workflow`'s
+  `parallel()` / `pipeline()` stages alike — size those scripts so no more than
+  8 children are live at any moment.
+- The cap is per-session and counts only opencode children; it is not a budget
+  for how much work a round may do, only for how wide one wave may be.
+
+Smoke test of the route (use `subagent` with the three fields above and a prompt
+that asks for the single line `OK-OPENCODE-PROVIDER`). It was verified working on
+2026-12-03.
