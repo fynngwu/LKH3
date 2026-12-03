@@ -568,3 +568,35 @@ different attractors. A guarded overlay example has a 104 completion from
 73 to 47 on matched tiny controls. Exact artifacts, independent reruns and
 114 toolkit checks plus 8 targeted tests passed. No equal-budget superiority
 to LKH3/EAX, timing speedup, or VRP transfer is established by Round 3.
+
+## 2026-12-03 — repository diet and the data policy (user directive)
+
+User directive: the repository had accumulated too much; add `data` to
+`.gitignore` keeping only summary tables; clean the GitHub repository's
+accumulated history; keep the repo as small as possible; and make the
+"push at the end of every round" rule part of the project rules.
+
+What was done:
+
+1. **Rule** — `AGENTS.md` gained §1b (data policy: summaries in git, raw data on
+   disk) and §1c (round-completion checklist, six binding items ending with a
+   remote-verified `git ls-remote` check). The pre-existing §1 push rule is
+   unchanged.
+2. **Untracked** 3 232 data files (50.6 MB): `tsp/routes/*/data/`,
+   `research/agents/*/data/`, `data/analysis/{runs,coverage}/`, `data/runs/`.
+   The dataset of record (`data/raw/tsplib/`, 10 MB with per-instance sha256 in
+   `INDEX.json`) stays tracked so the repository remains self-contained.
+3. **History rewritten** with `git-filter-repo --invert-paths` over the same
+   five path globs; `origin` re-added; force-pushed and verified against the
+   remote (`git ls-remote origin master` = local HEAD).
+4. **Sizes**: pack 62.1 MB → **15.6 MB**; `.git` 97 MB → 17 MB. Tracked files
+   6 118 → ~3 000.
+5. **Data on disk preserved**: filter-repo's hard reset deletes files that were
+   tracked in the old HEAD but absent from the new one, so the previously-tracked
+   data was restored from the pre-rewrite bundle. Current disk state: route data
+   685 MB (untracked), `research/agents/R4/ev/data` 31 MB (restored),
+   `data/runs` 41 MB, `data/analysis/*` 6 MB. Backup bundle:
+   `/tmp/lkh3-backup/repo-full-1001.bundle` (74 MB, all pre-rewrite refs).
+
+Caveat recorded for successors: any clone made before 2026-12-03 has the old
+history; it must be re-cloned, not merged.
