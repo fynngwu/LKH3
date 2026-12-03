@@ -26,7 +26,7 @@ distances used as given (L1 unless stated), no rounding, ties irrelevant.
 5. **Multi-port states:** the 4-port pairing-only state (3 pairings) is **not**
    closed; the closed state is the T-hull `(T, pairing)` with **10** states for
    4 ports and **76** for 6 ports (T5-A2-002). Verified against an independent
-   brute force: 54 values, 0 mismatches (4 and 6 ports).
+   brute force: 96 values (36 at 4 ports, 60 at 6 ports), 0 mismatches.
 6. **The single-entry restriction loses**: smallest witness n=5, loss 1
    (asymmetric matrix); metric L1 witness n=8, loss 12/188 = 6.4 %
    (X5-A2-001). Multi-entry optimal tours exist and the block representation
@@ -97,10 +97,10 @@ instances (`n = 5..8`, partitions up to 4 blocks): 30/30.
 
 | property | verdict | evidence |
 |---|---|---|
-| associative on the restricted (cross-port) domain | **yes**, equals the chain brute force | `compute s4`: 8 instances × 6 pairs |
-| associative as a total operation on full matrices | **open** — the port-sharing fix requires the "pad-and-hide" device; probe found no counterexample but the probe was not responsive (see HANDOFF) | `algebra`, NOTES §5 |
-| commutative (values on a macro port pair) | **yes** — the merge value does not depend on which block is listed first | `compute s2` |
-| distributes over element-wise min | **yes, trivially** (min-plus bilinearity in each argument) | proof `min(min_i x_i, min_i y_i)` |
+| associative on the restricted (cross-port) domain | **yes** — equals the chain brute force; the left-nested k=4 chain over 4 blocks reproduces the chain brute force | `compute s4`: 96/96 chain port pairs (k=3), 40/40 endpoint pairs (k=4) |
+| associative as a total operation on full matrices | **open** — needs the pad-and-hide device; the earlier probe was not responsive (NOTES §5) | HANDOFF P0-2 |
+| commutative (values on a macro port pair) | **yes** — the merge value does not depend on which block is listed first | `compute s4` (iii) |
+| distributes over element-wise min | **yes** — min-plus bilinearity in each argument | `compute s4` (iv), 2 cost functions on one block |
 | closed (full-matrix) iteration = tour value | **no** — without the entrance port it is a path value (25 < 38) | T5-A2-001(4) |
 
 **Answer to "may a balanced merge tree be used?"** Yes, for a *fixed block
@@ -113,8 +113,12 @@ is not a merge decision: it is an outer minimisation (or the DP's subset mask).
 * `|Φ(M̂_A, M̂_B) − Φ(M_A, M_B)| ≤ ε_A + ε_B` per output entry, because each
   output entry is a minimum of sums with **exactly one** entry from each
   operand. Port count does **not** enter; tree shape does **not** enter; a tree
-  over blocks gives `≤ Σ_l ε_l`.
-* The bound is attained (exact worst case 2 for `ε_A = ε_B = 1`).
+  over blocks gives `≤ Σ_l ε_l`. Verified: max |error| = 2 over 2000 random
+  ±1 perturbations with `ε_A = ε_B = 1` (`compute s5`).
+* Under a *uniform* shift (`+ε` on all entries of both operands) the merged value
+  shifts by exactly `ε_A + ε_B` (computed). The worst case over *renderable
+  symmetric per-entry sign shifts* is at least the serial bound and can exceed
+  it (X5-A2-004 area; the exact optimiser was not finished — HANDOFF P0-3).
 * With a 4-port state one **cannot** improve the restriction loss: the 4-port
   object is a different problem, not an approximation (X5-A2-004).
 * Low-rank min-plus: the correct carried bound remains the entrywise `ε_S`; the
@@ -128,8 +132,9 @@ is not a merge decision: it is an outer minimisation (or the DP's subset mask).
   (degree 2), ports in `P \ T` are endpoints paired by `Γ`; all non-ports are
   used once with degree ≤ 2 (path cover).
 * Verified by an independent brute force (`reference.pairing`, different
-  traversal): **54 values, 0 mismatches**, 4 ports (n = 6, 8) and 6 ports (n = 8).
-* T-hull sizes: `k = 2: 2`, `4: 10`, `6: 76`, `8: 232`, `10: 764`.
+  traversal): **96 values, 0 mismatches**, 4 ports (12 instances, n = 6) and
+  6 ports (4 instances, n = 8).
+* T-hull sizes: `k = 2: 2`, `4: 10`, `6: 76`, `8: 764`.
 * The pairing-only state (3 pairings at 4 ports, 15 at 6 ports) is **not
   closed**: "these two ports are cut" is inexpressible (X5-A2-003); even for 4
   ports through a block of size 5 a *mixed* state (`T` non-empty **and** a
@@ -171,10 +176,15 @@ is not a merge decision: it is an outer minimisation (or the DP's subset mask).
   `min_{x,y∈A} Ac_{A∪B}(x,y) − Mac_A(x,y)` is not the needed one; the correct
   per-block/chain loss is postponed (HANDOFF).
 
-## 9. Regeneration
+## 9. Regeneration (all run before this report was written)
 
 ```
-.venv/bin/python -m tsp.routes.r5_a2.selftest          # all independent checks
-.venv/bin/python -m tsp.routes.r5_a2.audit_repair      # AUD-V-5-001 repair
-.venv/bin/python -m tsp.routes.r5_a2.compute           # every number, with CHECK lines
+.venv/bin/python -m tsp.routes.r5_a2.selftest     # 27/27 checks passed
+.venv/bin/python -m tsp.routes.r5_a2.audit_repair # 38 / 46 / 25 / 38
+.venv/bin/python -m tsp.routes.r5_a2.compute      # TOTAL: 35 checks ok, 0 failed
 ```
+
+`compute.py` is organised as `s1, s2, s3, s4, s5, s6, s6b, s7, s8, s9, s11`;
+`s2` is the retired per-block-residual idea kept as a negative check, `s6b` is
+currently vacuous (0 comparison instances — see X5-A2-003), `s10`/`s12` do not
+exist. The last full run printed `TOTAL: 35 checks ok, 0 failed`.

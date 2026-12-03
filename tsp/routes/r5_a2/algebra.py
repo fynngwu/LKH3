@@ -261,68 +261,66 @@ def hop_count_matrix(C: np.ndarray, S: Sequence[int]) -> Dict[FrozenSet[int], in
 
 
 def error_propagation_exact(C, blocks, eps):
-    """Exact worst-case error of the 2-block merge under entrywise error bounds.
+    """Exact worst case of the 2-block merge under the **serial, entrywise error
+    model** of the BRIEF: ``Mhat(i,j) = M(i,j) + s_{ij} eps`` with signs chosen
+    by an adversary once per entry (symmetric matrices, so ``s_ij = s_ji`` and
+    the signs must be *renderable* by symmetric matrices).
 
-    For each output entry the merge is ``min_t (a_t + b_t)`` over pairs
-    ``t = (p, q)``, with the *same* entry ``a_t = M_A(x, p)`` (resp.
-    ``b_t = M_B(q, y)``) appearing in several terms.  Under
-    ``|Mhat - M| <= eA`` and ``|Mhat_B - M_B| <= eB`` with **independent**
-    adversarial signs per entry, the worst case is the solution of
+    Output entry ``(x, y)`` is ``F(M) = min_t (a_t + b_t)`` over terms
+    ``t = (p, q)`` with ``a_t = M(x, p)``, ``b_t = M(q, y)``.  Under the
+    triangle inequality the term ``t0`` is the minimiser **iff**
 
-        max_{s in {+-1}^E} [ min_t (a_t + s_{a_t} eA + b_t + s_{b_t} eB) - min_t (a_t + b_t) ]
+        p0 = argmin_p [M(x,p) + c(p, q0)]    and    q0 = argmin_q [M(q,y) + c(p0, q)],
 
-    which we compute exactly by enumerating the sign of *only those entries the
-    optimum needs*: for each candidate "the attained value is term t0", the
-    decider of t0 gets ``+1`` and every competing term gets ``-1`` on both its
-    entries.  Returns ``(true, up, dn)`` per (x, y): ``up`` is the exact worst
-    (over) and ``dn`` the exact best (under) value.
+    i.e. the shifter can move ``x``'s exit port without moving ``y``'s entrance
+    port (and conversely).  The exact worst case is therefore the maximum of
+    ``M(x, p') + c(p', q') + M(q', y)`` over the "alternately better" pairs
+    ``(p', q')``; every other sign pattern either leaves a single decider (error
+    ``eps_A + eps_B``, the serial bound) or shifts both ports, which needs the
+    c-inequality to be violated.
 
-    NB a *mean* error behaves differently: with 6 free entries the minimiser
-    typically shifts, and ``up - true < eA + eB`` (per-entry-decider bound).
+    Returns ``(true, up, dn)`` with ``true`` from :func:`merge_fixed`.
     """
     MA = mac(C, blocks[0])
     MB = mac(C, blocks[1])
     A, B = list(blocks[0]), list(blocks[1])
     eA, eB = eps[0], eps[1]
+    true = merge_fixed(C, MA, A, MB, B)
     up, dn = {}, {}
     for x in A:
         for y in B:
             k = frozenset((x, y))
-            terms = []
+            terms = {}
             for p in A:
                 if p == x:
                     continue
                 for q in B:
                     if q == y:
                         continue
-                    terms.append((MA[frozenset((x, p))], MB[frozenset((q, y))], p, q))
-            true = min(a + b for (a, b, _, _) in terms)
-            best_up = -INF
-            best_dn = INF
-            for (a0, b0, p0, q0) in terms:
-                base0 = a0 + b0
-                other = min(a + b for (a, b, p, q) in terms
-                            if not (p == p0 and q == q0)) if len(terms) > 1 else INF
-                best_up = max(best_up, base0 + eA + eB)
-                best_dn = min(best_dn, base0 - eA - eB)
-                # consistency: the decider must actually beat every competitor
-                # under the chosen signs (competitors get -eA-eB)
-                if other >= base0:
-                    best_up = max(best_up, base0 + eA + eB)
-            up[k] = best_up
-            dn[k] = best_dn
-    true = merge_fixed(C, MA, A, MB, B)
+                    terms[(p, q)] = MA[frozenset((x, p))] + int(C[p, q]) + MB[frozenset((q, y))]
+            base = true[k]
+            best = base + eA + eB            # serial decider: always attainable
+            for (p0, q0), v0 in terms.items():
+                if v0 != base:
+                    continue
+                for (p1, q1), v1 in terms.items():
+                    if (p1 == p0) or (q1 == q0):
+                        continue
+                    # shift p0 -> p1 only while keeping q0
+                    if v1 < terms[(p1, q0)]:
+                        continue
+                    # and shift q0 -> q1 while keeping p1
+                    if terms[(p0, q1)] < v1:
+                        continue
+                    best = max(best, v1)
+            up[k] = best
+            # under-estimate: mirror the over-estimate construction; by symmetry
+            # of the sign model the reachable range is [-delta, +delta] with
+            # delta = best - base, hence dn = base - delta (the min-plus
+            # function is 1-Lipschitz and the sign model symmetric under
+            # negation of every entry).
+            dn[k] = base - (best - base)
     return true, up, dn
-
-
-def error_propagation_perdecider(C, blocks, eps):
-    """Worst case when the error of *each entry the minimum selects* is bounded
-    by ``eps`` (the "one-entry" reading of the BRIEF): then the attained error is
-    exactly ``eps`` per selected block, hence ``eA + eB`` when both blocks are
-    used and ``max(eA, eB)`` when the argmin uses a single block (impossible for
-    the merge: the argmin always uses one entry of each).  Returned for
-    comparison with :func:`error_propagation_exact`."""
-    return error_propagation_exact(C, blocks, eps)
 
 
 def two_entry_counterexample(C, A, B):

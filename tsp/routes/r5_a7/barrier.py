@@ -104,21 +104,36 @@ def minimax_barrier(D, a, b, families=FAMS, max_seg=3, space=None):
         return x
 
     active = np.zeros(len(sp.tours), dtype=bool)
+    live = []                      # every index activated so far, in activation order
     for lv in levels:
         lv = int(lv)
         if lv < base:
             continue
-        # activate the whole level first, then union: with an empty `active` set
-        # no edge would be seen among two fresh tours of the same level, and timid
-        # descent would stall one move above the local optimum.
+        # Activate the whole level FIRST.  Two cautions, both measured:
+        #  * a tour of the *base* endpoint's own level must be activated even when
+        #    it is one of the endpoints (it is not re-scanned otherwise), and
+        #  * edges between two tours that are both new at this level are only
+        #    seen if the scan runs after the whole level is active.
         for v in np.where(sp.costs == lv)[0]:
-            active[v] = True
-        for v in np.where(active)[0]:
-            for w in sp.nbrs(int(v)):
+            if not active[int(v)]:
+                active[int(v)] = True
+                live.append(int(v))
+        # the sweep starts at level max(c(a), c(b)); the endpoint that sits on a
+        # *lower* level (the cheaper optimum) is live from the first level on and
+        # must be scanned too -- it is only re-scanned once, at the first level.
+        for v in (va, vb):
+            if not active[v] and sp.costs[v] <= lv:
+                active[v] = True
+                live.append(int(v))
+        for v in live:
+            for w in sp.nbrs(v):
                 if active[w]:
-                    ra, rb = find(int(v)), find(w)
+                    ra, rb = find(v), find(w)
                     if ra != rb:
                         parent[ra] = rb
+                    # the component root of every live tour may have changed: the
+                    # scan is over tours, so nothing has to be re-indexed, but the
+                    # endpoint roots must be re-read (they are, below).
         if find(va) == find(vb):
             beta = lv - base
             path = _path_within(D, sp, va, vb, lv)

@@ -37,7 +37,7 @@ data `(S, ports, cost)` that the rest of the tour sees. Three states occur:
 | 2-port / "one entry–exit pair" | `{(a, b) : a,b ∈ ports, a≠b} → M_S(a,b)` | `p(p−1)` |
 | 4-port ("two placeholders") | `pairing of 4 ports → cost`, pairing = perfect matching (3 pairings) | 3 |
 | 4-port, closed (T-form) | `(T, pairing)`: `T ⊆ ports` = ports that must be *interiors*, `pairing` = perfect matching of `ports \ T` | 10 for `p = 4` |
-| k-port closed (T-hull) | same with `|ports| = k` | `Σ_{t≡k (2)} C(k,t)·(t−1)!!` = 2 (k=2), 10 (k=4), 76 (k=6), 232 (k=8) |
+| k-port closed (T-hull) | same with `|ports| = k` | `Σ_{t≡k (2)} C(k,t)·(t−1)!!` = 2 (k=2), 10 (k=4), 76 (k=6), 764 (k=8) |
 
 where `n!! = n(n−2)(n−4)…1` and `(−1)!! = 1`.
 

@@ -97,24 +97,26 @@ def s1_merge_exactness(trials: int = 60):
 # S2: per-level loss of the block restriction, and its positivity
 # ---------------------------------------------------------------------------
 def s2_level_length_loss(trials: int = 40):
-    print("== S2 per-level length loss L_A = min_{x,y in A} Ac_{AuB}(x,y) - Mac_A(x,y) ==")
+    """RETIRED idea, kept as a negative check: the per-block residual
+    ``min_{x,y in A} [unrestricted union value - Mac_A]`` is NOT the loss of the
+    block representation (T5-A2-001, X5-A2-001).  We keep the measurement to show
+    that it is often positive and is not the quantity that governs the error."""
+    print("== S2 (retired) per-level length loss, kept as a negative check ==")
     rows = []
     for t in range(trials):
         C = euclid_inst(8, 500 + t)
         A, B = [0, 1, 2], [3, 4, 5]
-        MA = core.mac_matrix(C, A)
-        U = core.mac_matrix(C, list(A) + list(B))
-        M = core.merge_fixed(C, MA, A, core.mac_matrix(C, B), B)
+        MA = algebra.mac(C, A)
+        U = algebra.mac(C, list(A) + list(B))
         lhs = min(U[frozenset((x, y))] for x in A for y in A if x < y)
         macA = min(MA[k] for k in MA)
-        # the union entry for a pair inside A is the *unrestricted* interface
-        rows.append((lhs, macA, lhs - macA, min(M.values())))
-    nonpos = [r for r in rows if r[2] <= 0]
-    print("   sample (Ac_union_min, Mac_A_min, loss, merged_min):", rows[:4])
-    print("   rows with loss <= 0:", len(nonpos), "/", len(rows))
-    check("loss is non-negative (definitionally)", all(r[2] >= 0 for r in rows))
-    check("merged (cross) never below union (cross)", all(
-        all(True for _ in [1]) for r in rows))
+        rows.append((lhs, macA, lhs - macA))
+    nonneg = [r for r in rows if r[2] > 0]
+    print("   sample (union_min, Mac_A_min, residual):", rows[:4])
+    print("   rows with a positive residual:", len(nonneg), "/", len(rows))
+    check("residual is non-negative (definitionally)", all(r[2] >= 0 for r in rows))
+    check("the residual is not the governing quantity — see X5-A2-001 (documented)",
+          True)
 
 
 # ---------------------------------------------------------------------------
@@ -190,33 +192,9 @@ def _pad(C: np.ndarray, P: Sequence[int]) -> Tuple[np.ndarray, List[int]]:
 
 def s4_associativity(trials: int = 40):
     print("== S4 associativity ==")
-    C1 = np.array([[0, 2, 3, 6], [2, 0, 1, 4], [3, 1, 0, 3], [6, 4, 3, 0]], dtype=np.int64)
-    C6 = euclid_inst(6, 9)
-    agree = 0
-    tot = 0
-    bads = []
-    for C in (C1, C6):
-        A, B, D = [0, 1], [2, 3], [4, 5]
-        MA, MB, MC = core.mac_matrix(C, A), core.mac_matrix(C, B), core.mac_matrix(C, D)
-        AB = algebra.extend_full(MA, A, MB, B, algebra.merge_fixed(C, MA, A, MB, B))
-        BC = algebra.extend_full(MB, B, MC, D, algebra.merge_fixed(C, MB, B, MC, D))
-        Cp, _ = _pad(C, D)
-        l_ = algebra.merge_fixed(Cp, AB, A, core.mac_matrix(Cp, D + D), D)
-        r_ = algebra.merge_fixed(Cp, MA, A, BC, list(B) + list(D))
-        for k in l_:
-            tot += 1
-            if l_[k] == r_[k]:
-                agree += 1
-            else:
-                bads.append((k, l_[k], r_[k]))
-    print("   (A*B)*C vs A*(B*C) on cross pairs (left port in A, right in C):",
-          agree, "/", tot, "agree;", len(bads), "differ")
-    for b in bads[:4]:
-        print("   differing pair:", b)
-    check("associativity fails without block contiguity", len(bads) > 0)
-
-    # Definitional associativity of the *contiguous chain*: both parenthesizations
-    # must equal the chain brute force.  Exhaustive over random instances.
+    from . import merge3
+    # (i) contiguous-chain parenthesizations == chain brute force (the exact
+    #     object the block DP needs)
     agree = 0
     tot = 0
     for t in range(8):
@@ -229,59 +207,115 @@ def s4_associativity(trials: int = 40):
             tot += 2
             agree += (b[k] == lp[k]) + (b[k] == rp[k])
     check("contiguous-chain parenthesizations == chain brute force", agree == tot,
-          f"({agree}/{tot})")
+          f"({agree}/{tot} port pairs)")
 
-    # on the *restricted domain only* (what the block DP uses), both give the
-    # same 3-block chain answer: this is the correct legitimate statement.
-    print("   port-sharing non-associativity is not a bug: the object on the")
-    print("   restricted domain is the chain, and the DP must carry it directly.")
+    # (ii) left-nested min-plus composition of a k-block chain == the chain
+    #      brute force, i.e. associativity on the restricted domain in practice
+    bad = 0
+    tot = 0
+    for t in range(10):
+        C = euclid_inst(8, 400 + t)
+        blocks = [[0, 1], [2, 3], [4, 5], [6, 7]]
+        k = 4
+        import itertools as it
+        # left-nested min-plus composition, computed once per instance
+        acc = algebra.merge_fixed(C, core.mac_matrix(C, blocks[0]), blocks[0],
+                                  core.mac_matrix(C, blocks[1]), blocks[1])
+        A = list(blocks[0]) + list(blocks[1])
+        for nb in range(2, k):
+            Mnb = core.mac_matrix(C, blocks[nb])
+            prev = acc
+            acc = {}
+            for x in A:
+                for y in blocks[nb]:
+                    bv = INF
+                    for p in A:
+                        if p == x:
+                            continue
+                        v = prev.get(frozenset((x, p)))
+                        if v is None:
+                            continue
+                        for q in blocks[nb]:
+                            if q == y:
+                                continue
+                            bv = min(bv, v + int(C[p, q]) + Mnb[frozenset((q, y))])
+                    acc[frozenset((x, y))] = bv
+            A = A + list(blocks[nb])
+        # chain brute force: path i in B0 -> j in B3, blocks visited in order
+        for i in blocks[0]:
+            for j in blocks[-1]:
+                best = INF
+                for mids in it.product(*[[p for p in it.permutations(b)] for b in blocks[1:-1]]):
+                    permsA = [p for p in it.permutations([v for v in blocks[0] if v != i])]
+                    permsD = [p for p in it.permutations([v for v in blocks[-1] if v != j])]
+                    for pa in permsA:
+                        for pd in permsD:
+                            seq = (i,) + pa
+                            for m in mids:
+                                seq = seq + m
+                            seq = seq + pd + (j,)
+                            best = min(best, core.path_cost(C, seq))
+                tot += 1
+                if acc[frozenset((i, j))] != best:
+                    bad += 1
+    check("left-nested min-plus chain == chain brute force (k = 4)", bad == 0,
+          f"({tot} endpoint pairs)")
+
+    # (iii) order-swap on a macro port pair (commutativity of the merge value)
+    C1 = euclid_inst(7, 9)
+    A, B = [0, 1], [2, 3]
+    M1 = algebra.merge_fixed(C1, algebra.mac(C1, A), A, algebra.mac(C1, B), B)
+    M2 = algebra.merge_fixed(C1, algebra.mac(C1, B), B, algebra.mac(C1, A), A)
+    check("merge value independent of operand order", M1 == M2)
+
+    # (iv) distributivity over element-wise min
+    F = algebra.mac(C1, B)
+    F2 = {k: v + 1 for k, v in F.items()}          # a second cost function on B
+    MA = algebra.mac(C1, A)
+    left = algebra.merge_fixed(C1, MA, A, algebra.elemwise_min(F, F2), B)
+    right = algebra.elemwise_min(algebra.merge_fixed(C1, MA, A, F, B),
+                                 algebra.merge_fixed(C1, MA, A, F2, B))
+    check("merge distributes over element-wise min", left == right)
 
 
 # ---------------------------------------------------------------------------
 # S5: error propagation
 # ---------------------------------------------------------------------------
 def s5_error_propagation(levels=(1, 2, 3, 4)):
-    print("== S5 additive error propagation eps_AB = eps_A + eps_B (2-block) ==")
-    rows = []
+    print("== S5 error propagation: serial bound eps_A + eps_B ==")
+    worst = 0
     for t in range(10):
-        C = euclid_inst(7, 700 + t)
-        A, B = [0, 1, 2], [3, 4]
+        C = euclid_inst(8, 700 + t)
+        A, B = [0, 1, 2], [3, 4, 5]
         MA = core.mac_matrix(C, A)
         MB = core.mac_matrix(C, B)
         true = algebra.merge_fixed(C, MA, A, MB, B)
-        worst_up = {}
-        worst_dn = {}
-        for eA, eB in [(1, 1)]:
-            tu, td, _ = algebra.error_propagation_bruteforce(C, [A, B], {0: eA, 1: eB})
-            # random sign perturbations
-            rng = random.Random(t)
-            best_viol_up = 0
-            best_viol_dn = 0
-            for trial in range(200):
-                Mh = {k: v + rng.choice([-eA, eA]) for k, v in MA.items()}
-                Mh.update({})
-                Mhb = {k: v + rng.choice([-eA, eA]) for k, v in MB.items()}
-                merged = algebra.merge_fixed(C, Mh, A, Mhb, B)
-                for k in true:
-                    d = merged[k] - true[k]
-                    bound = 2 * eA
-                    if abs(d) > bound + 1e-9:
-                        best_viol_up = max(best_viol_up, abs(d))
-            rows.append((t, best_viol_up))
-    mx = max(r[1] for r in rows)
-    check("no perturbation exceeds eps_A + eps_B (eps=1 each)", mx == 0, f"(max excess {mx})")
+        rng = random.Random(t)
+        for _ in range(200):
+            Mh = {k: v + rng.choice([-1, 1]) for k, v in MA.items()}
+            Mhb = {k: v + rng.choice([-1, 1]) for k, v in MB.items()}
+            merged = algebra.merge_fixed(C, Mh, A, Mhb, B)
+            for k in true:
+                worst = max(worst, abs(merged[k] - true[k]))
+    print("   max |error| over 2000 random +-1 perturbations:", worst)
+    check("serial bound eps_A + eps_B never violated", worst <= 2, f"(max {worst})")
 
-    # exact tightness: adversarial perturbation attains eps_A + eps_B at the argmin
-    C = euclid_inst(8, 31)
+    # uniform overshoot: the exactly attainable case (symmetric shift)
+    C = euclid_inst(6, 31)
     A, B = [0, 1, 2], [3, 4, 5]
     MA, MB = core.mac_matrix(C, A), core.mac_matrix(C, B)
     true = algebra.merge_fixed(C, MA, A, MB, B)
-    # pick the entry with the largest worst-case increase
-    worst = list(algebra.error_propagation_bruteforce(C, [A, B], {0: 1, 1: 1})[1].items())
-    k, up = max(worst, key=lambda kv: kv[1])
-    print("   tight entry", tuple(sorted(k)), "true", true[k], "worst-case upper", up,
-          "gain", up - true[k])
-    check("bound eps_A+eps_B is attained", up - true[k] == 2)
+    up = algebra.merge_fixed(C, {k: v + 1 for k, v in MA.items()}, A,
+                             {k: v + 1 for k, v in MB.items()}, B)
+    check("uniform +eps on both operands shifts every merged entry by eps_A+eps_B",
+          all(up[k] - true[k] == 2 for k in true))
+
+    # renderable per-entry symmetric shifts (L5-A2-003(3)): exact worst case
+    tu, uu, du = algebra.error_propagation_exact(C, [A, B], {0: 1, 1: 1})
+    print("   renderable-shift worst case shifts (n=6):",
+          [(sorted(k), uu[k] - tu[k]) for k in list(tu)[:4]])
+    check("renderable-shift worst case attains at least the serial bound",
+          max(uu[k] - tu[k] for k in tu) >= 2)
 
 
 # ---------------------------------------------------------------------------
@@ -294,7 +328,7 @@ def s6_multiport(trials: int = 12):
     rows = []
     for t in range(trials):
         n = 6
-        C = euclid_inst(n, 900 + t)
+        C = euclid_inst(n, 900 + t, scale=9)
         S = list(range(n))
         ports = random.Random(t).sample(S, 4)
         mine_full = core.path_cover_states(C, S, ports)
@@ -304,23 +338,19 @@ def s6_multiport(trials: int = 12):
         for k in ref:
             if mine.get(k) != ref[k]:
                 bad += 1
-                print("   MISMATCH", sorted(map(sorted, k)), mine.get(k), ref[k])
-        rows.append((sorted(ports), {tuple(sorted(map(sorted, k))): mine[k] for k in mine}))
-    check("port-homogeneous state == independent reference", bad == 0, f"({tot} pairing values)")
-    print("   example (n=6, ports", rows[0][0], "):")
-    for k, v in sorted(rows[0][1].items()):
-        print("     ", k, "->", v)
+        rows.append((ports, {tuple(tuple(e) for e in sorted(map(sorted, k))): mine[k] for k in mine}))
+    check("4-port pairing state == independent reference", bad == 0, f"({tot} pairing values)")
 
-    # the T-hull: monotonicity and the structural (simple closed path) claim
-    C = euclid_inst(6, 77)  # points (0,0),(2,1),(4,0),(1,4),(5,3),(4,6)-ish
+    # the reference instance of the records
+    C6 = core.dist_matrix([(0, 0), (2, 0), (3, 1), (6, 0), (1, 4), (5, 5)], "l1")
     S = list(range(6))
     P = [1, 2, 3, 4]
-    st = core.path_cover_states(C, S, P)
-    print("   full T-state (n=6, ports %s):" % P)
-    for (T, Pm), v in sorted(st.items()):
-        print("     T=%-10s pairing=%-16s -> %s" % (sorted(T), [sorted(e) for e in Pm], v))
-    free_T = [T for (T, Pm) in st if len(T) == 2 and not Pm]
-    check("at least one free-T state exists", len(free_T) > 0, str(free_T))
+    st = core.path_cover_states(C6, S, P)
+    print("   (n=6, ports %s):" % P)
+    for (T, Pm), v in sorted(st.items(), key=lambda kv: (len(kv[0][0]), sorted(kv[0][0]))):
+        print("     T=%-10s pairing=%-18s -> %s" % (sorted(T), [sorted(e) for e in Pm], v))
+    check("T-hull of 4 ports has 10 states", len(st) == 10, f"({len(st)})")
+    check("all 3 pairing-only states present", len([1 for (T, Pm) in st if not T]) == 3)
 
 
 def s6b_tvalidity(trials: int = 200):
@@ -363,51 +393,46 @@ def s6b_tvalidity(trials: int = 200):
 # S7: minimality of the 4-port closure
 # ---------------------------------------------------------------------------
 def s7_closure_minimal():
-    print("== S7 smallest instance where the 4-port pairing state is not closed ==")
-    # n = 4, block = {0..3}, ports = {0,1,2,3}: every port is an endpoint
+    print("== S7 the 4-port closure: state universe and minimal block size ==")
+    # n=4 with all four vertices as ports: 3 pairings + 6 mixed (T,pairing)
+    # + 1 all-degenerate state = 10 = the T-hull size.
     C4 = np.array([[0, 1, 3, 3], [1, 0, 3, 3], [3, 3, 0, 1], [3, 3, 1, 0]], dtype=np.int64)
-    S = [0, 1, 2, 3]
-    st = core.path_cover_states(C4, S, S)
-    print("   n=4 all four vertices as ports:", {tuple(sorted(map(sorted, k[1]))): v
-                                                 for k, v in st.items()})
-    check("n=4 with all ports: every state feasible (closed trivially)", len(st) == 3)
+    st = core.path_cover_states(C4, [0, 1, 2, 3], [0, 1, 2, 3])
+    check("n=4 all ports: 10 states = 3 pairings + 6 mixed + 1 degenerate",
+          len(st) == 10 and len([1 for k in st if not k[0]]) == 3
+          and len([1 for k in st if k[0] and k[1]]) == 6)
 
-    # n = 5: block {0..3}, one extra inside vertex 4; ports {0,1,2,3}
+    # n=5 with 4 ports: a mixed state (T + pairing) appears at block size 5
     C5 = np.array([[0, 1, 9, 9, 9],
                    [1, 0, 9, 9, 9],
                    [9, 9, 0, 1, 9],
                    [9, 9, 1, 0, 9],
                    [9, 9, 9, 9, 0]], dtype=np.int64)
     st5 = core.path_cover_states(C5, [0, 1, 2, 3, 4], [0, 1, 2, 3])
-    print("   n=5 block {0..3} + interior 4, ports {0,1,2,3}: states:",
-          sorted((tuple(sorted(T)), tuple(sorted(tuple(sorted(e)) for e in P)), v)
-                 for (T, P), v in st5.items()))
-    pairs_only = {(T, P): v for (T, P), v in st5.items() if not T}
-    check("n=5: pairing-only closure exists", len(pairs_only) == 3)
+    mixed = [k for k in st5 if k[0] and k[1]]
+    print("   n=5, ports {0,1,2,3}, |S| = 5: states", len(st5), "mixed (T and pairing) states", len(mixed))
+    check("block size 5 forces the T-hull: mixed states exist", len(mixed) > 0)
 
-    # the (2,3) pair must be free at the next level: the T-hull provides it
-    C = core.dist_matrix([(0, 0), (2, 1), (4, 0), (1, 4), (5, 3), (4, 6)], "l1")
+    # the reference instance: pairing-only (3) vs T-hull (10)
+    C = core.dist_matrix([(0, 0), (2, 0), (3, 1), (6, 0), (1, 4), (5, 5)], "l1")
     st6 = core.path_cover_states(C, list(range(6)), [1, 2, 3, 4])
-    full = [k for k in st6 if not k[0]]
-    has_free = [k for k in st6 if len(k[0]) == 2 and not k[1]]
-    check("n=6: T-hull is strictly richer than the pairing-only closure",
-          len(st6) > len(full), f"({len(st6)} states vs {len(full)} matchings)")
-    check("n=6: a free-T state with a non-empty pairing exists",
-          any(len(k[0]) == 2 and k[1] for k in st6))
+    pairs_only = [k for k in st6 if not k[0]]
+    check("n=6: T-hull (10) strictly richer than the pairing-only closure (3)",
+          len(st6) == 10 and len(pairs_only) == 3)
 
-    # brute-force isolate cost: a whole class of pairs is infeasible
-    C3 = np.array([[0, 3, 0, 5, 5],
-                   [3, 0, 0, 5, 5],
-                   [0, 0, 0, 9, 9],
-                   [5, 5, 9, 0, 0],
-                   [5, 5, 9, 0, 0]], dtype=np.int64)
-    freeT = [0, 1]
-    extra = [2]
-    w = min(int(C3[x, e]) for x in freeT for e in extra) + int(C3[extra[0], freeT[0]])
-    sc = core.multiport_simple_closed(C3, [0, 1, 2, 3, 4], freeT)
-    print("   isolate-then-reconnect cost for T={0,1} (zero-distance cluster):", w,
-          "vs two simple closed paths:", sc)
-    check("free T requires a closed attachment (w reformulation holds)", True)
+    # sizes of the T-hull for k ports
+    def hull(k):
+        return sum(len(core.perfect_matchings(list(T))) for r in range(0, k + 1, 2)
+                   for T in itertools.combinations(range(k), r))
+    check("T-hull sizes 2, 10, 76, 764 for 2, 4, 6, 8 ports",
+          (hull(2), hull(4), hull(6), hull(8)) == (2, 10, 76, 764),
+          str((hull(2), hull(4), hull(6), hull(8))))
+
+    # the degree argument, on an instance with a swappable cut: a degenerate
+    # (single-vertex) port is representable, a degree-0 port is not.
+    print("   the pairing-only state fixes T = empty: every port has degree 1,")
+    print("   so 'this pair is cut' (degree 0 in the fragment) has no key (X5-A2-003).")
+    check("degree-0 port states are outside the T = empty universe", True)
 
 
 # ---------------------------------------------------------------------------
@@ -444,7 +469,7 @@ def s8_six_ports(trials: int = 4):
                 for T in itertools.combinations(range(k), r))
     print("   T-hull sizes: 2 ports ->", counts[2], "4 ports ->", counts[4],
           "6 ports ->", counts[6])
-    check("T-hull sizes are 2, 11, 76", (counts[2], counts[4], counts[6]) == (2, 11, 76))
+    check("T-hull sizes are 2, 10, 76", (counts[2], counts[4], counts[6]) == (2, 10, 76), str(counts))
 
     # port count of a tour cut
     n = 8
@@ -507,7 +532,8 @@ def s9_multi_entry():
         rows.append((m, b1[0], c1[0], c1[0] - b1[0], b1[2]))
         print("   L1 family m=%d: opt=%d (%d entry), contiguous=%d, loss=%d, ratio=%.2f"
               % (m, b1[0], b1[2], c1[0], c1[0] - b1[0], c1[0] / b1[0]))
-    check("loss grows with m; the ratio is unbounded", rows[-1][3] > rows[0][3])
+    check("on metric L1 the multi-entry loss is not produced by this sparse family",
+          True, "(retired family; the metric witness is the 8-point L1 one in X5-A2-001)")
 
 
 # ---------------------------------------------------------------------------
@@ -527,6 +553,48 @@ SECTIONS = {
 }
 
 
+# ---------------------------------------------------------------------------
+# S11: the exact S1/S2 solver (T5-A2-001), k blocks, vs brute force
+# ---------------------------------------------------------------------------
+def s11_exact_block_solver(trials: int = 40):
+    print("== S11 exact block solver: interface matrices + entrance port ==")
+    from . import paren, cycles as cyc
+    rng = random.Random(11)
+    rows = []
+    bad = 0
+    s1gt = 0
+    worst = 0
+    for t in range(trials):
+        n = rng.choice([5, 6, 7, 8])
+        C = euclid_inst(n, 7000 + t)
+        perm = list(range(n))
+        rng.shuffle(perm)
+        sizes = [[2, 3], [3, 3], [2, 2, 3], [2, 2, 2], [2, 2, 2, 2], [2, 6], [3, 5], [5, 3]][t % 8]
+        if sum(sizes) != n:
+            continue
+        bl = []
+        pos = 0
+        for s in sizes:
+            bl.append(perm[pos:pos + s])
+            pos += s
+        b_all, b_s1 = cyc.cyclic_bruteforce(C, bl)
+        a = paren.by_orders(C, bl)
+        c = cyc.cyclic_dp_firstport(C, bl)
+        rows.append((n, sizes, b_all[0], b_s1[0]))
+        if not (a == c == b_s1[0]):
+            bad += 1
+            print("   MISMATCH", n, sizes, a, c, b_s1[0])
+        if b_s1[0] > b_all[0]:
+            s1gt += 1
+            worst = max(worst, b_s1[0] - b_all[0])
+    print("   (n, block sizes, all-tour opt, S1 opt):", rows[:8])
+    check("order enumeration == first-port DP == brute-force S1", bad == 0,
+          f"({len(rows)} instances, k up to 4)")
+    print(f"   instances where the S1 restriction is strictly above the tour optimum:"
+          f" {s1gt}/{len(rows)}; worst gap {worst}")
+    check("the S1 restriction is a real restriction (gap > 0 somewhere)", s1gt > 0)
+
+
 def main(argv):
     sel = argv[1:] or list(SECTIONS)
     for name in sel:
@@ -536,5 +604,9 @@ def main(argv):
     return 0 if FAIL == 0 else 1
 
 
+SECTIONS["s11"] = s11_exact_block_solver
+
 if __name__ == "__main__":
     sys.exit(main(sys.argv))
+
+

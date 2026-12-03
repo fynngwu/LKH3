@@ -122,3 +122,27 @@ search; hierarchical decomposition boundary cycles.
 
 - 12:00 opened. `tsp/mathtools/coarsen.py` written; hand cases of A1/A2/A3
   verified before any route was dispatched (§4 above).
+
+## 8. Block-1 close (2026-12-03 13:10)
+
+Ten routes dispatched in two waves (A1–A7 + A10, then A8/A9). Results indexed in
+`INDEX-ROUND5.md`; method families in `METHOD_REGISTRY_ROUND5.md`.
+
+Closed with evidence: MF5-01 (scalar loss algebra, falsified), MF5-05 (coarse
+reordering, exact negative), MF5-06 (dual certificates at maturity, vacuous),
+MF5-07 (compressed joint exchange, no headroom at `n ≤ 12`). Still open: MF5-02
+(blocker rank), MF5-03 (boundary-profile gluing beyond `k=4`), MF5-04 (`ORDER`
+state closure), MF5-08 (partition *selection* is the only lever that pays),
+MF5-09 (plateau migration, unmeasured).
+
+Three Lead-published claims were refuted during the block and corrected with
+correction histories: the "compressed space is a union of locked classes"
+statement, the `T5-AUX-001` survival table (Monte Carlo presented as exact), and
+the 4-node family's "every single edge has `R = 0`". A tenth instrument defect
+(`local.three_opt`, 10–18 % coverage loss) was found by A5, reproduced by the
+Lead, and propagated as integrity alarm H.
+
+Advisor consultation C1 used (1 of 5). Its two structural proposals (blocker
+hypergraph; boundary-profile identity) are the highest-value open items and are
+the first work of the next block, together with A9's ACC ablation and A6's
+one-scale-up alternating-cycle count.

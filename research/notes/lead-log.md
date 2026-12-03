@@ -612,3 +612,20 @@ waves, across `subagent`, `subagent_fork` and `workflow` fan-outs.
 Route verified the same day with a one-line smoke test (`provider-probe`
 returned `OK-OPENCODE-PROVIDER`). Reasoning effort ids on this route: `off`,
 `high`, `max`.
+
+## Round 5 block 1 — Adaptive Combinatorial Coarsening (2026-12-03)
+
+Opened 12:00, block closed 13:10, checkpoint pushed at `52cd40d` ("Round 5
+checkpoint: ACC opening block"). Ten routes, two waves, eight live at a time on
+`cc-switch-open-code-go/deepseek-v4.1-flash`; one advisor consultation on
+`openai-codex/gpt-6.2-sol` (1 of 5 used).
+
+Headline: the exact-ground-truth horizon of the programme moved from `n ≤ 10` to
+`n ≤ 16` with arbitrary lock sets (`coarsen.locked_min_ports`, validated 800/800
+then 1200/1200 adversarially by an independent auditor); the compressed-space
+question was found to have *three* different answers (`FIX`/`CONTIG`/`ORDER`)
+with two exact solvers and one non-closure; and four method families were closed
+with evidence rather than intuition. Three of the Lead's own published claims
+were refuted during the block (two by the auditor, one by the advisor) and
+corrected in place with correction histories, which is the intended failure mode
+of this programme. Final hash recorded after the closing commit.

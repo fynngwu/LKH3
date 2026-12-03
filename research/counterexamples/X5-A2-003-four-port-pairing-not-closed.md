@@ -12,55 +12,46 @@
 
 ## Statement
 
-Consider a block `S` whose boundary carries 4 ports `P = {y1,y2,z1,z2}` and a
-tour that crosses the boundary twice through the **same** pair `(y1,y2)`:
-the two pieces of `S` in the tour are then
-`[y1 … z1]` and `[y2 … z2]` (or the crossed variant). Then
-
-* the correct state value of `S` for that tour is
-  `FreePair := min( M_S(z1,z2) + c(y1,z1) + c(y2,z2),  M_S(z1,z2) + c(y1,z2) + c(y2,z1) )`
-  (plus, when `S` has extra vertices, the free pair may also be tied into **one
-  cycle** entirely inside `S`, see L5-A2-002(4) of T5-A2-002);
-* the 3-pairing state contains `M_S(y1,y2) + …` — a different object.
-
-**No pairing `Γ` of the four ports equals `FreePair`**, because in `FreePair`
-the ports `y1, y2` have degree **0** inside the fragment while a pairing asserts
-degree 1 for *every* port. The state must be closed to the T-hull
-`(T, pairing)` with `T = {y1, y2}`.
-
-**Same object, "T-validity" consequence.** A port in `T` (degree 2) whose two
-fragment-neighbours are both inside `S` (they must be non-ports, T5-A2-002(4))
-needs a **simple closed path** through `S`; hence the exact value of a free-T
-state is
+Consider a block `S` whose boundary carries 4 ports `P = {y1,y2,z1,z2}`, and a
+tour that crosses the boundary twice through the **same** pair `(y1,y2)`
+(the "2-R" pattern: the tour leaves through `y1` and comes back through `y2`).
+The pieces of `S` in the tour are then `[y1 … z1]` and `[y2 … z2]`, and the
+value of the `S`-fragment is
 
 ```
-Multiport_S(P, T, ∅) = min over decompositions
-     { free ports of T as cycles inside S, or spliced into a later merge }
+FreePair = min { M_S(z1,z2) + c(y1,z1) + c(y2,z2),
+                 M_S(z1,z2) + c(y1,z2) + c(y2,z1) }
 ```
 
-and in particular it is **never** cheaper than the cheapest "isolate-then-
-reconnect" attachment (two edges `c(x, e) + c(e, y)` through a non-port `e`),
-nor cheaper than the pairing alternative. We verified on 200 random 6-node L1
-instances that whenever the free-T state exists, it equals
-`min(k simple closed paths, the pairing alternative)` (`compute s6b`, 0
-violations out of the states that exist).
+(with the degenerate cases `y1 = y2` handled as a **simple closed path** through
+`S`, and `M_S(z1,z2)` replaced by the cheapest Hamilton path that also covers
+the left-over vertices of `S`).
+
+**No perfect matching `Γ` of `P` equals `FreePair`**, because in `FreePair` the
+ports `y1, y2` have degree **0** in the fragment while a pairing asserts
+degree 1 for *every* port of `P`. The 3-pairing state (the BRIEF's "3
+matchings") therefore is not a closed state: the state universe must be the
+T-hull `(T, Γ)` with `T` = ports of degree 2 and `T ∪ ports(Γ)` the used ports
+(ports of degree 0 are simply not in the key).
+
+**Mixed states appear at block size 5.** With `|S| = 5` and 4 ports, the state
+table already contains 6 *mixed* states (T non-empty **and** a non-empty
+pairing), e.g. `T = {1,2}` with pairing `(3,4)`; with `|S| = 4` all four
+vertices ports, the 10 = the T-hull states factor as 3 pairings + 6 mixed +
+1 fully degenerate. So "the boundary state is 3 pairings" is false for every
+block with at least one spare vertex.
 
 ## Assumptions
 
-Symmetric `C`. We found **no** instance on which the free-T state for a
-4-port block is feasible with 2 free ports and only one spare non-port — the
-free-T states that exist are trivially `T = P` (cost 0, no port used at all);
-see Evidence and the correction note. The "degree-0 for a port" defect
-therefore bites in the *merge*, not in a single block's state table.
+Symmetric `C`. Representational statement, valid for any `C`.
 
 ## Derivation
 
-Degree bookkeeping: a path cover of `S` gives every port degree ∈ {0,1,2};
-`T` records the degree-2 ports, `Γ` the degree-1 pairing, and degree-0 ports are
-*outside* the cover. A pairing-only state fixes `T = ∅`, i.e. forbids degree-0
-ports. Since the tour fragment of `S` can indeed leave a boundary port unused
-(when the crossing edge lands on a different port of `S` and the pair
-`(y1,y2)` is elsewhere in the tour — X5-A2-004), `T = ∅` is not complete. ∎
+Degree bookkeeping: a path cover of `S` gives each port degree ∈ {0,1,2};
+`T` records the degree-2 ports, `Γ` pairs the degree-1 ports, and degree-0 ports
+are outside the cover. A pairing-only state fixes `T = ∅` **and** requires every
+port to be an endpoint; it cannot encode a degree-0 (cut) port. Since a tour can
+cut a pair of ports (X5-A2-004's pattern), `T = ∅` is not complete. ∎
 
 ## Evidence
 
@@ -86,10 +77,18 @@ NB: a free-T state with a non-empty pairing **did not exist** on this instance;
 the `T = {1,2}`, `(3,4)`-pairing state is `T` union a pairing (a *mixed* state),
 which is the correct general form.
 
+Additional structure (computed): with `|S| = 4` and all four vertices as ports
+the T-hull has exactly 10 states = 3 pairings + 6 mixed + 1 fully degenerate
+(`compute s7`); with `|S| = 5` and 4 ports, 6 of the 10 states are mixed.
+A *free-T* state (`T ≠ ∅` and `Γ = ∅`) with a spare non-port exists only as the
+fully degenerate `T = P` (value 0) on the random 6-node instances tested — the
+"cycle inside the block" case (T5-A2-002(4)) was not realised there, so the
+existence of a nontrivial free-T state is **open** (HANDOFF).
+
 ## Status
 
-proved 2026-12-03 (degree argument); the existence question for free-T states
-with a spare non-port is open (HANDOFF).
+proved 2026-12-03 (representational/degree argument); the existence of a
+nontrivial free-T state (a cycle inside a block) is open.
 
 ## Dependencies
 

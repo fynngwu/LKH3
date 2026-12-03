@@ -206,7 +206,7 @@ def loss_s2_fixed(C: np.ndarray, tour: Sequence[int], block: Sequence[int]) -> i
     M = iface(C, block)
     p, q = block_ports(tour, block)
     inner = sum(int(C[block[i], block[i + 1]]) for i in range(len(block) - 1))
-    return int(M[(p, q)]) - inner
+    return int(M[(min(p, q), max(p, q))]) - inner
 
 
 def mes(a_band: Sequence[int], b_band: Sequence[int]) -> int:

@@ -94,3 +94,29 @@ uses filenames as durable keys, not inconsistent legacy headings.
 parallel with a still-running predecessor generation. Rule going forward: a
 route has exactly ONE live agent at a time, and a successor must `ls research/`
 for its route's IDs before minting any.
+
+## Round-5 routes (Adaptive Combinatorial Coarsening, 2026-12-03)
+
+The round reorganises the programme around **compression of degrees of freedom**
+rather than around solver decision rules. Read `INDEX-ROUND5.md` §2 for the
+canonical `FIX`/`CONTIG`/`ORDER` naming before citing any Round-5 space.
+
+| route | mathematical basis | current object of study | status | write scope |
+|---|---|---|---|---|
+| A1 | set functions / pseudo-Boolean | compression error `R(F)`, interaction signs, sharable bounds | active | `research/routes/A1/`, `tsp/routes/r5_a1/` |
+| A2 | algebra / min-plus | interface matrices, merge algebra, multi-port T-hull state | active | `research/routes/A2/`, `tsp/routes/r5_a2/` |
+| A3 | progressive coarsening | collapse/split with exact loss accounting and predictiveness | active | `research/routes/A3/`, `tsp/routes/r5_a3/` |
+| A4 | duality / sensitivity | lock and ban certificates; where refinement is worth paying for | closed (mature) | `research/routes/A4/`, `tsp/routes/r5_a4/` |
+| A5 | multigrid / spectral | scale separation of the residual; exact nulls | **done (negative)** | `research/routes/A5/`, `tsp/routes/r5_a5/` |
+| A6 | contraction / parameterised algorithms | joint exchange as a low-dimensional exact search; dependency census | done (negative at `n ≤ 12`) | `research/routes/A6/`, `tsp/routes/r5_a6/` |
+| A7 | topology / plateau transport | zero-gain graph, barriers, migration protocol | active | `research/routes/A7/`, `tsp/routes/r5_a7/` |
+| A8 | cross-domain transfer | QEM / progressive meshes / Schur / multilevel, as computed core cases | active | `research/routes/A8/` |
+| A9 | algorithm construction | minimal ACC prototype with self-ablation | active | `research/routes/A9/`, `tsp/routes/r5_a9/` |
+| A10 | independent verification | claim-by-claim audits of Round-5 records | active | `research/audits/`, `research/routes/A10/` |
+| AUX | Lead controls + instruments | `tsp/mathtools/coarsen.py`, two-space definition, product testbed, advisor log | aux | `tsp/mathtools/`, `research/routes/AUX/` |
+
+Instruments added this round: `tsp/mathtools/coarsen.py` (exact locked optimum to
+16 objects, exact `R(F)`, exact Moebius coefficients, interface matrices,
+ports DP) and `tsp/routes/r5_aux/{grid_chain_locks,alpha_bimodality,space_gap}.py`.
+Integrity alarm H (`local.three_opt` incomplete) is open and recorded in
+`research/notes/tool-mathtools.md`.

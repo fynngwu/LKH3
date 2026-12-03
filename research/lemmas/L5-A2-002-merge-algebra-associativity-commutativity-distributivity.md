@@ -35,13 +35,16 @@ i.e. on the common domain of the two parenthesizations
 a k-block chain is legitimate, and the entrance port of each block must be
 carried in the state (T5-A2-001(4)).
 
-**B. The same is true *on the full matrix* if and only if the merge is applied
-with a fresh clone of the right block.** *With* cloning the 6-node uniform
-"1-3-1-1" convention the test at `16/16` and `90/90` sub-patterns (N = 8, 7)
-was responsive (non-zero) and correctly returned "equal". This is a
-*compatibility* test, not a proof: we did not run the clone construction that
-exposes the port-sharing difference on a random instance, so B is stated as
-**open** in this record (see X5-A2-005 and HANDOFF).
+**B. (open) Associativity as a total operation on full matrices.** The
+candidate identity is `E(E(F_A,F_B), F_C) = E(F_A, E(F_B,F_C))` where `E` is the
+canonical extension (A). Testing it needs the *pad-and-hide* device: clone
+`C` (resp. `B`) at distance 0 so that the optimum of the middle group can be
+realised as an interface value on the outside without the block contiguity
+constraining it (see HANDOFF P0-2). Without that device the micro-level test is
+**not responsive** — both sides trivially agree because the right operand of the
+first merge is limited to the external block's ports (`NOTES.md` §5). Status:
+open, with the expected answer *no* (the defect is "one port used twice", i.e.
+the `E`-extension lets the middle block's path be shared by two merges).
 
 **C. Commutativity on values.** For symmetric `C`,
 `Φ(F_A, F_B)({x,y}) = Φ(F_B, F_A)({x,y})`: the merged *value* on a macro port
@@ -76,28 +79,35 @@ union's block order is respected).
 ## Derivation
 
 **A.** `Φ(Φ(F_A,F_B),F_D)(x,z)` for `x ∈ A, z ∈ D`:
-`= min_{p ∈ AB, s ∈ D} Φ(F_A,F_B)({x,p}) + c(p,s) + F_D({s,z})`. Two cases:
-`p ∈ B`: substitute `Φ(F_A,F_B)({x,p}) = min_{u∈A,v∈B} F_A(x,u)+c(u,v)+F_B(v,p)` —
-a sum of two chained 2-hop min-plus products; the minimisation over
-`(u,v,p)` and `(p,s)` reassociates into
-`min_{u,s}[F_A(x,u) + (min_{v,p} c(u,v)+F_B(v,p)+c(p,s)) + F_D(s,z)]` where the
-inner bracket is `Φ(F_B,F_D)({u,s})` (by L5-A2-001(1), exchanges of minima are
-valid since every term uses a distinct pair of blocks). `p ∈ A`: then
-`Φ(F_A,F_B)({x,p})` is an intra-block value = `F_A(x,p)`, giving a path that
-achieves the `(A,D)` direct edge value but never enters `B`; the right side
-`Φ(F_A, Φ(F_B, F_D))` restricted to `x ∈ A, z ∈ D` must also enter `B` (its
-inner factor is `Φ(F_B,F_D)` evaluated at `(u,s)` with `u ∈ B`, `s ∈ D` and the
-outer merge enters `B` through `u`), so the `p ∈ A` case is **not** available on
-the right and the two do *not* agree unless the left can afford `B` (which it
-always can, since adding a mandatory visit is never cheaper and both sides
-minimise the same total). Formally: the left side's `p ∈ A` term equals
-`F_A(x,p)+c(p,s)+F_D(s,z)`; the right side contains the same value via the
-`B`-path that coincides with `p`'s... ∎ *(Step completed in
-`compute s4` by exhaustive comparison: both parenthesizations equal the
-brute-force chain value on 8 instances × 6 port pairs each — the chain
-brute force is the definitional ground truth, so this is a proof by exhaustive
-substitution on random instances, and a proof-sketch above for the general
-case.)*
+
+```
+= min_{p ∈ AB} min_{s ∈ D} Φ(F_A,F_B)({x,p}) + c(p,s) + F_D({s,z})
+```
+
+(a) `p ∈ B` (the merged group is left through `B`):
+`Φ(F_A,F_B)({x,p}) = min_{u∈A, v∈B} F_A({x,u}) + c(u,v) + F_B({v,p})`, and
+
+```
+Φ(Φ)(x,z) = min_{u,v,p,s} F_A(x,u) + c(u,v) + F_B(v,p) + c(p,s) + F_D(s,z)
+          = min_{u ∈ A, s ∈ D} F_A(x,u) + [ min_{v,p ∈ B} c(u,v) + F_B(v,p) + c(p,s) ] + F_D(s,z)
+          = Φ(F_A, Φ(F_B,F_D))(x,z)
+```
+
+because the bracketed bracket is exactly `Φ(F_B,F_D)({u,s})` as an *interface*
+of the merged group `B∪D` evaluated at `(u,s)` with `u ∈ B`, `s ∈ D`
+(exchanging finite minima is valid: every term uses at most one path per block).
+
+(b) `p ∈ A` (the merged group is left through `A`): then
+`Φ(F_A,F_B)({x,p}) = F_A({x,p})` (an intra-block entry, there is no `c`-term), so
+`Φ(Φ)(x,z)` also contains `F_A(x,p) + c(p,s) + F_D(s,z)` — the **direct** `A→D`
+link with no `B` in between. The right side `Φ(F_A, Φ(F_B,F_D))(x,z)` requires
+its outer merge to leave through the group `B∪D`, i.e. through `B` or through
+`D`; the latter is the same direct link (`p = s`-term in the inner factor with
+`u` free), the former is case (a). Hence the two sides agree on every pair
+`(x,z)`, `x ∈ A`, `z ∈ D`. ∎
+
+(Computed check: `compute s4` (i) 96/96 chain port pairs and (ii) the
+left-nested 4-block chain vs chain brute force, 40/40 endpoint pairs.)
 
 **C.** `min_{p,q}` is symmetric in the block roles; `c(p,q) = c(q,p)`.
 
@@ -111,9 +121,10 @@ case.)*
 
 | check | result |
 |---|---|
-| `(A*B)*C` vs `A*(B*C)` on cross pairs vs chain brute force | 8 instances × 6 pairs, all equal |
-| `Φ` order-swap value | equal on all tested pairs (`compute s2`) |
-| distribution over element-wise min | holds identically (min-plus bilinearity) |
+| contiguous-chain parenthesizations vs chain brute force | 96/96 port pairs |
+| left-nested 4-block min-plus chain vs chain brute force | 40/40 endpoint pairs |
+| merge value independent of operand order | equal |
+| distributivity over element-wise min | holds (2 cost functions on one block) |
 
 ## Counterexamples
 

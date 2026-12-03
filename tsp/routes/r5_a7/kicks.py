@@ -56,16 +56,29 @@ FAMS = ("2opt", "oropt")
 
 
 def _all_moves(D, T, families=FAMS, max_seg=3):
-    """Every admissible move with its exact integer gain: ``[(gain, desc, T')]``."""
+    """Every move that actually CHANGES the tour, with its exact integer gain.
+
+    Moves whose result has the same edge set as ``T`` are dropped.  This is not
+    cosmetic: at a tour with many equal distances (every route family here is
+    built from integer coordinates and near-degenerate clumps), 21 of the 22
+    gain-0 Or-opt descriptors at ``symmetric n=9 seed 0`` are *self-loops* that
+    return the input tour.  Keeping them would make a "random zero-gain move" a
+    no-op 95% of the time and silently turn the experiment into "do nothing".
+    """
     out = []
+    kT = frozenset(tourio.edges(T))
     if "2opt" in families:
         for i, j in local.two_opt_moves(T):
-            out.append((local.two_opt_gain(D, T, i, j), ("2opt", i, j),
-                        tourio.canonical_tour(local.two_opt(T, i, j))))
+            Tp = local.two_opt(T, i, j)
+            if frozenset(tourio.edges(Tp)) != kT:
+                out.append((int(tourio.tour_cost(D, Tp)) - int(tourio.tour_cost(D, T)),
+                            ("2opt", i, j), tourio.canonical_tour(Tp)))
     if "oropt" in families:
         for m in local.or_opt_moves(T, max_seg):
-            out.append((local.or_opt_gain(D, T, *m), ("oropt",) + tuple(m),
-                        tourio.canonical_tour(local.or_opt(T, *m))))
+            Tp = local.or_opt(T, *m)
+            if frozenset(tourio.edges(Tp)) != kT:
+                out.append((int(tourio.tour_cost(D, Tp)) - int(tourio.tour_cost(D, T)),
+                            ("oropt",) + tuple(m), tourio.canonical_tour(Tp)))
     return out
 
 
@@ -92,11 +105,16 @@ def double_bridge(D, T, rng, m):
 def zero_gain(D, T, rng, m):
     """``m`` uniformly random gain-0 moves (2-opt or Or-opt), no improving moves."""
     T = list(T)
+    seen = {frozenset(tourio.edges(T))}
     for _ in range(m):
-        zm = [mv for mv in _all_moves(D, T) if mv[0] == 0]
+        # simple path in the zero-gain graph: a tour already visited is never
+        # revisited (otherwise the "walk" collapses onto a 2-tour orbit)
+        zm = [mv for mv in _all_moves(D, T) if mv[0] == 0
+              and frozenset(tourio.edges(mv[2])) not in seen]
         if not zm:
             break
         T = list(zm[int(rng.integers(len(zm)))][2])
+        seen.add(frozenset(tourio.edges(T)))
     return T
 
 
@@ -111,15 +129,16 @@ def cheapest(D, T, rng, m, elem="2opt"):
     """
     T = list(T)
     fams = (elem,) if elem != "both" else FAMS
+    seen = {frozenset(tourio.edges(T))}
     for _ in range(m):
-        mv = _all_moves(D, T, fams)
+        mv = [x for x in _all_moves(D, T, fams)
+              if frozenset(tourio.edges(x[2])) not in seen]
         if not mv:
             break
         bestc = min(g for g, _, _ in mv)
-        if bestc > 0 and _all_moves(D, T)[0:0]:
-            pass
         cand = [x for x in mv if x[0] == bestc]
         T = list(cand[int(rng.integers(len(cand)))][2])
+        seen.add(frozenset(tourio.edges(T)))
     return T
 
 
@@ -139,16 +158,16 @@ def backbone(D, T, rng, m):
 def controlled_walk(D, T, rng, m):
     """Non-backtracking random walk on the zero-gain graph (see module doc)."""
     T = list(T)
-    prev_key = None
+    seen = {frozenset(tourio.edges(T))}
     for _ in range(m):
-        zm = [mv for mv in _all_moves(D, T) if mv[0] == 0]
+        # non-backtracking AND simple: neither the previous tour nor any earlier
+        # beginner's tour may be revisited
+        zm = [mv for mv in _all_moves(D, T) if mv[0] == 0
+              and frozenset(tourio.edges(mv[2])) not in seen]
         if not zm:
             break
-        keys = [frozenset(tourio.edges(mv[2])) for mv in zm]
-        cand = [k for k, key in enumerate(keys) if key != prev_key] or list(range(len(zm)))
-        k = int(cand[int(rng.integers(len(cand)))])
-        prev_key = frozenset(tourio.edges(T))
-        T = list(zm[k][2])
+        T = list(zm[int(rng.integers(len(zm)))][2])
+        seen.add(frozenset(tourio.edges(T)))
     return T
 
 

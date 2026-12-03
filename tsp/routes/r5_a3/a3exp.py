@@ -124,7 +124,6 @@ def cellB(n_instances=40, seed=11) -> Dict:
         Tworst = max(A.enum_tours(n), key=lambda t: A.cost_of_seq(C, t))
         for tag, T in (("opt", Topt), ("worst", Tworst)):
             for b in blocks:
-                L1 = G.opt_enum(C)
                 lS1 = G.loss_s1_pathlock(C, T, b)
                 lS2 = G.loss_s2_fixed(C, T, b)
                 key = (tag, len(b))

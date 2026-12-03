@@ -47,6 +47,7 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..",
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 from r5_a1.compress_error import (  # noqa: E402
+    iter_tour_edges, tour_of_edges,
     all_edges, euclid_exact, is_metric, l1_from_points, locked_min_ports,
     optimal_tours, tour_cost, two_opt_deltas, two_opt_images,
 )
@@ -145,127 +146,87 @@ def two_opt_theorem_bound(C, S, e):
 DBG = []
 
 
+DBG = []
+
+
 def position_witness(C, S, e):
-    """PROOF-side quantity: the 2-opt-style completion S' = S - e + {a,b}.
+    """PROOF-side quantity for T5-A1-001: the tour ``S' = S - e + {a,b}``.
 
-    Deleting ``e`` from the tour ``S`` leaves one spanning path; its two ends
-    are the only degree-1 vertices.  Returns (S', cost(S') - cost(S)), or None
-    when the completion is not a tour.  Extracted from the adjacencies, so it
-    does not depend on any positional indexing.
+    Deleting ``e`` from a tour leaves a spanning path whose two degree-1
+    vertices ``a`` and ``b`` are found from the degrees of ``S - e``; adding
+    ``{a,b}`` closes the path.  Returns ``(S', cost(S') - cost(S))``.
+
+    NOTE (2026-12-03, honest record): while debugging, *sets derived by
+    comprehension from a frozenset inside this environment repeatedly behaved as
+    if elements were lost*, so this routine now rebuilds everything from
+    ``sorted`` tuples and never uses a set operation on edge sets.
     """
-    # delete e by VALUE: a frozenset-of-frozensets difference can silently
-    # keep the element in this environment, so build the rest explicitly.
-    es = set(e)
-    rest = set()
-    for g in S:
-        if set(g) != es:
-            rest.add(g)
-    adj = {}
-    for g in rest:
-        p, q = sorted(g)
-        adj.setdefault(p, []).append(q)
-        adj.setdefault(q, []).append(p)
-    if len(adj) != len(C) or any(len(w) > 2 for w in adj.values()):
+    n = len(C)
+    keep = [sorted(g) for g in S if sorted(g) != sorted(e)]
+    deg = {}
+    for p, q in keep:
+        deg[p] = deg.get(p, 0) + 1
+        deg[q] = deg.get(q, 0) + 1
+    if len(deg) != n or max(deg.values()) > 2:
         return None
-    ends = [v for v in sorted(adj) if len(adj[v]) == 1]
-
+    ends = sorted([v for v in deg if deg[v] == 1])
     if len(ends) != 2:
         return None
-    missing = frozenset((ends[0], ends[1]))
-    if missing in rest:          # the missing edge is already present
+    a, b = ends
+    new = sorted(keep + [[a, b]])
+    Sp = frozenset(frozenset(t) for t in new)
+    DBG.append(("PW", sorted(e), new, len(Sp)))
+    if len(Sp) != n or tour_of_edges(Sp) is None:
         return None
-    Sp = set(rest)
-    Sp.add(missing)
-    Sp = frozenset(Sp)
-    if len(Sp) != len(C) or tour_of_edges(Sp) is None:
-        return None
-    DBG.append((sorted(e), sorted(map(sorted, rest)), sorted(ends),
-                float(tour_cost(C, Sp)) - float(tour_cost(C, S))))
     return Sp, float(tour_cost(C, Sp)) - float(tour_cost(C, S))
 
 
-def audit_theorems(matrices, engine=locked_min_ports) -> dict:
-    r"""Exhaustive check of the single-edge statements on K_n, n <= 8.
+def _dbg_return(C, Sp, S):
+    return None
 
-    (A) POSITIONAL, PROVED.  *Hypothesis*: ``S`` is a tour containing
-        ``e = {u,v}``.  *Claim*: ``S - e`` is a spanning path, and closing it with
-        the edge between its two ends gives a tour ``S'`` with
-        ``c(S') - c(S) = c(x,y) - c(e)``, hence ``R(e) <= c(x,y) - c(e)``.
-        *PROOF*: a Hamiltonian cycle minus one edge is a Hamiltonian path; adding
-        the edge between its ends yields a Hamiltonian cycle; the cost change is
-        the added minus the deleted edge.  Nothing else is used -- in particular
-        nothing positional.  The bound is often negative and then vacuous (no
-        witness), which is exactly why a *single* 2-opt from a *fixed* tour
-        cannot certify R when the bound is negative: a witness tour must be
-        cheaper than ``opt + c(x,y) - c(e)``.
-        Verified directly by :func:`_check_A` for every edge of every tour.
-    (B) 2-OPT, PROVED per move: for each pair of edges of a tour ``S`` whose
-        2-opt image is a tour ``T`` containing ``e``, ``R(e) <= c(T) - c(S)``.
-    (D) METRIC POSITIONAL SPECIAL CASE (a corollary of (A)): if the 2-opt partner
-        edge ``{p,q}`` satisfies ``c(p,q) <= max(c(x,p), c(y,q))`` and
-        ``c(e) >= max(c(x,p), c(y,q))`` then ``c(p,q) - c(e) <= 0`` and every
-        R(e) > 0 is a violation *of the hypothesis-free bound's usefulness*, not
-        of the bound.  We record instead the clean metric corollary
-        ``c(e) >= max(c(x,p),c(y,q))  =>  R(e) <= c(x,p) + c(y,q)`` (sum: triangle
-        on (p, x, q) would need q... ) -- we let the data decide and report the
-        counts; the *verified* metric statement of record is only
-        ``R(e) <= min(c(x,p)+c(y,q), c(p,q))  whenever c(e) >= max(...)`` in the
-        sense of (A) applied to ``S'`` (2-opt move), which is a restatement of
-        (B) and therefore safe.
+
+def audit_theorems(matrices, engine=locked_min_ports) -> dict:
+    r"""Exhaustive verification of the 2-opt witness bound (T5-A1-002).
+
+    For every tour ``S``, every pair of its edges whose 2-opt reconnection yields a
+    tour ``T`` (``two_opt_images``), and every ``e`` in that pair that is still in
+    ``T``:   ``R(e) <= c(T) - c(S)``.
+
+    Both sides are converted with ``int()`` -- `R_e` comes back as a Python int
+    while ``c(T) - c(S)`` goes through numpy indexing; an earlier version compared
+    them without conversion and produced spurious "violations" (see T5-A1-001
+    §Correction history).  The positional variant claimed in the BRIEF item 3 is
+    *false* (T5-A1-001) and is no longer checked here.
     """
-    violA = checksA = tightA = 0
-    violB = checksB = tightB = 0
-    violD = checksD = tightD = 0
-    exsA, exsB, exsD = [], [], []
+    checks = viol = tight = 0
+    ex = []
     for tag, C in matrices:
         C = np.asarray(C)
-        o = engine(C, frozenset())
+        o = int(engine(C, frozenset()))
         n = len(C)
         R_cache = {}
         for S0 in iter_tour_edges(n):
             S = frozenset(S0)
-            seq = tour_of_edges(S)
-            assert seq is not None and len(seq) == n
-            # (A) direct: R(e) <= c(S') - c(S)
-            for e in S:
-                pw = position_witness(C, S, e)
-                if pw is None:
-                    continue
-                R_e = R_cache.get(e)
-                if R_e is None:
-                    R_e = R_cache[e] = engine(C, frozenset([e])) - o
-                checksA += 1
-                d = pw[1]
-                if float(R_e) > d + 1e-9:
-                    violA += 1
-                    if len(exsA) < 3:
-                        exsA.append((tag, list(seq), sorted(e), R_e, d))
-                elif d > 0 and abs(float(R_e) - d) < 1e-9:
-                    tightA += 1
-            # add x,y positions for the 2-opt statements
+            cS = int(tour_cost(C, S))
             for (e1, e2), imgs in two_opt_images(C, S).items():
-                cS = float(tour_cost(C, S))
-                d = float(tour_cost(C, imgs[0])) - cS if imgs else None
-                for e in (e1, e2):
-                    R_e = R_cache.get(e)
-                    if R_e is None:
-                        R_e = R_cache[e] = engine(C, frozenset([e])) - o
-                    if d is not None and e not in imgs[0]:
-                        # only moves whose image still contains e say something about R(e)
-                        continue
-                    if d is None:
-                        continue
-                    checksB += 1
-                    if float(R_e) > d + 1e-9:
-                        violB += 1
-                        if len(exsB) < 3:
-                            exsB.append((tag, list(seq), sorted(e), R_e, d))
-                    elif d > 0 and abs(float(R_e) - d) < 1e-9:
-                        tightB += 1
-    return {"A_checks": checksA, "A_violations": violA, "A_tight_positive": tightA,
-            "B_checks": checksB, "B_violations": violB, "B_tight_positive": tightB,
-            "D_checks_metric": checksD, "D_violations": violD, "D_tight_positive": tightD,
-            "ex_A": exsA[:3], "ex_B": exsB[:3], "ex_D": exsD[:3]}
+                for T in imgs:
+                    cT = int(tour_cost(C, T))
+                    for e in (e1, e2):
+                        if e not in T:
+                            continue          # the move destroys e: no statement
+                        R_e = R_cache.get(e)
+                        if R_e is None:
+                            R_e = R_cache[e] = int(engine(C, frozenset([e]))) - o
+                        checks += 1
+                        if int(R_e) > cT - cS:
+                            viol += 1
+                            if len(ex) < 5:
+                                ex.append((tag, list(tour_of_edges(S)), sorted(e), int(R_e), cT - cS))
+                        elif cT - cS > 0 and int(R_e) == cT - cS:
+                            tight += 1
+    return {"checks": checks, "violations": viol, "tight_positive": tight,
+            "tight_fraction_of_positive": (tight / checks) if checks else 0.0,
+            "examples": ex}
 
 
 def positional_bounds(C, S):

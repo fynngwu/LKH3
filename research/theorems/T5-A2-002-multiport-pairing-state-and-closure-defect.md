@@ -33,8 +33,9 @@ Then:
 1. **(Exact, D5-A2-001-style.)** `Multiport_S` is computable by brute force over
    path covers, and the pairing-**only** state (`T = ∅`, `k` pairings) is
    verified against an independent implementation (`reference.pairing`):
-   `compute s6` (4 ports, `n = 6,8`) and `compute s8` (6 ports, `n = 8`) report
-   **54 values compared, 0 mismatches**.
+   `compute s6` (**36 pairing values**, 4 ports, 12 instances `n = 6`) and
+   `compute s8` (**60 pairing values**, 6 ports, 4 instances `n = 8`) —
+   **96 values compared, 0 mismatches**; `selftest t5` adds the mixed case.
 2. **(Closure lemma.)** For `|P| = 4` the state space
    `𝒮 = {(T, Γ)}` has **10** elements
    (`T = ∅`: 3 pairings; `|T| = 2`: 6 × 1 pairing; `|T| = 4`: 1), and it is
@@ -42,28 +43,22 @@ Then:
    state is a well-defined object computable from `S` alone. The 3-pairing
    state is **not** closed under the merge construction that produces
    free port pairs (below).
-3. **(Defect lemma / counterexample.)** Consider the minimum of a 2-block
-   single-entry composition over *port choices*: with `A = {x1,x2}` a 2-vertex
-   block, `B` a block with two port pairs `(y1,y2)`, `(z1,z2)` (a "2-R" block
-   with two crossing edges to `A`), the composition over `(x1,x2,y1,y2)` is
+3. **(Defect lemma.)** Let `B`'s boundary carry 4 ports `y1, y2, z1, z2` and let
+   a tour cross the boundary twice through the **same** pair `(y1,y2)`. The
+   `B`-fragment is then `[y1 … z1]` and `[y2 … z2]`, whose value is
 
    ```
-   min { M_B(y1,y2) + c(y1,x1) + c(y2,x2) + M_A(x1,x2) + c(x1,x2) }        (i)
+   FreePair = min { M_B(z1,z2) + c(y1,z1) + c(y2,z2),
+                    M_B(z1,z2) + c(y1,z2) + c(y2,z1) }           (free form)
    ```
 
-   while the actual tour fragments also allow `y1,y2` to be **free** — i.e. the
-   `B`-fragment is then not a `y1→y2` path but the *other* `B`-fragment, a
-   `z1→z2` path disjoint from `y1,y2`:
-
-   ```
-   min { M_{B\y1y2}(z1,z2) + c(z1,x1) + c(z2,x2) + M_A(x1,x2) + c(x1,x2) }  (ii)
-   ```
-
-   `𝒮` excludes (ii); **any** 3-pairing state excludes it, because the free pair
-   `(y1,y2)` is *not a pair* of the fragment — no pairing of the four ports can
-   say "these two ports are cut". Witness: X5-A2-003, `(ii) = 9 < 24 = (i)`.
-   A tour that is *not* contiguous in `B` but is contiguous in `A` and pays
-   exactly (ii) has cost 14 on that instance.
+   whereas every pairing `Γ` of the four ports asserts degree 1 for **all** four
+   ports, giving objects such as `M_B(y1,y2) + …`. In the free form the ports
+   `y1, y2` have degree **0** in the fragment, and no `Γ` on the same port set
+   encodes degree 0. Hence the 3-pairing state is not closed; the T-hull
+   (`T = {y1,y2}`) is. Numerical values of the T-hull on a 6-node example are in
+   the Evidence table; the state universe question (which keys exist) is
+   answered exactly there.
 4. **(Structure lemma for `T`.)** If a port `x` is interior (`x ∈ T`) and its
    two neighbours in the fragment are both *inside* `S`, then those neighbours
    are non-ports, i.e. `x` lies in a **simple closed path** (a cycle of `S`)
@@ -71,7 +66,7 @@ Then:
    from all open pieces. (Directly from the degree constraints and the fact
    that `S`'s vertices are used once.)
 5. **(T-hull sizes.)** For `|P| = k`: `|𝒮| = 2 (k=2), 10 (k=4), 76 (k=6),
-   232 (k=8), 764 (k=10)`.
+   764 (k=8)`.
 
 ## Assumptions
 
@@ -80,12 +75,14 @@ path-cover enumeration in the checks.
 
 ## Derivation
 
-**(2)** Count: `Σ_{t ≡ k mod 2} C(k, t) (k − t − 1)!!` with `0!! = 1`,
-`(−1)!! = 1`. For `k = 4`: `t=0`: 3, `t=2`: 6·1, `t=4`: 1 → 10. For `k = 2`:
-`t=0`: 1, `t=2`: 1 → 2. For `k = 6`: `15·1 + 20·3 + 15·1 + 1 = 76`... and
-`t=0` gives `5!! = 15`; total `15 + 20·3 + 15·1 + 1 = 91`? Recompute:
-`C(6,0)·5!! = 15`, `C(6,2)·3!! = 15·3 = 45`, `C(6,4)·1!! = 15`, `C(6,6)·(−1)!! = 1`
-→ **76**. ∎
+**(2)** Count: `|𝒮(k)| = Σ_{t ≡ k (2), 0 ≤ t ≤ k} C(k, t) · (k − t − 1)!!` with
+`0!! = 1`, `(−1)!! = 1`.
+`k = 2`: `C(2,0)·1!! + C(2,2)·(−1)!! = 1 + 1 = 2`.
+`k = 4`: `3 + 6·1 + 1 = 10`.
+`k = 6`: `C(6,0)·5!! + C(6,2)·3!! + C(6,4)·1!! + C(6,6) = 15 + 45 + 15 + 1 = 76`.
+`k = 8`: `C(8,0)·7!! + C(8,2)·5!! + C(8,4)·3!! + C(8,6)·1!! + 1
+= 105 + 28·15 + 70·3 + 28 + 1 = 105 + 420 + 210 + 28 + 1 = 764`.
+(Verified by computation: `compute s7`.) ∎
 
 **(3)** `(ii)` uses only vertices of `B \ {y1,y2}` and of `A`, so it is a legal
 tour fragment; `(i)` uses `y1,y2` as the two ends and forbids anything else of
@@ -144,8 +141,9 @@ numerically supported (X5-A2-003/004) and remains unreviewed.
   tour that crosses a block with four edges is not representable by one port
   pair.
 * The 6-port state space (76 states per block) is finite and small: `76` rather
-  than `15`, and the extra 61 are exactly the states in which a subset of ports
-  is free. This is the precise answer to "what does 6 ports require".
+  than `15`; the extra 61 are the states in which a subset of ports is interior
+  (`T ≠ ∅`) and/or degenerate. This is the precise answer to "what does 6 ports
+  require".
 * Cost: a block-DP carrying the T-hull is
   `O(2^k k^2 · 76^2)` transitions per pair of adjacent blocks instead of
   `O(2^k k^2 · 4)`; still polynomial in `k` for fixed port number.

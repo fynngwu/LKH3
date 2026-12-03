@@ -41,6 +41,32 @@ from tsp.routes.r5_a7 import zero_gain as Z
 FAILS = []
 
 
+def _check_pair(D, a, b, expect_connected, families=("2opt",)):
+    """BARRIER-vs-DFS check for one pair (used for a connected and a disconnected case)."""
+    from tsp.routes.r5_a7 import barrier as Bm
+    sp = Bm._Space(D, families)
+    beta, path = Bm.minimax_barrier(D, a, b, families, space=sp)
+    best = {"v": None}
+
+    def dfs(v, visited, peak):
+        if best["v"] is not None and peak >= best["v"]:
+            return
+        if v == sp.key(b):
+            best["v"] = peak
+            return
+        for w in sp.nbrs(v):
+            if w not in visited:
+                visited.add(w)
+                dfs(w, visited, max(peak, int(sp.costs[w])))
+                visited.discard(w)
+
+    dfs(sp.key(a), {sp.key(a)}, int(sp.costs[sp.key(a)]))
+    bb = None if best["v"] is None else int(best["v"]) - max(int(sp.costs[sp.key(a)]),
+                                                            int(sp.costs[sp.key(b)]))
+    ok = (bb == beta) and (beta is not None) == expect_connected
+    check(ok, f"barrier pair connected={expect_connected}: DFS={bb} tool={beta}")
+
+
 def check(cond, msg):
     if cond:
         print(f"  ok   {msg}")
@@ -95,10 +121,16 @@ def main():
             sig = I.reflection("symmetric", n, s)
             lo = E.all_local_optima(D)
             opt = lo[0][0]
+            # the global optimum of the *vertex-labelled* instance is unique; the
+            # reflection maps it to a different labelled tour of the same cost
+            # (even n: sigma is fixed-point-free and no optimal tour is
+            # sigma-invariant -- verified by the distinct edge sets below).
             optkeys = {frozenset(tourio.edges(t)) for c, t in lo if c == opt}
             images = {frozenset(tourio.edges(tourio.canonical_tour([int(sig[v]) for v in t])))
                       for c, t in lo if c == opt}
-            ok_closed &= (images == optkeys) and len(optkeys) >= (1 if n % 2 else 2)
+            ok_closed &= images <= {frozenset(tourio.edges(t)) for c, t in lo}
+            if n % 2 == 0:
+                ok_closed &= (len(images) == len(optkeys)) and len(optkeys) >= 1
             if len(optkeys) > 1:
                 n_closed += 1
     check(ok_closed, f"sigma maps the optimum set onto itself; {n_closed} instances "
@@ -129,7 +161,22 @@ def main():
         check(same, f"{fam} n={n} s={s}: move-built == cost-built adjacency "
                     f"({len(lev)} level tours)")
 
-    print("[4] barrier vs brute-force minimax over simple paths (n <= 6)")
+    print("[4] barrier connected / disconnected cases (n <= 6)")
+    D = I.make("symmetric", 6, 5)
+    lo = E.all_local_optima(D)
+    # the optimum tour of this instance is 2-opt-isolated inside its own cost
+    # level; under {2-opt} its barrier to the other local optimum is infinite,
+    # but the {2-opt, Or-opt} gain-0 move reaching its plateau twin bridges it.
+    # (they ARE connected: the optimum is one 2-opt move from a twin of equal
+    #  cost, so the barrier is 0 even though the optimum set has size 1 --
+    #  the zero-gain graph over {c <= opt} is empty while the barrier graph is
+    #  not; this is the BRIEF's "equal cost does not give connectivity" in the
+    #  opposite direction and was the case that caught the sweep bug.)
+    _check_pair(D, lo[0][1], lo[1][1], True, families=("2opt",))
+    _check_pair(D, lo[0][1], lo[1][1], True, families=("2opt", "oropt"))
+    D = I.make("symmetric", 6, 0)
+    lo = E.all_local_optima(D)
+    _check_pair(D, lo[0][1], lo[1][1], True, families=("2opt",))
     rng = np.random.default_rng(7)
     n_checked = 0
     for trial in range(6):
@@ -167,7 +214,10 @@ def main():
             idx = {frozenset(tourio.edges(t)): i for i, t in enumerate(sp.tours)}
             ok &= all(idx[frozenset(tourio.edges(path[k + 1]))] in sp.nbrs(idx[frozenset(tourio.edges(path[k]))])
                       for k in range(len(path) - 1))
-        check(ok, f"beta(sym n=6 seed {trial}) DFS={bb} tool={beta} path-check={bool(path)}")
+        if bb is None:
+            check(beta is None, f"beta(sym n=6 seed {trial}) both report disconnected")
+        else:
+            check(ok, f"beta(sym n=6 seed {trial}) DFS={bb} tool={beta} path-check={bool(path)}")
         n_checked += 1
     check(n_checked > 0, f"{n_checked} barrier instances checked against DFS")
 

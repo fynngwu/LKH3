@@ -52,17 +52,22 @@ used, with block `{0,1}`, is in `compute s9`:
 | best single-entry tour | `0-1-2-3-5-7-4-6`, cost **188** |
 | loss | **12** (6.8 %) |
 
-and the loss is **unbounded in absolute terms** by scaling
-(`c → λc` multiplies the loss by λ while percentages stay fixed) but our random
-L1 scan (855 metric instances, `a,b,s ≤ 20`) found losses only in the window
-`≤ 12` with relative loss `≤ 7 %`; no instance with relative loss > 10 % was
-found (HANDOFF).
+and the absolute loss scales with the instance (`c → λc` multiplies the loss by
+λ, percentages fixed): the witness has loss 12/188 = 6.4 %. The random L1 scan
+(855 metric instances in the parametric family
+`(0,0),(a,0),(s,s−b),(s+b,s),(s,s),(2s,a+2s),(2s−b,2s−b),(2s,2s)`,
+`a,b,s ≤ 20`) found the maximum relative loss 6.4 % (at `a=b=20, s=14`), so the
+witness is at the edge of that family; the smallest metric witness size
+(n = 8) is **not** proven minimal (HANDOFF P1-3).
 
-**Unbounded ratios require a non-metric matrix** (no triangle inequality): the
-binomial design `E1={0,1}`, `E2={2,3}`, `E3={4,5}` with `c(E_i) = 0` and
-`c(E_i,E_j) = M` for `i≠j` (1 if within `E1∪E2`) has tour optimum 6 and every
-single-entry tour ≥ 2M for `M ≥ 3`; the ratio grows like `M/6`. NB: this family
-is **not metric** for `M ≥ 3`.
+**Large ratios require a non-metric matrix** (no triangle inequality): the
+3-pair design `E1={0,1}`, `E2={2,3}`, `E3={4,5}` with `c(E_i) = 0`,
+`c(E_i,E_j) = 1` inside `E1∪E2`, `= M` otherwise, has tour optimum **6** for
+every `M`, while a single-entry tour must pay `≥ 2M`; the ratio grows like
+`M/6`. The triangle inequality is violated for `M ≥ 3` (this family is
+`compute s9`'s "binomial"). The exact relation is
+`c(x,u)+c(x,v)+c(y,u)+c(y,v) ≥ c(x,y)+c(u,v)+2c(x,u)`, which fails precisely
+when `c(x,y) > 2c(x,u)`; that is how the family breaks metricity.
 
 ## Assumptions
 

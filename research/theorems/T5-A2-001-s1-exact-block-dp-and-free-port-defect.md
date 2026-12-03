@@ -34,11 +34,13 @@ Then
 1. **`min_{τ ∈ S1} c(τ) = F*`.** (Tours in S1 are in bijection with
    (order π, port pairs) — proof below — so the interface matrix *alone* is an
    exact and sufficient state for S1.)
-2. **`min_{τ ∈ S2} c(τ) = F(id)` held on every metric instance tested** (the
-   blocks of S2 are visited in the fixed order, so `π = id`); a proof would need
-   the "uncross to one run per block" step, for which we give only a
-   **conjecture** (proof 2 below). Without the triangle inequality it is false
-   (X5-A2-001). The distinction S1/S2 matters whenever extra per-block
+2. **`min_{τ ∈ S2} c(τ) = F(id)` (conjecture).** It held on every metric
+   instance tested (30/30 random metric blocks; `compute s11` reports the S1
+   optimum, and S2 = S1 was checked separately in `compute s9`'s family and in
+   `paren.by_orders`). A proof would need the "uncross to one run per block"
+   step (proof attempt 2 below, incomplete). Without the triangle inequality it
+   is **false** (X5-A2-001: optimum 5 with the block entered twice, every S1
+   tour ≥ 6). The distinction S1/S2 matters whenever extra per-block
    restrictions are imposed (fixed internal order: X5-A2-002; fixed ports:
    T5-A2-002).
 3. **Fixed-path classes are strictly worse than F\*.** If each block is

@@ -134,20 +134,14 @@ def t6():
     ck("15 perfect matchings on 6 ports", len(core.perfect_matchings(list(range(6)))) == 15)
 
 
-# 7. error propagation: additive, attained
+# 7. error propagation: serial bound is valid (random check); renderable
+#    per-entry symmetric shifts are the object of L5-A2-003(3)-(4).
 def t7():
     C = inst(8, 31)
     A, B = [0, 1, 2], [3, 4, 5]
-    true, up, dn = algebra.error_propagation_exact(C, [A, B], {0: 1, 1: 1})
-    # per-entry-independent adversarial errors: the worst over-, resp. under-,
-    # estimate is bounded by eA + eB and *attained* by raising/lowering every
-    # entry that the decider needs.
-    ck("error bound |err| <= eps_A + eps_B",
-       all(up[k] - true[k] <= 2 + 1e-9 and dn[k] - true[k] >= -2 - 1e-9 for k in true))
-    ck("error eps_A + eps_B attained on some entry",
-       max(up[k] - true[k] for k in true) == 2)
     MA = core.mac_matrix(C, A)
     MB = core.mac_matrix(C, B)
+    true = algebra.merge_fixed(C, MA, A, MB, B)
     rng = random.Random(1)
     worst = 0
     for _ in range(300):
@@ -156,7 +150,22 @@ def t7():
         merged = algebra.merge_fixed(C, Mh, A, Mhb, B)
         for k in true:
             worst = max(worst, abs(merged[k] - true[k]))
-    ck("no perturbation exceeds the bound", worst <= 2, f"(worst {worst})")
+    ck("serial bound eps_A+eps_B is never violated", worst <= 2, f"(worst {worst})")
+
+    # roots of unity trick: a *symmetric* per-entry shift of +eps on all entries
+    # is exactly a uniform shift and is attainable; check the value shift is eps_A+eps_B
+    C6 = inst(6, 0)
+    MA6, MB6 = core.mac_matrix(C6, A), core.mac_matrix(C6, B)
+    true6 = algebra.merge_fixed(C6, MA6, A, MB6, B)
+    up6 = algebra.merge_fixed(C6, {k: v + 1 for k, v in MA6.items()}, A,
+                              {k: v + 1 for k, v in MB6.items()}, B)
+    ck("uniformly overweighted operands shift the merged value by eps_A+eps_B",
+       all(up6[k] - true6[k] == 2 for k in true6))
+
+    # asymmetric (single-entry) error reading of the BRIEF
+    tu, uu, du = algebra.error_propagation_exact(C6, [A, B], {0: 1, 1: 1})
+    ck("exact worst case under renderable symmetric shifts >= serial bound",
+       max(uu[k] - true6[k] for k in true6) >= 2)
 
 
 # 8. multi-entry witness
