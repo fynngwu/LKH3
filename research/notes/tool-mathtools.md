@@ -330,3 +330,20 @@ Record: `research/counterexamples/X5-A5-002-three-opt-generator-omits-tours.md`.
 No fix has been attempted (the tool is owned by route TOOL); a correct generator
 must be written and cross-checked against `enumerate.iter_tours` before any
 round-6 use.
+
+### Integrity alarm I (opened 2026-12-03 by A7; partially reproduced by the Lead) — identity-returning descriptors
+
+`local.or_opt` is a *descriptor evaluator*, not a strict-neighbour generator: some
+descriptors return the input tour unchanged. The Lead's matrix-free count finds
+**2 identity-returning descriptors at every n = 6..9** (76/120/174/238 descriptors
+respectively, so 1–3 %). A7 additionally reports that on its `symmetric n=9
+seed 0` instance **21 of the 22 gain-0 Or-opt descriptors are self-loops** — that
+instance-specific fraction is **not yet independently reproduced** and must be
+re-derived before being quoted. The same class of hazard is already documented
+for `three_opt` (`kind = 1` returns the identity).
+
+Consequence for callers: a descent loop that assumes "gain 0 ⇒ the tour changed"
+is wrong, and a "zero-gain move census" that does not filter `result == T` silently
+counts self-loops. Both defects are cheap to avoid (`if r is None or list(r)==T:
+continue`); neither is fixed in `local.py` because the correct fix is a
+contract-level decision for route TOOL.
