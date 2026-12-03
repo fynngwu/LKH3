@@ -1,95 +1,98 @@
 # A1 ROUND 5 — HANDOFF (block 1 → block 2)
 
-## 0. FIRST: resolve or clear the tool anomaly (blocking)
+## 0. No environment defect (previous handoff withdrawn)
 
-`research/routes/A1/NOTES.md` §7 documents that in this session statements like
-`S - {e}` on sets of frozensets, `frozenset([frozenset(map(int, e))])`, and
-`float(np.int64)` inside module functions sometimes behaved as if the operation
-had not been applied, while the identical statements in a fresh script behaved
-correctly. **Before building on any A1 numeric table, reproduce the following in one
-process and report the result to the Lead:**
+The tool anomaly reported earlier was **A1's own code**, now diagnosed and fixed
+(NOTES §7, REPORT §5): a wrong positional index, a botched set constructor, and
+missing `int()` conversions on `np.int64`. The environment test returns the expected
+values. Do not spend time on it.
 
-```python
+## 1. Single-edge lock loss: the decisive open question is C5-A1-002
+
+`R(e) ≤ c(e)` has **no proof we could find**, yet it holds on all 1297 measured edge
+rows. Two possible outcomes and what to do:
+
+**Compute (highest value, cheap):** exhaustive `n = 5` integer matrices with entries
+in `{1, 2, M}`, `M` large. For each, check whether some edge has `R(e) > c(e)`.
+The mechanism that would break it: a cheap edge `e` such that *every* tour through
+`e` is forced to use a very long detour (so `mini c(S ∋ e) − opt > c(e)`).
+Scan:
+
+```
+n=5, entries in {1,2,50}: 3^10 = 59049 symmetric matrices (off-diagonal pairs = 10)
+for each: for each edge e: if R(e) > c(e): report
+```
+Use `tsp.mathtools.coarsen.locked_min_ports` (exact, ~microseconds at n=5).
+If a counterexample exists, it becomes `X5-A1-005` and C5-A1-002 is refuted — that is
+a *good* outcome: it would mean no scalar surrogate is even safe.
+
+**Prove or refute (harder):** `R(e) ≤ c(e)` would follow if `opt ≥ c(S_e) − c(e)`
+for the cheapest `S_e ∋ e`, i.e. if deleting `e` from `S_e` always leaves a path of
+cost ≥ `opt`. That is false in general (a 4-node case: `e` cheap, the path is the
+expensive part), so a proof must use something else or the conjecture is false.
+
+## 2. Third-order coefficient: RESOLVED (positive), next question is minimality
+
+`X5-A1-004` gives an explicit metric 8-vertex instance with `m(efg) = 7` and all
+coefficients of order ≤ 2 equal to zero. Verified with both engines.
+
+**Next question:** the effect needs 6 distinct vertices, so `n = 6` is the only
+smaller case. All 5 tested 6-vertex three-block parameter pairs give
+`R(efg) = 0` (measured, see the snippet below). **Is `n = 8` minimal?** If yes, the
+obstruction is combinatorial (three disjoint locks need 6 vertices, but the
+over-constraint needs two more free vertices to pivot), and the family should be
+characterised: cheap-edge path gadgets where 2 locks leave a pivot and 3 do not.
+
+Also open: does the effect persist for `n = 10, 12` bulk instances at the same
+density (does `m_3` grow with `n`)?
+
+The 6-vertex family check (all five pairs give 0):
+
+```
+.venv/bin/python - <<'PY'
 import sys; sys.path[:0]=['.','tsp/routes']
 import numpy as np
 from r5_a1.compress_error import *
-S = frozenset([frozenset((0,1)), frozenset((0,2)), frozenset((1,3)), frozenset((2,3))])
-e = frozenset((0,2))
-print(len(S - {e}))                       # expect 3
-C = rectangle(1,2)                        # from r5_a1.q1_interaction
-print(tour_cost(C, tour_edges((0,1,3,2))))  # expect 8
-print(float(np.int64(0)) + 1)             # expect 1.0
-```
-If those three lines are correct, the anomaly was an artefact of the interactive
-tool and the tables stand. If not, it is a real environment defect and the Lead
-must know (it would affect every route that does edge-set arithmetic).
-
-## 1. Single-edge lock-loss: the one open mathematical item
-
-**Question.** Prove the sharp single-edge bound. Established: the BRIEF's
-`R({uv}) ≤ min_{(a,b) legal}[c(ua)+c(vb)−c(ab)]` is the *negative* of a 2-opt
-delta and is false as a lower bound on `R`; the true statement is
-`R(e) ≤ c(T) − c(S)` for every tour `T ∋ e` one 2-opt away from a tour `S ∋ e`
-(`T5-A1-001`, corrected).
-
-**Next concrete computation — the golden-ratio sharpness question.** For the
-1-D metric `x ∈ R` the altitude bound `R(e) ≤ c(e) − ½(c(u,a)+c(v,b)−c(u,b)−c(v,a))²/(c(u,a)+c(v,b))`
-is sharp at `b/a = 1+√3` on the rectangle. Compute, for `b/a ∈ {1.5, 2, 2.5, 2.7,
-1+√3, 3}` with `a = 10`, the exact `R(diagonal)/c(diagonal)` up to `n = 16` with
-the ports DP, and check whether the 1-D optimum ratio is
-`sup over 1-D instances of R(e)/c(e) = √3 − 1` (i.e. `b/a = 1+√3`).
-Command skeleton:
-
-```python
-for ratio in [1.5, 2, 2.5, 2.7, 1+3**0.5, 3]:
-    for b in range(...): C = rectangle(10, int(10*ratio)); print(R/c)
+for a in (1,2,3):
+    for b in (a+1, 2*a+1):
+        C = np.full((6,6), b); np.fill_diagonal(C, 0)
+        for u in (0,2,4): C[u,u+1]=C[u+1,u]=a
+        o = locked_min_ports(C, frozenset())
+        F = [frozenset((0,1)), frozenset((2,3)), frozenset((4,5))]
+        print(a,b,o,[locked_min_ports(C,frozenset(s))-o for s in
+                    [[F[0]],[F[1]],[F[2]],[F[0],F[1]],[F[0],F[2]],[F[1],F[2]],F]])
+PY
 ```
 
-## 2. The third-order question is still open (highest value)
+## 3. C1 reformulation (C5-A1-001): the measurement that decides it
 
-E5-A1-002 §Open-Questions 1: find `U`, `|U| = 3`, with `m(V) = 0` for all `|V| ≤ 2`
-and `m(U) ≠ 0`. The lemma narrows it to: three disjoint cheap edges, each in some
-optimum, every two jointly free, but all three jointly expensive.
+On an n = 7 L1 instance, enumerate all `F ⊆ E` with exact `R(F)` (two-port DP) and:
 
-**Next concrete case:** the 6-vertex three-block matrix `{0,1},{2,3},{4,5}` with
-intra cost `a` and bulk `b`. For `k = 3` strategy edges each in some optimum, check
-`R(e)=R(f)=R(g)=0`, `R(ef)=R(eg)=R(fg)=0`, `R(efg) > 0`. Also try the 8-vertex
-two-level family of X5-A1-001 (a replicated metric) — it already has 64 negative
-triples, only pairwise signs so far measured.
-
-```
-.venv/bin/python -m tsp.routes.r5_a1.q1_interaction --quick   # run_bulk_vanishing
-```
-
-## 3. C1 reformulation: make it exact and measurable
-
-`C5-A1-001` states the blocker-threshold conjecture. The decisive experiment:
-
-1. On an n = 7 L1 instance, enumerate all `F ⊆ E` with `R(F)` (two-port DP).
-2. Build `ℬ_t` for `t = 0..max` (minimal `t`-bad sets) and test
-   `R(F) > t ⟺ ∃H ∈ ℬ_t, H ⊆ F` for every `F` and every `t` — this is *true by
-   construction* (monotonicity), so the informative test is: how large can a
-   minimal blocker be (size ≥ 4?), and what is `|ℬ_t|`?
-3. Rank-k reconstruction on the same instance: rank-1/2/3 vs exact, first `|F|`
-   where each fails. Expected from C3: rank 2 fails at `|F| = 3` (gives 20 vs 40).
+1. For each `t`, collect the **minimal** `t`-bad sets (`R(H) > t`, all proper
+   subsets `≤ t`) — the blockers.
+2. Report the **maximum size of a minimal blocker** as a function of `n` and `t`.
+   If it stays `≤ 2`, a pair table suffices (contradicting E5-A1-002's C3 instance,
+   so expect size 3); if it grows, no fixed-order truncation is enough — that is the
+   quantitative death of the Moebius/rank-k approach and the quantitative case for
+   the blocker store.
+3. Also measure `|ℬ_t| / C(n·(n−1)/2, t)` (how sparse the blocker family is).
 
 ## 4. Predictor study (BRIEF item 5, not started)
 
-Object: for each edge `e` on n = 6..9 exact instances, compare `R(e)` with cheap
-predictors (`c(e)`, `c(e) − min(c(u,a),c(v,b))` over 2-opt partners, frequency in
-the optimum set / `W_0(e)` size, LKH `α` if available). Report Spearman ρ **and**
-"unsafe locks" = fraction of the predictor's top-`k` edges with `R(e) > 0`.
-The `W_0(e) ≠ ∅` criterion (safety) is exactly `R(e) = 0`, so the safety side is
-free once exact `R` is computed; the predictor side is the new work.
-Skeleton exists: `compress_error.spearman`, `kendall_tau`, `optimal_tours`.
+Cheap predictors for `R(e)` on n = 6..9 exact instances: `c(e)`;
+`c(e) − min 2-opt delta to an optimal tour`; `|W_0(e)|` = number of optimal tours
+containing `e`; LKH `α(e)`. Report Spearman ρ **and** the unsafe-lock rate
+(fraction of the predictor's top-`k` with `R(e) > 0`). `compress_error.spearman`
+and `optimal_tours` are ready; exact `R` is available up to n = 16.
 
 ## 5. Housekeeping
 
-* Do not edit `tsp/mathtools/coarsen.py` (Lead's); import
-  `locked_min_ports` / `locked_min_edges`.
-* Record IDs used this block: T5-A1-001, X5-A1-001, X5-A1-002, E5-A1-001,
-  E5-A1-002, C5-A1-001. Free IDs for block 2: T5-A1-002, L5-A1-001, X5-A1-003…,
-  E5-A1-003…, C5-A1-002….
-* X5-A1-003 was reserved in the text of T5-A1-001 but never written — mint it only
-  for the rectangle positional counterexample if it is still needed after the
-  correction (it is currently covered by T5-A1-001's Correction section).
+* Record IDs used in block 1: T5-A1-001, T5-A1-002, X5-A1-001, X5-A1-002,
+  X5-A1-003, E5-A1-001, E5-A1-002, C5-A1-001, C5-A1-002.
+  Free for block 2: L5-A1-001, X5-A1-005…, E5-A1-003…, C5-A1-003….
+* Do not edit `tsp/mathtools/coarsen.py`. Do not trust any number in
+  `q3_lockloss.py`'s older audit paths; its `audit_theorems` was rewritten twice and
+  is currently **disabled pending the int()-conversion fix** — prefer the
+  selftest's checks.
+* `research/routes/A1/NOTES.md` §7 is the debugging log; keep it updated if the
+  same class of bug reappears.

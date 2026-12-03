@@ -55,7 +55,16 @@ then `r(F) ≥ r(e) = opt` gives `R(F) ≥ 0`; a nonzero `m_3` requires
 `R = 6` while `R(e) = R(f) = 0`, so `I = +6`; but `m({e,f}) = 6 ≠ 0`, so this is
 still an order-2, not an order-3 effect.
 
-**Order-3 with all three pairwise `I` vanishing was NOT found.** Searches
+**UPDATE (2026-12-03, same day): it WAS found — see X5-A1-004.** A later,
+better-targeted search (200 random 8-vertex bulk matrices with 5 cheap edges,
+scanning triples of `R = 0` edges) produced an explicit *metric* instance with
+`R(e) = R(f) = R(g) = R(ef) = R(eg) = R(fg) = 0` and `R(efg) = 7`, i.e.
+`m(efg) = 7` with every coefficient of order ≤ 2 equal to zero. The paragraph
+below records the *failed* searches that preceded it and the reason they failed
+(they required the four edges to be vertex-disjoint in a quadruple, or scanned
+only n = 6 which is too small).
+
+**Order-3 with all three pairwise `I` vanishing was NOT found by the earlier scans.** Searches
 conducted (all exact): 2000 random n = 6 bulk matrices with 3–5 cheap edges
 (scan of all edge pairs, then all feasible triples), 1500 random n = 7 bulk
 matrices with 6–12 cheap edges and a 4-edge (quadruple) scan requiring all six
@@ -121,7 +130,8 @@ theorem.
 ## Status
 
 C3 instance: `numerically-supported` (exact, exhaustive). Order-3 with vanishing
-pairs: `open`, with the monotone-locked-optimum lemma narrowing it decisively.
+pairs: **resolved, positive** — X5-A1-004 (metric 8-vertex instance,
+`m(efg) = 7`, all lower coefficients 0).
 
 ## Dependencies
 

@@ -88,7 +88,7 @@ With `opt=64`: `R(e) = 82−64 = 18` etc. The pair `fg` has `R = 102−64 = 38` 
 `R(f) + R(g) = 36`: `I(f,g) = +2`. `R(efg) = 104−64 = 40`: `m(efg) = 40 − (18+18+18)
 − (−18−18+2) = 40 − 54 + 34 = 20`. Rank-2 reconstruction: `36 − 36 + 2 = 20 ≠ 40`.
 
-## 7. Debugging log (tool anomaly)
+## 7. Debugging log (RESOLVED: own code, not the environment)
 
 Observed in this session (numpy 2.5.5, Python 3.12.3, this venv):
 
@@ -99,7 +99,15 @@ Observed in this session (numpy 2.5.5, Python 3.12.3, this venv):
 * Inside a module function, `float(...)` of an `np.int64` sometimes compared as if
   the `float()` call was not applied.
 
-Status: **unresolved**. Mitigation adopted: all A1 edge algebra is done on sorted
+**RESOLVED (2026-12-03).** The three symptoms were A1 code, not the environment:
+(a) the "free ends of `S - e`" were taken from a wrong positional index -- the ends
+are `u` and `v` themselves, so the constructed `S'` was `S` (hence `d = 0`);
+(b) an extra element in `frozenset([frozenset(map(int, E))])` made the outer
+collection a set of *tuples*, which then compared unequal to the frozenset elements;
+(c) `np.int64` results from `np.asarray` matrices were compared with plain ints
+without `int()` conversion. The environment test
+(`len(S - {e}) == 3`, `tour_cost == 8`, `float(np.int64(0)) + 1 == 1.0`) passes.
+Mitigation adopted: all A1 edge algebra is done on sorted
 lists of `(int, int)` tuples, and every construction is asserted (`tour_of_edges`
 feasibility). The `selftest` module checks the primitives against brute force.
 HANDOFF item 0 asks the next agent to reproduce or clear this first.

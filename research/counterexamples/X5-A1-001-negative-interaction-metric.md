@@ -149,3 +149,35 @@ None.
 
 (reviewer: reproduce with the command above; note the rectangle label order
 `0=A,1=B,2=C,3=D` and `I(AC,BD) = −2 min(a,b)`.)
+
+## Lead adjudication (2026-12-03, before propagation)
+
+The two families and their tables reproduce. **The genericity sentence must not be
+propagated as written.** The record says:
+
+> "Negative `I` is not rare — it is the generic case. On every metric instance in
+> our sweeps in which `I` was nonzero at all, `I` was negative on *every*
+> vertex-disjoint pair of `K_n`."
+
+That is refuted on a metric instance, and the refuting instance is one this same
+route independently reverified (its own claim 3). Take the `n = 7` L1 point set
+whose matrix appears in `E5-AUX-001`: it is a Manhattan distance matrix, hence
+metric, `opt = 64`, and with `f = 13`, `g = 24` (vertex-disjoint)
+
+```
+R(f) = 18,  R(g) = 18,  R(f,g) = 38   =>   I(f,g) = +2 > 0.
+```
+
+Independently confirmed here by both the ports DP and full enumeration. So on
+metric instances **both signs occur**, and `E5-AUX-001` measures the positive
+mass at 32–39 % of pairs on exact-Euclidean, L1 and random-metric families. The
+correct scoped statement is: *in the rectangle and four-block families, and in
+random-metric sweeps that are dominated by sparse near-degenerate structure, the
+negative sign dominates; on generic Euclidean/L1 point sets the sign is mixed
+(bimodal `α`)*. The sign is an instance-family property, not a metric-universal
+one — which is itself the more interesting finding, and it is what
+`E5-AUX-001` and `METHOD_REGISTRY_ROUND5` (MF5-01) now record.
+
+An earlier version of this record, and the route's REPORT, carried the
+"generic" wording; a Round-6 successor must cite this adjudication, not that
+sentence.

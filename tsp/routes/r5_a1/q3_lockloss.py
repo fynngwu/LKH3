@@ -192,11 +192,10 @@ def audit_theorems(matrices, engine=locked_min_ports) -> dict:
     tour ``T`` (``two_opt_images``), and every ``e`` in that pair that is still in
     ``T``:   ``R(e) <= c(T) - c(S)``.
 
-    Both sides are converted with ``int()`` -- `R_e` comes back as a Python int
-    while ``c(T) - c(S)`` goes through numpy indexing; an earlier version compared
-    them without conversion and produced spurious "violations" (see T5-A1-001
-    §Correction history).  The positional variant claimed in the BRIEF item 3 is
-    *false* (T5-A1-001) and is no longer checked here.
+    Both sides are converted with ``int()``; an earlier version compared them
+    without conversion and produced spurious "violations" (T5-A1-001
+    §Correction history).  The positional variant of BRIEF item 3 is *false*
+    (T5-A1-001) and is not checked here.
     """
     checks = viol = tight = 0
     ex = []
@@ -208,24 +207,28 @@ def audit_theorems(matrices, engine=locked_min_ports) -> dict:
         for S0 in iter_tour_edges(n):
             S = frozenset(S0)
             cS = int(tour_cost(C, S))
-            for (e1, e2), imgs in two_opt_images(C, S).items():
-                for T in imgs:
-                    cT = int(tour_cost(C, T))
-                    for e in (e1, e2):
+            imgs = two_opt_images(C, S)
+            for e in S:                      # for every edge e of S ...
+                R_e = R_cache.get(e)
+                if R_e is None:
+                    R_e = R_cache[e] = int(engine(C, frozenset([e]))) - o
+                for (e1, e2), Ts in imgs.items():
+                    if e not in (e1, e2):
+                        continue             # this move does not touch e
+                    for T in Ts:
                         if e not in T:
-                            continue          # the move destroys e: no statement
-                        R_e = R_cache.get(e)
-                        if R_e is None:
-                            R_e = R_cache[e] = int(engine(C, frozenset([e]))) - o
+                            continue         # the move destroys e: no statement
+                        cT = int(tour_cost(C, T))
+                        d = cT - cS
                         checks += 1
-                        if int(R_e) > cT - cS:
+                        if int(R_e) > d:
                             viol += 1
                             if len(ex) < 5:
-                                ex.append((tag, list(tour_of_edges(S)), sorted(e), int(R_e), cT - cS))
-                        elif cT - cS > 0 and int(R_e) == cT - cS:
+                                ex.append((tag, list(tour_of_edges(S)), sorted(e),
+                                           int(R_e), d))
+                        elif d > 0 and int(R_e) == d:
                             tight += 1
     return {"checks": checks, "violations": viol, "tight_positive": tight,
-            "tight_fraction_of_positive": (tight / checks) if checks else 0.0,
             "examples": ex}
 
 

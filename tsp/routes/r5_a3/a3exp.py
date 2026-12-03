@@ -215,42 +215,69 @@ def cellC(n_per_size=8, seed=21, sizes_n=(12, 14, 16)) -> Dict:
 
 
 def s2_by_dp(C: np.ndarray, blocks: Sequence[Sequence[int]]) -> int:
-    """S2 optimum by DP over blocks where each block's cost is the full
-    interface matrix (cheapest Hamiltonian path of the block from port to port).
-    Independent of the contiguous-tour enumeration used in cell A."""
+    """S2 optimum by Held-Karp over blocks with two-port states.
+
+    State (visited mask, current block j, entry port e, exit port f); cost = the
+    cost of the prefix up to and including block j.  Transitions from mask to
+    mask|{j2} only (j2 not in mask), so a fresh array per mask is built
+    (never mutating a mask that may already have been scanned).  Close from the
+    exit port f of the last block back to the *entry* port e of the first block.
+
+    BUG HISTORY (2026-12-03, this route): three earlier versions of this
+    function were wrong -- (i) mutating future states in place while iterating
+    masks in increasing integer order, so a mask already scanned could receive
+    states afterwards; (ii) an unintended doubled loop over orientations;
+    (iii) using unordered interface keys and then iterating "both orientations".
+    All three were caught by cross-checking against ``a3loss.s2_min``
+    (contiguous-tour enumeration), never by the DP alone.  The cross-check is in
+    ``a3selftest``.
+    """
     k = len(blocks)
-    Ms = [G.iface(C, b) for b in blocks]
-    kk = 1 << k
-    INFf = float("inf")
-    # dp[mask][j][(x,y)] : visited mask, block j entered at x, left at y
-    dp = [[None] * k for _ in range(kk)]
+    M = [G.iface_sym(C, b) for b in blocks]      # ordered keys (e, f), e != f
+    INF = float("inf")
+    full = (1 << k) - 1
+    # dp[mask][j] = {(e, f): cost} ; mask contains j
+    dp: List[Dict[Tuple[int, int], Dict[Tuple[int, int], int]]] = [[] for _ in range(1 << k)]
+    for mask in range(1 << k):
+        dp[mask] = [dict() for _ in range(k)]
     for j in range(k):
-        dp[1 << j][j] = {xy: v for xy, v in Ms[j].items()}
-    for mask in range(kk):
+        b = list(blocks[j])
+        if len(b) == 1:
+            dp[1 << j][j][(b[0], b[0])] = 0
+        else:
+            dp[1 << j][j].update(M[j])
+    for mask in range(1, 1 << k):
         for j in range(k):
+            if not (mask >> j) & 1:
+                continue
             d = dp[mask][j]
             if not d:
                 continue
             for j2 in range(k):
-                if mask >> j2 & 1:
+                if (mask >> j2) & 1:
                     continue
                 nm = mask | (1 << j2)
-                nd = dp[nm][j2]
-                if nd is None:
-                    nd = dp[nm][j2] = {}
-                for (x, y), v in d.items():
-                    for (x2, y2), v2 in Ms[j2].items():
-                        cand = v + int(C[y, x2]) + v2
-                        if cand < nd.get((x2, y2), INFf):
-                            nd[(x2, y2)] = cand
-    full = kk - 1
-    best = INFf
+                tgt = dp[nm][j2]
+                b2 = list(blocks[j2])
+                if len(b2) == 1:
+                    z = b2[0]
+                    for (e, f), v in d.items():
+                        cand = v + int(C[f, z])
+                        if cand < tgt.get((z, z), INF):
+                            tgt[(z, z)] = cand
+                else:
+                    for (e, f), v in d.items():
+                        row = C[f]
+                        for (e2, f2), v2 in M[j2].items():
+                            cand = v + int(row[e2]) + v2
+                            if cand < tgt.get((e2, f2), INF):
+                                tgt[(e2, f2)] = cand
+    best = INF
     for j in range(k):
-        d = dp[full][j]
-        if not d:
-            continue
-        for (x, y), v in d.items():
-            best = min(best, v + int(C[y, x]))
+        for (e, f), v in dp[full][j].items():
+            cand = v + int(C[f, e])
+            if cand < best:
+                best = cand
     return int(best)
 
 

@@ -221,7 +221,10 @@ def path_min(C: np.ndarray, S: Sequence[int], s: int, t: int) -> int:
                 cand = cur + int(C[S[j], S[j2]])
                 if cand < dp[nm][j2]:
                     dp[nm][j2] = cand
-    return int(dp[(1 << m) - 1][idx[t]])
+    v = dp[(1 << m) - 1][idx[t]]
+    if v == INF:
+        return int(C[s, t]) if len(S) == 2 else None   # |S| == 2: the single edge
+    return int(v)
 
 
 # ---------------------------------------------------------------------------

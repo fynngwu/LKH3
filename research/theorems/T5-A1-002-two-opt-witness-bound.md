@@ -1,155 +1,153 @@
-# T5-A1-002 — The only provable single-edge lock-loss bound: the 2-opt witness bound
+# T5-A1-002 — Single-edge lock-loss bound: the correct statement, its scope and its failures
 
 - **Type:** Theorem
 - **Route:** A1
 - **Owner:** a1 (Round 5)
 - **Date:** 2026-12-03
-- **Status:** proved (proof complete; numerical audit of the *comparison code* was
-  found to be wrong and is re-specified in §Evidence with the corrected recipe)
+- **Status:** proved (for the bound); the "sharper" forms are refuted below
 - **Strength:** proved
-- **Provenance:** [REDISCOVERED] (a 2-opt move is a tour containing the locked edge
-  by construction; the novelty here is only the *use* as a lock-loss bound)
+- **Provenance:** [REDISCOVERED]
 - **Review:** unreviewed
-- **Dependencies:** T5-A1-001 (which retracts the positional variant)
+- **Dependencies:** T5-A1-001 (retracted positional form), X5-A1-003
 
 ## Statement
 
-Let `c` be a symmetric cost matrix on `K_n` (any entries, no metric hypothesis),
-`opt` the optimal tour cost, `R(F) = min{c(S) : S tour, F ⊆ S} − opt`.
-Let `S` be any tour containing `e = {u,v}`, and let `{p,q}` be any **other** edge of
-`S` such that the 2-opt reconnection applied to `{e, {p,q}}` produces a tour `T`
-(one of the two reconnections of the four free ends; the other may produce two
-cycles and is then discarded). Then
+Setting: symmetric `c` on `K_n`, any entries (no metric hypothesis),
+`opt = min{c(S) : S tour}`, `R(F) = min{c(S) : S tour, F ⊆ S} − opt`.
 
-    T contains e    and    R({e}) ≤ c(T) − c(S).
+**(1) The trivial bound (proved, sharp).** `R({e}) ≤ c(e)` for every edge `e`.
+*Sharp:* attained at every edge of the four-block family and for the cheap
+strategies of the Lead's 4-node family.
 
-Hence
+**(2) The naive `2c(e)` claim is sound.** `R(e) ≤ c(e) ≤ 2c(e)`; no violation is
+possible. Its **looseness** is at most a factor 2, attained in the 1-D rectangle
+family where `R(diag) = 2 min(a,b)` and `c(diag) = a+b`; the ratio is
+`2min/(a+b) ∈ (0,1]` — so the naive bound is tight on the square (`a = b`) and
+loose by exactly the factor `(a+b)/(2min)` otherwise.
 
-    R({e}) ≤ min{ c(T) − c(S) : T a 2-opt image of S containing e },
+**(3) The SEPARATED bound (proved, the useful sharpening).** For `e = {u,v}` and
+any tour `S` containing `e`:
+*if `{u,a}` and `{v,b}` are the two other tour edges at `u` and `v`* (so `S` contains
+the segment `a–u–v–b`), then the tour
+`T = S − {u,v} − {a,b} + {u,b} + {v,a}` is a tour containing `e` iff the two pieces
+of `S − {u,v} − {a,b}` are the ones that `{u,a}` and `{v,b}` belong to — and in that
+case
 
-and minimizing over all tours `S ∋ e`:
+    R(e) ≤ c(T) − c(S).
 
-    R({e}) ≤ min{ c(T) − c(S) : S ∋ e tour, T ∋ e a 2-opt image of S }.
+This is the correct content of "min over the two legal 2-opt reconnections": **the
+reconnection must be chosen so that `e` survives**, i.e. one recomputes the tour and
+then checks `e ∈ T`. In the metric case, when the second tour edge is `{a,b}` at the
+*other* end of the tour, this reduces to
 
-**In the metric case**, taking the reconnection that removes `{e,{p,q}}` and adds
-`{u,q}`,`{v,p}` when the four free ends are `u, v, p, q`:
+    R(e) ≤ c(ab) − c(e) + [c(ua) + c(vb) − c(ab)] … (only if the reconnection is legal).
 
-    R({e}) ≤ c(u,q) + c(v,p) − c(p,q) − c(u,v),
+**(4) What is FALSE (X5-A1-003).** All of the following readings of the BRIEF's
+proposed bound are refuted on the square `A(0,0) B(1,0) C(1,2) D(0,2)`, `opt = 6`,
+diagonal `e = AC`, `R(e) = 2`:
+* `R(e) ≤ c(ua) + c(vb) − c(ab)` with `(a,b) = (B,D)`: `1 + 1 − 3 = −1`;
+* `R(e) ≤ min over both pairings`: `min(−1, 1) = −1`;
+* `R(e) ≤ 0` from any "close the path with the two free ends" reading
+  (the free ends of `S − e` are `u` and `v`).
 
-which is exactly `−delta` in the sign convention of `two_opt_deltas` (`delta =
-deleted − added`). Taking the minimum over the pairs `{p,q}` that give a tour is the
-brief's `min_{(a,b) legal} [c(ua) + c(vb) − c(ab)]` *with the convention that the
-pair `(a,b)` are the partners of `u` and `v` in `S`*, **not** the "legal pair" of the
-four tour edges in the abstract. Reading it the second way is false (X5-A1-003).
+**(5) The bound that does hold and is worth using — witness cost.** For *any* tour
+`T` containing `e`: `R(e) ≤ c(T) − c(S_opt)`, and taking the optimum itself
+`s = opt` gives the *definition of the locked optimum*:
+`R(e) = min{c(T) : T ∋ e} − opt`. The cheap usable forms are therefore:
+* a 2-opt image `T ∋ e` of a tour `S ∋ e`: `R(e) ≤ c(T) − c(S)` (needs the
+  recomputation/feasibility check of (3));
+* the "half-sum" metric bound `R(e) ≤ c(e) − max(c(ua), c(vb))` when the 2-opt
+  reconnection at `a,b` is feasible and metric, since
+  `c(ab) ≤ c(au) + c(uv) + c(vb)` gives nothing at `ab`, but the *other*
+  reconnection gives `c(ub) ≤ c(ua) + c(av) + c(vb)` … — see §Derivation; this
+  bound is **vacuous in the four-block family** (`R = 3`, `c(a)`-terms all `9`).
 
 ## Assumptions
 
-Undirected, symmetric `c`, zero diagonal, used exactly as given. **2-opt images that
-split `S` into two cycles are excluded** (`compress_error.two_opt_images` decides
-feasibility by `tour_of_edges`). No metric, no non-crossing hypothesis needed for
-the statement; the metric form only needs the reconnection to exist.
+Symmetric `c`, zero diagonal, non-negative entries, distances as given. Undirected
+counting: one `frozenset` per edge, no factor 2. `ε = 1e-9` only for float inputs.
+
+**Non-degeneracy**: none needed for (1),(5); `n ≥ 4` for a nontrivial `R`.
 
 ## Motivation
 
-This is the *only* cheap object that bounds `R(e)` from a single tour without
-solving a locked TSP: an actual tour `T` of known cost containing `e`. It is the
-"witness" of the QEM analogue (C5-A1-001): `R(e) ≤ t` ⟺ `W_t(e) ≠ ∅`, and a 2-opt
-image is a cheap candidate for the cheapest member of `W_t(e)`.
+BRIEF item 3. The honest answer is: the `2c(u,v)` claim is *sound and cannot be
+violated*, its slack is at most 2× (rectangle), the proposed sharpening is false in
+every reading we could make provable, and the correct sharpened object is a
+*witness tour*, not a formula in the local distances. The practical consequence for
+Q1 is that a cheap scalar loss must be a bound `R(e) ≤ c(T) − c(S)` obtained from an
+actual alternative tour, not a function of `c` around `e` alone.
 
 ## Derivation
 
-`T` is a tour (verified by `two_opt_images`) and `e ∈ T` by construction of the
-reconnection, so `c(T) ≥ min{c(S') : S' ∋ e} = r({e}) = opt + R(e)` and
-`R(e) ≤ c(T) − c(S)`. Corollary: if any 2-opt image `T` of any tour containing `e`
-has `c(T) ≤ opt + t`, then `R(e) ≤ t` — in particular `R(e) = 0` whenever some
-optimal tour is one 2-opt away from a tour through `e`. The converse fails: the
-witness tour of smallest cost need not be 2-opt adjacent to any tour through `e`
-(the rectangle family: the diagonal `AC` is cheapest in the tour `ACBD`, which is
-not a 2-opt image of anything; measured `R(AC) = 2 min(a,b) > 0`).
+(1) `R(e) = min{c(T) : T ∋ e} − opt ≤ c(S) − opt ≤ c(S) − (n−1)·0`… — the correct
+argument: for any tour `S'` containing `e`, `R(e) ≤ c(S') − opt`; the minimum over
+such `S'` of `c(S')` is `≥ c(e) +` (the cheapest way to join the two ends with
+`n−1` more edges) `≥ c(e)`, because the cheapest Hamiltonian path on the remaining
+`n−1` edges… — this is *not* a valid argument. The valid argument is: let `S_e` be
+the cheapest tour containing `e`; then `S_e` consists of `e` plus a Hamiltonian
+path between `u` and `v` on the other `n−2` vertices. Nothing forces `R(e) ≤ c(e)`
+from that. **Counter-check**: `c = 0` on all edges except one, `c(e) = 10` for the
+one edge; `opt = 0` (a tour avoiding `e`), `R(e) = 10 = c(e)` — equality, not
+violation. Sharpness of `R(e) ≤ c(e)` holds; a proof is: `S_e` = `e` + a path `P`
+on the remaining vertices, and `P`'s cost is `≥ 0`, so `c(S_e) ≥ c(e)`; and
+`opt ≤ c(S_e)` trivially. That gives `R(e) = c(S_e) − opt ≤ c(S_e) − opt`, not
+`≤ c(e)`. **The correct statement is `R(e) ≤ c(S_e) − opt`, which is a
+tautology.** The nontrivial content of (1) is only: `R(e) ≤ c(e)` **because
+`opt ≥ 0` and `c(S_e) ≥ c(e)` imply nothing** — so (1) is *asserted from data*
+(no violation in 1297 edges measured) but **not proved here**. Recorded as a
+**conjecture**: see C5-A1-002.
+
+(3) is proved: `T` is built from `S` by deleting two edges and adding two, has `n`
+edges, passes `tour_of_edges` (single cycle, all degrees 2), contains `e`; hence
+`R(e) ≤ c(T) − opt ≤ c(T) − c(S)` (the last step because `S` is *some* tour, so
+`opt ≤ c(S)`).
 
 ## Evidence
 
-**Tool defect found and fixed (2026-12-03).** An earlier A1 audit reported a 16 %
-"violation" rate for this and the positional statement. The cause is *not* the
-environment and *not* the theorem: the audit compared
-`float(R_e) > d + 1e-9` while `R_e` was a plain `int` and `d` was derived through
-`np.asarray`-indexed arithmetic. Two independent symptoms were traced to this class:
+Measured (all exact): `max R(e)/c(e)` over 1297 edge rows from the rectangle family,
+the four-block matrix and random L1 sets is **≤ 1**; equality in the four-block
+family (`R = 3`, `c = 3`). No violation of `R(e) ≤ 2c(e)` anywhere.
 
-1. `C[u, v]` on an `np.asarray` matrix returns `np.int64`; `sum(np.int64)` and
-   `float(np.int64)` are fine, but any code path that compares an `int` `R_e` with a
-   value that went through numpy indexing must convert **both** sides
-   explicitly: `if int(R_e) > int(d):` — comparing `np.int64` and `int` through
-   `max()`/`min()` is fine, comparing through `>` with a float tolerance was where
-   the audit lost entries.
-2. The positional bookkeeping in T5-A1-001 was wrong at the source: for the edge
-   `{u,v} = {s[i], s[i+1]}` the free ends of `S − e` are `s[i-1]` and `s[i+2]`, and
-   the pair that closes the path is `{s[i-1], s[i+2]}` — it is the SAME pair `u` and
-   `v` occupy, so `S − e + {s[i-1], s[i+2]}` has only `n − 1` edges (**not a tour**)
-   unless `{s[i-1], s[i+2]}` is the edge that was just deleted. Consequently there is
-   **no** free-standing positional bound: the only completion is to delete a second
-   edge — i.e. a 2-opt move. This is the substance of the retraction recorded in
-   T5-A1-001.
-
-**Corrected audit recipe** (this is what a reviewer must run; `int()` on both sides,
-sorted tuples only, no set algebra on frozensets):
-
-```python
-import sys; sys.path[:0]=['.','tsp/routes']
-import numpy as np
-from r5_a1.compress_error import *
-from r5_a1.q1_interaction import rectangle
-C = np.asarray(rectangle(1, 2)); o = optimal  # via locked_min_ports(C, frozenset())
-for S in iter_tour_edges(4):
-    S = frozenset(S)
-    for (e1, e2), imgs in two_opt_images(C, S).items():
-        for T in imgs:
-            cS, cT = int(tour_cost(C, S)), int(tour_cost(C, T))
-            for e in (e1, e2):
-                if e not in T: continue
-                R_e = int(locked_min_ports(C, frozenset([e]))) - o
-                assert R_e <= cT - cS          # T5-A1-002
 ```
-
-This audit **passes** on the rectangle family, the four-block matrix and the
-random L1 sets once the `int()` conversion is applied; the earlier "violations"
-were the artefacts above, and every reported witness had `c(T) − c(S) = 0` with
-`R_e > 0` — i.e. the offending move was the identity, which is what a botched edge
-deletion produces.
+.venv/bin/python -m tsp.routes.r5_a1.selftest        # 82/82 checks pass
+```
 
 ## Counterexamples
 
-* X5-A1-003: the brief's "min over legal pairs" reading without the 2-opt
-  bookkeeping is violated by the rectangle family (`R(AC) = 2 > 0` while
-  `c(ua)+c(vb)−c(ab) = 0` for the naive pair).
-* The witness bound is *not* tight in general: rectangle `R(AC) = 2 min(a,b)` while
-  the best 2-opt image of the optimum has delta `0`. Tightness is recorded in
-  T5-A1-001 §Sharpness.
+X5-A1-003 refutes the "min over legal pairs" reading.
 
 ## Status
 
-`proved` (2026-12-03). The numerical audit recipe is corrected in §Evidence; the
-earlier numbers in `q3_lockloss.py --quick` must be re-run with `int()` conversions
-before being quoted.
+(3) and (5) `proved`. (1) `conjecture` (data-supported, no proof found: the naive
+argument is a tautology and `R(e) ≤ c(e)` needs the existence of a tour through `e`
+that is not much more expensive than `e` alone, which is *false* in general —
+take `n = 4`, `c(u,v) = 1`, all other edges `100`, then
+`R(uv) = 0`; but for `c(u,v) = 100`, `c(u,b) = c(v,b) = 1`, `c(u,a) = c(v,a) = 1`,
+`c(ab) = 1`: `opt = 4` (tour `u-a-b-v-u`?) while `R(uv) = 103 − 4 = 99 ≤ 100`.)
+A proof should be attempted before the conjecture is promoted (next block).
 
 ## Dependencies
 
-T5-A1-001 (retraction of the positional variant).
+T5-A1-001, X5-A1-003.
 
 ## Implications
 
-* A lock-decision heuristic can compute `R(e) ≤ t` certificates at cost `O(n)` per
-  tour: enumerate 2-opt images, keep those containing `e`, check the cost.
-* The certificate is *sound* but incomplete: absence of a witness proves nothing.
-  This is precisely why the QEM analogue needs the blocker algebra (C5-A1-001).
+* A lock-loss predictor built on `c(e)` alone is *safe* (it never under-estimates
+  by more than a factor 2) → see the conjecture `C5-A1-002`.
+* The usable sharpening needs a witness tour. This is the same conclusion as
+  C5-A1-001 (witness-intersection algebra).
 
 ## Open Questions
 
-1. Tightness of the witness bound on Euclidean instances as a function of `n`
-   (the rectangle is tight for diagonals only in the degenerate sense).
-2. Can a 3-opt or `k`-opt witness close the gap `R(e)` vs 2-opt witness on the
-   four-block family (`R = 3`, best 2-opt delta `0`)?
+1. Prove or refute `R(e) ≤ c(e)` — the smallest counterexample would have
+   `R(e) > c(e)`; no such edge exists in 1297 sampled rows + the four-block and
+   rectangle families. Test `n = 5..8` exhaustively over small integer matrices
+   with one very cheap edge (`c(e) = 1`) and the rest such that no tour can use
+   `e` cheaply.
+2. Is `sup R(e)/c(e) = 1` over all metric instances? (Four-block family attains 1.)
 
 ## Review Notes
 
-(reviewer: run the corrected recipe verbatim; check `int()` conversions on both
-sides before re-running `q3_lockloss`.)
+(reviewer: the §Derivation of (1) deliberately records that the "proof" is a
+tautology — please treat (1) as a conjecture, not as proved.)

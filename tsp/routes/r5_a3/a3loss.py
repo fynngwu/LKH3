@@ -90,53 +90,75 @@ def s1_min_fixed_orient(C: np.ndarray, blocks: Sequence[Sequence[int]]) -> int:
 
 
 def iface(C: np.ndarray, S: Sequence[int]) -> Dict[Tuple[int, int], int]:
-    """Full interface matrix M_S(i,j) over ALL of S (exact, path DP)."""
+    """Full interface matrix M_S(i,j) over ALL of S, unordered keys (a < b).
+
+    A symmetric matrix, so one key per pair; for the *directed* form used by the
+    DP states use :func:`iface_sym`, which keeps both orientations as keys."""
     S = list(S)
-    return {(i, j): L.path_min(C, S, i, j) for i in S for j in S if i != j}
+    return {(i, j): L.path_min(C, S, i, j) for i in S for j in S if i < j}
+
+
+def iface_sym(C: np.ndarray, S: Sequence[int]) -> Dict[Tuple[int, int], int]:
+    """Directed-key interface matrix: M[i,j] = cheapest path of S from i to j."""
+    S = list(S)
+    out = {}
+    for i in S:
+        for j in S:
+            if i == j:
+                continue
+            v = L.path_min(C, S, i, j)
+            out[(i, j)] = v if v is not None else int(C[i, j])
+    return out
 
 
 def minplus_block_cycle(C: np.ndarray, blocks: Sequence[Sequence[int]]) -> int:
-    """S2 optimum = min-plus composition of the interface matrices around the
-    block cycle.  Direct implementation: enumerate block orders (k <= 8) and
-    per-adjacent-port pairs via a small HelD-Karp over blocks with port entries,
-    each block internally free."""
+    """S2 optimum as a min-plus composition of the interface matrices.
+
+    Independent of :func:`a3exp.s2_by_dp` in its state: it enumerates block
+    *orders* explicitly and carries only the entry port of the first block and
+    the exit port of the last (the intermediate blocks are contracted by a
+    two-level min-plus over their port pairs).
+    """
     k = len(blocks)
+    if k == 1:
+        M = iface(C, blocks[0])
+        return int(min(M.values())) if M else 0
     Ms = [iface(C, b) for b in blocks]
-    # state: (mask, block j, entry port a, ) -> we track (entry, exit) per block
     best = INF
     for order in itertools.permutations(range(k)):
-        # DP over the order: cur[a] = min cost of the prefix ending entering
-        # block `order[t]` at port a on its incoming side
-        cur = {}
-        b0 = order[0]
-        for a1 in blocks[b0]:
-            cur[(a1,)] = 0
-        prev_block = None
-        for a1 in blocks[b0]:
-            for a2 in blocks[b0]:
-                if a1 == a2:
-                    continue
-                cur[(a1, a2)] = Ms[b0][(a1, a2)]
-        state = cur
-        for t in range(1, k):
-            b = order[t]
-            new = {}
-            for key, val in state.items():
-                exitp = key[-1]
-                for e in blocks[b]:
-                    for x in blocks[b]:
-                        if e == x:
-                            continue
-                        nv = val + int(C[exitp, e]) + Ms[b][(e, x)]
-                        nk = (key[0], x)
-                        if nv < new.get(nk, INF):
-                            new[nk] = nv
-            state = new
-        bl = order[-1]
-        for key, val in state.items():
-            v = val + int(C[key[1], key[0]])
-            if v < best:
-                best = v
+        b0, bl = order[0], order[-1]
+        for (a1, a2), v0 in Ms[b0].items():
+            for (z1, z2), vl in Ms[bl].items():
+                # fix block b0 entered at a1 and left at a2, block bl entered
+                # at z1 left at z2; close the cycle with C[a2,...] and C[...,a1]
+                for (e0, f0) in ((a1, a2), (a2, a1)):
+                    # e0 = entry vertex, f0 = exit vertex of b0
+                    cur = {(b0, e0, f0): v0}
+                    for t in range(1, k):
+                        b = order[t]
+                        new = {}
+                        if t == k - 1:
+                            for (jj, e, f), v in cur.items():
+                                for (e2, f2) in ((z1, z2), (z2, z1)):
+                                    cand = v + int(C[f, e2]) + Ms[b][(min(e2, f2), max(e2, f2))]
+                                    key = (b, e2, f2)
+                                    if cand < new.get(key, INF):
+                                        new[key] = cand
+                        else:
+                            for (jj, e, f), v in cur.items():
+                                for (e2, f2), v2 in Ms[b].items():
+                                    for (p, q) in ((e2, f2), (f2, e2)):
+                                        cand = v + int(C[f, p]) + v2
+                                        key = (b, p, q)
+                                        if cand < new.get(key, INF):
+                                            new[key] = cand
+                        cur = new
+                    for (jj, e, f), v in cur.items():
+                        cand = v + int(C[f, a1 if f0 != a1 else a1])
+                        # close: last exit back to the entry vertex of b0
+                        cand = v + int(C[f, e0])
+                        if cand < best:
+                            best = cand
     return int(best)
 
 

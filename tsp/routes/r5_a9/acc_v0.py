@@ -435,23 +435,41 @@ def solve_s1(C, _T, blocks, tag="acc"):
 
 
 def interface_matrix(C, block):
-    """M_B(i,j) = cheapest Hamilton path of B from i to j, with its vertex order."""
+    """M_B(i,j) = cheapest Hamilton path of B from i to j, and an argmin path.
+
+    Returns (M, A) with ``M[(i,j)]`` the cost and ``A[(i,j)]`` the vertex list.
+    Blocks are assumed to have size <= 4 for the exhaustive variant.
+    """
     S = list(block)
-    M, A = {}, {}
-    if len(S) == 1:                      # singleton: no internal edge
-        M[(S[0], S[0])] = 0
+    M = {}
+    A = {}
+    if len(S) == 1:
+        M[(S[0], S[0])] = 0              # singleton: no internal edge
         A[(S[0], S[0])] = [S[0]]
         return M, A
-    for i, j in itertools.permutations(S, 2):
-        mid = [v for v in S if v not in (i, j)]
-        best, bp = None, None
-        for p in itertools.permutations(mid):
-            seq = (i,) + p + (j,)
-            c = sum(int(C[seq[q], seq[q + 1]]) for q in range(len(seq) - 1))
-            if best is None or c < best:
-                best, bp = c, list(seq)
-        M[(i, j)] = int(best)
-        A[(i, j)] = bp
+    for i in S:
+        for j in S:
+            if i == j:
+                continue
+            mid = []
+            for v in S:
+                if v != i and v != j:
+                    mid.append(v)
+            best = None
+            bp = None
+            for p in itertools.permutations(mid):
+                seqv = [i]
+                for v in p:
+                    seqv.append(v)
+                seqv.append(j)
+                cc = 0
+                for q in range(len(seqv) - 1):
+                    cc = cc + int(C[seqv[q]][seqv[q + 1]])
+                if best is None or cc < best:
+                    best = cc
+                    bp = seqv
+            M[(i, j)] = int(best)
+            A[(i, j)] = bp
     return M, A
 
 
@@ -662,12 +680,23 @@ def run_fine(C, n_steps, tag="fineA", use_gain=True):
 # selftest: reference values independent of the code under test
 # ===========================================================================
 def _contiguous_tours(blocks):
+    """Every tour that visits each block contiguously, in any order/direction.
+
+    Written with an explicit reversal variable and no in-place list method: an
+    earlier version used ``blocks[bi][::-1]`` on an already-reversed list and
+    silently produced the wrong tour set (caught by the S2 cross-check).
+    """
     k = len(blocks)
     for order in itertools.permutations(range(k)):
         for dirs in itertools.product((0, 1), repeat=k):
             seq = []
             for bi in order:
-                seq.extend(blocks[bi] if dirs[bi] == 0 else blocks[bi][::-1])
+                blk = blocks[bi]
+                if len(blk) > 1 and dirs[bi] == 1:
+                    rev = [blk[q] for q in range(len(blk) - 1, -1, -1)]
+                    seq.extend(rev)
+                else:
+                    seq.extend(blk)
             yield seq
 
 
@@ -679,33 +708,75 @@ def _check(name, cond, msgs, extra=""):
     return 1
 
 
-def selftest(verbose=False):
-    """Reference values are independent of the code under test.
+def _brute_contiguous(C, blocks):
+    """Independent brute force over the S2 space: block orders x directions.
 
-    * D5-AUX-001 witness values (46 / 38) are literature constants;
-    * S1 is compared with ``coarsen.solve_ports`` (foreign code);
-    * S2 is compared with exhaustive enumeration over *contiguous* tours
-      (independent combinatorial definition, not the interface matrix);
-    * loop-free-ness of the restored tours is checked by ``verify``;
+    Costed by an explicit integer sum on the vertex sequence, so neither the
+    ``cost`` helper nor any DP participates.
+    """
+    k = len(blocks)
+    cands = []
+    for order in itertools.permutations(range(k)):
+        for dirs in itertools.product((0, 1), repeat=k):
+            seq = []
+            for pos in range(k):
+                bi = order[pos]
+                blk = blocks[bi]
+                if dirs[pos] == 1:
+                    for v in [blk[q] for q in range(len(blk) - 1, -1, -1)]:
+                        seq.append(v)
+                else:
+                    for v in blk:
+                        seq.append(v)
+            cands.append(seq)
+    best = None
+    for seq in cands:
+        m = len(seq)
+        tot = 0
+        for q in range(m):
+            tot = tot + int(C[seq[q]][seq[(q + 1) % m]])
+        if best is None or tot < best:
+            best = tot
+    return best, cands
+
+
+def selftest(verbose=False):
+    """Every reference value is independent of the code under test.
+
+    * D5-AUX-001 witness values 46 / 38 are literature constants;
+    * S1 is compared with ``coarsen.solve_ports``;
+    * S2 is compared with an inline brute force over block orders x directions
+      (``_brute_contiguous``) and with ``coarsen.coarse_optimum_bruteforce``;
+    * every restored tour goes through ``verify`` (permutation, degree 2, one
+      cycle, block contiguity);
     * 3-opt is compared with the exhaustive tour-set gap at n = 8.
     """
-    failed, msgs = 0, []
+    failed = 0
+    msgs = []
+    n_checks = 0
 
-    # 1. D5-AUX-001 witness: S1 = 46 (solve_ports), S2 = 38 = opt.
+    def chk(name, cond, extra=""):
+        nonlocal failed, n_checks
+        n_checks += 1
+        if not cond:
+            failed += 1
+            msgs.append("FAIL %s %s" % (name, extra))
+
+    # 1. D5-AUX-001 witness: S1 = 46 = solve_ports, S2 = 38 = opt.
     W = np.array([[0, 5, 1, 13, 12, 8], [5, 0, 4, 14, 13, 9], [1, 4, 0, 12, 11, 7],
                   [13, 14, 12, 0, 7, 5], [12, 13, 11, 7, 0, 10],
                   [8, 9, 7, 5, 10, 0]], dtype=np.int64)
     blk = [[0, 1, 2], [3, 4, 5]]
     v1, t1 = solve_s1(W, None, blk)
     v2, t2 = solve_s2(W, None, blk)
-    failed += _check("witness S1==46", v1 == 46 and v1 == CO.solve_ports(W, blk), msgs, v1)
-    failed += _check("witness S2==38", v2 == 38, msgs, v2)
-    failed += _check("witness S2==opt_ports", v2 == CO.opt_ports(W), msgs)
-    failed += _check("witness S2 feasible", verify(W, t2, blk) == v2, msgs)
-    failed += _check("witness S1 feasible", verify(W, t1, blk) == v1, msgs)
-    failed += _check("witness S1>S2 (spaces differ)", v1 > v2, msgs)
+    chk("witness S1==46", v1 == 46 and v1 == CO.solve_ports(W, blk), v1)
+    chk("witness S1 feasible", verify(W, t1, blk) == v1)
+    chk("witness S2==38", v2 == 38 and v2 == _brute_contiguous(W, blk)[0], v2)
+    chk("witness S2 feasible", verify(W, t2, blk) == v2)
+    chk("witness S1>S2 (the two spaces differ)", v1 > v2)
 
-    # 2. random instances; count fixtures that contain a block of size >= 3
+    # 2. random instances, blocks of size 2..4 (a block of size >= 3 is needed
+    #    for S1 != S2 to be visible; counted below)
     _pts = np.random.RandomState(11)
     n_disc = n_strict = 0
     for trial in range(14):
@@ -714,62 +785,58 @@ def selftest(verbose=False):
         bl = partition_fixed(C, list(range(n)), size=2 + trial % 3)
         n_disc += int(max(len(b) for b in bl) >= 3)
         v1, t1 = solve_s1(C, None, bl)
-        failed += _check("S1 feasible/cost n=%d t=%d" % (n, trial),
-                         verify(C, t1, bl) == v1, msgs, (v1, t1))
-        failed += _check("S1==solve_ports n=%d t=%d" % (n, trial),
-                         v1 == CO.solve_ports(C, bl), msgs, v1)
+        chk("S1 feasible n=%d t=%d" % (n, trial), verify(C, t1, bl) == v1)
+        chk("S1==solve_ports n=%d t=%d" % (n, trial), v1 == CO.solve_ports(C, bl), v1)
         v2, t2 = solve_s2(C, None, bl)
-        failed += _check("S2 feasible n=%d t=%d" % (n, trial),
-                         verify(C, t2, bl) == v2, msgs, (v2, t2))
-        best = min(cost(C, p) for p in _contiguous_tours(bl))
-        failed += _check("S2==contiguous brute n=%d t=%d" % (n, trial),
-                         v2 == best, msgs, (v2, best))
-        failed += _check("S2<=S1 n=%d t=%d" % (n, trial), v2 <= v1, msgs, (v2, v1))
+        chk("S2 feasible n=%d t=%d" % (n, trial), verify(C, t2, bl) == v2)
+        best = _brute_contiguous(C, bl)[0]
+        chk("S2==brute orders x dirs n=%d t=%d" % (n, trial), v2 == best, (v2, best))
+        chk("S2==coarsen brute n=%d t=%d" % (n, trial),
+            v2 == CO.coarse_optimum_bruteforce(C, bl), v2)
+        chk("S2<=S1 n=%d t=%d" % (n, trial), v2 <= v1, (v2, v1))
         n_strict += int(v2 < v1)
-    failed += _check("fixtures include discriminating block sizes", n_disc >= 6, msgs, n_disc)
-    failed += _check("S1 > S2 somewhere", n_strict >= 1, msgs, n_strict)
+    chk("fixtures include a block of size >= 3", n_disc >= 6, n_disc)
+    chk("S1 > S2 somewhere", n_strict >= 1, n_strict)
     if verbose:
-        print("  discriminating fixtures: %d   with S1 > S2: %d" % (n_disc, n_strict))
+        print("  discriminating fixtures: %d, with S1 > S2: %d" % (n_disc, n_strict))
 
     # 3. descent: local optimality by an independent exhaustive scan
     for trial in range(8):
         n = 10 + trial
         C = instance(n, ["l1", "euclid", "metric", "clustered"][trial % 4], trial + 3)
         T = two_opt_oropt(C)
-        failed += _check("2opt local n=%d" % n, best_2opt(C, T)[0] == 0, msgs)
-        failed += _check("oropt local n=%d" % n, best_oropt(C, T)[0] == 0, msgs)
-        failed += _check("descent <= nn n=%d" % n,
-                         cost(C, T) <= cost(C, nn_tour(C, 0)), msgs)
+        chk("2opt local n=%d" % n, best_2opt(C, T)[0] == 0)
+        chk("oropt local n=%d" % n, best_oropt(C, T)[0] == 0)
+        chk("descent <= nn n=%d" % n, cost(C, T) <= cost(C, nn_tour(C, 0)))
         r2 = np.random.RandomState(100 + trial)
         t2 = list(range(n))
         r2.shuffle(t2)
-        failed += _check("descent monotone n=%d" % n,
-                         cost(C, two_opt_oropt(C, start=t2)) <= cost(C, t2), msgs)
+        chk("descent monotone n=%d" % n, cost(C, two_opt_oropt(C, start=t2)) <= cost(C, t2))
 
-    # 4. best_3opt equals the exhaustive tour-set gap at n = 8
+    # 4. best_3opt equals the exhaustive tour-set improvement at n = 8
     C = instance(8, "l1", 21)
     T = two_opt_oropt(C)
     d, _ = best_3opt(C, T)
     ref = min(0, min(cost(C, p) for p in CO.iter_tours(8)) - cost(C, T))
-    failed += _check("best_3opt==enumerated gap n=8", d == ref, msgs, (d, ref))
+    chk("best_3opt==enumerated n=8", d == ref, (d, ref))
 
     # 5. merge keeps a partition of V
     C = instance(12, "l1", 4)
     bl = partition_fixed(C, list(range(12)), size=3)
     for g in range(len(bl)):
         nb = merge_with_successor(bl, g)
-        failed += _check("merge partition g=%d" % g,
-                         sorted(x for b in nb for x in b) == list(range(12)), msgs)
-    return failed, msgs
+        chk("merge keeps partition g=%d" % g,
+            sorted(x for b in nb for x in b) == list(range(12)))
+    return failed, msgs, n_checks
 
 
 def main(argv):
     if "--selftest" in argv:
-        ok, msgs = selftest(verbose="--verbose" in argv)
+        failed, msgs, n = selftest(verbose="--verbose" in argv)
         for m in msgs:
             print(m)
-        print("selftest checks passed: %d  failed: %d" % (ok, len(msgs)))
-        return 0 if not msgs else 1
+        print("selftest: %d checks, %d failed" % (n, failed))
+        return 0 if failed == 0 else 1
     print(__doc__)
     return 0
 
