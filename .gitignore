@@ -33,7 +33,7 @@ tsp/routes/r4_rk/data/*.log
 # Anything a script regenerates belongs on disk only. This keeps the repository
 # small and makes every committed number traceable to a summary, not a dump.
 tsp/routes/*/data/
-research/agents/*/data/
+research/agents/**/data/
 data/analysis/runs/
 data/analysis/coverage/
 data/runs/
