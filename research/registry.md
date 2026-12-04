@@ -120,3 +120,34 @@ Instruments added this round: `tsp/mathtools/coarsen.py` (exact locked optimum t
 ports DP) and `tsp/routes/r5_aux/{grid_chain_locks,alpha_bimodality,space_gap}.py`.
 Integrity alarm H (`local.three_opt` incomplete) is open and recorded in
 `research/notes/tool-mathtools.md`.
+
+## Round-6 routes (Cross-domain algorithm mining and transfer, 2026-12-04)
+
+Round 6 reorganises the programme around **which mature algorithm from another
+field has a mechanism we have never tried**. Read `ROUND6_CHARTER.md` and
+`domains/PRIOR_COVERAGE.md` before any Round-6 record. Domain routes mine and
+profile; they run no solver comparisons this block.
+
+| route | domain | current object of study | status | write scope |
+|---|---|---|---|---|
+| B1 | computational geometry | provable-recall candidate graphs, geometric separators, space-filling orders, bottleneck identification | active | `research/domains/B1-*`, `research/routes/B1/`, `tsp/routes/r6_b1/` |
+| B2 | graph algorithms / network science | partition selection, resistance sparsification, community hierarchies, incremental tour maintenance | active | …/B2/ |
+| B3 | operations research / exact | intermediate-maturity bounds and fixing, column generation pools, Concorde's architecture | active | …/B3/ |
+| B4 | numerical / multiscale | error-indicator budget allocation, tour-derived restriction/prolongation, cheap distance approximation | active | …/B4/ |
+| B5 | 3-D graphics | segmentation as partition generator, feature-preserving locks, BVH candidate index, tour registration | active | …/B5/ |
+| B6 | EDA physical design | negotiated congestion and its history term, rip-up radius/order, congestion maps | active | …/B6/ |
+| B7 | robotics / path planning | incremental trial cost (D* Lite/LPA*), anytime bounds, CBS subtour merge | active | …/B7/ |
+| B8 | SAT / compilers | sound nogoods, dynamic activity, restart schedules, e-graph plateau representation | active | …/B8/ |
+| B9 | statistical physics | population annealing, replica exchange, cross-entropy edge distributions, disconnectivity | active | …/B9/ |
+| B10 | ML / algorithm selection | portfolio upper bound, cheap feature ladder, mid-run switching, ANN candidate recall | active | …/B10/ |
+| B11 | signal/topology/bioinformatics | persistence-based clustering, 1-dim holes vs tour, tour alignment, sorting by reversals | active | …/B11/ |
+| B12 | HPC / DB / scheduling / open | join ordering, k-server potentials, MCTS over move families, bit-parallel windows, layout | active | …/B12/ |
+| S1 | instance structure | taxonomy, feature extractor, measured feature table | active | `research/features/`, `tsp/features/`, `research/routes/S1/` |
+| S2 | synthesis | transfer matrix, distinct-mechanism count, top-50 screen, consolidated hypotheses, audit | active | `research/transfer/`, `research/routes/S2/` |
+| S3+ | prototypes | ALG6/E6/X6 records for the funded hypotheses | active | `tsp/routes/r6_*`, `research/routes/S3/` |
+| AUD | independent verification | `AUD-V-6-*` claim-scoped audits | active | `research/audits/`, `research/routes/AUD6/` |
+
+New record namespaces: `K6-<route>-NNN` (technique profile),
+`H6-<route>-NNN` (transfer hypothesis), plus `6`-infixed existing types
+(`D6-`, `L6-`, `T6-`, `C6-`, `X6-`, `E6-`, `ALG6-`, `F6-`). Round-5 routes
+remain valid for their scope and are not renumbered.
