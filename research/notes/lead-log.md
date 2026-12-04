@@ -656,3 +656,52 @@ blind all stand as Round-5 results and are indexed in `INDEX-ROUND5.md`.
 Round-5 block-1 **final hash (supersedes 927e3ec and 482c251)**: `a880829`.
 Pushed, `git ls-remote origin master` matches `git rev-parse HEAD`, working tree
 clean. All ten routes + the advisor consultation are closed.
+
+## Round 6 block 1 — Cross-domain algorithm mining and transfer (2026-12-04)
+
+Opened 12:20, block closed 14:25. Twelve domain routes in two waves (B1–B8, then
+B9–B12), plus S1 (instance structure) in wave 2, S2 (synthesis) and AUD6 (audit)
+in wave 3. All on `cc-switch-open-code-go/deepseek-v4.1-flash`, one live agent per
+route, never more than 8 in flight.
+
+Pushed hash: `40a97651028e39e64f45f4bac06d364c80e83843` (verified with
+`git ls-remote origin master`).
+
+Headline: 182 technique profiles, 37 hypotheses, 12 domain reports, 44 instance
+features and a 179-row feature table, 6 synthesis documents, a 38-row independent
+audit. The documents de-duplicate to **96 substantially distinct mechanisms** —
+**21 grounded**, **9 live**. The user's ≥100 target is not met on a defensible
+count, and the phase report says so.
+
+The block's structural finding is that cross-domain mining is much better at
+*closing* lines than at *grounding* new ones: the five organisation modules
+(`MERGE`, `COARSE`, `COMPRESS`, `RESTORE`, `RESTART`) hold 46 candidate slots and
+4 grounded records, with `MERGE` at zero. Twelve lines were closed with evidence,
+three of which the programme had listed as open (intermediate-maturity
+reduced-cost fixing; PathFinder present congestion; "trial cost ∝ changed
+region"). The selector diagnostic came out below the seed-noise floor (196 ppm vs
+several hundred to several thousand), so selection cannot be validated with the
+current library.
+
+Five directions are funded for block 2 (≈150 CPU-min plus 2–4 engineering days of
+instrument): a-posteriori budget allocation (B4), history memory (B6+B8),
+odd-trail bottleneck rip-up (B6), the null gate (B9), and configuring LKH rather
+than selecting on it (B10) — plus one deliberately organisational experiment the
+scores do not select, tour alignment (B5), because `MERGE` has zero grounded
+records.
+
+Process notes worth keeping. (1) Three routes died at startup with no output and
+were relaunched with an incremental-write instruction; all three then delivered.
+(2) The charter's scoring formula was applied inconsistently by 51 of 182 records
+and three surfaces implied three different top-5s; fixed centrally by
+`scripts/round6_priority.py`, whose table now supersedes every per-record
+priority field. A formula in a charter is not a formula in a record unless one
+script owns it. (3) B7 raised an integrity alarm on `d1291.tour`; the second-party
+rule refuted it (`scripts/verify_reference_tours.py`, 22 tours, 0 problems apart
+from the disclosed `d18512` +6), so it was retracted rather than propagated. (4)
+Two of the block's own claims were corrected in place with correction histories
+(B6's "α is the present price"; B9's "constant-offset artefact"), and B10's
+self-contradicting run count is being reconciled.
+
+No solver-performance claim was made in this block, and no equal-budget LKH
+comparison was run.
