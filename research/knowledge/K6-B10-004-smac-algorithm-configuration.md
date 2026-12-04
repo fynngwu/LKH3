@@ -87,10 +87,13 @@ early stop only under the *same-budget* comparability the eval protocol demands.
 ## 6. Preconditions and known limitations
 
 1. **Budget fidelity**: the configurator assumes a configuration either runs to term or is stopped.
-   Our own `r1sched` data violates this: at `u5k` 1 s every cell records `tle = 1`, `n_trials = 0`,
-   and `preproc_s ≈ 15.89 s > budget`, so **no 1 s cell at u5k is a valid evaluation**. A configurator
-   run on those cells would optimise an artefact. This is the concrete reason to *fix the budget
-   semantics before configuring*.
+   Our own `r1sched` data violates this at the smallest budget: all four `u5k` 1 s cells
+   (`p1_default`, `p1_ip0`, `p1_ip1000`, and the 19-config grid's other 1 s tags) hit the time limit
+   before the first trial (`n_trials = 0`, `tle = 1`), and the cells that were *not* time-limited
+   (`p1_ip100`, `p1_ip10`, `p1_ip30`) record `preproc_s = 15.9–16.0 s` against a 1 s budget. **No 1 s
+   cell at u5k is a valid evaluation.** A configurator run on those cells would optimise an artefact.
+   This is the concrete reason to *fix the budget semantics before configuring*, and the reason every
+   experiment in this route uses 10 s or 60 s budgets.
 2. **Instance-set heterogeneity**: racing requires that instance order be informative; with 10 dev
    instances of different families the incumbent is a *set* choice (SMAC's "configure across multiple
    instances" pre-set) — that is closer to SELECT than to cfg.
@@ -124,7 +127,7 @@ family axis is the S1 taxonomy.
 `p3_alpha_ip100`/`p3_delau_ip100_mc8`, 0.0 ppm by definition of that cell). The source is *fewer
 wasted trials at the start of a run* (ascent / initial-period missetting), i.e. tuning the budget
 curve, not a new mechanism. `[HYP]` Configuring is cheaper than learning a selector **iff** the
-per-instance spread (LOIO) is < 100 ppm — which is what the B1 slice suggests. Then the best fixed
+per-instance spread (LOIO) is < 1 000 ppm — which is what the B1 slice shows (195.9 ppm). Then the best fixed
 config is nearly the per-instance winner, and one configurator run buys most of the oracle gap.
 
 ## 12. Expected cost
@@ -157,3 +160,16 @@ force. No SMAC/irace/ParamILS run exists in the repository (searched "SMAC", "ir
 2. Seed noise ≥ configuration effect → configurator overfits; needs ≥3 seeds per configuration.
 3. The configured setting does not transfer to `val` (the classic overfitting of one configurator
    run) → must confirm once on `val`, per `algorithm_eval_protocol.md` §A.4.
+
+## Correction history
+
+Correction 2026-12-04 (AUD-V-6-001). Status: **conclusion unchanged**; one sample-size claim tightened.
+
+- *Quoted as first written (§6.1):* "at `u5k` 1 s every cell records `tle = 1`, `n_trials = 0`, and
+  `preproc_s ≈ 15.89 s > budget`" — over-general. Only the time-limited cells record `n_trials = 0`;
+  the cells that completed record `preproc_s = 15.9–16.0 s` with a non-null cost. The load-bearing
+  claim ("no 1 s cell at u5k is a valid evaluation") stands on both facts and is now stated with them.
+- *Quoted as first written (§11):* "per-instance spread (LOIO) is < 100 ppm" — superseded by the B1
+  measurement, LOIO = **195.9 ppm**.
+- *Note on §11.1's premise:* "configuring is cheaper than learning" now rests on a 195.9 ppm LOIO gap,
+  and the corrected noise floor (371–4 350 ppm, `K6-B10-011`) makes that premise *stronger*, not weaker.

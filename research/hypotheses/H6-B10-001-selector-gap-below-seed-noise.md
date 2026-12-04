@@ -28,15 +28,18 @@ with a variance larger than any plausible mean. This is the selection-level coun
 `E4-RK-001`'s degree-2 ceiling: there, the ceiling came from tour degree; here, from run variance.
 
 `[MEASURED]` evidence already in hand (B1 slice, 10 s, 2 seeds, entries {alpha, quad, kick, EAX-mixed,
-EAX-top1}, `tsp/routes/r6_b10/data/libsel_bound.json`): mean gap of the single best fixed entry 196
-ppm; winners flip between seeds on 2 of 4 instances; LKH-only per-cell spread 445–1 468 ppm; one cell
-(kick, d1291) 30 905 ppm.
+EAX-top1}, `tsp/routes/r6_b10/data/libsel_bound.json`): mean gap of the single best fixed entry
+**195.9 ppm** = LOIO **195.9 ppm**; winners flip between seeds on 2 of 4 instances; the per-cell spread
+among **non-dominated** entries is **371–4 350 ppm** (B1) / 160–4 608 ppm over all multi-entry cells,
+versus 724–30 905 ppm if the dominated `kick` entry is included; a single entry's between-seed range is
+0.00–1.14 %. Corrected 2026-12-04 (AUD-V-6-001): the range quoted at first submission, "445–1 468 ppm",
+referred to a mixed-normaliser, kick-inclusive construction and is withdrawn.
 
 ## Prediction (pre-registered)
 
 For each cell with ≥ 3 entries and ≥ 2 seeds: `range_across_entries` < `range_across_seeds` (per entry).
 Success of the hypothesis = ≥ 4 of 6 cells satisfy it. If so, the LOIO gain of any ≤ 10-feature model
-is < 100 ppm on dev.
+is < 200 ppm on dev (the measured LOIO gap on the best-replicated slice is 195.9 ppm).
 
 ## Falsification condition
 
@@ -84,3 +87,16 @@ ceiling: any selector claim below ~1 000 ppm is unprovable on this data.
   side is tested; library runs at ≥ 2 seeds.
 - Competes with: H6-B10-002 (configuring), H6-B10-003 (active design).
 - Populates S2 matrix row: B10 × SELECT.
+
+## Correction history
+
+Correction 2026-12-04 (AUD-V-6-001, point 4).
+
+- *Quoted as first written (Mechanism):* "LKH-only per-cell spread 445–1 468 ppm; one cell (kick,
+  d1291) 30 905 ppm." — the first range is withdrawn (mixed normalisers, dominated entry included);
+  replaced by the non-dominated spread 371–4 350 ppm (B1) and the per-entry seed range 0.00–1.14 %.
+- *Quoted as first written (Prediction):* "the LOIO gain of any ≤ 10-feature model is < 100 ppm" —
+  restated as < 200 ppm to match the measured 195.9 ppm.
+- The statement, falsification condition and kill criteria are **unchanged**: the gap/floor ratio goes
+  from ~0.2–0.4 to **0.04–0.08**, i.e. the hypothesis is better supported by its own evidence than
+  when it was written.

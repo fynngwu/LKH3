@@ -23,6 +23,12 @@
     no constant claims.
   - `research/algorithm_eval_protocol.md` §A.2 (matched-budget control, random-control schedule with
     same operation counts) — the control this record requires.
+  - **Trial-stream instrument reality (read this session):** `vendor/builds/r4-src/SRC/FindTour.c:86-96`
+    writes one CSV row per completed trial with the header
+    `trial,time_s,cost,penalty,improved,prec`. Those six fields are the **whole** of the instrument's
+    trial record; there is **no** candidate-set, move-mix, kick or acceptance field. Any mid-run
+    switching policy that needs trial *content* (what the trial changed, which moves it used) requires
+    an instrument extension **before** the data exists — not a re-analysis of existing logs.
 
 ## 1. Origin problem and history
 
@@ -115,8 +121,9 @@ better tours.
 
 Restart loses the current search state (except the incumbent tour): one full ascent may be re-run
 at every switch. With 3 checkpoints, up to 3× ascent cost — which the Round-1 data shows is *not*
-free (`preproc_s` dominates at 1 s budgets; `r1sched` p1 cells record `preproc_s ≈ 15.89 s` at
-`u5k` 1 s — the budget is smaller than the preprocessing).
+free (`preproc_s` dominates at 1 s budgets; the four `u5k` 1 s cells hit the time limit before their
+first trial — `n_trials = 0`, `tle = 1` — and the completed `u5k` 1 s cells record `preproc_s =
+15.9–16.0 s`, i.e. the budget is smaller than the preprocessing).
 
 ## 13. Minimal falsifiable experiment
 
@@ -144,3 +151,17 @@ brief), which warns that mid-run restarts can waste the incumbent.
    see `K6-B10-011`'s seed-noise note) → stop.
 3. The `algorithm_eval_protocol.md` random-control schedule already matches the bandit → the bandit
    is a complicated way to randomise.
+
+## Correction history
+
+Correction 2026-12-04 (AUD-V-6-001 follow-up; Lead note on the trial instruments).
+
+- *Quoted as first written (§12):* "`preproc_s` dominates at 1 s budgets; `r1sched` p1 cells record
+  `preproc_s ≈ 15.89 s` at `u5k` 1 s — the budget is smaller than the preprocessing." — over-general:
+  only completed cells record a `preproc_s`; the time-limited ones record `n_trials = 0`. Replaced by
+  the both-facts version.
+- **Added:** the instrument constraint above. The host has **1 371 `trials.csv`** files, but
+  `FindTour.c` writes only `trial,time_s,cost,penalty,improved,prec`, so no existing log supports a
+  policy conditioned on trial content; the record's §13 experiment uses only the cost/time columns and
+  therefore does not need the extension, whereas anything richer (which the restart-and-hand-off policy
+  would ideally use) needs one.

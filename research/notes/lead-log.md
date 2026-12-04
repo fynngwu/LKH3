@@ -705,3 +705,12 @@ self-contradicting run count is being reconciled.
 
 No solver-performance claim was made in this block, and no equal-budget LKH
 comparison was run.
+
+Round-6 addendum (2026-12-04 14:35): B10 reconciled its selector diagnostic after
+the audit. Final numbers: 195 meta.json rows → 132 with verified cost → 56 cells;
+`eax_lkh_overlap = 1` withdrawn (string-join artefact; real overlap 3 cells, 2
+instances, single-seed); 0 cells contain the full {default, QUADRANT, EAX}
+library; ideal gap **195.9 ppm** against a leading-pair seed floor of **987–2 649
+ppm** (ratio 0.07–0.20). The conclusion — selection is below the noise floor and
+cannot be validated with the current library — is unchanged and stronger.
+Addendum recorded in `research/transfer/PORTFOLIO_ROUND6.md` §8.

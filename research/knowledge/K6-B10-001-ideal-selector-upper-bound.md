@@ -109,12 +109,25 @@ cost matrix, and writes a selector-comparison table. It plugs in at the *harness
 ## 11. Expected gain and its source
 
 `[MEASURED]` on B1 (four instances, 10 s, 2 seeds, library = {LKH-alpha, LKH-quadrant, LKH-kick,
-EAX-mixed, EAX-top1}): mean gap of the single best fixed entry 196 ppm; per-seed winners changed on
-2 of 4 instances; the cell spread is up to ~31 000 ppm, i.e. *dominated by the kick config*, not by
-the EAX/LKH choice. Therefore the oracle gap is ≤ 196 ppm *within this library*, and most of it is
-seed noise. `[HYP]` The gain physically available from SELECT is bounded by the gap between the best
-and second-best library entries at the chosen budget, measured per cell; anything above that is a
-new solver, not a selector.
+EAX-mixed, EAX-top1}): mean gap of the single best fixed entry **195.9 ppm**, LOIO **195.9 ppm**
+(the best fixed entry is also the per-instance winner on 3 of 4 instances); per-seed winners changed on
+2 of 4 instances. The largest per-cell spreads come from *dominated* entries (kick, 30 905 ppm at
+d1291; EAX population-size variants, 44 802 ppm at u5000), not from the EAX/LKH choice; among the
+non-dominated entries the per-cell spread is 371–4 350 ppm (B1) and the seed floor of a single entry is
+0.00–1.14 %. Therefore the oracle gap is ≈ 196 ppm *within this library* and the noise it must be
+resolved against is at least an order of magnitude larger. `[HYP]` The gain physically available from
+SELECT is bounded by the gap between the best and second-best library entries at the chosen budget,
+measured per cell; anything above that is a new solver, not a selector.
+
+**Library coverage of existing data (why the bound is over a fragment).**
+
+`[MEASURED]` `tsp/runs/` holds **195 `meta.json` rows in 7 families**, **132** verified with a cost
+field, forming **56 cells** (21 with ≥ 2 entries). **No cell contains all of {LKH default, LKH
+QUADRANT, EAX}** (count 0); the real EAX/LKH overlap after fixing the library key is **3 single-seed
+cells on 2 instances** (eil101 5 s, pr2392 60 s, pr2392 120 s); EAX appears under `u5000`/`u1000`
+where the LKH trees use `u5k`/`u1k`, so part of the apparent overlap was a name mismatch. The bound
+above is therefore the bound over the `sd_dev` fragment plus two `r1sched` cells — not over the
+library the user named.
 
 ## 12. Expected cost
 
@@ -130,6 +143,7 @@ costs `#dev instances × #budgets × #seeds` runs.
 | command | `OMP_NUM_THREADS=1 .venv/bin/python -m tsp.routes.r6_b10.libsel_bound` |
 | artifact | `tsp/routes/r6_b10/data/libsel_bound.json` |
 | instance IDs | A1: fnl4461, pcb3038, u5k (1 s); A2: u5k (60 s); A3: pr1002 (1 s); B1: d1291, fl1400, nrw1379, pr2392 (10 s, 2 seeds) |
+| coverage fields | `subsets` (195 rows → 132 verified → 56 cells → 21 multi-entry) and `overlap_revised` (default∩quadrant∩EAX = 0; EAX∩LKH = 3 cells) in the artifact |
 | control | single best fixed entry (the baseline every selector must beat) |
 | threshold | SELECT is worth a prototype only if `LOIO gap − seed-noise floor ≥ 100 ppm` on ≥ 6 instances |
 
@@ -146,3 +160,22 @@ measure it did not exist — that is the finding this record acts on.
 2. Seed noise ≥ the oracle gap → selection is unlearnable; stop.
 3. The library collapses to one entry at the target `n ≥ 10k` (EAX not applicable) → the oracle gap
    is 0 by construction; stop selecting and spend the CPU on the solver.
+
+## Correction history
+
+Correction 2026-12-04 (AUD-V-6-001, points 1–3). Status: **conclusion unchanged** (oracle gap
+195.9 ppm, now compared against a floor of 371–4 350 ppm instead of an understated one).
+
+- *Quoted as first written (§2 / §11 / §13):* "132 verified cells" — wrong unit; 132 is verified
+  **rows** of 195 `meta.json`, forming 56 cells. Replaced by the explicit 195 → 132 → 56 → 21 chain
+  (§11.1 and §13's coverage row).
+- *Quoted as first written (§13 in the report):* "the only EAX/LKH overlap is a single cell
+  (`eax_lkh_overlap = 1`)" — withdrawn: the probe joined the two trees on the exact instance string
+  and collapsed every EAX parameter variant into one library entry. Recomputed: **3 cells, 2
+  instances**, single-seed; the old value survives only as `overlap_revised.old_definition_string_join`.
+- *Quoted as first written (§1 / §11):* "the cell spread is up to ~31 000 ppm … Therefore the oracle
+  gap is ≤ 196 ppm" — the spread is real but comes from a dominated entry (`kick`), and up to
+  44 802 ppm from EAX population variants; the sentence now names the dominated set and reports the
+  non-dominated spread (371–4 350 ppm) alongside.
+- Added: §11.1, which states plainly that **no cell contains all three of {default, QUADRANT, EAX}**
+  and that the bound is computed over a fragment of the library, not the library.

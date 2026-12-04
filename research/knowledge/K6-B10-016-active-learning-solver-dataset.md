@@ -16,7 +16,8 @@
     budget, seed) cells) — fixes what a "labelled point" is: one cell, not one solver run.
   - **In-repo measurement of the imbalance:** `tsp/routes/r6_b10/data/libsel_bound.json` shows the
     library coverage is ragged — `p1_default` has valid cells on 3 instances, `p2_delau_ip0` on 5,
-    `eax` never shares a cell with an LKH grid run except one (`eax_lkh_overlap = 1`). Active learning
+    the true EAX/LKH cell overlap is **3 single-seed cells on 2 instances** after correcting a
+    library-key artefact (the withdrawn `eax_lkh_overlap = 1`; see `K6-B10-001` §11.1). Active learning
     must *fill cells*, not add instances.
   - `[LIT-UNVERIFIED]` classical uncertainty sampling / query-by-committee (Settles' survey);
     sequential design of experiments (Chernoff). Not fetched, no numbers.
@@ -118,3 +119,13 @@ un-designed baseline this record improves on.
    then learns nothing — the value term must be bounded above.
 2. Batches without seeds buy noise.
 3. Fitting the design on the frozen test set — forbidden; candidates are dev/val only.
+
+## Correction history
+
+Correction 2026-12-04 (AUD-V-6-001, point 2).
+
+- *Quoted as first written (§5 / in-repo measurement bullet):* "`eax` never shares a cell with an LKH
+  grid run except one (`eax_lkh_overlap = 1`)" — that value is **withdrawn**; it came from a byte-exact
+  instance-name join and from collapsing every EAX parameter variant into one entry. The corrected
+  overlap (3 cells, 2 instances, single-seed) is *smaller in coverage* than it looks and makes the
+  "fill cells" argument stronger, not weaker.

@@ -330,3 +330,24 @@ def upper_bound(rows, incumbent, new_entries=(), frozen=()):
 The one line of the plan that this file changes: **the bound is not the per-cell oracle
 (always 0); it is `G_fix` against the seed floor `σ_K`, and for a *new specialist* it is
 `UB(a_new)` measured against the incumbent, not against the cell minimum.**
+
+---
+
+## 8. Lead addendum (2026-12-04, after B10's reconciliation)
+
+B10 reconciled its diagnostic against the audit's objections; the final numbers
+supersede both its first report and this file's §3.1 estimates:
+
+- 195 `meta.json` rows → 132 with a verified cost → **56 cells** (21 with more
+  than one entry); slices use 131 rows. "132 verified runs" was a row count.
+- `eax_lkh_overlap = 1` is **withdrawn** (a string-join artefact: EAX `u5000` vs
+  LKH `u5k`). Real overlap: **3 cells, 2 instances, single-seed each**.
+- **0 cells** contain all of {LKH default, LKH-QUADRANT, EAX}. The named library
+  does not exist in the data.
+- Ideal-selector gap **195.9 ppm**. Non-dominated per-cell spread **371–4 350
+  ppm**; **leading-pair floor 987–2 649 ppm**; per-entry seed range 0.00–1.14 %.
+
+Ratio gap/floor = **0.07–0.20**. The conclusion is unchanged and stronger:
+selection over this library is below the noise floor by roughly an order of
+magnitude, and the leading-pair comparison — the one a selector would actually
+have to win — is the strictest of the three floors.

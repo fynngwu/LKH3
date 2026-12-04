@@ -76,33 +76,63 @@ estimator is `G(s) = mean_i (C[i,s(i)]/C*(i) − 1)`, and the headroom of *any* 
 `G(a*)` where `a*` is the single best fixed entry. Because `a*` chosen on the same cells is
 optimistic, the honest version is leave-one-instance-out: pick on all but `i`, evaluate on `i`.
 
-**What the existing data says** (`libsel_bound.json`, 132 verified cells, 7 families):
+**What the existing data says.** Two numbers have to be kept apart. `tsp/runs/` holds **195
+`meta.json` files in 7 families** (58 `eax`, 91 `r1sched`, 40 `sd_dev_*`, 3 `lkh`, 3 unverified
+`largen` runs); **132** of them are `status/verified = true` **with a cost field** (63 are not: time-limit
+exits, crashes, `largen`) and those 132 rows fall into **56 (instance, budget, seed) cells**, of which
+**21** hold ≥ 2 library entries. The library slices evaluated below are the 131 of those rows that
+carry exactly one library entry each (one row carries two entries and is dropped rather than
+double-counted). The per-cell "spread" numbers below are computed on the **dominated-excluded** set
+(entries that are behind on every cell at which they are present: `p1_nn`, `p3_nn`,
+`p2_alpha_ip0_mc10`, `p2_pop_ip0`, `sd_dev_kick`, and the EAX `pop*_off*` parameter variants).
+Corrected in place after AUD-V-6-001; the original wording is quoted in `## Correction history`.
 
 | slice | library | cells | single-best gap | LOIO gap | per-cell winners |
 |---|---|---|---|---|---|
 | A1 (1 s, seed 1) | p1_nn, p1_quadrant, p2_delau_ip0, p2_delau_ip100 | 2 (fnl4461, pcb3038) | 79.8 ppm | 520.5 ppm | flips (delau_ip100 / delau_ip0) |
-| A2 (60 s, seed 1) | 10 `p3_*` tags | 1 (u5k) | 0 ppm | n/a (1 instance) | alpha/ mc8 |
+| A2 (60 s, seed 1) | 10 `p3_*` tags | 1 (u5k) | 0 ppm | n/a (1 instance) | alpha / `delau_ip100_mc8` tie |
 | A3 (1 s) | 7 entries incl. default | 1 (pr1002) | 0 ppm | n/a | default |
 | B1 (10 s, 2 seeds) | alpha, quad, kick, EAX-mixed, EAX-top1 | 8 | 195.9 ppm | 195.9 ppm | flips on 2/4 instances |
 
-Two facts dominate. (i) The per-cell spread is carried by *kick* (up to 30 905 ppm) and by *NN
-candidate sets* (`p1_nn` 1 988 ppm in A1, `p3_nn` 1 483 ppm at u5k/60 s), i.e. by clearly bad entries,
-which no selector needs to predict — they are dominated everywhere. (ii) Among the *leading* entries
-the differences are 8–471 ppm and the winner changes with the seed on half the instances. The
-ideal-selector gap over the whole library is therefore ~200 ppm, and most of it is seed noise.
+Three facts dominate. (i) The large per-cell spreads are carried by *dominated* entries — `kick` up to
+**30 905 ppm** at d1291, the EAX population-size variants up to **44 802 ppm** at u5000 — which no
+selector needs to predict because they are behind everywhere they appear. (ii) Among the
+*non-dominated* entries the per-cell spread is **160–4 608 ppm**, and among the two *leading* entries
+it is **0–1 240 ppm**: on fl1400 at 10 s three entries produce the identical integer cost, on u5000 all
+six EAX variants share one cost at 60 s. (iii) The best fixed entry is **196 ppm** from the per-cell
+best and leave-one-instance-out picking gains **nothing** over it (LOIO = 195.9 ppm), because on three
+of the four B1 instances the same entry (alpha) wins on both seeds.
 
-**Why the user-named {LKH default, LKH QUADRANT/DELAUNAY, EAX} library could not be computed**:
-no cell in `tsp/runs/` contains both an EAX run and an LKH run of the same configuration; the only
-EAX/LKH overlap is a single cell (`eax_lkh_overlap = 1`), and the LKH grid has EAX absent and seed 1
-only. The per-cell pairing required by the estimator is exactly what is missing.
+**Plain statement: no cell in `tsp/runs/` contains all of {LKH default, LKH QUADRANT, EAX}** — the count
+is **0** (`overlap_revised.cells_with_default_and_quadrant_and_eax`). The three entries are never even
+*co-present pairwise in a multi-seed cell*: LKH default appears only in single-seed `r1sched` cells,
+LKH QUADRANT only there and in `sd_dev_quad` (3 budgets × 1 seed), and EAX only in `eax/` cells whose
+instance names partly do not even match the LKH trees (`u5000` vs `u5k`, `u1000` vs `u1k`). The real
+EAX/LKH cell overlap, after fixing the library key (every EAX parameter variant had been collapsed
+into one "eax" entry), is **3 (instance, budget, seed) cells on 2 instances (eil101 5 s, pr2392 120 s,
+pr2392 60 s), all single-seed**; the previously reported `eax_lkh_overlap = 1` was the artefact of a
+byte-exact instance-string join and is **withdrawn** (`overlap_revised.old_definition_string_join`).
+The user-named library therefore does not exist in the data; what exists is a set of single-seed,
+partly name-mismatched fragments.
 
 ### 3.2 Seed noise is the binding constraint (`K6-B10-011`)
 
-B1: winners flip on d1291 (alpha→quad) and fl1400 (EAX-mixed→quad) between seeds; the LKH-only
-spread ranges 445–1 468 ppm. The floor is not a nuisance statistic — it *is* the resolution of any
-selection claim. At `s = 2` on 4 instances the only defensible statement is "these three entries are
-within ~1 000 ppm of each other". The field's answer (racing, intensification, `K6-B10-004`/`-012`)
-is to avoid decisions on unresolved comparisons; ours must be the same rule.
+Between-seed ranges of a single entry, over the 20 entry-cells with ≥ 2 seeds, are **0.00–1.14 %**
+(d1291 alpha 0.266 %, d1291 quadrant 0.077 %; the largest is `kick`, a dominated entry). The honest
+floor for a per-cell *leading-entry* choice is therefore ~**2 600 ppm** (d1291) — that is **13×** the
+196 ppm the whole library offers as its ideal-selector gap. The floor is not a nuisance statistic — it
+*is* the resolution of any selection claim. At `s = 2` on 4 instances the only defensible statement is
+"the non-dominated entries are within ~1 000–4 600 ppm of each other", and with **one** seed (23 of
+the 24 multi-entry cells) it is "the winner is not identified". The field's answer (racing,
+intensification, `K6-B10-004`/`-012`) is to avoid decisions on unresolved comparisons; ours must be
+the same rule.
+
+**Ratio, restated.** Ideal-selector gap 195.9 ppm (LOIO, same as the fixed baseline) versus a
+per-instance leading-entry seed floor of ~2 600–4 600 ppm ⇒ **gap/floor ≈ 0.04–0.08**, i.e. the
+selectable signal is one order of magnitude *below* the noise. The conclusion is unchanged and
+stronger than before the correction: **selection across this library is unlearnable at the
+replication we have** (one seed in 23 of 24 multi-entry cells; two seeds on four instances where the
+signal is 196 ppm and the floor ≥ 2 600 ppm).
 
 ### 3.3 Configuration vs selection (`K6-B10-004`, `-005`, `-012`)
 
@@ -228,6 +258,37 @@ identifiable.
 - Failed fetches (recorded so a successor does not repeat them): SATzilla JAIR PDF (403),
   SMAC JMLR PDF (404), irace repo pages (404), `ml.informatik.uni-freiburg.de` SMAC PDF (404),
   MAPIE README (404), hnswlib README under `master` path variants (404 for some).
+
+## Correction history
+
+Correction 2026-12-04, after AUD-V-6-001 / S2 synthesis. Status of the conclusion: **unchanged and
+stronger** (gap 196 ppm versus a floor of 2 600–4 600 ppm, ratio 0.04–0.08). Sentences changed, quoted
+verbatim as first written, each with what replaced it:
+
+1. *"`libsel_bound.json`, 132 verified cells, 7 families"* → **wrong unit**. 132 is the number of
+   verified `meta.json` **rows** (of 195 in the tree); the rows fall into **56 cells**, of which 21
+   hold ≥ 2 entries; the slices use 131 rows (one row carries two entries). Both numbers are now
+   stated, with the 195-row denominator.
+2. *"the only EAX/LKH overlap is a single cell (`eax_lkh_overlap = 1`)"* → **withdrawn as an artefact
+   of a byte-exact instance-string join** (the EAX tree names `u5000` where the LKH tree names `u5k`),
+   compounded by collapsing all EAX parameter variants into one entry. Recomputed with a corrected
+   library key: **3 cells, 2 instances,** all single-seed.
+3. *"no cell in `tsp/runs/` contains both an EAX run and an LKH run of the same configuration"* and the
+   surrounding implication that a comparable {default, quadrant, EAX} library exists → now stated
+   plainly: **0 cells contain all three entries**, the library as named by the user does not exist in
+   the data, and only fragments do.
+4. *"the LKH-only spread (alpha/quad/kick) is 445–1 468 ppm"* / *"the LKH-only spread ranges
+   445–1 468 ppm"* → wrong construction (it compared each cell's range against the per-cell best
+   rather than one normaliser, and included the dominated `kick` entry). Corrected to
+   **non-dominated per-cell spread 160–4 608 ppm** (B1-only cells: 371–4 350 ppm; d1291 quadrant's
+   own seed range 784 ppm; leading-entry-pair floor up to 2 649 ppm at d1291); every affected record
+   states the range it uses and its denominator.
+5. *"the differences are 8–471 ppm"* (between leading entries) → corrected to **0–1 240 ppm**, computed
+   per leading pair on the non-dominated set.
+
+Consequence for readers: every number in §3.1–3.2 above is the corrected one; any earlier copy of
+this report, of `K6-B10-001`/`K6-B10-011`/`H6-B10-001`, or of `research/routes/B10/REPORT.md` that
+carries 445–1 468 ppm, `eax_lkh_overlap = 1`, or "132 cells" is superseded by this section.
 
 ## 9. Unverified background
 

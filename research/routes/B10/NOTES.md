@@ -87,3 +87,16 @@ exists only as `p1_default` at 1 s.
   INDEX rows appended (append-only). Not committed (Lead commits at block boundary).
 - Successor: start at `HANDOFF.md` §Next actions step 1 — the library cells, not the model, are the
   bottleneck.
+
+- 14:20 **Correction pass (AUD-V-6-001 / S2).** Five defects found: (1) "132 verified runs" was a row
+  count, not cells — 195 meta.json → 132 verified → 56 cells (21 multi-entry); (2) `eax_lkh_overlap = 1`
+  was a string-join artefact (EAX `u5000` vs LKH `u5k`; all EAX param variants collapsed into one entry)
+  — real overlap **3 cells, 2 instances, single-seed**, old value withdrawn; (3) **0 cells** contain all
+  of {default, QUADRANT, EAX} — the library does not exist, now stated plainly; (4) the "LKH-only spread
+  445–1 468 ppm" mixed normalisers and included dominated `kick` — replaced by non-dominated spread
+  371–4 350 ppm (B1) and per-entry seed range 0.00–1.14 %; (5) trial logs: 1 371 `trials.csv`, six
+  columns only (`trial,time_s,cost,penalty,improved,prec`, `FindTour.c:86-96`) — instrument extension
+  needed before any trial-content policy. Conclusion unchanged and stronger: gap 195.9 ppm vs floor
+  987–2 649 ppm (ratio 0.07–0.20). Files corrected in place with `## Correction history`: domain report,
+  K6-B10-001/003/004/011/015, H6-B10-001, REPORT, HANDOFF. Probe updated (`subsets`,
+  `overlap_revised`) and re-run.

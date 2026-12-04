@@ -180,7 +180,7 @@ forbids.
 | k-server / work-function potentials as a TSP heuristic | The bound is **amortised, not pointwise**; offline k-server is polynomial, so no admissible TSP heuristic follows from this source | `K6-B12-002` |
 | Bit-parallel exact window DP at 10⁶ windows/s | Arithmetic refutation: ~10⁸ transitions per window at w=20, i.e. 5–6 orders off | `K6-B12-004` |
 | Parallel portfolio at equal total CPU | Loses `k·P(n)` in preprocessing (0.7 s at n=1k, 26.7 s at c5k) | `K6-B12-006` |
-| Algorithm selection over the current library | Ideal-selector gap **196 ppm**; seed-noise floor (corrected) is several hundred to several thousand ppm; only 1 cell in the tree has both an EAX and an LKH run, and no cell has the full comparable library | `K6-B10-001`, `K6-B10-011` |
+| Algorithm selection over the current library | Ideal-selector gap **195.9 ppm**; non-dominated per-cell seed spread **371–4 350 ppm** and a leading-pair floor of **987–2 649 ppm**, i.e. the gap is 0.07–0.20 of the floor; only 3 cells (2 instances, single-seed) have both an EAX and an LKH run, and no cell has the full comparable library | `K6-B10-001`, `K6-B10-011` |
 | Coarse reordering / multigrid coarse correction (inherited) | Restated, not overturned: `E5-A5-001` (0/17 optima, p = 1.14e-12) kills the *cluster-reorder-with-fixed-internal-order* move, not every coarse operator | `E5-A5-001`, `K6-B4-002` |
 | QEM / progressive-mesh split (inherited) | Restated: a sum of quadrics is a squared norm and cannot represent "free individually, costly jointly" | `E5-A8-001` |
 
@@ -308,17 +308,18 @@ Two documented negatives are as useful as the positives: `occ_hole_frac` and
 ## 9. The portfolio diagnostic: selection is below the noise floor
 
 The user asked for the ideal-selector upper bound as a *diagnostic*. B10 computed
-it for the library that exists: **196 ppm** gap between the single best fixed
-algorithm and the per-cell oracle, against a seed-noise floor of several hundred
-to several thousand ppm (`K6-B10-001`, `K6-B10-011`; the floor is being corrected
-upward, which strengthens the conclusion).
+it for the library that exists: **195.9 ppm** gap between the single best fixed
+algorithm and the per-cell oracle, against a non-dominated per-cell seed spread of
+**371–4 350 ppm** and a leading-pair floor of **987–2 649 ppm** — a ratio of
+0.07–0.20 (`K6-B10-001`, `K6-B10-011`, both corrected on 2026-12-04 after the
+audit found the first floor estimate had included a dominated entry).
 
 The implication is not "selection is useless". It is: **with the current library,
 selection cannot be validated at all**, because the effect is smaller than the
 measurement noise, and no cell in the run tree contains a comparable library
-(LKH default, LKH-QUADRANT and EAX on the same instance × budget × seeds; only 1
-cell has both an EAX and an LKH run). What is missing is ~96 runs filling that
-grid. Until it exists, a "specialist library + selector" claim would be
+(LKH default, LKH-QUADRANT and EAX on the same instance × budget × seeds; only 3
+cells, on 2 instances and one seed each, have both an EAX and an LKH run). What is
+missing is ~96 runs filling that grid. Until it exists, a "specialist library + selector" claim would be
 unfalsifiable — which is why H6-B10-002 (configure, don't select) is funded and
 the selector itself is not.
 

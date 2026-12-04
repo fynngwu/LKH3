@@ -53,9 +53,10 @@ Trivial arithmetic. The cost is the replication: `s` seeds multiplies the run co
 
 ## 5. Implementations
 
-Already in the probe (`analyse()` computes `winner_stability` and `per_cell_winners`). `tsp/harness.py`
-has the paired bootstrap + sign test (`research/algorithm_eval_protocol.md` §C) — reuse it, do not
-write a second statistic.
+Already in the probe (`analyse()` computes `winner_stability` and `per_cell_winners`); the
+non-dominated spread table is recomputed from the same artifact (see §13's command, `cell_detail`).
+`tsp/harness.py` has the paired bootstrap + sign test (`research/algorithm_eval_protocol.md` §C) —
+reuse it, do not write a second statistic.
 
 ## 6. Preconditions and known limitations
 
@@ -87,13 +88,31 @@ in `tsp/libsel/` that reads existing `meta.json`s.
 
 ## 11. Expected gain and its source
 
-`[MEASURED]` On the B1 slice (10 s, 2 seeds, 5 entries): the 10 s winners flip between seeds on
-**2 of 4 instances** (d1291: alpha on seed 1, quadrant on seed 2; fl1400: EAX-mixed on seed 1,
-quadrant on seed 2), and on the other two the same entry wins on both seeds (nrw1379, pr2392 →
-alpha). Cell spreads `[max/min − 1]` are 723 ppm (nrw1379) … 30 905 ppm (d1291, kick outlier) while
-the *LKH-only* spread (alpha/quad/kick) is 445–1 468 ppm. **Consequence:** the honest floor for a
-per-cell choice in this library is of the order of the LKH-only spread, i.e. ≥ ~1 000 ppm; a claimed
-selection gain below that cannot be distinguished from seed noise with `s = 2`.
+`[MEASURED]` Corrected 2026-12-04 (AUD-V-6-001): the original range 445–1 468 ppm was constructed
+with a per-cell normaliser and included the dominated `kick` entry, so it is superseded.
+
+On the B1 slice (10 s, 2 seeds, 5 entries): the 10 s winners flip between seeds on **2 of 4 instances**
+(d1291: alpha on seed 1, quadrant on seed 2; fl1400: EAX-mixed on seed 1, quadrant on seed 2), the
+other two have the same winner on both seeds (nrw1379, pr2392 → alpha). Numbers, with their
+denominators:
+
+- **Non-dominated per-cell spread** (`max/min − 1` over the entries not dominated everywhere —
+  `p1_nn`, `p3_nn`, `p2_alpha_ip0_mc10`, `p2_pop_ip0`, `sd_dev_kick`, EAX `pop*_off*`): **160–4 608 ppm**
+  over all 16 cells with ≥ 3 entries; **371–4 350 ppm** on the B1 cells alone.
+- **Between-seed range of a single entry** (the floor itself): over the 20 entry-cells with ≥ 2 seeds,
+  **0.00–1.14 %**; the largest values are the dominated `kick` (1.14 % at fl1400), then d1291 quadrant
+  0.077 % vs alpha 0.266 % vs EAX-top1 0.295 %; LKH quadrant's own seed range is **784 ppm**.
+  The largest gap between the leading and second entry on any instance is **2 649 ppm** (d1291,
+  seed 2) — the d1291 case in which quadrant's own seed range (784 ppm) is small enough for the winner
+  to be identifiable; on the four B1 instances the averaged leading gap is 987 ppm.
+- **Cell spread including dominated entries**: 724–30 905 ppm (B1); up to 44 802 ppm on `u5000`
+  (EAX population-size variants).
+
+**Consequence (unchanged in direction, stronger in magnitude):** the ideal-selector gap on this
+library is 196 ppm (K6-B10-001), the spread available among non-dominated entries on a given instance
+is 371–4 350 ppm and the seed floor of the leading pair is up to 2 649 ppm — so a claimed selection
+gain of a few hundred ppm is **5–13× below** the noise, and with `s = 2` (and `s = 1` in 23 of 24
+multi-entry cells) it is not identifiable at all.
 
 ## 12. Expected cost
 
@@ -105,7 +124,7 @@ Each doubling of seeds doubles the run count; the floor halves in uncertainty, n
 |---|---|
 | data | existing B1 (8 cells × 2 seeds) + existing A1/A2 r1sched (1 seed, cannot be screened) |
 | command | `OMP_NUM_THREADS=1 .venv/bin/python -m tsp.routes.r6_b10.libsel_bound` |
-| measure | winner stability per (instance, budget); LKH-only spread per cell |
+| measure | winner stability per (instance, budget); non-dominated spread per cell; per-entry seed range |
 | threshold | a selector is admissible iff `claimed_gain > max_σ_cell` on ≥ 4 of 6 cells (otherwise tie) |
 | new runs required | none to state the rule; `s ≥ 3` on 6 instances × 2 budgets to tighten it |
 | artifact | `tsp/routes/r6_b10/data/libsel_bound.json` |
@@ -122,3 +141,19 @@ The per-cell selection floor for a *library* has not been measured before this r
 2. With `s = 1` (most of the tree) any "winner" is a tie — do not build on it.
 3. The floor may be instance-specific (d1291 shows a 30 905 ppm kick outlier) — a single global floor
    would be wrong; report per family.
+
+## Correction history
+
+Correction 2026-12-04 (AUD-V-6-001, point 4). Status of the record: **strengthened**.
+
+- *Quoted as first written:* "Cell spreads `[max/min − 1]` are 723 ppm (nrw1379) … 30 905 ppm (d1291,
+  kick outlier) while the *LKH-only* spread (alpha/quad/kick) is 445–1 468 ppm. **Consequence:** the
+  honest floor for a per-cell choice in this library is of the order of the LKH-only spread, i.e.
+  ≥ ~1 000 ppm".
+- *Why wrong:* the 445–1 468 ppm range mixed normalisers (each cell's range against its own minimum,
+  not the same entry's across seeds) and included `kick`, an entry that is behind on every cell it
+  appears in. It is therefore not a floor over the entries a selector would choose between.
+- *Replaced by:* non-dominated per-cell spread **160–4 608 ppm** (B1: 371–4 350 ppm), per-entry seed
+  range **0.00–1.14 %** over 20 entry-cells, leading-entry-pair floor up to **2 649 ppm** at d1291.
+- The §13 table row "LKH-only spread per cell" is replaced by "non-dominated spread per cell; per-entry
+  seed range".

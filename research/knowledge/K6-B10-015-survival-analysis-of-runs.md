@@ -92,6 +92,14 @@ in `sd_dev_quad`) and cost nothing when improvements are still arriving. Source:
 
 Negligible per run; the data is already logged.
 
+**Instrument constraint (blocker).** `[MEASURED]` `vendor/builds/r4-src/SRC/FindTour.c:86-96` writes one
+row per completed trial with header `trial,time_s,cost,penalty,improved,prec` — and nothing else. The
+host holds **1 371 `trials.csv`** files, not the 25 stated in an earlier brief to this route. The
+field set is still the blocker: `improved` is a 0/1 flag against the *current* best, so a Kaplan–Meier
+curve over "time to a target cost" can be built from `time_s`+`cost` alone, but anything needing the
+trial's candidate set, kick, or move mix (the stratified-by-phase estimator in §6.3) needs an
+**instrument extension before** any analysis — there is no existing data that can answer it.
+
 ## 13. Minimal falsifiable experiment
 
 | item | value |
