@@ -65,3 +65,46 @@ At the block boundary the Lead must be able to answer, with evidence:
 
 - 2026-12-04 12:20 — Round opened. Charter, templates, prior-coverage map, 12
   route briefs written; wave 1 dispatched.
+
+## 6. Block-1 close (2026-12-04 14:20)
+
+Delivered: 12 domain reports, **182 technique profiles**, **37 hypotheses**, 14
+instance-structure records + a 44-feature extractor + a 179-row measured table,
+6 synthesis documents, and one 38-row independent audit (18 PASS / 10 PARTIAL /
+8 FAIL / 2 NOT REPRODUCED). Phase report:
+`reports/round6-phase-report.md`. Index: `INDEX-ROUND6.md`.
+
+**The block's three findings, in order of consequence:**
+
+1. **Cross-domain mining closes lines far better than it grounds them.** 219
+   documents de-duplicate to **96 substantially distinct mechanisms**, of which
+   **21 are grounded** and **9 are grounded, un-contradicted and not a
+   restatement of a closed line**. The user's ≥100 target is not met on a
+   defensible count.
+2. **The organisation modules are ungrounded.** `MERGE` 0, `RESTORE` 1, `INIT` 1,
+   `COMPRESS` 1, `COARSE` 1 grounded records, against 46 live candidate slots.
+   The grounded mass is in `CAND`/`BUDGET`/`CLASSIFY`/`DECOMP`/`MEMORY`/`PERTURB`
+   — the same "another local rule" centre the round was opened to escape.
+3. **Twelve lines were closed with evidence** (see `INDEX-ROUND6.md` §6 and the
+   phase report §5), including three that the programme had listed as open:
+   intermediate-maturity reduced-cost fixing (B3), PathFinder present congestion
+   on TSP (B6), and "trial cost ∝ changed region" (B7).
+
+**Five funded directions** (≈150 CPU-min + 2–4 engineering days of instrument):
+H6-B4-001 (a-posteriori budget allocation), H6-B6-003+H6-B8-001 (history memory,
+one experiment, π-only control), H6-B6-002 (odd-trail bottleneck rip-up),
+H6-B9-003 (null gate), H6-B10-002 (configure LKH). Plus one deliberately
+organisational experiment the scores do not select: H6-B5-003 (tour alignment),
+because `MERGE` has zero grounded records.
+
+**Instrument debt before block 2 spends CPU:** the shipped trial instrument writes
+only `trial,time_s,cost,penalty,improved,prec` (`FindTour.c:88`); three of the
+five funded experiments need per-trial spatial content, so a ~50-line C patch
+comes first. `local.three_opt` (alarm H) and `local.or_opt` (alarm I) remain
+defective; `dual.one_tree` needs a clean-checkout re-run before `E6-B3-PROBE` is
+final.
+
+**Corrections made during the block:** B6's "α is the present price" (false, with
+correction history), B9's "constant-offset artefact" inference (unsupported), B7's
+`d1291` alarm (refuted by the Lead), and the block-wide priority arithmetic (fixed
+centrally by `scripts/round6_priority.py`).

@@ -165,10 +165,10 @@ congestion and the **net-ordering / rip-up-radius** discipline.
 |---|---|---|
 | Preprocessing cost dominates at large n | MEASURED | `research/notes/lead-round4-candidates.md` |
 | Per-trial cost 8–13 ms at n≈2.4k | MEASURED | Round-4 handoff |
-| Bit-parallel / cache-oblivious / parallel portfolio | OPEN | never tested |
-| Join ordering as a permutation problem | OPEN | never analysed by this programme |
-| k-server / work-function potential arguments | OPEN | never tested |
-| MCTS over move families | OPEN | never tested |
+| Bit-parallel / cache-oblivious / parallel portfolio | CLOSED (block 1) | K6-B12-004 (10^6 windows/s refuted by arithmetic; layer sweep = cost only), K6-B12-005 (layout measured 8.4–15.3 % on the kernel, renumbering zero), K6-B12-006 (portfolio loses k·P(n) preprocessing) |
+| Join ordering as a permutation problem | CLOSED (block 1) | K6-B12-001 (cliff at ~12 FROM items; gate, not bigger DP), K6-B12-007, H6-B12-003 |
+| k-server / work-function potential arguments | CLOSED (block 1) | K6-B12-002 (amortised ≠ pointwise; offline k-server poly ⇒ no admissible TSP heuristic from this source) |
+| MCTS over move families | OPEN → H6-B12-002 | K6-B12-003; screen is 10 CPU-min, gated on zero-reward fraction |
 
 ## Cross-cutting: instruments and their known defects
 
@@ -187,3 +187,11 @@ congestion and the **net-ordering / rip-up-radius** discipline.
 - `vendor/lkh3-official/LKH` (reference) and `vendor/builds/r4-src/LKH`
   (instrumented, per-trial CSV). Reference tours and published optima are
   research instruments only, never solver inputs.
+
+### B12 annotation (2026-12-04, block 1 close)
+
+Rows edited in place above (status only, no other route's rows touched). New
+unassigned-field lines opened by B12: RMQ/kick-site selection (K6-B12-008, nominated
+H6-B12-001), streaming edge spectra (K6-B12-012), versioned subproblem catalogues
+(K6-B12-010), MTS master algorithms (K6-B12-011), mergeable-heap frontiers (K6-B12-013),
+Traveling Tournament Problem (K6-B12-009, analogy only).

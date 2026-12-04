@@ -38,3 +38,4 @@ data/analysis/runs/
 data/analysis/coverage/
 data/runs/
 # keep the dataset of record (provenance + sha256 ledger): data/raw/tsplib/
+research/routes/S1/data/
