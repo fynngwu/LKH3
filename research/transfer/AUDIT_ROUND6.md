@@ -123,3 +123,23 @@ program this session.
    nobody can fail.
 4. **One experiment, not two**: history tables (A-21) and partition generators (A-22) each
    have several owners. The Lead should assign one.
+
+---
+
+## Lead note (2026-12-04 16:40) — the two mismatch counts are different measurements
+
+Row A-03 reports **50** records whose header value disagrees with *the arithmetic
+printed in the same header* (self-consistency). `scripts/round6_priority.py
+--check` reports **51** records whose header value disagrees with the *charter §8
+formula* (conformance). Both are correct; they measure different defects and
+overlap without being equal:
+
+- a record that prints a six-term sum including `scope` is *self-consistent* but
+  *non-conformant*;
+- a record that prints the five-term value but has an arithmetic slip is
+  *non-conformant* and may also be *self-inconsistent*.
+
+Neither number should be "fixed" to match the other. The authority is
+`research/transfer/PRIORITY_CANONICAL.md`, regenerated from the eight score
+inputs by that script; every per-record `priority` field, every INDEX priority
+column and every domain-report ranking column is historical.

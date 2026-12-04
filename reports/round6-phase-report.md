@@ -83,8 +83,10 @@ result:
    relaunched with an incremental-write instruction; all three then delivered.
    Lesson recorded: a route must write each file as it is finished.
 2. **The scoring formula was not applied consistently.** 51 of 182 headers
-   disagree with the charter formula, and some routes included `scope`, which the
-   charter excludes. The audit found that three surfaces (record headers, domain
+   disagree with the charter formula (a *different* count, 50, disagree with the
+   arithmetic printed in their own header — see the Lead note in
+   `transfer/AUDIT_ROUND6.md`; the two measure different defects), and some routes
+   included `scope`, which the charter excludes. The audit found that three surfaces (record headers, domain
    tables, the knowledge index) implied three different top-5s. Fixed centrally:
    `scripts/round6_priority.py` recomputes every priority from the eight score
    inputs and emits `research/transfer/PRIORITY_CANONICAL.md`, which **supersedes
