@@ -925,3 +925,27 @@ restarts/merging, not crossover.
 core: compare the successful solver's tour with the proven optimum, locate the
 first divergent edge, and test candidate-set injection as a diagnostic. The
 five 10 s co-hard instances remain the object for budget-limited failure.
+
+### Round 8 follow-up — independent audit and symmetric budgets
+
+**Pushed:** `551ede6`. The independent audit (`research/routes/R8AUD/REPORT.md`)
+returned FAIL on fairness and claims. Fixed in this follow-up:
+
+1. **Symmetric 85 % budgets.** Added `eax-restart-85` (killed at 8.5 s for a
+   10 s nominal cell, same as LKH's internal limit) and reran 3 000 cells plus
+   125 60 s cells. Primary 10 s optimal rates are LKH-3 multi 0.912 and
+   `eax-restart-85` 0.696 (the 100 % EAX arm, 0.746, is now a sensitivity
+   bound). Calibration (`R8M2/budget_calibration*.md`): LKH 100 % vs 85 %
+   changes 3/100 cells better, 2 worse, 95 equal; EAX 100 % vs 85 % is better
+   in 31/100 and never worse. The five-instance 10 s both-hard set is
+   unchanged; the 60 s common-failure set is still empty.
+2. **Per-instance table corrected** to the committed v2/EAX85 classification.
+3. **1 s counts corrected**: 48 both-hard (43 `eax_*`, 5 `lkh_*`).
+4. **Denominators**: `summary.md` now reports optimal rate over all attempted
+   cells and over valid (verified) cells; at 10 s they coincide.
+5. **Acceptance rule clarified**: process wall may exceed the deadline for
+   shutdown/merge, but a tour is accepted by its file mtime; `over_budget`
+   means the tour itself was late.
+
+Audit verdicts remain recorded as issued; the Lead response is
+`research/routes/R8AUD/LEAD_RESPONSE.md`.
