@@ -796,3 +796,9 @@ budgets recorded; every tour in every table passes `harness.check_tour`; primary
 metric `cost_at_budget` reconstructed from each arm's own timestamped trace, with
 both arms under the same grace. No record promoted to reviewed; no `AUD-V-7-*`
 exists because A10 never launched.
+
+**Round-7 correction push:** `358c8d0`. The equal-budget tally sentence in
+`E7-A9-001` (and the three surfaces quoting it) said "53 ties/DNF, 1 loss"; the
+per-arm table was right and the sentence was wrong. Corrected to **0 W / 51 T /
+2 L / 11 DNF over 64 arm cells**, both losses on c1k B=5 seed 1. Correction
+history appended to the record; verdict unchanged.
