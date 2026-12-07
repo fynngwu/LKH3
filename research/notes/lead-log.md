@@ -814,3 +814,27 @@ Consequence for the round: none (no number was ever taken from it; the Lead's
 independently validated DP carries `E7-A5-001`). Consequence for the next block:
 `segdp.py` must not be reused, even as a heuristic, until its selftest is green;
 the fix is a few lines in the seeding and closure.
+
+**Round-7 addendum — correction of the addendum above.** The addendum asserted that
+A5's DP "under-estimates the true optimum in 15/30 systems … it is *unsound*" and
+proposed the start-orientation seeding as the cause. **That inference is
+withdrawn.** A three-way cross-check on Lead-built systems shows
+`a5.solve_exact == a5.solve_bruteforce == reference.exact_arrangement_dp ==
+reference.brute_arrangement` (n=40 m=6 → 2 153 840; n=37 m=7 → 1 139 314; n=12 m=6
+→ 513 966; every arrangement valid), and 20 further random systems (m = 2..8,
+single-node fragments included) agree in **20/20** — 23/23 total. The selftest's red
+state is therefore a defect in the `orient` convention at the `tourlib` boundary
+(`orient` read **by position**, and a `0/1` vector treated as `±1`, so every
+fragment is silently reflected) on `solve_bruteforce`'s read-back path, not an
+unsound DP. Route A5's own diagnosis says exactly this and is appended to
+`research/routes/R7A5/REPORT.md`.
+
+The general lesson, now written into `ALG7-A5-001` and the phase report: an
+assertion that fires tells you *that* something is wrong, not *which* side; a sign
+in a comparison printed by a failing self-check is not a diagnosis. The route still
+quotes no numbers (its selftest is red, and the charter requires green), but the
+next block should **fix and keep** `segdp.py` — after the boundary fix it is a
+faster drop-in for the reference DP inside the AMSO loop. `INDEX-ROUND7.md` row A5
+was changed from "instrument unsound" to "instrument unvalidated (selftest red,
+arithmetic cross-checked green)"; row A7 was softened from "instrument unsound" to
+"instrument unvalidated" for the same reason (the Lead verified neither).

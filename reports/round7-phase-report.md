@@ -123,14 +123,22 @@ protocol's grace):
 1. **Six of ten routes produced no quotable number.** The user capped live
    subagents at 3 mid-round; four routes were stopped and two died at the context
    limit. Their modules exist and their failures are documented (A2's 2-opt check,
-   A5's `dp ≠ expansion`, A6's Held–Karp reconstruction, A7's unsound `extmin`,
-   A4's missing selftest entry point). This is the round's biggest weakness and it
+   A5's red self-check (`orient` convention, arithmetic verified — see the correction
+   below), A6's Held–Karp reconstruction, A7's `extmin` failing a permutation-oracle
+   check, A4's missing selftest entry point). This is the round's biggest weakness and it
    is a capacity fact, not a scientific one.
-2. **The instrument failure mode repeated.** A5's DP reported a value its own
-   reconstruction did not achieve, twice, in two independent implementations. The
-   lesson is in `ALG7-A5-001`: a DP whose value is only checked against its own
-   arithmetic is not checked. Every DP in this round now asserts
-   `value == identity == expansion`.
+2. **The instrument failure mode repeated — and then misled the Lead.** A5's DP
+   reported a value its own reconstruction did not achieve, twice, in two
+   independent implementations, so every DP here now asserts
+   `value == identity == expansion`. The Lead then over-read the same signal: from
+   a failing selftest printing `bruteforce X != claimed Y` with `Y < X` it inferred
+   that the DP *under-estimated* the optimum, and published "unsound" for five
+   hours. A three-way cross-check (A5 DP, A5 brute force, reference DP, reference
+   brute force) on 23 systems showed agreement in 23/23: the defect is the `orient`
+   convention at the `tourlib` boundary (read by position, `0/1` treated as `±1`),
+   not the search. Both lessons are in `ALG7-A5-001`: an assertion that catches a
+   bug does not tell you which side of it is wrong, and a *sign* in a comparison is
+   not a diagnosis.
 3. **The `cons` arm is not implementable inside its own budget** as specified: the
    ensemble costs `K·B`, and at the budgets where the ensemble is diverse the
    consensus lands at `m = 57`, past the exact solver. DNFs, not ppm, are the

@@ -54,9 +54,9 @@ is recorded honestly rather than dressed up:
 | A2 | stopped by the cap | `multiscale.py` (selftest **failing**: its own 2-opt check) | **no** |
 | A3 | instrument unverified | `consensus.py` (selftest did not finish) | Lead census only, `E7-A3-001` |
 | A4 | died at startup | `recombine.py` (no selftest entry point) | **no** |
-| A5 | instrument **unsound** | `segdp.py` (final selftest: 15/30 systems, DP under-estimates the brute-force optimum by up to 33 %) | Lead DP instead, `ALG7-A5-001`, `E7-A5-001` |
+| A5 | instrument **unvalidated** (selftest red, arithmetic cross-checked green) | `segdp.py` (15/30 systems fail its own check; `solve_exact` agrees with the reference DP on **23/23** Lead systems, so the defect is the `orient` convention at the `tourlib` boundary, not the DP) | Lead DP instead, `ALG7-A5-001`, `E7-A5-001` |
 | A6 | stopped by the cap | `separators.py` (Held-Karp reconstruction raises; separator search partially cross-checked) | **no** |
-| A7 | instrument unsound | `nogood.py` (`extmin` disagrees with a permutation oracle; `propagate` raises) | **no** |
+| A7 | instrument unvalidated | `nogood.py` (`extmin` disagrees with a permutation oracle as the route reports it; `propagate` raises by design) | **no** |
 | A8 | tool built, one labelled FAIL | `scope.py` (45 pass / 1 power-property FAIL), no mechanism×class table (too few cells) | **no** |
 | A9 | complete (Lead) | `amso.py`, `run_main.py`, `analyze.py` | yes, `E7-A9-001` |
 | A10 | not launched (cap) | — | Lead verification only |

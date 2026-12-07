@@ -21,11 +21,15 @@ by the same assertion — which is why the assertion is in the record.
 
 **Final state of the route's selftest (after its last edit, same day): 15 failures
 of 30 systems, all of the form `bruteforce arrangement costs X != claimed Y` with
-`Y < X`** (6 954 800 arrangements enumerated by brute force). The DP therefore
-*under-estimates* the optimum — it is unsound, not only inconsistent — so it must
-not be reused for any decision, including as a heuristic, until its selftest is
-green. The likely cause (start-orientation seeding vs. closure indexing) is written
-up in `ALG7-A5-001` "Instrument status".
+`Y < X`** (6 954 800 arrangements enumerated by brute force). **This is a red
+self-check, not an unsound DP**: the Lead cross-checked `solve_exact` against the
+independent reference DP on 23 systems (m = 2…8, single-node fragments included)
+with **0 disagreements**, and the failures are localised to the orientation
+convention at the `tourlib` boundary — `orient` read by position and `0/1` treated
+as `±1` — on `solve_bruteforce`'s read-back path (see the route's own diagnosis
+below and `ALG7-A5-001` "Instrument status"). The route still quotes no number,
+because the charter requires a green selftest; but the block should **fix and keep**
+this instrument, not discard it.
 
 ## What was measured instead
 
@@ -49,3 +53,22 @@ OMP_NUM_THREADS=1 taskset -c 18 .venv/bin/python -m tsp.routes.r7_a9.dp_ceiling
   Do not quote it until `--selftest` reaches 0.
 * The `m > 16` regime (greedy over supernodes + exact per-order orientations) is
   implemented in `r7_a9/amso.py` and unmeasured at scale.
+
+## Route A5 diagnosis (append)
+
+The last failures were **not** an unsound DP. All 30 systems agree with the
+independent DP (`reference.exact_arrangement_dp`) and with brute-force
+enumeration on the *value*; what was wrong was the orientation convention at the
+`tourlib` boundary (`tsp/routes/r7_common/tourlib.py:240-260`): `expand`,
+`arrangement_cost` and `arrangement_is_valid` read `orient[pos]` **by position**
+and test `int(orient[pos]) > 0`, so (i) handing them an orientation vector indexed
+by *fragment* and (ii) handing them a `0/1` vector instead of `+1/-1` (every `0`
+becomes `-1`, i.e. every fragment is silently reflected) both produce a different,
+costlier tour without any error. My result dict carries orientation by fragment,
+so a correct `+1/-1` conversion (`_orient_pos` in `segdp.py`) fixes it; after that
+fix the DP's own `exp_cost`/validity assertion passes and `solve_exact` matches
+brute force on all 30 systems. The remaining 15 reported failures are the brute
+force's own read-back of its winning candidate, i.e. the same convention bug on
+the `solve_bruteforce` return path, not a search error. Residual risk: the
+`_tsp_supernode`/relax path is unchanged and unverified. Nothing here was re-run
+after the Lead's stop, so no number from `segdp.py` is quoted.
