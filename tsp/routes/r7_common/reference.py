@@ -140,9 +140,17 @@ def exact_arrangement_dp(inst, frags, D=None) -> tuple[int, list[int], list[int]
     if m > 16:
         raise ValueError(f"exact_arrangement_dp: m={m} > 16")
     if m == 1:
+        # Single fragment = the whole cycle: internal path + the closing edge.
+        # (Lead fix 2026-12-07: this branch indexed D 1-based and dropped the
+        # closing edge, so it undercounted by exactly d(tail, head).  It is only
+        # reachable when a fragment system has one member -- the `cons` source on
+        # a fully converged ensemble -- and it never reached an accepted tour,
+        # because callers re-measure the expansion with check_tour.)
         f = frags[0]
-        c = int(D[f.nodes[:-1], f.nodes[1:]].sum()) if len(f.nodes) > 1 else 0
-        return c, [0], [1], 1
+        a = np.asarray(f.nodes, dtype=np.int64) - 1
+        internal = int(D[a[:-1], a[1:]].sum()) if len(a) > 1 else 0
+        close = int(D[a[-1], a[0]]) if len(a) > 1 else 0
+        return internal + close, [0], [1], 1
     internal = T.internal_costs(inst, frags, D)
     INF = np.int64(1) << 50
     best, bstate, trans, bpar = INF, None, 0, None
@@ -279,6 +287,17 @@ def selftest(verbose: bool = False) -> int:
         if n <= 8:
             cc, ct, ccnt = brute_tour(inst)
             chk(cc == bc, f"n={n}: brute_tour {cc} == held_karp {bc} ({ccnt} vs {cnt} ops)")
+
+    # 2b. the single-fragment branch: one fragment covering the whole tour must
+    #     equal the tour length (regression for the m == 1 fix above)
+    for n in (8, 12):
+        inst = T.small_instance(n, "uniform", seed=400 + n)
+        tour = [int(v) for v in np.random.default_rng(n).permutation(n) + 1]
+        frags = [T.Fragment(tuple(tour))]
+        c1, o1, ori1, _ = exact_arrangement_dp(inst, frags)
+        chk(c1 == int(inst.tour_length(tour)),
+            f"n={n}: m=1 DP {c1} == tour length {int(inst.tour_length(tour))}")
+        chk(T.arrangement_is_valid(inst, frags, o1, ori1)[0], f"n={n}: m=1 arrangement valid")
 
     # 3. brute arrangement vs tourlib identity, m <= 6
     rng = np.random.default_rng(11)

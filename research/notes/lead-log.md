@@ -869,3 +869,25 @@ Surfaces corrected: `INDEX-ROUND7.md` row A3 (unverified → **validated**),
 §1/§5.1. The route remained under the 3-agent cap throughout: no LKH runs, no
 `unfreeze` cell, no `X7-A3-001`; the planted-localisation unit inside the selftest
 reports a **20/20** hit rate, which is a synthetic unit check and not a dev result.
+
+**Round-7 addendum — Prototype C part 3 (wrong-compression recovery) measured, and
+a Lead-instrument defect fixed.** The recovery cell (`tsp/routes/r7_a9/unfreeze_cell.py`,
+numbers in `tsp/runs/r7_a9/results/unfreeze_cell.{md,json}` and
+`unfreeze_cell_eil101.txt`) is now recorded in `E7-A3-001` "Part 3". Two results:
+
+1. **Where a wrong compression could exist, it does not.** A wrong freeze needs a
+   diverse *and* decent ensemble. u300/u500 converge to the same tour at 1 s, 2 s and
+   20 s (5/5 identical → consensus = whole tour, m = 1); u1k/c1k emit no tour at 1 s;
+   only eil101 has a diverse ensemble, and there the un-unfrozen compression already
+   returns the optimum.
+2. **Node-granular unfreezing and the exact coarse solver are mutually exclusive.**
+   `unfreeze` releases a fragment's interior, so one split costs `k − 2` fragments;
+   with m ≤ 16 the released mass is ≤ ~14 nodes. Measured: eil101 m0 = 12 →
+   `headtail` m = 96, `budget 0.01` m = 45 (every policy overshoots on the first
+   split); degenerate cells m = n. Design fix named: block-granular unfreezing with
+   a fragment-count budget, or a heuristic coarse solve afterwards — neither measured.
+
+Instrument defect found by building the cell: `reference.exact_arrangement_dp`'s
+`m == 1` branch indexed the matrix 1-based and dropped the closing edge. It never
+reached an accepted tour (the loop re-measures every expansion with `check_tour`),
+and a regression test is now in `reference.selftest` (0 failures with it).

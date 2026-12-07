@@ -92,3 +92,56 @@ sets (eil101 89 edges / m = 12 / frozen fraction 0.8617; u1k 1000 edges / m = 1 
 0.9985; symmetric difference 0). The numbers in this record were produced by the
 Lead's implementation before that fix and are unchanged; what changed is that a
 second independent implementation now agrees with them.
+
+## Part 3 — recovery from a *wrong* compression: unreachable on this dev set, and structurally incompatible with the exact solver
+
+The user's Prototype C asks for a mechanism that recovers when the compression is
+wrong. Route A3's `unfreeze` is that mechanism: it refines a fragment system by
+releasing a fragment's interior while keeping its two ports frozen, preserving the
+incumbent tour exactly and enlarging the class the coarse solver searches. Measured
+by the Lead (`tsp/routes/r7_a9/unfreeze_cell.py`):
+
+**Where a wrong compression could exist, it does not.** A wrong freeze needs an
+ensemble that is both *diverse* and *decent*. On the dev set there is no such cell:
+
+| instance | 1 s ensemble | 2 s incumbent | 20 s reference | consensus | m0 |
+|---|---|---|---:|---|---:|
+| u500 | 5 identical tours | same tour | 1 643 978 | 500/500 edges | **1** |
+| u300 | 5 identical tours | same tour | 1 313 614 | 300/300 edges | **1** |
+| u1k, c1k | *no tour at all* at 1 s | — | — | — | — |
+| eil101 | 5 tours, 3 distinct optima | 629 | 629 | 89/101 edges | 12 |
+
+**And where it is reachable, the recovery budget is the binding constraint.**
+`unfreeze` releases a fragment's *interior*, so splitting one `k`-node fragment
+costs `k − 2` additional fragments. With the exact DP capped at `m ≤ 16`
+(ALG7-A5-001), the released mass is at most ~14 nodes in total:
+
+| cell | m0 | `headtail` | `budget 0.01` | `budget 0.03` | `budget 0.10` |
+|---|---:|---|---|---|---|
+| eil101 | 12 | m = 96 | m = 45 | m = 45 | m = 45 |
+| u300 / u500 | 1 | m = n | m = n | m = n | m = n |
+
+Every policy overshoots the exact solver on the first split. The exhaustive
+regimes do not overlap: **node-granular unfreezing and exact coarse optimisation
+are mutually exclusive on any fragment larger than ~14 nodes.**
+
+**Consequences for the design.** (i) The "dynamic decompression" leg of AMSO needs
+*block-granular* unfreezing with a fragment-count budget (split a fragment into
+`b` sub-blocks, not into singletons), so that the pattern is "wide and shallow"
+instead of "narrow and deep"; (ii) or the post-unfreeze coarse solve must be
+heuristic (the `solve_relax` path), which forfeits the exactness that was the
+mechanism's only advantage. Both are testable; neither was measured here. On
+eil101 the un-unfrozen compression already returns the optimum (629), so no
+recovery gradient exists to measure on the one instance where the machinery fits.
+
+## Correction history (instrument)
+
+While building this cell the Lead found and fixed a defect in its *own* reference
+DP: `exact_arrangement_dp`'s `m == 1` branch indexed the distance matrix 1-based and
+dropped the closing edge, so it undercounted by exactly `d(tail, head)`. It is
+reachable only when a fragment system has one member — which the `cons` source does
+on a fully converged ensemble — and it never reached an accepted tour, because the
+loop re-measures every expansion with `harness.check_tour` before accepting it. A
+regression test (`n = 8, 12`, one fragment covering the whole tour: DP == tour
+length) was added to `reference.selftest`, which now reports 0 failures with that
+case included.
