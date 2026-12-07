@@ -44,9 +44,9 @@ recomputed from the tour.
 
 ## 2. Validation result
 
-47 of 48 validation cells pass.  The one non-pass is an intentional skip:
-original GA-EAX is O(n²) and has no time cutoff, so it is not run at
-n=2392.  (The 49th record in the JSON is the crossover probe, not a
+47 of the 48 validation cells pass and one is intentionally skipped
+(0 failures): original GA-EAX is O(n²) and has no time cutoff, so it is not
+run at n=2392.  (The 49th record in the JSON is the crossover probe, not a
 validation cell.)  Every solver reproduced every published optimum it was run
 on.
 

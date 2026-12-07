@@ -92,6 +92,7 @@ def main() -> int:
             gaps = [100.0 * (c - o["optimum"]) / o["optimum"] for c in good]
             rec[arm] = {
                 "seeds": len(costs),
+                "valid": len(good),
                 "dnf": dnf,
                 "success": sum(1 for c in good if c == o["optimum"]),
                 "median_gap_pct": round(statistics.median(gaps), 6) if gaps else None,

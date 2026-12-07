@@ -26,12 +26,13 @@ M1 and M2 are complete.
    that have a tour file.
 3. **The dataset's two families behave as designed**: at 10 s, LKH-3 multi is
    optimal on 96.2 % of `eax_*` cells but only 86.2 % of `lkh_*` cells;
-   EAX-restart is optimal on 49.2 % of `eax_*` and 100 % of `lkh_*`.
+   EAX-restart-85 is optimal on 39.2 % of `eax_*` and 100 % of `lkh_*`.
 4. **The common-failure core is small and precise**: at 10 s, 5 of 200
    instances are hard for both arms (`eax_70_101`, `eax_91_105`, `eax_22_90`,
-   `eax_55_91`, `eax_6_104`); at 1 s there are 36.  All 5 at 10 s are `eax_*`.
+   `eax_55_91`, `eax_6_104`); at 1 s there are 48 (43 `eax_*`, 5 `lkh_*`).
+   All 5 at 10 s are `eax_*`.
 5. **LKH's December-2026 EAX crossover is real but almost never fires**:
-   `CROSSOVER=EAX` executed in 113 of 3 000 `lkh3-gen` cells (3.8 %); the gain
+   `CROSSOVER=EAX` executed at least once in 113 of 3 000 `lkh3-gen` cells (3.8 %); the gain
    over single-run LKH-3 comes from restarts/merging (74.2 % → 91.2 % optimal
    at 10 s), not from crossover.  A dedicated probe triggered 30 crossover
    events, so the feature is executable, not merely parsed.
@@ -39,7 +40,8 @@ M1 and M2 are complete.
    subset.  The five 10 s co-hard instances are solved reliably by at least one
    arm at 60 s; what persists is *complementary* hardness:
    `lkh_13_89`, `lkh_19_97`, `lkh_44_95` (LKH 0/5, EAX 5/5) and
-   `eax_10_101`, `eax_11_109`, `eax_12_103`, `eax_70_101` (EAX 1/5, LKH 5/5).
+   `eax_10_101`, `eax_11_109`, `eax_12_103` (EAX 1/5, LKH 5/5), plus
+   partial `eax_70_101` (EAX 3/5, LKH 5/5).
    M3 should study these pairs, not a non-existent common core.
 
 ## 2. Artifacts
@@ -53,6 +55,8 @@ M1 and M2 are complete.
 | Classification 10 s / 1 s | [`routes/R8M2/classification_10s.md`](routes/R8M2/classification_10s.md), [`classification_1s.md`](routes/R8M2/classification_1s.md) |
 | Per-instance table | [`routes/R8M2/per_instance_10s.csv`](routes/R8M2/per_instance_10s.csv) |
 | Hard/easy lists | `routes/R8M2/hard_instances_{1s,10s}.txt`, `easy_instances_{1s,10s}.txt` |
+| Budget calibration | [`routes/R8M2/budget_calibration.md`](routes/R8M2/budget_calibration.md), [`budget_calibration_eax.md`](routes/R8M2/budget_calibration_eax.md) |
+| Independent audit + response | [`routes/R8AUD/REPORT.md`](routes/R8AUD/REPORT.md), [`LEAD_RESPONSE.md`](routes/R8AUD/LEAD_RESPONSE.md) |
 | Shared verified runner | `tsp/routes/r8_common/runner.py` |
 | Campaign / exact / classify | `tsp/routes/r8_m2/{campaign,exact_optima,classify}.py` |
 | Build recipe | `vendor/solvers/FETCH.md`, `vendor/solvers/build_all.sh`, `vendor/solvers/qsopt64/` |
@@ -75,28 +79,35 @@ the two reports.
 * **EAX input normalisation.**  Nagata's parser needs `KEY : VALUE`; the runner
   writes a normalised copy and leaves the dataset untouched.
 
-## 4. M2 classification (10 s, `lkh3-multi` vs `eax-restart`)
+## 4. M2 classification (10 s, `lkh3-multi` vs `eax-restart-85`)
 
 | category | count | composition |
 |---|---:|---|
-| both-easy | 107 | 82 `lkh_*`, 25 `eax_*` |
+| both-easy | 102 | 77 `lkh_*`, 25 `eax_*` |
 | LKH-hard / EAX-easy | 19 | 18 `lkh_*`, 1 `eax_*` |
-| EAX-hard / LKH-easy | 69 | 69 `eax_*` |
+| EAX-hard / LKH-easy | 74 | 74 `eax_*` |
 | both-hard | 5 | 5 `eax_*` |
 
-Paired at 10 s: LKH wins 244, ties 673, loses 83 over 1 000 seed cells.
-At 1 s: both-hard 41; LKH wins 295, ties 491, loses 214.
+Paired at 10 s: LKH wins 290, ties 633, loses 77 over 1 000 seed cells.
+At 1 s: both-hard 48; LKH wins 304, ties 486, loses 210.
 
 ## 5. What is *not* claimed
 
 * No mechanism for the five common failures is established yet.  M3 starts
-  from the five-instance core and the 36-instance 1 s reservoir.
+  from the five-instance core and the 48-instance 1 s reservoir.
 * No performance win over LKH or EAX is claimed by any new algorithm in this
   round; M5–M6 are future work.
 * The 60 s results on the 25-instance subset are reported in the M2 report but
   do not cover the full 200-instance library.
-* The host was shared (load ≈12) during the campaign; wall times are noisy.
+* The host was shared (load ≈12–30) during the campaign; wall times are noisy.
   Optimal rates and paired win/loss counts are the load-robust statistics.
+* **Budgets are symmetric at 85 % of nominal.**  LKH and `eax-restart-85`
+  both receive 8.5 s at a 10 s cell.  Calibration: giving LKH 100 % changed
+  3/100 cells for the better and 2 for the worse (median 0.00000 pp); giving
+  EAX 100 % improved 31/100 cells (mean +0.03075 pp).  The 85 % protocol is
+  therefore if anything conservative for EAX; `eax-restart` at 100 % is
+  reported as a sensitivity bound.  Artifacts:
+  `routes/R8M2/budget_calibration.md`, `budget_calibration_eax.md`.
 
 ## 6. Next
 

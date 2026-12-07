@@ -34,9 +34,10 @@ def main() -> int:
              f"Source: `{args.campaign.relative_to(ROOT)}` (deduplicated), "
              f"optima: `{OPTIMA.relative_to(ROOT)}`.", ""]
     lines += ["## By arm and budget", "",
-              "| arm | budget | cells | DNF | optimal | median gap % | p90 gap % | median wall s |",
-              "|---|---:|---:|---:|---:|---:|---:|---:|"]
-    for solver in ["lkh2", "lkh3", "lkh3-multi", "lkh3-gen", "eax-restart", "eax-orig"]:
+              "| arm | budget | cells | DNF/over | valid | optimal (all) | optimal (valid) | median gap % | p90 gap % | median wall s |",
+              "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
+    for solver in ["lkh2", "lkh3", "lkh3-multi", "lkh3-gen",
+                   "eax-restart-85", "eax-restart", "eax-orig"]:
         for b in [0.1, 1.0, 10.0, 60.0]:
             v = [r for r in rows if r["solver"] == solver and r["budget"] == b]
             if not v:
@@ -44,18 +45,21 @@ def main() -> int:
             good = [r for r in v if r.get("verified_cost")]
             gaps = [100 * (r["verified_cost"] - opt[r["instance"]]["optimum"]) / opt[r["instance"]]["optimum"]
                     for r in good]
-            optr = sum(1 for r in good if r["verified_cost"] == opt[r["instance"]]["optimum"]) / len(v)
+            n_opt = sum(1 for r in good if r["verified_cost"] == opt[r["instance"]]["optimum"])
+            optr_all = n_opt / len(v)
+            optr_valid = n_opt / len(good) if good else 0.0
             p90 = sorted(gaps)[min(len(gaps) - 1, int(0.9 * len(gaps)))] if gaps else None
             walls = [r["wall"] for r in v if r.get("wall")]
             lines.append(
-                f"| `{solver}` | {b:g} | {len(v)} | {len(v)-len(good)} | {optr:.3f} | "
+                f"| `{solver}` | {b:g} | {len(v)} | {len(v)-len(good)} | {len(good)} | "
+                f"{optr_all:.3f} | {optr_valid:.3f} | "
                 f"{statistics.median(gaps):.5f} | {p90:.3f} | {statistics.median(walls):.3f} |")
 
     lines += ["", "## By family at 10 s", "",
               "| family | arm | cells | optimal | median gap % | p90 gap % |",
               "|---|---|---:|---:|---:|---:|"]
     for fam in ["eax", "lkh"]:
-        for solver in ["lkh3-multi", "eax-restart"]:
+        for solver in ["lkh3-multi", "eax-restart-85"]:
             v = [r for r in rows if r["solver"] == solver and r["budget"] == 10.0
                  and r["instance"].startswith(fam + "_")]
             good = [r for r in v if r.get("verified_cost")]

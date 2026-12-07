@@ -1,34 +1,39 @@
 # M2 classification at 1 s
 
-LKH arm: `lkh3-multi`; EAX arm: `eax-restart`; 200 instances with a Concorde certificate.
+LKH arm: `lkh3-multi`; EAX arm: `eax-restart-85`; 200 instances with a Concorde certificate.
 
 An arm is **hard** on an instance when its success rate is at most 0.8 or its median gap exceeds 0.05% within the budget (DNF counts as failure).
 
 | category | count |
 |---|---:|
-| both-easy | 65 |
-| lkh-hard/eax-easy | 50 |
-| eax-hard/lkh-easy | 44 |
-| both-hard | 41 |
+| both-easy | 64 |
+| lkh-hard/eax-easy | 43 |
+| eax-hard/lkh-easy | 45 |
+| both-hard | 48 |
 
-Paired seed cells: LKH wins **295**, ties **491**, losses **214**; median signed gap (LKH−EAX) **0.000000%**.
+Paired seed cells: LKH wins **304**, ties **486**, losses **210**; median signed gap (LKH−EAX) **0.000000%**.
 
 ## Both-hard instances
 
 | instance | n | family | gen | LKH median gap % | LKH success | EAX median gap % | EAX success |
 |---|---:|---|---:|---:|---:|---:|---:|
+| lkh_13_89 | 189 | lkh | 89 | 0.320427 | 0/5 | 0.0 | 3/5 |
 | eax_6_104 | 204 | eax | 104 | 0.31985 | 0/5 | 0.31985 | 0/5 |
 | eax_70_101 | 201 | eax | 101 | 0.289206 | 0/5 | 0.289206 | 0/5 |
 | eax_91_105 | 205 | eax | 105 | 0.15586 | 0/5 | 0.155344 | 0/5 |
 | eax_2_103 | 203 | eax | 103 | 0.136471 | 2/5 | 0.136471 | 0/5 |
-| eax_44_91 | 191 | eax | 91 | 0.10325 | 0/5 | 0.119257 | 0/5 |
+| lkh_100_90 | 190 | lkh | 90 | 0.134086 | 0/5 | 0.0 | 3/5 |
+| lkh_77_98 | 198 | lkh | 98 | 0.130747 | 0/5 | 0.0 | 4/5 |
+| eax_44_91 | 191 | eax | 91 | 0.10325 | 0/5 | 0.125515 | 0/5 |
 | eax_22_90 | 190 | eax | 90 | 0.100541 | 1/5 | 0.100541 | 0/5 |
 | eax_94_67 | 167 | eax | 67 | 0.086895 | 2/5 | 0.11181 | 0/5 |
-| eax_84_85 | 185 | eax | 85 | 0.077639 | 0/5 | 0.076896 | 1/5 |
+| lkh_40_109 | 209 | lkh | 109 | 0.083981 | 0/5 | 0.0 | 4/5 |
+| eax_84_85 | 185 | eax | 85 | 0.077639 | 0/5 | 0.076896 | 0/5 |
 | eax_40_86 | 186 | eax | 86 | 0.063078 | 2/5 | 0.063078 | 0/5 |
 | eax_55_91 | 191 | eax | 91 | 0.058088 | 0/5 | 0.058088 | 0/5 |
 | eax_95_90 | 190 | eax | 90 | 0.038172 | 2/5 | 0.038172 | 1/5 |
-| eax_75_90 | 190 | eax | 90 | 0.009178 | 2/5 | 0.009178 | 2/5 |
+| eax_5_86 | 186 | eax | 86 | 0.009274 | 2/5 | 0.0 | 4/5 |
+| eax_75_90 | 190 | eax | 90 | 0.009178 | 2/5 | 0.009178 | 1/5 |
 | eax_18_95 | 195 | eax | 95 | 0.004021 | 1/5 | 0.008041 | 2/5 |
 | eax_69_75 | 175 | eax | 75 | 0.0 | 4/5 | 0.368653 | 0/5 |
 | eax_68_107 | 207 | eax | 107 | 0.0 | 4/5 | 0.262844 | 0/5 |
@@ -45,9 +50,9 @@ Paired seed cells: LKH wins **295**, ties **491**, losses **214**; median signed
 | eax_42_117 | 217 | eax | 117 | 0.0 | 3/5 | 0.102208 | 1/5 |
 | eax_72_95 | 195 | eax | 95 | 0.0 | 4/5 | 0.092914 | 1/5 |
 | eax_17_95 | 195 | eax | 95 | 0.0 | 4/5 | 0.092057 | 0/5 |
+| eax_20_92 | 192 | eax | 92 | 0.0 | 3/5 | 0.089493 | 0/5 |
 | eax_35_115 | 215 | eax | 115 | 0.0 | 4/5 | 0.081421 | 0/5 |
 | eax_50_80 | 180 | eax | 80 | 0.0 | 4/5 | 0.077752 | 1/5 |
-| eax_20_92 | 192 | eax | 92 | 0.0 | 3/5 | 0.076766 | 0/5 |
 | eax_89_95 | 194 | eax | 95 | 0.0 | 4/5 | 0.062684 | 0/5 |
 | eax_82_83 | 182 | eax | 83 | 0.0 | 4/5 | 0.056542 | 0/5 |
 | eax_64_97 | 197 | eax | 97 | 0.0 | 2/5 | 0.051381 | 0/5 |
@@ -56,5 +61,7 @@ Paired seed cells: LKH wins **295**, ties **491**, losses **214**; median signed
 | eax_66_116 | 216 | eax | 116 | 0.0 | 4/5 | 0.041566 | 0/5 |
 | eax_65_80 | 180 | eax | 80 | 0.0 | 4/5 | 0.036304 | 0/5 |
 | eax_23_109 | 209 | eax | 109 | 0.0 | 4/5 | 0.022803 | 2/5 |
-| eax_49_103 | 203 | eax | 103 | 0.0 | 4/5 | 0.011543 | 1/5 |
-| eax_39_95 | 195 | eax | 95 | 0.0 | 4/5 | 0.011161 | 0/5 |
+| eax_39_95 | 195 | eax | 95 | 0.0 | 4/5 | 0.01972 | 0/5 |
+| eax_49_103 | 203 | eax | 103 | 0.0 | 4/5 | 0.011543 | 0/5 |
+| eax_80_100 | 200 | eax | 100 | 0.0 | 4/5 | 0.0 | 4/5 |
+| lkh_43_112 | 212 | lkh | 112 | 0.0 | 4/5 | 0.0 | 4/5 |

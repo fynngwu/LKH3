@@ -48,8 +48,10 @@ SOLVERS = {
     "lkh3": LKH3,
     "lkh3-gen": LKH3,
     "lkh3-multi": LKH3,
+    "lkh3-full": LKH3,
     "eax-orig": EAX_ORIG,
     "eax-restart": EAX_RESTART,
+    "eax-restart-85": EAX_RESTART,
     "concorde": CONCORDE,
 }
 
@@ -218,7 +220,8 @@ def _accept(cell: Cell, tour_path: Path, inst, start_wall: float,
 
 def run_lkh(inst_path: Path, budget: float, seed: int, solver: str,
             outdir: Path, core: int | None = None,
-            genetic: bool = False, runs: int | None = None) -> Cell:
+            genetic: bool = False, runs: int | None = None,
+            fraction: float = 0.85, timeout_extra: float = 0.5) -> Cell:
     inst = parse_tsplib(inst_path)
     d = _cell_dir(outdir, solver, inst.name, budget, seed)
     tour = d / "tour.tsp"
@@ -229,7 +232,7 @@ def run_lkh(inst_path: Path, budget: float, seed: int, solver: str,
     # GetTime() in LKH is CPU time (user+sys), while the campaign budget is
     # wall time.  On a shared host CPU/wall can be ~0.9, so stop at 85% of the
     # wall budget and let the process return, write its tour, and exit.
-    search_budget = max(0.01, 0.85 * budget)
+    search_budget = max(0.01, fraction * budget)
     params = {
         "PROBLEM_FILE": str(inst_path.resolve()),
         "TOUR_FILE": str(tour.resolve()),
@@ -245,7 +248,7 @@ def run_lkh(inst_path: Path, budget: float, seed: int, solver: str,
     par.write_text("\n".join(f"{k} = {v}" for k, v in params.items()) + "\n")
     cmd = [str(SOLVERS[solver]), str(par)]
     t0 = time.time()
-    rc, wall = _spawn(cmd, d / "solver.log", budget + 0.5, core=core)
+    rc, wall = _spawn(cmd, d / "solver.log", budget + timeout_extra, core=core)
     cell = Cell(solver=solver, instance=inst.name, n=inst.n, budget=budget,
                 seed=seed, wall=wall, log_path=str(d / "solver.log"))
     log = (d / "solver.log").read_text(errors="replace")
@@ -259,7 +262,7 @@ def run_lkh(inst_path: Path, budget: float, seed: int, solver: str,
         "population_lines": log.count("Population:"),
         "params": params,
     })
-    _accept(cell, tour, inst, t0, t0 + budget + 0.15)
+    _accept(cell, tour, inst, t0, t0 + budget + timeout_extra - 0.35)
     if cell.status == "no_tour" and rc == -signal.SIGKILL:
         cell.status = "killed_no_tour"
     return cell
@@ -267,15 +270,17 @@ def run_lkh(inst_path: Path, budget: float, seed: int, solver: str,
 
 def run_eax_restart(inst_path: Path, budget: float, seed: int,
                     outdir: Path, core: int | None = None,
-                    pop: int = 100, offspring: int = 30) -> Cell:
+                    pop: int = 100, offspring: int = 30,
+                    fraction: float = 1.0) -> Cell:
     inst = parse_tsplib(inst_path)
     d = _cell_dir(outdir, "eax-restart", inst.name, budget, seed)
     local = normalize_for_eax(inst_path, d / "instance.tsp")
-    tmax = max(1, int(math.ceil(budget)))
+    wall_budget = max(0.1, fraction * budget)
+    tmax = max(1, int(math.ceil(wall_budget)))
     cmd = [str(EAX_RESTART), str(local.resolve()), str(pop), str(offspring),
            "-1", str(tmax), str(seed)]
     t0 = time.time()
-    rc, wall = _spawn(cmd, d / "solver.log", budget, core=core, cwd=d)
+    rc, wall = _spawn(cmd, d / "solver.log", wall_budget, core=core, cwd=d)
     log = (d / "solver.log").read_text(errors="replace")
     # The restart binary prints the best tour on termination.  Write it to a
     # file so the same verifier is used for every solver.
@@ -313,7 +318,7 @@ def run_eax_restart(inst_path: Path, budget: float, seed: int,
         cell.reported = int(m.group(1))
     cell.extra.update({"returncode": rc, "pop": pop, "offspring": offspring,
                        "tmax": tmax})
-    _accept(cell, tour_path, inst, t0, t0 + budget + 0.15)
+    _accept(cell, tour_path, inst, t0, t0 + wall_budget + 0.15)
     if cell.status == "no_tour" and rc == -signal.SIGKILL:
         cell.status = "killed_no_tour"
     return cell
@@ -373,6 +378,8 @@ RUNNERS = {
                                                 runs=10000),
     "eax-orig": run_eax_original,
     "eax-restart": run_eax_restart,
+    "eax-restart-85": lambda p, b, s, o, c: run_eax_restart(p, b, s, o, core=c,
+                                                            fraction=0.85),
     "concorde": run_concorde,
 }
 
