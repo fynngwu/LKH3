@@ -19,6 +19,14 @@ wrong start orientation; reconstructing from another run's parent table). The sa
 class of defect appeared in the Lead's independent implementation and was caught
 by the same assertion — which is why the assertion is in the record.
 
+**Final state of the route's selftest (after its last edit, same day): 15 failures
+of 30 systems, all of the form `bruteforce arrangement costs X != claimed Y` with
+`Y < X`** (6 954 800 arrangements enumerated by brute force). The DP therefore
+*under-estimates* the optimum — it is unsound, not only inconsistent — so it must
+not be reused for any decision, including as a heuristic, until its selftest is
+green. The likely cause (start-orientation seeding vs. closure indexing) is written
+up in `ALG7-A5-001` "Instrument status".
+
 ## What was measured instead
 
 `tsp/routes/r7_common/reference.py::exact_arrangement_dp` (Lead-owned,

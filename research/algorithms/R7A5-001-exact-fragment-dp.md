@@ -85,11 +85,42 @@ Regenerate: `taskset -c 19 .venv/bin/python -m tsp.routes.r7_a9.dp_ceiling`
 
 ## Instrument status
 
-Route A5's `tsp/routes/r7_a5/segdp.py` **fails its own independent check**
-(`dp=693904 expanded=759899`) and is therefore not the instrument behind any
-number in this round. Its selftest, however, is what forced the two traps above
-into the open, and the Lead's implementation is validated against brute force.
-The route reported no numbers, per ROUND7_CHARTER §9.
+Route A5's `tsp/routes/r7_a5/segdp.py` **fails its own independent check** and is
+therefore not the instrument behind any number in this round.
+
+The final measured state of that selftest (2026-12-07, after the route's last
+edit; command and output below) is sharper than the first failure mode and worse:
+
+```
+FAIL: sys27 r7_uniform_40_s11 m=6: bruteforce arrangement costs 2211075 != claimed 2113764
+FAIL: sys28 r7_clustered_37_s12 m=7: bruteforce arrangement costs 1148533 != claimed 898489
+FAIL: sys29 r7_uniform_12_s13 m=8: bruteforce arrangement costs 711209 != claimed 478987
+selftest: 30 exact-vs-bruteforce systems compared (6954800 arrangements enumerated),
+          30 cross-checked against reference.exact_arrangement_dp,
+          60 relaxation lower-bound cells, 15 failure(s)
+```
+```
+OMP_NUM_THREADS=1 taskset -c 21 .venv/bin/python -m tsp.routes.r7_a5.segdp --selftest
+exit 1, 15 failure(s) of 30 systems
+```
+
+The direction matters: `claimed < brute force` in every reported failure, i.e. the
+DP **under-estimates the true optimum** — it is *unsound*, not merely inconsistent
+with its own reconstruction (the earlier `dp=693904 expanded=759899` signature).
+An under-estimate cannot come from a wrong parent walk alone; it means the
+transition set admits something infeasible. The candidate in the code is the
+start-fragment seeding (`dp[1 << start, 2*start] = 0` seeds one orientation cell
+while the closure term `close = C[:, :, start, 0]` and the `open_cost` self-loop ban
+`open_cost[r, 2*i:2*i+2] = FAR` are both indexed on the flat `2*i + o` cell axis):
+a path can close against a start orientation it did not use, which should be
+prevented rather than merely not-witnessed. The Lead's implementation avoids this
+by running the DP once per start orientation and closing against that orientation
+(ALG7-A5-001, derivation).
+
+Its selftest is also what forced the two traps above into the open, and it is the
+reason the round ever had a brute-force arrangement oracle at all. The route
+reported no numbers, per ROUND7_CHARTER §9; the fix is a few lines in the seeding
+and closure, listed as item 3 in `research/routes/R7A9/HANDOFF.md`.
 
 ## Scope
 

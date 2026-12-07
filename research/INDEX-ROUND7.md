@@ -54,7 +54,7 @@ is recorded honestly rather than dressed up:
 | A2 | stopped by the cap | `multiscale.py` (selftest **failing**: its own 2-opt check) | **no** |
 | A3 | instrument unverified | `consensus.py` (selftest did not finish) | Lead census only, `E7-A3-001` |
 | A4 | died at startup | `recombine.py` (no selftest entry point) | **no** |
-| A5 | instrument failed its own check | `segdp.py` (`dp ≠ expansion`) | Lead DP instead, `ALG7-A5-001`, `E7-A5-001` |
+| A5 | instrument **unsound** | `segdp.py` (final selftest: 15/30 systems, DP under-estimates the brute-force optimum by up to 33 %) | Lead DP instead, `ALG7-A5-001`, `E7-A5-001` |
 | A6 | stopped by the cap | `separators.py` (Held-Karp reconstruction raises; separator search partially cross-checked) | **no** |
 | A7 | instrument unsound | `nogood.py` (`extmin` disagrees with a permutation oracle; `propagate` raises) | **no** |
 | A8 | tool built, one labelled FAIL | `scope.py` (45 pass / 1 power-property FAIL), no mechanism×class table (too few cells) | **no** |

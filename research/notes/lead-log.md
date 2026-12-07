@@ -802,3 +802,15 @@ exists because A10 never launched.
 per-arm table was right and the sentence was wrong. Corrected to **0 W / 51 T /
 2 L / 11 DNF over 64 arm cells**, both losses on c1k B=5 seed 1. Correction
 history appended to the record; verdict unchanged.
+
+**Round-7 addendum — A5's instrument is unsound, not merely inconsistent.** Its
+final selftest (after the route's last edit) reports **15 failures of 30 systems**,
+all `bruteforce costs X != claimed Y` with **Y < X** (6 954 800 arrangements
+enumerated). An under-estimate cannot be a parent-walk defect: the transition set
+admits something infeasible. The likely cause — start-orientation seeding indexed
+on the flat `2*i+o` axis versus the closure term `C[:,:,start,0]` and the
+`open_cost` self-loop ban — is written up in `ALG7-A5-001` "Instrument status".
+Consequence for the round: none (no number was ever taken from it; the Lead's
+independently validated DP carries `E7-A5-001`). Consequence for the next block:
+`segdp.py` must not be reused, even as a heuristic, until its selftest is green;
+the fix is a few lines in the seeding and closure.
