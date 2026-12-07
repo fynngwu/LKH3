@@ -714,3 +714,85 @@ library; ideal gap **195.9 ppm** against a leading-pair seed floor of **987–2 
 ppm** (ratio 0.07–0.20). The conclusion — selection is below the noise floor and
 cannot be validated with the current library — is unchanged and stronger.
 Addendum recorded in `research/transfer/PORTFOLIO_ROUND6.md` §8.
+
+---
+
+## Round 7 — Phase 2 opens: AMSO prototypes A–D (2026-12-07)
+
+**Pushed hash:** `5babb89` (`git ls-remote origin master` verified against
+`git rev-parse HEAD`). Base `b1b3a28`. Phase report
+`reports/round7-phase-report.md`; index `research/INDEX-ROUND7.md`.
+
+**What was asked.** The user's Phase-2 brief: build AMSO — compress stable local
+structure into ported path fragments, solve the coarse problem with mature exact
+methods, expand, refine — as ten parallel routes (A1–A10) with four prototypes
+(A reversible compression, B exact fragment order+orientation DP, C multi-solution
+consensus, D the full loop, standalone and LKH-hybrid), and produce code,
+reproducible experiments and conclusions.
+
+**What was delivered.** The three prototypes that make the hypothesis falsifiable
+plus the loop, seven records, and one clean mechanism-level outcome:
+
+* `D7-A1-001` — fragment system with ports and the exactness identity (★):
+  `c(expand(π,o)) = Σ int(F_i) + Σ conn`. Two corollaries: the fragment class of a
+  tour always contains that tour; the only losses are the supernode relaxation
+  (measured gap 0 on the incumbent's own order) and heuristics above the DP ceiling.
+* `E7-A1-001` — compression accounting: frozen length 0.71→0.98, arrangement space
+  smaller by 414–8462 bits, 15 cells.
+* `ALG7-A5-001` — exact subset DP over (mask, last fragment, last orientation),
+  validated against *all* `(m−1)!2^m` arrangements; cost model at n=1000: m=8
+  14 ms, m=10 92 ms, m=12 559 ms, m=16 ~33 s.
+* `E7-A5-001` — **the decisive result**: on five converged LKH tours, three
+  fragment sources (`inc`, `rand`, `disp`), `m ∈ {4,8,12}`, the exact optimum of
+  the fragment class equals the incumbent in **45/45 cells** (0 ppm). Positive
+  control: after a double-bridge damage, cutting at the `k` longest edges and
+  solving exactly recovers **1.000** of the damage in 15/15 cells at k=8, so the
+  zeros are a property of the class, not of a broken instrument.
+* `E7-A3-001` — a K=5 consensus is degenerate exactly where it is affordable:
+  at 10 s the five seeds return the *identical* tour on u1k/c1k/pr1002 (m=1, no
+  freedom); at 2 s on u1k the consensus has m=57 fragments (past the DP ceiling)
+  and costs K×B to build, i.e. it needs a 5× speedup to break even; at 1 s on
+  n=1000 LKH emits no tour at all.
+* `ALG7-A9-001` + `E7-A9-001` — the loop, end-to-end budget accounting, 80 dev
+  cells: **0 wins, 53 ties/DNF, 1 loss** (+30.2 ppm on one cell). The `cons` arm
+  DNFs 11/16 because the ensemble is paid for inside the budget it is meant to save.
+
+**The scientific conclusion.** Compression is exact and therefore inert as a
+*re-optimiser*: it cannot add information the incumbent lacks, and LKH's 5-opt
+local optimality already dominates block reordering at every size the exact DP can
+afford. That is the same mechanism as R2's 0 ppm and E5-A5-001's 0/17, now stated
+as a theorem-shaped corollary and measured at n up to 1002 with exact optimality
+rather than heuristics. The mechanism's live form is as a **repair operator** (the
+positive control: 1.000 recovery of a 3–16 % damage at 14 ms), which the next block
+should measure against LKH's own kick+local-search.
+
+**Route honesty / capacity.** The user capped live subagents at **3** mid-round.
+Of ten briefed routes, four produced quotable numbers (A1, A5-by-Lead-DP,
+A3-by-Lead-census, A9) and six produced none: A2 (2-opt check fails), A3
+(selftest did not finish), A4 (died at the context limit, no selftest entry point),
+A5 (its DP reports a value its reconstruction does not achieve — instrument
+failed), A6 (Held–Karp walk raises), A7 (`extmin` unsound vs a permutation oracle),
+A8 (tool green except one power property, but no mechanism×class table possible
+with 3 instances), A10 (never launched). Each is documented in `INDEX-ROUND7.md` §4
+and in the route's own REPORT/HANDOFF. This is the round's main weakness and it is
+capacity, not science: the three routes that finished are the three whose answers
+the round needed.
+
+**Instrument lessons worth carrying.** (1) A DP whose value is checked only against
+its own arithmetic is not checked: two independent implementations each reported a
+value their reconstruction did not achieve (closure against the wrong start
+orientation; walking another run's parent table). Every DP here now asserts
+`value == identity == expansion`. (2) A mechanism that returns zero everywhere must
+be shown to return nonzero when an improvement provably exists; the double-bridge
+positive control is that instrument and should be standard for any future
+"compression" or "repair" claim. (3) The dev set is too easy for this question:
+u500 and c1k converge inside 3–7 s, so most equal-budget cells are two LKH runs
+tying. A discriminating test needs n ≈ 5 000–20 000 at 2–5 s, which the host's
+1–3 GB of free RAM did not allow.
+
+**Protocol compliance.** Dev split only; frozen test untouched; no BKS or reference
+tour entered any solver or any fragmentation decision; single core; seeds and
+budgets recorded; every tour in every table passes `harness.check_tour`; primary
+metric `cost_at_budget` reconstructed from each arm's own timestamped trace, with
+both arms under the same grace. No record promoted to reviewed; no `AUD-V-7-*`
+exists because A10 never launched.
