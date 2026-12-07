@@ -68,7 +68,11 @@ three whose answers the round needed, and they are the three that delivered.
 
 ## 5. Verification status
 
-* `tourlib --selftest`: 35/35. `reference --selftest`: 0 failures.
+* `tourlib --selftest`: 35/35.
+* `reference --selftest`: 0 failures, including a regression test for the `m = 1`
+  branch (found and fixed while building the Prototype-C recovery cell: it indexed
+  the matrix 1-based and dropped the closing edge; it never reached an accepted
+  tour, because every expansion is re-measured with `check_tour`).
 * `compress --selftest`: 0 failures (one defect fixed: the `m = 1` branch).
 * `amso --selftest`: 0 failures (14 checks, including the identity arm = 0 ppm).
 * `r7_a3.consensus --selftest`: 0 failures (last edit of the round; seven defects
