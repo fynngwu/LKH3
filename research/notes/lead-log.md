@@ -754,7 +754,7 @@ plus the loop, seven records, and one clean mechanism-level outcome:
   and costs K×B to build, i.e. it needs a 5× speedup to break even; at 1 s on
   n=1000 LKH emits no tour at all.
 * `ALG7-A9-001` + `E7-A9-001` — the loop, end-to-end budget accounting, 80 dev
-  cells: **0 wins, 53 ties/DNF, 1 loss** (+30.2 ppm on one cell). The `cons` arm
+  arms: **0 wins, 51 ties, 2 losses, 11 DNF** (both losses on one cell, +30.2 ppm). The `cons` arm
   DNFs 11/16 because the ensemble is paid for inside the budget it is meant to save.
 
 **The scientific conclusion.** Compression is exact and therefore inert as a

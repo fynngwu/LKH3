@@ -21,8 +21,8 @@ not. Measured: **0 ppm in 45/45 exact-DP ceiling cells** (E7-A5-001), with a
 positive control that recovers 1.000 of a deliberate 3–16 % damage once the cut
 points align.
 
-At equal end-to-end budget the loop therefore cannot win: **0 wins, 53 ties/DNF,
-1 loss in 80 cells** (E7-A9-001), and the consensus arm DNFs 11/16 because the
+At equal end-to-end budget the loop therefore cannot win: **0 wins, 51 ties,
+2 losses, 11 DNF in 64 arm cells** (E7-A9-001), and the consensus arm DNFs 11/16 because the
 ensemble must be paid for inside the budget it is meant to save (E7-A3-001).
 
 ## 2. What is new and load-bearing
@@ -39,7 +39,7 @@ ensemble must be paid for inside the budget it is meant to save (E7-A3-001).
 ## 3. The two numbers that decide the round
 
 1. **0 ppm in 45/45** ceiling cells — the class is empty, not the solver weak.
-2. **0 wins in 80** equal-budget cells — and the ties are structural (the warm-up
+2. **0 wins in 64** arm cells (51 ties, 2 losses, 11 DNF) — and the ties are structural (the warm-up
    *is* LKH), so the honest reading is that the mechanism adds nothing yet.
 
 ## 4. What was *not* delivered, and why

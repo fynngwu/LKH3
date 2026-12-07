@@ -1,4 +1,4 @@
-# E7-A9-001 — AMSO at equal end-to-end budget: 0 wins, 53 ties/DNFs, 1 loss against LKH
+# E7-A9-001 — AMSO at equal end-to-end budget: 0 wins, 51 ties, 2 losses, 11 DNF against LKH
 
 - **Type:** Empirical Finding
 - **Route:** R7A9
@@ -25,11 +25,15 @@ single core; primary metric `cost_at_budget`.
 | `amso_disp` | 16 | +1.9 | +0.0 | 0.0 | +30.2 | 0 | 1 | 15 | 0 | 1.000 |
 | `amso_cons` | 16 | — | — | — | — | 0 | 0 | 5 | **11** | — |
 
-**There is no cell in which AMSO beats LKH.** The ties are structural: the warm-up
-stage is LKH at `warm_share·B`, the DP stage provably cannot improve a converged
-tour (E7-A5-001), and the polish stage returns LKH to the same tour. The single
-loss (c1k, B=5, seed 1: 1 125 430 vs 1 125 396, +30.2 ppm) is the warm-up share
-being spent on a tour that LKH would have improved further with the full budget.
+Tally over the 64 arm cells: **0 wins, 51 ties, 2 losses, 11 DNF** (16 baseline
+cells are the reference). **There is no cell in which AMSO beats LKH.** The ties
+are structural: the warm-up stage is LKH at `warm_share·B`, the DP stage provably
+cannot improve a converged tour (E7-A5-001), and the polish stage returns LKH to
+the same tour. Both losses are the same cell (c1k, B=5, seed 1: 1 125 430 vs
+1 125 396, +30.2 ppm, `inc` and `disp` arms) and have the same cause: the warm-up
+share is spent on a tour that LKH would have improved further with the full budget.
+`rand` tied on that cell only because its DP stage happened to return the warm-up
+tour unchanged.
 
 The `cons` arm is the informative one: it spends `K-1` short LKH runs *inside* the
 budget before any compression exists, and DNFs in **11 of 16** cells — it never
@@ -73,3 +77,13 @@ cell it cannot pair.
   1–3 GB of free RAM did not allow in this round.
 * One budget pair, two seeds, one `m`; no `min_frac < 1.0` consensus arm; no
   multi-core comparison. The frozen test split was not touched.
+
+## Correction history
+
+2026-12-07, immediately after the first push (`5babb89`): the summary sentence read
+"0 wins, 53 ties/DNF, 1 loss". The per-arm table in this record was correct; the
+sentence was not. Recount from `tsp/runs/r7_a9/results/main.csv` (the command
+`analyze.py` runs) gives **0 wins, 51 ties, 2 losses, 11 DNF over 64 arm cells**,
+both losses being c1k / B=5 / seed 1 (`inc` and `disp`). The verdict is unchanged;
+the corrected sentence is quoted in `INDEX-ROUND7.md`, the phase report and the
+lead-log of commit `fe0d7b4`+.

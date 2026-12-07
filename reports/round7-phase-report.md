@@ -24,7 +24,7 @@ mechanism-level result:
 | prototypes built and running | 3 of 4 as code (A, B, D), C as a census instrument |
 | exact-DP ceiling cells (converged tours, 3 fragment sources) | **45** — gain **0 ppm in every one** |
 | positive-control cells (deliberate damage, breakpoint-aligned cuts) | 45 — recovery **1.000 in 42**, 0.664/0.708/0.000 in 3 explained misses |
-| equal-budget cells (4 instances × 2 budgets × 2 seeds × 5 arms) | **80** — 0 wins, 53 ties/DNF, 1 loss vs LKH |
+| equal-budget cells (4 instances × 2 budgets × 2 seeds; 16 baseline + 64 arm cells) | **64 arm cells** — 0 wins, 51 ties, 2 losses, 11 DNF vs LKH |
 | records minted | 7 (`D7-A1-001`, `E7-A1-001`, `ALG7-A5-001`, `E7-A5-001`, `E7-A3-001`, `ALG7-A9-001`, `E7-A9-001`) |
 | routes with quotable numbers | 4 of 10 (A1, A5, A3-by-census, A9) |
 
@@ -40,8 +40,8 @@ force) on five converged LKH tours, and **none of the 45 fragment systems admits
 cheaper tour**. The reason is not the solver: LKH's 5-opt local optimality already
 dominates block reordering at this granularity, which is also why `E5-A5-001` and
 R2 measured zero. The loop therefore reduces to "LKH with a budget split" and ties,
-except where the split costs something (one cell, +30 ppm) or where an ensemble
-must be paid for first (the `cons` arm, DNF in 11/16 cells).
+except where the split costs something (both losses on one cell, +30 ppm) or where
+an ensemble must be paid for first (the `cons` arm, DNF in 11/16 cells).
 
 **What would change the verdict** is not a better coarse solver but a fragment
 source that looks outside the incumbent, in a regime where the incumbent is far
