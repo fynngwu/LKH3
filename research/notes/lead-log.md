@@ -838,3 +838,34 @@ faster drop-in for the reference DP inside the AMSO loop. `INDEX-ROUND7.md` row 
 was changed from "instrument unsound" to "instrument unvalidated (selftest red,
 arithmetic cross-checked green)"; row A7 was softened from "instrument unsound" to
 "instrument unvalidated" for the same reason (the Lead verified neither).
+
+**Round-7 addendum — A3's instrument came back green, and the census is reproduced.**
+After the table was closed, route A3 fixed seven defects in
+`tsp/routes/r7_a3/consensus.py` (the hang was a loop over isolated vertices in
+`_chains`; also chain-walk endpoint handling, cycle closure, `set.intersection` on a
+`frozenset`, `coverage`'s closing-edge charge, the reversal edge count — **4**
+undirected occurrences, verified exhaustively over all start/length pairs rather
+than assumed to be 2 — and a brute-force path enumerator that omitted length-1
+paths and double-counted directions). Its selftest now reports **0 failures**
+(verified by the Lead).
+
+Lead cross-check against the independent implementation used for `E7-A3-001`
+(`amso.cut_frozen_from_tours`), on both census cells:
+
+| cell | A3 frozen edges | A3 m | A3 frozen frac | Lead frozen edges | Lead m | Lead frac | symmetric difference |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| eil101, K=5, 10 s | 89 | 12 | 0.8617 | 89 | 12 | 0.8617 | **0** |
+| u1k, K=5, 10 s | 999 | 1 | 0.9985 | 999 | 1 | 0.9985 | **0** |
+
+So the census in `E7-A3-001` is now triangulated: two independent implementations
+agree on the frozen subgraph, the fragment count and the frozen fraction, on the
+diverse cell and on the degenerate one. The numbers themselves are unchanged (they
+were produced before the fix); what changed is their status from "one
+implementation" to "two".
+
+Surfaces corrected: `INDEX-ROUND7.md` row A3 (unverified → **validated**),
+`R7A3/REPORT.md` (the "unverified source" bullet and its stale "Next block" text),
+`E7-A3-001` owner line plus a `Correction history` block, and the phase report
+§1/§5.1. The route remained under the 3-agent cap throughout: no LKH runs, no
+`unfreeze` cell, no `X7-A3-001`; the planted-localisation unit inside the selftest
+reports a **20/20** hit rate, which is a synthetic unit check and not a dev result.

@@ -28,9 +28,17 @@ OMP_NUM_THREADS=1 taskset -c 20 .venv/bin/python -m tsp.routes.r7_a9.consensus_c
 ```
 
 ## Next block
-* `tsp/routes/r7_a3/consensus.py` (~1000 lines) was written but never validated
-  end-to-end; its `--selftest` did not finish in two minutes. Treat it as
-  unverified source, not as an instrument.
+* `tsp/routes/r7_a3/consensus.py` now **passes its selftest (0 failures)** after
+  seven defects were fixed at the end of the round (the hang was a loop over
+  isolated vertices in `_chains`; also: chain-walk endpoint handling, cycle
+  closure, `set.intersection` on a `frozenset`, `coverage`'s closing-edge charge,
+  the reversal edge count — 4, verified exhaustively, not 2 — and a brute-force
+  path enumerator that omitted length-1 paths and double-counted directions).
+  **Cross-check (Lead):** on both census cells the module reproduces the Lead's
+  independent frozen-edge set **exactly** — eil101 89 edges, m = 12, frozen
+  fraction 0.8617; u1k 1000 edges, m = 1, 0.9985; symmetric difference 0 in both.
+  The census numbers below are still the Lead's (produced before the fix); the
+  module is now the instrument that should regenerate them.
 * The interesting untested cell is a *multimodal* landscape at a moderate budget
   (n ≈ 5000, B ≈ 2 s), where an ensemble is diverse **and** cheap enough that
   K = 5 seeds is affordable. The host's memory did not allow it this round.

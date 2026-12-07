@@ -52,7 +52,7 @@ is recorded honestly rather than dressed up:
 |---|---|---|---|
 | A1 | complete (Lead-completed the records) | `compress.py`, green selftest | yes, `E7-A1-001` |
 | A2 | stopped by the cap | `multiscale.py` (selftest **failing**: its own 2-opt check) | **no** |
-| A3 | instrument unverified | `consensus.py` (selftest did not finish) | Lead census only, `E7-A3-001` |
+| A3 | instrument **validated** at the end of the round | `consensus.py` (selftest 0 failures; reproduces the Lead's frozen-edge set exactly on both census cells) | census is the Lead's, `E7-A3-001`; module ready to regenerate it |
 | A4 | died at startup | `recombine.py` (no selftest entry point) | **no** |
 | A5 | instrument **unvalidated** (selftest red, arithmetic cross-checked green) | `segdp.py` (15/30 systems fail its own check; `solve_exact` agrees with the reference DP on **23/23** Lead systems, so the defect is the `orient` convention at the `tourlib` boundary, not the DP) | Lead DP instead, `ALG7-A5-001`, `E7-A5-001` |
 | A6 | stopped by the cap | `separators.py` (Held-Karp reconstruction raises; separator search partially cross-checked) | **no** |
@@ -71,6 +71,9 @@ three whose answers the round needed, and they are the three that delivered.
 * `tourlib --selftest`: 35/35. `reference --selftest`: 0 failures.
 * `compress --selftest`: 0 failures (one defect fixed: the `m = 1` branch).
 * `amso --selftest`: 0 failures (14 checks, including the identity arm = 0 ppm).
+* `r7_a3.consensus --selftest`: 0 failures (last edit of the round; seven defects
+  fixed, one of them measured rather than assumed — a reversal changes **4**
+  undirected occurrences, verified over all start/length pairs).
 * Every tour in every table passes `harness.check_tour` (permutation + length
   recomputed by the harness, not by the route).
 * No record is promoted to reviewed. `A10` did not run, so no `AUD-V-7-*` exists;

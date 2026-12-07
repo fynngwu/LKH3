@@ -26,7 +26,7 @@ mechanism-level result:
 | positive-control cells (deliberate damage, breakpoint-aligned cuts) | 45 — recovery **1.000 in 42**, 0.664/0.708/0.000 in 3 explained misses |
 | equal-budget cells (4 instances × 2 budgets × 2 seeds; 16 baseline + 64 arm cells) | **64 arm cells** — 0 wins, 51 ties, 2 losses, 11 DNF vs LKH |
 | records minted | 7 (`D7-A1-001`, `E7-A1-001`, `ALG7-A5-001`, `E7-A5-001`, `E7-A3-001`, `ALG7-A9-001`, `E7-A9-001`) |
-| routes with quotable numbers | 4 of 10 (A1, A5, A3-by-census, A9) |
+| routes with quotable numbers | 4 of 10 at table close (A1, A5, A3-by-census, A9); A3's own instrument was validated afterwards |
 
 **The finding, in one paragraph.** Compression is exact (D7-A1-001): an arrangement
 costs exactly its frozen internal lengths plus its port connections, so compressing
@@ -120,13 +120,17 @@ protocol's grace):
 
 ## 5. What failed, and why it matters
 
-1. **Six of ten routes produced no quotable number.** The user capped live
-   subagents at 3 mid-round; four routes were stopped and two died at the context
-   limit. Their modules exist and their failures are documented (A2's 2-opt check,
-   A5's red self-check (`orient` convention, arithmetic verified — see the correction
-   below), A6's Held–Karp reconstruction, A7's `extmin` failing a permutation-oracle
-   check, A4's missing selftest entry point). This is the round's biggest weakness and it
-   is a capacity fact, not a scientific one.
+1. **Six of ten routes produced no quotable number at the time of the table.**
+   The user capped live subagents at 3 mid-round; four routes were stopped and two
+   died at the context limit. Their modules exist and their state is documented
+   (A2's 2-opt check, A5's red self-check — `orient` convention, arithmetic verified,
+   see the correction below — A6's Held–Karp reconstruction, A7's `extmin` failing a
+   permutation-oracle check, A4's missing selftest entry point). One of the six came
+   back green after the table was closed: **A3's `consensus.py` now passes its
+   selftest (0 failures, seven defects fixed)** and reproduces the Lead's census
+   frozen-edge sets exactly, so its route moves from "unverified source" to
+   "validated instrument". This is the round's biggest weakness and it is a capacity
+   fact, not a scientific one.
 2. **The instrument failure mode repeated — and then misled the Lead.** A5's DP
    reported a value its own reconstruction did not achieve, twice, in two
    independent implementations, so every DP here now asserts

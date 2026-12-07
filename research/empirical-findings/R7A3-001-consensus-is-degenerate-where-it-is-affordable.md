@@ -2,8 +2,10 @@
 
 - **Type:** Empirical Finding
 - **Route:** R7A3 (Prototype C)
-- **Owner:** route A3 (its instrument did not complete a selftest in this round;
-  the numbers below are the Lead's census, produced from verified LKH tours only)
+- **Owner:** route A3 (the numbers below are the Lead's census, produced from
+  verified LKH tours). Route A3's own module now passes its selftest and reproduces
+  the census's frozen-edge sets exactly on both diverse and converged cells; see
+  the correction note at the end.
 - **Date:** 2026-12-07
 - **Status:** numerically-supported (7 regimes × K = 5 seeds, all tours verified)
 - **Strength:** numerical
@@ -78,3 +80,15 @@ One host, one configuration, K = 5. The census does not test `min_frac < 1.0`
 common to all members, which the equal-budget experiment in E7-A9-001 charged to
 the `cons` arm and found unaffordable). Instances with a genuinely multimodal
 landscape at a moderate budget (e.g. n ≈ 5000 at 2 s) are untested here.
+
+## Correction history
+
+2026-12-07, after commit `39c4926`: the owner line said the route's instrument "did
+not complete a selftest in this round". Route A3 fixed seven defects at the end of
+the round and `tsp/routes/r7_a3/consensus.py --selftest` now reports **0 failures**.
+The Lead cross-checked it against the independent implementation used for this
+record (`amso.cut_frozen_from_tours`) on both census cells: identical frozen-edge
+sets (eil101 89 edges / m = 12 / frozen fraction 0.8617; u1k 1000 edges / m = 1 /
+0.9985; symmetric difference 0). The numbers in this record were produced by the
+Lead's implementation before that fix and are unchanged; what changed is that a
+second independent implementation now agrees with them.
