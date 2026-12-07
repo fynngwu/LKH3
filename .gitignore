@@ -39,3 +39,8 @@ data/analysis/coverage/
 data/runs/
 # keep the dataset of record (provenance + sha256 ledger): data/raw/tsplib/
 research/routes/S1/data/
+
+# Round-8 strong-solver sources and builds: reproducible from
+# vendor/solvers/FETCH.md and build_all.sh; keep the tree small.
+vendor/solvers/src/
+vendor/solvers/builds/

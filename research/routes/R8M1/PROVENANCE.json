@@ -1,0 +1,86 @@
+{
+  "generated_utc": "2026-12-07T07:40:00Z",
+  "host": {
+    "cpu": "24 logical cores (x86_64)",
+    "compiler": "gcc/g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "os": "Ubuntu 24.04"
+  },
+  "solvers": {
+    "lkh2": {
+      "release": "LKH-2.0.12 (December 2026)",
+      "url": "https://github.com/keldhelsgaun/LKH/releases/download/LKH-2.0.12/LKH-2.0.12.tgz",
+      "tarball_sha256": "33b04c75ec2184cd72f176b9848d654cb98a161c4061e1b9f1d504e9a243cafb",
+      "build_command": "make -C SRC -j8",
+      "compile_flags": "-O3 -Wall -IINCLUDE -DTWO_LEVEL_TREE -g -flto=auto -fcommon",
+      "binary": "vendor/solvers/builds/bin/lkh2",
+      "binary_sha256": "0d9a6e86fc3c726f85af738bdc877ca4699c006403d4c7d19522eec345737e30",
+      "source_note": "Tarball contains SRC/EAX.c, SRC/Genetic.c and SRC/MergeWithTourEAX.c; POPULATION_SIZE, CROSSOVER and RECOMBINATION are implemented in this release."
+    },
+    "lkh3": {
+      "release": "LKH-3.0.15 (December 2026)",
+      "url": "https://github.com/keldhelsgaun/LKH/releases/download/LKH-3.0.15/LKH-3.0.15.tgz",
+      "tarball_sha256": "5ed8b0bbd7d9fe4da667bb38c9d6d897a65b96ea4fbb547ed5053b576079071c",
+      "build_command": "make -C SRC -j8",
+      "compile_flags": "-O3 -Wall -IINCLUDE -DTWO_LEVEL_TREE -g -flto=auto -fcommon",
+      "binary": "vendor/solvers/builds/bin/lkh3",
+      "binary_sha256": "da47cff51fd6093fe2db683a7e1f81b042ae09b40ce1de247921ded685243cad",
+      "parameter_semantics": {
+        "POPULATION_SIZE": "enables the genetic algorithm when > 1 (default 0)",
+        "CROSSOVER": "operator used between two parents in the genetic loop: ERXT | EAX [max offspring] (default ERXT; EAX default 30 offspring)",
+        "RECOMBINATION": "operator used when merging a tour with a population individual or the best tour: IPT | GPX2 | CLARIST | EAX (default EAX PENALTY)",
+        "TIME_LIMIT": "per-run time limit (checked inside FindTour/LinKernighan)",
+        "TOTAL_TIME_LIMIT": "total time limit, checked between runs and in LearnCandidates"
+      }
+    },
+    "ga-eax-original": {
+      "release": "Nagata GA-EAX 1.0 (Normal build)",
+      "url": "https://github.com/nagata-yuichi/GA-EAX",
+      "git_commit": "015dfbe9f267230f78787bd244af393ffc018900",
+      "build_command": "g++ -o jikken -O3 main.cpp env.cpp cross.cpp evaluator.cpp indi.cpp rand.cpp kopt.cpp sort.cpp -lm",
+      "binary": "vendor/solvers/builds/bin/ga-eax-original",
+      "binary_sha256": "79b88b80d1952d4033e5e29d00f6f1ae8e7f28f43f936d89af46bae206a633ff",
+      "interface": "jikken <trials> <out-prefix> <pop> <offspring> <instance>; no time limit; RNG fixed at seed 1111 upstream"
+    },
+    "ga-eax-restart": {
+      "release": "GA-EAX-restart",
+      "url": "https://github.com/senshineL/GA-EAX-restart",
+      "git_commit": "1e4b2c5ae448e600874ea39a8f89786eb86b23b3",
+      "build_command": "g++ -o ../bin/GA-EAX-restart -O3 main.cpp environment.cpp cross.cpp evaluator.cpp indi.cpp randomize.cpp kopt.cpp sort.cpp",
+      "binary": "vendor/solvers/builds/bin/ga-eax-restart",
+      "binary_sha256": "a2d95a9be7a1d9025444b1c43ec8e65e8c8736bc9fdaa6b678d1c70bc5735d2d",
+      "interface": "GA-EAX-restart <instance> <pop> <offspring> <optimum> <cutoff-seconds> <seed>; optimum -1 disables early stop; cutoff is CPU seconds"
+    },
+    "concorde": {
+      "release": "Concorde 03.12.19",
+      "url": "https://www.math.uwaterloo.ca/tsp/concorde/downloads/codes/src/co031219.tgz",
+      "tarball_sha256": "c3650a59c8d57e0a00e81c1288b994a99c5aa03e5d96a314834c2d8f9505c724",
+      "build_command": "./configure --with-qsopt=<abs>/vendor/solvers/src/qsopt64 && make -j8 LDFLAGS=-no-pie",
+      "binary": "vendor/solvers/builds/bin/concorde",
+      "binary_sha256": "e3192ec70e851987d6d917eeccbf7b8ffc133342d079477f8f355cd1ea84ab6f",
+      "lp_backend": {
+        "name": "QSopt 1.0 (Intel 64-bit static library)",
+        "source_repo": "https://github.com/ashish-kb/qsopt",
+        "source_commit": "566843d2745022ad1e5fa3288be3dc1da92a8afe",
+        "qsopt_a_sha256": "52bf07039b27abffe995175e101e7f59655d659ae4cc02160a08c7d68cfe9e67",
+        "qsopt_h_sha256": "647729f1bd77e1263ecf35e1897c705ef1cb45e2d65dbd9cb8fdf5df5ae65624",
+        "preserved_at": "vendor/solvers/qsopt64/qsopt.a",
+        "official_url_status": "The official QSopt archive links at isye.gatech.edu / math.uwaterloo.ca returned HTTP 404 on 2026-12-07; the Wayback Machine has no snapshot of qsopt.a.gz. The 64-bit archive above is the only working copy found and its ELF objects were verified as x86-64."
+      },
+      "link_note": "The static QSopt archive is non-PIE; Concorde must be linked with -no-pie."
+    }
+  },
+  "datasets": {
+    "suffering_tsp": {
+      "url": "https://github.com/keldhelsgaun/LKH/releases/download/LKH-2-data/Suffering_TSP.tgz",
+      "sha256": "see data/raw/suffering/Suffering_TSP.tgz",
+      "instances": 200,
+      "dimension_range": "128..221",
+      "reference_tours": "Suffering_TSP/TOURS (LKH best tours supplied by the authors; treated as best-known, not as proven optima)"
+    },
+    "tsp_instances_repo": {
+      "url": "https://github.com/jonathan-h1/TSP-Instances",
+      "git_commit": "553b82d4e4bc3df86b3eb0b8bd533d3043ef2eda",
+      "note": "Identical instance files to Suffering_TSP/INSTANCES (verified by cmp on eax_1_100.tsp)."
+    }
+  }
+}

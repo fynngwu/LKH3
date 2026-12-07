@@ -1,0 +1,11 @@
+echo "PROBLEM_FILE = INSTANCES/$1.tsp" > par
+echo "OPTIMUM = $2" >> par
+echo "CANDIDATE_SET_TYPE = POPMUSIC" >> par
+echo "EXTRA_CANDIDATES = 4" >> par
+echo "PATCHING_C = 3" >> par
+echo "PATCHING_A = 2" >> par
+echo "RECOMBINATION = CLARIST" >> par
+# echo "TOUR_FILE = TOURS/$1.$.tour" >> par
+echo "TRACE_LEVEL = 0" >> par
+../LKH par
+

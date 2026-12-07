@@ -151,3 +151,18 @@ New record namespaces: `K6-<route>-NNN` (technique profile),
 `H6-<route>-NNN` (transfer hypothesis), plus `6`-infixed existing types
 (`D6-`, `L6-`, `T6-`, `C6-`, `X6-`, `E6-`, `ALG6-`, `F6-`). Round-5 routes
 remain valid for their scope and are not renumbered.
+
+## Round-8 routes (strong-solver co-failure mechanisms, 2026-12-07)
+
+Round 8 is the user brief titled "Round 7 — strong-solver co-failure
+mechanisms"; the repository's committed Round 7 (AMSO) is closed and frozen.
+Read [`INDEX-ROUND8.md`](INDEX-ROUND8.md) first.
+
+| route | object | status | write scope |
+|---|---|---|---|
+| R8M1 | baseline update, provenance, independent validation | done | `research/routes/R8M1/`, `tsp/routes/r8_m1/` |
+| R8M2 | Suffering-TSP exact optima, equal-budget classification | done (0.1/1/10 s all 200; 60 s subset) | `research/routes/R8M2/`, `tsp/routes/r8_m2/` |
+| R8M3 | common-failure mechanism analysis (next) | planned | `research/routes/R8M3/`, `tsp/routes/r8_m3/` |
+
+New record namespaces for this round: `D8-`, `L8-`, `T8-`, `C8-`, `X8-`,
+`E8-`, `ALG8-`, `F8-`, `AUD-V-8-*`.  Do not reuse Round-7 `7`-infixed IDs.
