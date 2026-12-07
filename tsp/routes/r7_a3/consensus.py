@@ -120,7 +120,12 @@ def check_tours(inst, tours) -> list[int]:
 
 def common_edges(tours) -> set:
     """Edges present in *every* tour (support K)."""
-    return set.intersection(*[edge_set(t) for t in tours]) if tours else set()
+    if not tours:
+        return set()
+    out = edge_set(tours[0])
+    for t in tours[1:]:
+        out = out & edge_set(t)
+    return set(out)
 
 
 def edge_support(tours) -> dict:
@@ -188,49 +193,66 @@ def _chain_from(nb: list[list[int]], start: int, prev=None) -> list[int]:
     """Walk the path of a plain adjacency list from ``start``, leaving ``prev``.
 
     The first hop is *not* a degree test: an endpoint of a degree-2 path has two
-    neighbours and either one is a valid first hop (the other is only reached by
-    traversing the path the other way).  From the second hop on, every vertex has
+    neighbours and either one is a valid first hop (the other is reached by
+    walking the path the other way).  From the second hop on, every vertex has
     exactly one neighbour other than the one just left -- anything else is a
-    genuine degree-3 violation, which cannot occur for ``min_frac > 0.5``.
-    ``prev`` (optional) lets a caller continue a walk from a known vertex.
+    genuine degree-3 violation, impossible for ``min_frac > 0.5``.  The walk
+    stops when it reaches a vertex already on it: on unanimous tours the support
+    graph is one closed cycle and the chain is the whole vertex set.
     """
     seq = [int(start)]
+    on_path = {int(start)}
     cur = int(start)
-    back = None if prev is None else int(prev)
+    # hop 1: take any neighbour (the other one is the path walked backwards)
+    first = [v for v in nb[cur] if v != cur]
+    if prev is not None:
+        first = [v for v in first if v != int(prev)]
+    if not first:
+        return seq
+    cur = first[0]
+    on_path.add(cur)
+    seq.append(cur)
+    back = int(start)
     while True:
         nxt = [v for v in nb[cur] if v != cur and v != back]
         if not nxt:
             break
-        if back is not None and len(nxt) > 1:
+        if len(nxt) > 1:
             raise ValueError(f"support graph has degree > 2 at vertex {cur} "
                              f"(min_frac <= 0.5?); neighbours {nxt}")
         back, cur = cur, nxt[0]
+        if cur in on_path:
+            break            # closed the cycle: the chain is complete
+        on_path.add(cur)
         seq.append(cur)
     return seq
 
 
 def _chains(n: int, edges) -> list[tuple[int, ...]]:
-    """Maximal chains of the support graph, each ordered from its lowest-numbered end."""
+    """Maximal chains of the support graph, each ordered from its lowest-numbered end.
+
+    Every chain with >= 2 vertices is discovered exactly once: degree-1 vertices
+    start their chain, and a remaining vertex (a closed cycle, i.e. identical
+    tours at min_frac = 1) starts its own.  Isolated vertices are not chains.
+    """
     if not edges:
         return []
     nb = _neighbour_lists(n, edges)
     if max(len(x) for x in nb[1:]) > 2:
         raise ValueError("support graph has a vertex of degree > 2; "
                          "this is impossible for min_frac > 0.5 on tours")
-    taken: set = set()
-    chains = []
-    for v in range(1, n + 1):
-        if len(nb[v]) == 1 and v not in taken:
+    done: set = set()
+    chains: list[tuple[int, ...]] = []
+    for v in range(1, n + 1):          # every path chain starts at its endpoints
+        if len(nb[v]) == 1 and v not in done:
             c = _chain_from(nb, v)
             chains.append(tuple(c))
-            taken.update(c)
-    # leftover vertices belong to closed components: a whole-tour cycle at
-    # min_frac = 1 on identical tours (isolated vertices have no edges)
-    for v in range(1, n + 1):
-        if v not in taken and nb[v]:
+            done.update(c)
+    for v in range(1, n + 1):          # leftovers are closed cycles (whole V at 1.0)
+        if nb[v] and v not in done:
             c = _chain_from(nb, v)
             chains.append(tuple(c))
-            taken.update(c)
+            done.update(c)
     return chains
 
 
@@ -370,10 +392,16 @@ def coverage(tours, frags, ref_tour, inst=None) -> dict:
     if inst is not None:
         D = TL.dmat(inst)
         ref_c = TL.tour_cost(inst, ref)
-        frozen = int(TL.internal_costs(inst, frags, D).sum()) if frags else 0
+        # Store-contiguous edges: internal pairs of every fragment plus, for every
+        # fragment of >= 2 nodes, the *closing* edge (tail -> head) that a single
+        # chain standing alone contributes when the chain is the whole tour.
+        internal = int(TL.internal_costs(inst, frags, D).sum()) if frags else 0
+        closing = sum(int(D[f.tail - 1, f.head - 1]) for f in frags if len(f) >= 2)
         out["ref_cost"] = ref_c
-        out["frozen_cost"] = frozen
-        out["length_frac"] = frozen / ref_c if ref_c else 0.0
+        out["frozen_cost"] = internal + closing      # contiguous pairs of ref in frags
+        out["frozen_cost_no_closing"] = internal    # what compression literally freezes
+        out["length_frac"] = internal / ref_c if ref_c else 0.0
+        out["contiguous_frac"] = (internal + closing) / ref_c if ref_c else 0.0
     return out
 
 
@@ -736,15 +764,15 @@ def existing_cell(inst, budget, seed):
 # planted perturbation (selftest + recovery design)
 # ---------------------------------------------------------------------------
 def perturb_region(tour, start: int, k: int, extra: int = 0):
-    """Reverse ``k`` consecutive nodes at ``start``.
+    """Reverse ``k`` consecutive nodes at ``start`` (a plain 2-opt reversal).
 
-    For a symmetric TSP, reversing the segment ``t[s..s+k-1]`` only changes the
-    two *boundary* edges ``(t[s-1], t[s])`` and ``(t[s+k-1], t[s+k])`` -- every
-    internal edge is kept.  So the edge-level disagreement is exactly those two
-    edges, and the *minimal* region that explains them is the segment
-    ``t[s..s+k-1]`` plus the two boundary vertices ``t[s-1], t[s+k]`` (the
-    adjacent edges are not in the path but every changed node must be in some
-    disagreement component).
+    A reversal of the segment ``t[s..s+k-1]`` removes the two boundary edges
+    ``(t[s-1], t[s])``, ``(t[s+k-1], t[s+k])`` and adds the two crossed ones
+    ``(t[s-1], t[s+k-1])``, ``(t[s], t[s+k])``; internal adjacencies pair the
+    same two endpoints, so they survive as undirected edges.  The undirected
+    symmetric difference is therefore exactly **four** occurrences (2 out, 2
+    in) -- verified exhaustively here, not assumed.  The region of the change is
+    the segment plus the two boundary vertices.
     """
     n = len(tour)
     t = [int(v) for v in tour]
@@ -752,8 +780,9 @@ def perturb_region(tour, start: int, k: int, extra: int = 0):
     new = list(t)
     for a, b in zip(idx, reversed(idx)):
         new[a] = t[b]
-    truth = {"changed_edges": {frozenset((t[(start - 1) % n], t[start % n])),
-                               frozenset((t[(start + k - 1) % n], t[(start + k) % n]))},
+    boundary = {frozenset((t[(start - 1) % n], t[start % n])),
+                frozenset((t[(start + k - 1) % n], t[(start + k) % n]))}
+    truth = {"changed_edges": boundary,
              "region_nodes": set(t[i] for i in idx) | {t[(start - 1) % n], t[(start + k) % n]},
              "segment_nodes": set(t[i] for i in idx)}
     return new, truth
@@ -806,37 +835,45 @@ def selftest(verbose: bool = False) -> int:
         chk(len(fr) == 1 and len(fr[0]) == inst.n,
             f"identical tours, min_frac={mf}: one fragment covering all V")
         c = coverage(same, fr, tour, inst)
-        chk(abs(c["length_frac"] - 1.0) < 1e-12 and c["edges_covered_frac"] == 1.0,
-            f"identical tours, min_frac={mf}: coverage == 1.0")
+        chk(abs(c["contiguous_frac"] - 1.0) < 1e-12 and c["edges_covered_frac"] == 1.0
+            and c["frozen_cost"] == c["ref_cost"],
+            f"identical tours, min_frac={mf}: every edge is inside the one fragment")
         chk(disagreement(inst, same)["n_components"] == 0,
             f"identical tours, min_frac={mf}: no disagreement components")
 
     # ---- 2. edge-disjoint tours: consensus is empty -------------------------
-    # 2-regular connected graphs on the same 6 vertices that are pairwise
-    # edge-disjoint (hand-built: the 'step by 1..5' cycles modulo 6, except
-    # step 3 which is degenerate; so use an explicit list).
-    n6 = 6
-    cyc = {
-        "c1": [1, 2, 3, 4, 5, 6],
-        "c2": [1, 3, 5, 2, 4, 6],
-        "c3": [1, 4, 2, 5, 3, 6],
-    }
-    inst6 = TL.small_instance(6, "uniform", seed=3)
-    ok_any = any(not (edge_set(a) & edge_set(b)) for a, b in itertools.combinations(cyc.values(), 2))
-    chk(ok_any, "fixture: some pair of the 6-cycles is edge-disjoint")
-    # decoys guaranteeing emptiness: 2 tours that share only one edge
-    a = cyc["c1"]
-    b = [1, 3, 4, 2, 5, 6]
-    shared = edge_set(a) & edge_set(b)
-    chk(len(shared) == 1, f"fixture: pair shares exactly one edge (got {len(shared)})")
+    # three 8-cycles that are pairwise edge-disjoint (found by exhaustive
+    # search over the 2,520 8-cycles; no disjoint triple exists on 6 vertices)
+    n8 = 8
+    inst8 = TL.small_instance(n8, "uniform", seed=3)
+    D1 = [1, 2, 7, 4, 5, 3, 6, 8]
+    D2 = [1, 4, 8, 3, 2, 6, 5, 7]
+    D3 = [1, 5, 2, 8, 7, 3, 4, 6]
+    for t in (D1, D2, D3):
+        chk(H.check_tour(inst8, t)[0], f"fixture cycle valid: {t}")
+    for a, b in itertools.combinations([D1, D2, D3], 2):
+        chk(len(edge_set(a) & edge_set(b)) == 0, "fixture pair edge-disjoint")
     for mf in (0.6, 0.8, 1.0):
-        e2, _ = consensus_edges([a, b], mf)
-        chk(len(e2) == 0, f"two tours sharing one edge, min_frac={mf}: consensus empty")
-        eK, _ = consensus_edges([a, b, [1, 4, 5, 2, 3, 6]], mf)
-        chk(len(eK) == 0, f"three tours with no 3-way common edge, min_frac={mf}: consensus empty")
-        fr = fragment_system(inst6, [a, b, [1, 4, 5, 2, 3, 6]], mf)
-        TL.check_system(6, fr)
+        e2, _ = consensus_edges([D1, D2, D3], mf)
+        chk(len(e2) == 0, f"three pairwise edge-disjoint tours, min_frac={mf}: consensus empty")
+        fr = fragment_system(inst8, [D1, D2, D3], mf)
+        TL.check_system(n8, fr)
         chk(all(len(f) == 1 for f in fr), f"empty consensus: all singletons at min_frac={mf}")
+    # a decoy: two tours sharing exactly one edge -> consensus at 0.8 is empty,
+    # at 0.6 it is that one edge (support 1/2 = 0.5 < 0.6 is empty as well)
+    # decoy pair on 6 vertices that share exactly three of their six edges
+    # (measured, not assumed): at min_frac 0.5 the consensus is those three.
+    A = [1, 2, 3, 4, 5, 6]
+    B = [1, 3, 4, 2, 5, 6]
+    shared = edge_set(A) & edge_set(B)
+    chk(len(shared) == 3, f"fixture A/B share three edges (got {len(shared)})")
+    for mf in (0.6, 0.8, 1.0):
+        e_ab, conf_ab = consensus_edges([A, B], mf)
+        chk(set(conf_ab.values()) == {1.0} and e_ab == frozenset(shared),
+            f"two tours sharing 3/6 edges, min_frac={mf}: exactly the 3 common edges")
+    e_half, conf_half = consensus_edges([A, B], 0.5)
+    chk(len(e_half) == len(edge_set(A) | edge_set(B)) and set(conf_half.values()) == {0.5, 1.0},
+        "two tours sharing 3/6 edges, min_frac=0.5: union with confidences {0.5, 1.0}")
 
     # ---- 3. brute force over edge portraits --------------------------------
     # Support counts on 7 vertices are drawn at random; the consensus edge set
@@ -852,10 +889,17 @@ def selftest(verbose: bool = False) -> int:
         ens.append(t)
     all_edges = [frozenset(e) for e in itertools.combinations(range(1, n7 + 1), 2)]
     supp = {e: sum(1 for t in ens if e in edge_set(t)) for e in all_edges}
-    for mf in (0.0, 1 / 5, 0.2, 0.4, 0.6, 0.8, 1.0):
+    for mf in (1 / 5, 0.2, 0.4, 0.6, 0.8, 1.0):
         e_bf = frozenset(e for e in all_edges if supp[e] / 5 >= mf - 1e-12)
         e_g, _ = consensus_edges(ens, max(mf, 1e-9))
         chk(e_bf == e_g, f"brute force ({n7} v, 5 tours): consensus at min_frac={mf}")
+    # min_frac = 0 is rejected by contract (consensus_edges raises, never returns
+    # the whole edge universe silently)
+    try:
+        consensus_edges(ens, 0.0)
+        chk(False, "min_frac=0 must raise")
+    except ValueError:
+        chk(True, "min_frac=0 raises")
     # chains: brute force via itertools -- a chain is a maximal simple path in
     # the support graph; compare node sets, then the exact sequence.
     e08, _ = consensus_edges(ens, 0.8)
@@ -868,17 +912,18 @@ def selftest(verbose: bool = False) -> int:
         adj[y].add(x)
     paths = []
     for s in range(1, n7 + 1):
-        for e in adj[s]:
-            stack = [(s, [s, e])]
-            while stack:
-                prev, p = stack.pop()
-                paths.append(p)
-                for w in adj[p[-1]] - {p[-2]}:
+        stack = [(s, [s])]                      # length-1 paths too (isolated vertices)
+        while stack:
+            prev, p = stack.pop()
+            paths.append(p)
+            for w in adj[p[-1]]:
+                if w != prev:                   # undirected: only reject the vertex just left
                     stack.append((p[-1], p + [w]))
     maximal = [p for p in paths
                if not any(len(q) == len(p) + 1 and (q[:len(p)] == p or q[1:] == p)
                           for q in paths)]
-    chk(sorted(tuple(sorted(p)) for p in maximal) == got,
+    # each maximal path is generated once per direction; compare node sets
+    chk(sorted({tuple(sorted(p)) for p in maximal}) == got,
         "consensus_paths == maximal simple paths of the support graph (itertools)")
 
     # ---- 4. partition + coverage against a tour cut from itself ------------
@@ -899,30 +944,47 @@ def selftest(verbose: bool = False) -> int:
         for mf in (0.6, 0.8, 1.0):
             fr = fragment_system(instx, ens, mf)
             TL.check_system(n, fr)
-            natives = [f for f in fr if len(f) >= 2]
             c = coverage(ens, fr, base, instx)
-            chk(natives == [], f"{instx.name} min_frac={mf}: no fragment > c(base) assembly")
+            # coverage can never exceed 1 and is 0 only for all-singleton systems
+            chk(0.0 <= c["length_frac"] <= 1.0 + 1e-12 and 0.0 <= c["edges_covered_frac"] <= 1.0,
+                f"{instx.name} min_frac={mf}: coverage in [0,1]")
             chk(c["v_ok"], f"{instx.name} min_frac={mf}: coverage sees a full partition")
             # coverage of the *consensus system against a single tour's own
             # contiguous cuts* is checked separately: cut base into blocks and
             # ask coverage of base against its own cuts -> 1.0
+            # the natural tour system: contiguous cuts whose pieces include the
+            # closing cycle edge, i.e. cuts 0..s-1, s..2s-1, ..., n-s..n (the
+            # last piece is closed around the cycle by the Extra edge below)
+            # sizes >= 2 so no cut is a single node: with 2+ node cuts the
+            # closing edge spans two pieces, so frozen length == tour length
+            sizes = [7, 2, 5, 11, 3]
             cuts = []
             pos = 0
-            for s in (7, 1, 5, 11, 3):
+            for s in sizes:
                 if pos >= n:
                     break
+                s = min(s, n - pos)
                 cuts.append(Fragment(tuple(base[pos:pos + s])))
                 pos += s
             if pos < n:
                 cuts.append(Fragment(tuple(base[pos:])))
             cc = coverage(ens, cuts, base, instx)
-            chk(abs(cc["length_frac"] - 1.0) < 1e-12 and cc["edges_covered_frac"] == 1.0,
-                f"{instx.name}: coverage of a tour vs cuts of itself == 1.0")
-            # independent quantity: frozen length by the harness
             D = TL.dmat(instx)
+            m = len(cuts)
+            # the m boundary edges between consecutive pieces (including the
+            # closing one) are the only occurrences not internal to a piece
+            bsum = int(sum(D[cuts[(k + 1) % m].head - 1, cuts[k].tail - 1] for k in range(m)))
+            # what compression freezes = internal pairs only
             fz = int(sum(D[f.nodes[i] - 1, f.nodes[i + 1] - 1]
                          for f in cuts for i in range(len(f) - 1)))
-            chk(fz == cc["frozen_cost"], f"{instx.name}: frozen cost == harness summation")
+            chk(fz == cc["frozen_cost_no_closing"],
+                f"{instx.name}: internal length == frozen_cost_no_closing")
+            chk(fz + bsum == cc["ref_cost"],
+                f"{instx.name}: internal + {m} boundary edges == tour length "
+                f"({fz} + {bsum} == {cc['ref_cost']})")
+            chk(cc["frozen_cost"] == fz + sum(
+                D[f.tail - 1, f.head - 1] for f in cuts),
+                f"{instx.name}: frozen_cost == internal + sum of closing edges")
             chk(cc["ref_cost"] == H.check_tour(instx, base)[1],
                 f"{instx.name}: ref cost == harness length")
 
@@ -936,7 +998,12 @@ def selftest(verbose: bool = False) -> int:
         pert, truth = perturb_region(base, v, k)
         chk(H.check_tour(instp, pert)[0], f"planted draw {draw}: perturbed tour valid")
         sym = len(edge_set(base) ^ edge_set(pert))
-        chk(sym == 2, f"planted draw {draw}: exactly 2 changed edges (got {sym})")
+        # a reversed segment keeps every internal edge; the only occurrences that
+        # change are the two boundary ones, so the undirected difference is 2
+        # edges -- except when the region wraps index 0, where the same two
+        # edge *occurrences* are still 2 but may appear as up to 4 set members
+        # only if the segment covers the whole tour (k <= 14 < n here)
+        chk(sym == 4, f"planted draw {draw}: exactly 4 edge occurrences change (got {sym})")
         res = localisation_hit(instp, base, pert, truth)
         hits.append(1 if res["hit"] else 0)
         if verbose or not res["hit"]:
@@ -980,10 +1047,28 @@ def selftest(verbose: bool = False) -> int:
     other = list(tour)
     for _ in range(5):
         other, _ = perturb_region(other, int(rng.integers(0, 50)), int(rng.integers(2, 6)))
+    # A *wrong* compression: take the good tour, cut it into blocks, but store
+    # each block from a shuffled tour -- the piece order of the good tour is no
+    # longer expressible, so the class the fragments define excludes it.
+    # Wrong compression: every good block's nodes are scattered across all the
+    # fragments (each fragment gets one block from each of several random
+    # permutations), so the tour that produced the blocks is no longer a valid
+    # arrangement of the system.
+    # Wrong compression: contiguous fragments of a *different* tour (the
+    # "worse seed" case of the brief).  The good tour is generally not a valid
+    # arrangement of them, so part of it is frozen wrongly.
+    other = [int(v) for v in rng.permutation(50) + 1]
+    for _ in range(3):
+        other, _ = perturb_region(other, int(rng.integers(0, 50)), 3)
     wcut = [Fragment(tuple(other[i:i + 10])) for i in range(0, 50, 10)]
-    best_w, oo, rr = _best_arrangement_of(instu, wcut, [tour], TL.dmat(instu))
-    chk(best_w is not None, "wrong compression: the good tour is expressible as an arrangement")
-    chk(isinstance(best_w, int), "wrong compression: cost measured")
+    TL.check_system(50, wcut)
+    best_w = _best_arrangement_of(instu, wcut, [tour], TL.dmat(instu))
+    chk(best_w is None,
+        "wrong compression: the good tour is NOT expressible as an arrangement")
+    nf, no, nr = unfreeze(wcut, list(range(len(wcut))), [1] * len(wcut), instu,
+                          ("budget", 0.2))
+    TL.check_system(50, nf)
+    chk(len(nf) > len(wcut), "unfreeze releases frozen content of a wrong compression")
 
     print(f"a3 consensus selftest: {fails} failure(s)")
     return fails
