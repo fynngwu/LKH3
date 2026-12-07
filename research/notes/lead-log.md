@@ -891,3 +891,37 @@ Instrument defect found by building the cell: `reference.exact_arrangement_dp`'s
 `m == 1` branch indexed the matrix 1-based and dropped the closing edge. It never
 reached an accepted tour (the loop re-measures every expansion with `check_tour`),
 and a regression test is now in `reference.selftest` (0 failures with it).
+
+## Round 8 — strong-solver baselines + Suffering-TSP co-failure library (M1+M2)
+
+**Pushed:** `7be1550` (2026-12-07). Base `990ca3c`. User brief titled this
+"Round 7"; repository numbering continues at 8 because the committed Round 7
+(AMSO) is closed and frozen. No Round-7 ID was reused.
+
+**M1 — baselines.** Built LKH-2.0.12, LKH-3.0.15, Nagata GA-EAX 1.0,
+GA-EAX-restart and Concorde 03.12.19 (QSopt 1.0 backend). 47/48 validation
+cells reproduce the published TSPLIB optimum; the one skip is original GA-EAX
+at n=2392 (O(n²), no cutoff). Provenance, tarball/binary hashes and parameter
+semantics: `research/routes/R8M1/PROVENANCE.json`. Concorde's official QSopt
+download is gone (404, no Wayback snapshot); the preserved 64-bit archive is
+committed under `vendor/solvers/qsopt64/` and the exact values are independently
+re-verified.
+
+**M2 — exact library + classification.** All 200 Suffering-TSP instances
+(n=128…221) were solved to proven optimality by Concorde (200/200, 1 612 s;
+`research/routes/R8M2/optima.json`). 15,200 equal-budget cells at 0.1/1/10 s
+with five seeds, plus a 250-cell 60 s hard/control stage. At 10 s, LKH-3 multi
+is optimal in 91.2 % of cells, GA-EAX-restart in 74.6 %. The five both-hard
+instances (`eax_70_101`, `eax_91_105`, `eax_22_90`, `eax_55_91`, `eax_6_104`)
+are **identical** in two campaigns run under different host load (v1/v2
+robustness check). At 60 s the common-failure set is empty on the subset; what
+persists is complementary hardness: `lkh_13_89`, `lkh_19_97`, `lkh_44_95`
+(LKH 0/5, EAX 5/5) and `eax_10_101`, `eax_11_109`, `eax_12_103`, `eax_70_101`
+(EAX 1/5, LKH 5/5). LKH's `CROSSOVER=EAX` executed in 113 of 3,000 genetic
+cells (3.8 %); the gain over single-run LKH (74.2 % → 91.2 %) comes from
+restarts/merging, not crossover.
+
+**Next:** M3 should study the complementary pairs, not a non-existent common
+core: compare the successful solver's tour with the proven optimum, locate the
+first divergent edge, and test candidate-set injection as a diagnostic. The
+five 10 s co-hard instances remain the object for budget-limited failure.
